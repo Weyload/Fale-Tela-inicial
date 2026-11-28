@@ -1062,7 +1062,7 @@
     }
 
     /* =====================================================================
-       3. MONTE A DUPLA (EXERCÍCIOS 7 E 14)
+       3. MONTE A DUPLA (EXERCÍCIOS 7 E 14 — PADRÃO AULA 2 COM ÁUDIO E SOM)
     ===================================================================== */
     const DADOS_PARES = {
       7: [
@@ -1090,6 +1090,7 @@
       let selPt = null;
       let selEs = null;
       let combinados = 0;
+      let bloqueado = false;
 
       container.innerHTML = `
         <div class="pair-col" id="col-pt-${numEx}">
@@ -1109,6 +1110,7 @@
         btn.textContent = item.pt;
         btn.dataset.val = item.es;
         btn.onclick = () => {
+          if (bloqueado || btn.classList.contains('matched')) return;
           colPt.querySelectorAll('.pair-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           selPt = btn;
@@ -1123,6 +1125,8 @@
         btn.textContent = item.es;
         btn.dataset.val = item.es;
         btn.onclick = () => {
+          if (bloqueado || btn.classList.contains('matched')) return;
+          falarEspanhol(item.es);
           colEs.querySelectorAll('.pair-btn').forEach(b => b.classList.remove('active'));
           btn.classList.add('active');
           selEs = btn;
@@ -1133,25 +1137,49 @@
 
       function checarPar() {
         if (!selPt || !selEs) return;
-        if (selPt.dataset.val === selEs.dataset.val) {
-          selPt.classList.remove('active');
-          selEs.classList.remove('active');
-          selPt.classList.add('matched');
-          selEs.classList.add('matched');
-          combinados++;
-          document.getElementById(`pairs-count-${numEx}`).textContent = `${combinados} de ${lista.length} pares combinados`;
-          if (combinados === lista.length) marcarExercicioConcluido(numEx, 15);
-        } else {
-          const b1 = selPt, b2 = selEs;
-          b1.classList.add('wrong');
-          b2.classList.add('wrong');
-          setTimeout(() => {
-            b1.classList.remove('wrong', 'active');
-            b2.classList.remove('wrong', 'active');
-          }, 450);
-        }
+        const btnPt = selPt;
+        const btnEs = selEs;
+        const acertou = btnPt.dataset.val === btnEs.dataset.val;
+        const palavraEs = btnEs.dataset.val;
+
         selPt = null;
         selEs = null;
+
+        if (acertou) {
+          btnPt.classList.remove('active');
+          btnEs.classList.remove('active');
+          btnPt.classList.add('matched');
+          btnEs.classList.add('matched');
+          btnPt.disabled = true;
+          btnEs.disabled = true;
+
+          combinados++;
+          tocarSomAcerto();
+          falarEspanhol(palavraEs);
+
+          const statusEl = document.getElementById(`pairs-count-${numEx}`);
+          if (combinados === lista.length) {
+            if (statusEl) {
+              statusEl.style.color = '#1b7f75';
+              statusEl.textContent = '✅ ¡Excelente! Todos os pares combinados!';
+            }
+            marcarExercicioConcluido(numEx, 15);
+          } else if (statusEl) {
+            statusEl.textContent = `${combinados} de ${lista.length} pares combinados`;
+          }
+        } else {
+          bloqueado = true;
+          btnPt.classList.remove('active');
+          btnEs.classList.remove('active');
+          btnPt.classList.add('wrong');
+          btnEs.classList.add('wrong');
+
+          setTimeout(() => {
+            btnPt.classList.remove('wrong');
+            btnEs.classList.remove('wrong');
+            bloqueado = false;
+          }, 550);
+        }
       }
     }
 
