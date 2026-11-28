@@ -556,6 +556,36 @@
         <button class="btn-check" id="btn-read-start" onclick="iniciarLeituraGuiada()">▶️ Iniciar Leitura</button>
         <button class="btn-clear" onclick="pausarLeituraGuiada()">⏸️ Pausar</button>
       </div>
+      <div style="display:flex; gap:8px; margin-top:12px;">
+        <button class="btn-check" id="btn-read-start" onclick="iniciarLeituraGuiada()">▶️ Iniciar Leitura</button>
+        <button class="btn-clear" onclick="pausarLeituraGuiada()">⏸️ Pausar</button>
+      </div>
+
+      <!-- Tradução de 3 palavras-chave do texto -->
+      <div style="margin-top:16px; padding-top:14px; border-top:2px dashed #d0e1f9;">
+        <div style="font-size:13.5px; font-weight:900; color:#134074; margin-bottom:10px;">
+          ✍️ Escreva a tradução em português das palavras abaixo:
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#eef4f8; padding:10px 12px; border-radius:12px; margin-bottom:8px;">
+          <span style="font-weight:900; font-size:15px; color:#0b2545;">🇪🇸 almuezan</span>
+          <input type="text" class="fill-input" style="width:145px;" id="read-word-1" placeholder="Em português..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="checarAutoLeitura15()" onkeydown="if(event.key==='Enter') verificarPalavrasLeitura15()">
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#eef4f8; padding:10px 12px; border-radius:12px; margin-bottom:8px;">
+          <span style="font-weight:900; font-size:15px; color:#0b2545;">🇪🇸 Charlar</span>
+          <input type="text" class="fill-input" style="width:145px;" id="read-word-2" placeholder="Em português..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="checarAutoLeitura15()" onkeydown="if(event.key==='Enter') verificarPalavrasLeitura15()">
+        </div>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#eef4f8; padding:10px 12px; border-radius:12px; margin-bottom:10px;">
+          <span style="font-weight:900; font-size:15px; color:#0b2545;">🇪🇸 prisa</span>
+          <input type="text" class="fill-input" style="width:145px;" id="read-word-3" placeholder="Em português..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" oninput="checarAutoLeitura15()" onkeydown="if(event.key==='Enter') verificarPalavrasLeitura15()">
+        </div>
+
+        <button class="btn-check" style="width:100%;" onclick="verificarPalavrasLeitura15()">Verificar Traduções</button>
+        <div id="status-leitura-palavras" style="text-align:center; font-size:13px; font-weight:800; margin-top:8px;"></div>
+      </div>
+    </div>
     </div>
 
     <!-- [TIPO: Aperte e fale — Variação avançada sem mostrar espanhol] EXERCÍCIO 16 -->
@@ -1282,8 +1312,9 @@
         document.querySelectorAll('.read-word').forEach(el => el.classList.remove('speaking'));
         if (indiceLeitura >= TEXTO_LEITURA_15.length) {
           leituraTimer = null;
+          leituraConcluida15 = true;
           if (btnStart) btnStart.textContent = '▶️ Ler Novamente';
-          marcarExercicioConcluido(15, 20);
+          tentarConcluirExercicio15();
           return;
         }
         const atualEl = document.getElementById(`rw-${indiceLeitura}`);
@@ -1308,6 +1339,79 @@
       const btnStart = document.getElementById('btn-read-start');
       if (btnStart && indiceLeitura > 0 && indiceLeitura < TEXTO_LEITURA_15.length) {
         btnStart.textContent = '▶️ Continuar Leitura';
+      }
+    }
+
+    let leituraConcluida15 = false;
+    let palavrasLeituraOk15 = false;
+
+    const GABARITO_LEITURA_15 = [
+      { id: 'read-word-1', aceitas: ['almoçam', 'almocam'] },
+      { id: 'read-word-2', aceitas: ['conversar'] },
+      { id: 'read-word-3', aceitas: ['pressa'] }
+    ];
+
+    function checarAutoLeitura15() {
+      let acertos = 0;
+      GABARITO_LEITURA_15.forEach(item => {
+        const inp = document.getElementById(item.id);
+        const val = normalizarTexto(inp.value);
+        if (item.aceitas.includes(val)) {
+          inp.style.borderColor = '#2ec4b6';
+          inp.style.background = '#e6faf8';
+          inp.disabled = true;
+          acertos++;
+        }
+      });
+      if (acertos === GABARITO_LEITURA_15.length && !palavrasLeituraOk15) {
+        palavrasLeituraOk15 = true;
+        const st = document.getElementById('status-leitura-palavras');
+        st.style.color = '#1b7f75';
+        st.textContent = leituraConcluida15
+          ? '✅ Tudo certo! Exercício concluído!'
+          : '✅ Traduções corretas! Agora ouça a leitura até o fim para concluir.';
+        tentarConcluirExercicio15();
+      }
+    }
+
+    function verificarPalavrasLeitura15() {
+      const st = document.getElementById('status-leitura-palavras');
+      let acertos = 0;
+
+      GABARITO_LEITURA_15.forEach(item => {
+        const inp = document.getElementById(item.id);
+        const val = normalizarTexto(inp.value);
+        if (item.aceitas.includes(val)) {
+          inp.style.borderColor = '#2ec4b6';
+          inp.style.background = '#e6faf8';
+          inp.disabled = true;
+          acertos++;
+        } else {
+          inp.style.borderColor = '#e63946';
+        }
+      });
+
+      if (acertos === GABARITO_LEITURA_15.length) {
+        palavrasLeituraOk15 = true;
+        st.style.color = '#1b7f75';
+        st.textContent = leituraConcluida15
+          ? '✅ Tudo certo! Exercício concluído!'
+          : '✅ Traduções corretas! Agora ouça a leitura até o fim para concluir.';
+        tentarConcluirExercicio15();
+      } else {
+        st.style.color = '#e63946';
+        st.textContent = `Você acertou ${acertos} de 3. Confira os campos em vermelho!`;
+      }
+    }
+
+    function tentarConcluirExercicio15() {
+      if (leituraConcluida15 && palavrasLeituraOk15) {
+        const st = document.getElementById('status-leitura-palavras');
+        if (st) {
+          st.style.color = '#1b7f75';
+          st.textContent = '✅ Leitura e traduções concluídas!';
+        }
+        marcarExercicioConcluido(15, 20);
       }
     }
 
