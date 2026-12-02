@@ -588,44 +588,38 @@
     <div class="section-slide active" id="section-slide-0">
       <!-- INTRODUÇÃO DO PERSONAGEM lado esquerdo-->
       <div class="mascot-section">
-        <img class="capybara-avatar" src="CapiMexicana-remov.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/CapiMexicana-remov.png';">
+        <img class="capybara-avatar" src="cap_vareta_livro_ladodireito.jpg" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladodireito.jpg';">
         <div class="speech-bubble">
-          <span class="typed-text" data-texto="Nesta aula vamos dominar as horas, momentos do dia e quantidades em espanhol para você nunca se atrasar!"></span><span class="cursor"></span>
+          <span class="typed-text" data-texto="¡Hola! Que bom ter você aqui!..... Hoje é sua primeira aula de espanhol. E  Ao final desta aula, você já vai conseguir cumprimentar alguém, dizer seu nome e se despedir. Vamos dar o primeiro passo juntos!"></span><span class="cursor"></span>
         </div>
       </div>
 
       <!-- BLOCO DEMONSTRATIVO -->
       <div class="demo-media-card">
-        <img class="demo-media-img" src="tempo_quantidade.jpg" alt="Tempo e Quantidade em Espanhol" onerror="this.src='https://weyload.github.io/Aula1/cafeteria.jpg'">
+        <img class="demo-media-img" src="passos_areia.jpg" alt="Priemiros Passos" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/passos_areia.jpg';">
         <div class="demo-media-caption">
-          <span style="color: gray;">Leia e repita em voz alta em Espanhol.</span><br>
-          <span style="color: green;">Português ⬅ ➡ Espanhol</span><br>
-          Agora - Ahora<br>
-          Hoje - Hoy<br>
-          Ontem - Ayer<br>
-          Ante-ontem - Anteayer<br>
-          Tarde - Tarde<br>
-          Cedo - Temprano<br>
-          Sempre - Siempre<br>
-          Nunca - Nunca<br>
-          Ainda - Todavía<br>
-          Hora / Relógio - Hora / Reloj<br>
-          Enquanto - Mientras<br>
-          Muito(s) - Mucho / Muchos<br>
-          Pouco / Um pouco - Poco / Un poco<br>
-          Atraso - Retraso<br>
-          Demais - Demasiado<br>
-          Tudo / Nada - Todo / Nada<br>
-          Quanto / Quantos - Cuánto / Cuántos
+          <strong>Seu primeiro kit de sobrevivência em espanhol</strong><br><br>
+            Olá — <strong>Hola</strong><br>
+            Bom dia — <strong>Buenos días</strong><br>
+            Boa tarde — <strong>Buenas tardes</strong><br>
+            Boa noite — <strong>Buenas noches</strong><br>
+            Nome — <strong>Nombre</strong><br>
+            Meu nome é… — <strong>Me llamo… / Mi nombre es…</strong><br>
+            Muito prazer — <strong>Mucho gusto</strong><br>
+            Obrigado — <strong>Gracias</strong><br>
+            De nada — <strong>De nada</strong><br>
+            Tchau — <strong>Chao</strong><br>
+            Até logo — <strong>Hasta luego</strong><br>
+            Até amanhã — <strong>Hasta mañana</strong>
         </div>
       </div>
 
       <!-- MASCOTE DO LADO DIREITO -->
       <div class="mascot-section-right">
         <div class="speech-bubble-right">
-          <span class="typed-text" data-texto="Dica do Mestre!"></span><span class="cursor"></span>
+          <span class="typed-text" data-texto="Leias todas as palavras no quadro acima para conseguir memorizar durante a aula."></span><span class="cursor"></span>
         </div>
-        <img class="capybara-avatar-right" src="CapiMexicana-remov.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/CapiMexicana-remov.png';">
+        <img class="capybara-avatar-right" src="BtCapivarA_Escutar-SemFundo.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/BtCapivarA_Escutar-SemFundo.png';">
       </div>
 
       <!-- DIÁLOGO INTRODUTÓRIO COM MP3 -->
