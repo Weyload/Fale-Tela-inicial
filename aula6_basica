@@ -588,7 +588,7 @@
     <div class="section-slide active" id="section-slide-0">
       <!-- INTRODUÇÃO DO PERSONAGEM lado esquerdo-->
       <div class="mascot-section">
-        <img class="capybara-avatar" src="cap_vareta_livro_ladodireito.jpg" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladodireito.jpg';">
+        <img class="capybara-avatar" src="cap_vareta_livro_ladodireito.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladodireito.png';">
         <div class="speech-bubble">
           <span class="typed-text" data-texto="¡Hola! Que bom ter você aqui!..... Hoje é sua primeira aula de espanhol. E  Ao final desta aula, você já vai conseguir cumprimentar alguém, dizer seu nome e se despedir. Vamos dar o primeiro passo juntos!"></span><span class="cursor"></span>
         </div>
