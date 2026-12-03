@@ -590,7 +590,7 @@
       <div class="mascot-section">
         <img class="capybara-avatar" src="cap_vareta_livro_ladodireito.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladodireito.png';">
         <div class="speech-bubble">
-          <span class="typed-text" data-texto="¡Hola! Que bom ter você aqui!..... Hoje é sua primeira aula de espanhol. E  Ao final desta aula, você já vai conseguir cumprimentar alguém, dizer seu nome e se despedir. Vamos dar o primeiro passo juntos!"></span><span class="cursor"></span>
+          <span class="typed-text" data-texto="¡Hola! Que bom ter você aqui!..... Hoje é sua primeira aula de espanhol. E ao final desta aula, você já vai conseguir cumprimentar alguém, dizer seu nome e se despedir. Vamos dar o primeiro passo juntos!"></span><span class="cursor"></span>
         </div>
       </div>
 
@@ -617,104 +617,120 @@
       <!-- MASCOTE DO LADO DIREITO -->
       <div class="mascot-section-right">
         <div class="speech-bubble-right">
-          <span class="typed-text" data-texto="Leias todas as palavras no quadro acima para conseguir memorizar durante a aula."></span><span class="cursor"></span>
+          <span class="typed-text" data-texto="Leias em voz alta todas as palavras no quadro acima para conseguir memorizar durante a aula."></span><span class="cursor"></span>
         </div>
         <img class="capybara-avatar-right" src="BtCapivarA_Escutar-SemFundo.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/BtCapivarA_Escutar-SemFundo.png';">
       </div>
 
       <!-- DIÁLOGO INTRODUTÓRIO COM MP3 -->
-      <div class="dialogue-card">
-        <audio id="player-dialogo" preload="auto"></audio>
-        <div class="dialogue-header-bar">
-          <div>
-            <h2 class="dialogue-header">⏰ ¡Qué hora es!</h2>
-            <span class="dialogue-sub">Toque no play ou em qualquer fala para ouvir</span>
-          </div>
-          <div class="dialogue-controls">
-            <button type="button" class="btn-play-all" id="btn-dialogo-play" onclick="alternarLeituraDialogo()">
-              ▶️ Ouvir Diálogo
-            </button>
-            <button type="button" class="btn-stop-audio" id="btn-dialogo-stop" onclick="pararLeituraDialogo()" disabled>
-              ⏹️ Parar
-            </button>
-          </div>
-        </div>
+<div class="dialogue-card">
+  <audio id="player-dialogo" preload="auto"></audio>
+  <div class="dialogue-header-bar">
+    <div>
+      <h2 class="dialogue-header">🗣️ Seu primeiro diálogo</h2>
+      <span class="dialogue-sub">Toque no play ou em qualquer fala para ouvir</span>
+    </div>
+    <div class="dialogue-controls">
+      <button type="button" class="btn-play-all" id="btn-dialogo-play" onclick="alternarLeituraDialogo()">
+        ▶️ Ouvir Diálogo
+      </button>
+      <button type="button" class="btn-stop-audio" id="btn-dialogo-stop" onclick="pararLeituraDialogo()" disabled>
+        ⏹️ Parar
+      </button>
+    </div>
+  </div>
 
-        <div class="dialogue-line" id="fala-0" onclick="lerFalaUnica(0)">
-          <div class="es-text">
-            <strong style="color:#2563eb;">Marcos:</strong> ¡Hola, Sofía! ¿Qué <span class="hl">hora</span> es? Ya es muy <span class="hl">tarde</span> y <span class="hl">todavía</span> tenemos <span class="hl">mucho</span> trabajo <span class="hl">hoy</span>.
-          </div>
-          <div class="pt-text">
-            Olá, Sofia! Que <span class="hl">hora</span> é? Já é muito <span class="hl">tarde</span> e <span class="hl">ainda</span> temos <span class="hl">muito</span> trabalho <span class="hl">hoje</span>.
-          </div>
-        </div>
+  <div class="dialogue-line" id="fala-0" onclick="lerFalaUnica(0)">
+    <div class="es-text">
+      <strong style="color:#2563eb;">María:</strong> ¡Hola! ¡<span class="hl">Buenos días</span>!
+    </div>
+    <div class="pt-text">
+      Olá! <span class="hl">Bom dia</span>!
+    </div>
+  </div>
 
-        <div class="dialogue-line speaker-b" id="fala-1" onclick="lerFalaUnica(1)">
-          <div class="es-text">
-            <strong style="color:#db2777;">Sofía:</strong> No te preocupes, Marcos. Tenemos <span class="hl">suficiente</span> tiempo. <span class="hl">Ahora</span> son las diez de la mañana. ¿<span class="hl">Cuántos</span> cafés quieres pedir?
-          </div>
-          <div class="pt-text">
-            Não se preocupe, Marcos. Temos tempo <span class="hl">suficiente</span>. <span class="hl">Agora</span> são dez da manhã. <span class="hl">Quantos</span> cafés você quer pedir?
-          </div>
-        </div>
+  <div class="dialogue-line speaker-b" id="fala-1" onclick="lerFalaUnica(1)">
+    <div class="es-text">
+      <strong style="color:#db2777;">Pedro:</strong> ¡Hola! <span class="hl">Me llamo</span> Pedro. ¿Cómo te <span class="hl">llamas</span>?
+    </div>
+    <div class="pt-text">
+      Olá! <span class="hl">Meu nome é</span> Pedro. Como você se <span class="hl">chama</span>?
+    </div>
+  </div>
 
-        <div class="dialogue-line" id="fala-2" onclick="lerFalaUnica(2)">
-          <div class="es-text">
-            <strong style="color:#2563eb;">Marcos:</strong> Solo uno, por favor, y <span class="hl">un poco</span> de agua.
-          </div>
-          <div class="pt-text">
-            Só um, por favor, e <span class="hl">um pouco</span> de água.
-          </div>
-        </div>
-      </div>
+  <div class="dialogue-line" id="fala-2" onclick="lerFalaUnica(2)">
+    <div class="es-text">
+      <strong style="color:#2563eb;">María:</strong> <span class="hl">Me llamo</span> Ana. ¡<span class="hl">Mucho gusto</span>!
+    </div>
+    <div class="pt-text">
+      <span class="hl">Meu nome é</span> Ana. <span class="hl">Muito prazer</span>!
+    </div>
+  </div>
+
+  <div class="dialogue-line speaker-b" id="fala-3" onclick="lerFalaUnica(3)">
+    <div class="es-text">
+      <strong style="color:#db2777;">Pedro:</strong> ¡<span class="hl">Mucho gusto</span>! <span class="hl">Gracias</span>. ¡Hasta luego!
+    </div>
+    <div class="pt-text">
+      <span class="hl">Muito prazer</span>! <span class="hl">Obrigado</span>. Até logo!
+    </div>
+  </div>
+
+  <div class="dialogue-line" id="fala-4" onclick="lerFalaUnica(4)">
+    <div class="es-text">
+      <strong style="color:#2563eb;">María:</strong> ¡<span class="hl">Hasta mañana</span>!
+    </div>
+    <div class="pt-text">
+      <span class="hl">Até amanhã</span>!
+    </div>
+  </div>
+</div>
 
       <!-- ETAPA 1 -->
       <div class="stage-divider">
-        <span>ETAPA 1 • VOCABULÁRIO DE TEMPO E QUANTIDADE</span>
+        <span>ETAPA 1 • PRIMEIRAS PALAVRAS PARA APRENDER HOJE</span>
         <span class="stage-progress-tag" id="sec-count-0">0 / 8</span>
       </div>
 
       <div class="tip-box">
-        💡 <strong>Dica rápida:</strong> Em espanhol, <strong>"Ahora"</strong> significa <em>agora</em> (o H é mudo!) e <strong>"Todavía"</strong> significa <em>ainda</em> — não confunda com "todavia" do português!
+        💡 <strong>Dica rápida:</strong> Em espanhol, <strong>"Ahora"</strong> significa <em>agora</em> (o H é mudo!) e <strong>"Mañana"</strong> tem um ñ com som de <em>nh</em> no português!
       </div>
 
       <!-- EXERCÍCIO 1 -->
       <div class="ex-card" id="card-ex-1">
-        <div class="ex-question">1. O que significa "Ahora".</div>
+        <div class="ex-question">1. O que significa "Olá" em espanhol.</div>
         <div class="options-list">
           <button class="opt-btn" onclick="verificarMultiplaEscolha(1, this, false)">Ontem</button>
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(1, this, true)">Agora</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(1, this, true)">Hola</button>
           <button class="opt-btn" onclick="verificarMultiplaEscolha(1, this, false)">Sempre</button>
         </div>
       </div>
 
       <!-- EXERCÍCIO 2 -->
       <div class="ex-card" id="card-ex-2">
-        <div class="ex-question">2. O que significa "Temprano"</div>
+        <div class="ex-question">2. O que significa "Bom dia"</div>
         <div class="options-list">
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(2, this, true)">Cedo</button>
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(2, this, false)">Tarde</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(2, this, true)">Buenos dias</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(2, this, false)">Buenas Tarde</button>
           <button class="opt-btn" onclick="verificarMultiplaEscolha(2, this, false)">Nunca</button>
         </div>
       </div>
 
-      <!-- EXERCÍCIO 3 -->
+<!-- EXERCÍCIO 3 -->
       <div class="ex-card" id="card-ex-3">
-        <div class="ex-question">3. Diga a palavra "Todavía" <span style="color: #1566d1;">(Ainda) </span> no microfone:</div>
-        <div style="text-align:center; margin-bottom:10px;">
-          <button class="btn-small-hear" onclick="falarEspanhol('Todavía')">🔊 Ouvir "Todavía"</button>
-        </div>
-        <div class="mic-area">
-          <button class="mic-btn" id="mic-ex-3" onclick="executarAperteEFale(3, 'Todavía', 'Todavía')">🎙️</button>
-          <div class="mic-status" id="status-ex-3">Toque no microfone amarelo para falar</div>
+        <div class="ex-question">2. O que significa "Boa Tarde"</div>
+        <div class="options-list">
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(2, this, true)">Buenas Tardes</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(2, this, false)">Buenas Noches</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(2, this, false)">Siempre</button>
         </div>
       </div>
 
-      <!-- EXERCÍCIO 3-B -->
+      <!-- EXERCÍCIO 4 -->
       <div class="ex-card" id="card-ex-3b">
-        <div class="ex-question">3B. Diga a palavra "Mientras" <span style="color: #1566d1;">(Enquanto isso) </span> no microfone:</div>
+        <div class="ex-question">3B. Diga a palavra "Reloj" <span style="color: #1566d1;">(Relógio) </span> no microfone:</div>
         <div style="text-align:center; margin-bottom:10px;">
-          <button class="btn-small-hear" onclick="falarEspanhol('Mientras')">🔊 Ouvir "Mientras"</button>
+          <button class="btn-small-hear" onclick="falarEspanhol('reloj')">🔊 Ouvir "reloj"</button>
         </div>
         <div class="mic-area">
           <button class="mic-btn" id="mic-ex-3b" onclick="executarAperteEFale('3b', 'Mientras', 'Mientras')">🎙️</button>
@@ -722,6 +738,20 @@
         </div>
       </div>
 
+<!-- MASCOTE DO LADO DIREITO -->
+<div class="mascot-section-right">
+  <div class="speech-bubble-right">
+    <span class="typed-text" data-texto="Como pronunciar o R de reloj?
+O primeiro R de reloj é um R forte.
+- A ponta da língua deve ficar próxima à região atrás dos dentes superiores.
+- Você produz uma pequena vibração da língua.
+- Não é o R parecendo rrrr do português brasileiro, como em rua, mas um r parecido com o que o kiko do chaves fazia ao chorar"></span><span class="cursor"></span>
+  </div>
+
+  <img class="capybara-avatar-right" src="cap_quadro_lado esquerdo.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_quadro_lado esquerdo.png';">
+</div>
+
+  
       <!-- EXERCÍCIO 4 -->
       <div class="ex-card" id="card-ex-4">
         <div class="ex-question">4. Veja a imagem e diga o nome dela em espanhol no microfone:</div>
@@ -1388,10 +1418,12 @@
        MOTORES DE ÁUDIO (DIÁLOGO MP3 + TTS + SOM DE ACERTO)
     ===================================================================== */
     const audiosDialogoAula6 = [
-      'aula5_fala1.mp3',
-      'aula5_fala2.mp3',
-      'aula5_fala3.mp3'
-    ];
+  'aula1_fala1.mp3',
+  'aula1_fala2.mp3',
+  'aula1_fala3.mp3',
+  'aula1_fala4.mp3',
+  'aula1_fala5.mp3'
+];
 
     let dialogoEstado = 'parado';
     let dialogoIndiceAtual = 0;
