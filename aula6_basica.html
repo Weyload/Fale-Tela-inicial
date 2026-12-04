@@ -597,6 +597,79 @@
       box-shadow: 0 5px 15px rgba(255, 183, 3, 0.35);
       transition: transform 0.15s;
     }
+    .tip-box {
+      background: rgba(46, 196, 182, 0.14);
+      border: 1.5px solid #2ec4b6;
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+    /* Leitura Guiada  */
+.vocab-questions-17 {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 2px dashed #e2e8f0;
+}
+
+.vocab-title-17 {
+  font-size: 14px;
+  font-weight: 800;
+  color: #334155;
+  margin-bottom: 12px;
+}
+
+.vocab-item-17 {
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.vocab-item-17 label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.vocab-input-17 {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  background: #f8fafc;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.vocab-input-17:focus {
+  border-color: #3b82f6;
+  background: #ffffff;
+}
+
+.vocab-input-17.correct {
+  border-color: #22c55e;
+  background: #f0fdf4;
+  color: #15803d;
+}
+
+.vocab-input-17.incorrect {
+  border-color: #f59e0b;
+  background: #fffbeb;
+  color: #b45309;
+}
+
+.vocab-feedback-17 {
+  font-size: 12.5px;
+  font-weight: 700;
+  min-height: 16px;
+}
     .astro-btn-action:active { transform: scale(0.96); }
   </style>
 </head>
@@ -611,7 +684,7 @@
   <div class="header">
     <div class="header-left">
       <button class="back-btn" onclick="confirmExit()">←</button>
-      <div class="header-title">Aula 6 • Tempo e Quantidade</div>
+      <div class="header-title">Aula 6 • Primeiros Cumprimentos</div>
     </div>
     <div class="xp-badge" id="xp-display">⭐ 0 XP</div>
   </div>
@@ -800,16 +873,12 @@
       <!-- MASCOTE DO LADO DIREITO -->
       <div class="mascot-section-right">
         <div class="speech-bubble-right">
-          <span class="typed-text" data-texto="Como pronunciar o R de reloj?
-O primeiro R de reloj é um R forte.
-- A ponta da língua deve ficar próxima à região atrás dos dentes superiores.
-- Você produz uma pequena vibração da língua.
-- Não é o R parecendo rrrr do português brasileiro, como em rua, mas um r parecido com o que o kiko do chaves fazia ao chorar"></span><span class="cursor"></span>
+          <span class="typed-text" data-texto="Você sabia que algumas letras em espanhol tem sons diferentes? Veja alguns exemplos: o R de reloj tem um som mais vibtrante como o r do Kiko do chaves chorando.[▶]"></span><span class="cursor"></span>
         </div>
         <img class="capybara-avatar-right" src="cap_quadro_lado esquerdo.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_quadro_lado esquerdo.png';">
       </div>
 
-      <!-- PLAYER DE ÁUDIO SIMPLES (PLAY, STOP E BARRINHA DE PROGRESSO) -->
+<!-- PLAYER DE ÁUDIO SIMPLES (PLAY, STOP E BARRINHA DE PROGRESSO) -->
       <div class="mini-audio-player">
         <audio id="audio-kiko" src="https://weyload.github.io/Fale-Tela-inicial/choro-do-kiko-chaves.mp3" preload="metadata"></audio>
         <button type="button" class="player-btn btn-play-kiko" id="btn-play-kiko" onclick="tocarOuPausarKiko()" title="Play">
@@ -821,6 +890,9 @@ O primeiro R de reloj é um R forte.
         <input type="range" class="player-progress-bar" id="barra-kiko" value="0" min="0" max="100" step="0.1" oninput="arrastarBarraKiko(this.value)">
       </div>
 
+      <!-- QUADRO DICA DE SONS -->
+<div class="tip-box"><strong>R e RR</strong><br>R simples entre vogais é um toque rápido da língua: <em>pero</em> (mas). RR é vibrante forte: <em>perro</em> (cachorro).<br><strong>LL</strong><br>Em muitos países, soa como nosso “i”/“y”: <em>llama</em>. Em algumas regiões, o som muda.<br><strong>J e G + E/I</strong><br>O J tem som forte de garganta: <em>José, jamón</em>. G antes de E ou I tem som semelhante: <em>gente, girar</em>.<br><strong>Z e C + E/I</strong><br>Na maior parte da América Latina, Z e C antes de E/I soam como S: <em>zapato, gracias, cinco</em>. Em grande parte da Espanha, Z e C + E/I têm som “th” (como o inglês <em>think</em>).<br><strong>H e Ñ</strong><br>H é muda: <em>hola</em>. Ñ soa como NH: <em>mañana</em>.</div>
+      
       <!-- EXERCÍCIO 6 -->
       <div class="ex-card" id="card-ex-6">
         <div class="ex-question">6. Veja a imagem e diga o nome dela em espanhol no microfone:</div>
@@ -847,10 +919,7 @@ O primeiro R de reloj é um R forte.
         </div>
       </div>
 
-      <!-- DICA RÁPIDA JUNTO DO EXERCÍCIO 7 (MESMA ABA) -->
-      <div class="tip-box">
-        💡 <strong>Dica rápida:</strong> Sempre que tiver dois, <strong>"ll"</strong> <em>(dois éles)</em> juntos, eles terão som de <em>"LH"</em> no espanhol.
-      </div>
+      
     </div>
 
     <!-- =====================================================================
@@ -925,10 +994,10 @@ O primeiro R de reloj é um R forte.
       <div class="ex-card" id="card-ex-12">
         <div class="ex-question">12. Toque no espaço em branco e digite a palavra que falta em espanhol:</div>
         <div class="fill-sentence-box">
-          "Buenas <input type="text" class="fill-input" id="input-ex-12" placeholder="digite..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') verificarDigitacao(12, ['suficiente'], 'No tengo suficiente tiempo hoy')"> tiempo hoy."<br>
-          <span style="font-size:12.5px; color:#5c677d; font-weight:700;">(Não tenho <strong>suficiente</strong> tempo hoje)</span>
+          "Buenas <input type="text" class="fill-input" id="input-ex-12" placeholder="digite..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') verificarDigitacao(12, ['noches'], 'Buenas noches Pablo')"> Pablo."<br>
+          <span style="font-size:12.5px; color:#5c677d; font-weight:700;">(Buenas<strong>noches</strong>Pablo)</span>
         </div>
-        <button class="btn-check" style="width:100%;" onclick="verificarDigitacao(12, ['suficiente'], 'No tengo suficiente tiempo hoy')">Verificar Palavra</button>
+        <button class="btn-check" style="width:100%;" onclick="verificarDigitacao(12, ['noches'], 'Buenas noches Pablo')">Verificar Palavra</button>
         <div id="status-ex-12" style="text-align:center; font-size:13px; font-weight:800; margin-top:8px;"></div>
       </div>
 
@@ -952,11 +1021,11 @@ O primeiro R de reloj é um R forte.
     </div>
 
     <!-- =====================================================================
-         COLUNA / SEÇÃO 2: ETAPA 3 • LEITURA GUIADA E PRONÚNCIA ATIVA (15 A 21)
+         COLUNA / SEÇÃO 2: ETAPA 3 • EXERCICIOS DE FALA E IMAGENS (15 A 21)
     ===================================================================== -->
     <div class="section-slide" id="section-slide-2">
       <div class="stage-divider">
-        <span>ETAPA 3 • LEITURA GUIADA E PRONÚNCIA ATIVA</span>
+        <span>ETAPA 3 • HORA DE FALAR OUVIR E VER</span>
         <span class="stage-progress-tag" id="sec-count-2">0 / 7</span>
       </div>
 
@@ -975,54 +1044,35 @@ O primeiro R de reloj é um R forte.
 
       <!-- EXERCÍCIO 16 -->
       <div class="ex-card" id="card-ex-16">
-        <div class="ex-question">16. Veja a imagem e diga em espanhol ("Pouco"):</div>
+        <div class="ex-question">16. Veja a imagem e diga em espanhol ("Noite"):</div>
         <div class="mic-area">
           <div class="img-exercise-frame">
-            <img src="poca_agua.jpg" alt="Pouca água" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/copo_poucoVazio.jpg'">
+            <img src="NoiteEscura.png" alt="Noite escura" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/NoiteEscura.png'">
           </div>
-          <div style="font-weight:900; margin-bottom:8px;">Português: Pouco (Un poco)</div>
-          <button class="mic-btn" id="mic-ex-16" onclick="executarAperteEFale(16, 'Poco', 'Poco')">🎙️</button>
-          <div class="mic-status" id="status-ex-16">Toque no microfone para falar "Poco"</div>
-        </div>
-      </div>
-
-      <!-- EXERCÍCIO 17 -->
-      <div class="ex-card" id="card-ex-17">
-        <div class="ex-question">17. Leitura Guiada: Ouça o texto sobre o ritmo de vida na Espanha:</div>
-        <div style="font-size:12.5px; font-weight:700; color:#5c677d; margin-bottom:10px;">
-          Toque em <strong>Iniciar Leitura</strong> para acompanhar cada palavra. Você pode pausar e <strong>segurar o dedo sobre qualquer palavra já lida</strong> para ver a tradução!
-        </div>
-        <div class="reading-box" id="reading-text-17"></div>
-        <div style="display:flex; gap:8px; margin-top:12px;">
-          <button class="btn-check" id="btn-read-start" onclick="iniciarLeituraGuiada()">▶️ Iniciar Leitura</button>
-          <button class="btn-clear" onclick="pausarLeituraGuiada()">⏸️ Pausar</button>
+          <div style="font-weight:900; margin-bottom:8px;">Português: Noite (Noche)</div>
+          <button class="mic-btn" id="mic-ex-16" onclick="executarAperteEFale(16, 'noche', 'Noche')">🎙️</button>
+          <div class="mic-status" id="status-ex-16">Toque no microfone para falar "Noche"</div>
         </div>
       </div>
 
       <!-- EXERCÍCIO 18 -->
       <div class="ex-card" id="card-ex-18">
-        <div class="ex-question">18. Desafio de Memória: Como se diz "Sempre" em espanhol?</div>
+        <div class="ex-question">18. Desafio de Memória: Como se diz "Demasiado" em espanhol?</div>
         <div class="mic-area">
-          <div style="font-size:18px; font-weight:900; color:#0b2545; margin-bottom:8px;">Português: SEMPRE</div>
-          <button class="mic-btn" id="mic-ex-18" onclick="executarAperteEFale(18, 'Siempre', 'Siempre')">🎙️</button>
+          <div style="font-size:18px; font-weight:900; color:#0b2545; margin-bottom:8px;">Português: Demais</div>
+          <button class="mic-btn" id="mic-ex-18" onclick="executarAperteEFale(18, 'demasiado', 'Demasiado')">🎙️</button>
           <div class="mic-status" id="status-ex-18">Fale a tradução em espanhol no microfone</div>
         </div>
       </div>
-
-      <!-- EXERCÍCIO 19 -->
+      
+<!-- EXERCÍCIO 19 -->
       <div class="ex-card" id="card-ex-19">
-        <div class="ex-question">19. Esteira Rápida: Fale 1 palavra por vez conforme desliza:</div>
-        <div style="font-size:12.5px; font-weight:700; color:#5c677d; margin-bottom:10px; text-align:center;">
-          Frase: <em>"Agora tenho pouco tempo"</em>
+        <div class="ex-question">19. Desafio de Memória: Como se diz "Sapato" em espanhol?</div>
+        <div class="mic-area">
+          <div style="font-size:18px; font-weight:900; color:#0b2545; margin-bottom:8px;">Português: Sapato</div>
+          <button class="mic-btn" id="mic-ex-18" onclick="executarAperteEFale(18, 'zapato', 'Zapato')">🎙️</button>
+          <div class="mic-status" id="status-ex-18">Fale a tradução em espanhol no microfone</div>
         </div>
-        <div class="conveyor-pills" id="conveyor-pills-19"></div>
-        <div class="conveyor-box" id="conveyor-box-19">
-          <div id="conveyor-badge-19" style="display:inline-block; background:#cbd5e1; color:#0b2545; font-size:11px; font-weight:900; padding:3px 10px; border-radius:14px; margin-bottom:6px;">⏸️ PRONTO</div>
-          <div id="conveyor-word-19" style="font-size:22px; font-weight:900; color:#0b2545;">Toque para começar</div>
-          <div class="timer-bar"><div class="timer-fill" id="conveyor-fill-19"></div></div>
-        </div>
-        <button class="btn-check" id="btn-start-conveyor-19" style="width:100%; margin-top:10px;" onclick="iniciarEsteiraAula6()">▶️ Iniciar Esteira</button>
-        <div class="mic-status" id="conveyor-status-19" style="margin-top:8px;">Leia as 4 palavras acima e inicie</div>
       </div>
 
       <!-- EXERCÍCIO 20 -->
@@ -1030,7 +1080,7 @@ O primeiro R de reloj é um R forte.
         <div class="ex-question">20. Monte a frase: "Ontem cheguei muito tarde":</div>
         <div class="chat-prompt-box">
           <div style="font-weight:900; color:#ffb703; font-size:15px;">🗣️ ¿Cuándo llegaste a la cafetería?</div>
-          <div style="font-size:12px; color:#cbd5e1; margin-top:3px;">Quando você chegou na cafeteria? (Ontem cheguei muito tarde)</div>
+          <div style="font-size:12px; color:#cbd5e1; margin-top:3px;">Responda em Espanhol: Ontem cheguei muito tarde.</div>
         </div>
         <div class="answer-slots" id="slots-ex-20"></div>
         <div class="word-bank" id="bank-ex-20"></div>
@@ -1040,16 +1090,7 @@ O primeiro R de reloj é um R forte.
         </div>
       </div>
 
-      <!-- EXERCÍCIO 21 -->
-      <div class="ex-card" id="card-ex-21">
-        <div class="ex-question">21. Toque no espaço em branco e digite a palavra que falta em espanhol:</div>
-        <div class="fill-sentence-box">
-          "¿<input type="text" class="fill-input" id="input-ex-21" placeholder="digite..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') verificarDigitacao(21, ['cuantas', 'cuántas'], '¿Cuántas mochilas tienes en casa?')"> mochilas tienes en casa?"<br>
-          <span style="font-size:12.5px; color:#5c677d; font-weight:700;">(<strong>Quantas</strong> mochilas você tem em casa?)</span>
-        </div>
-        <button class="btn-check" style="width:100%;" onclick="verificarDigitacao(21, ['cuantas', 'cuántas'], '¿Cuántas mochilas tienes en casa?')">Verificar Palavra</button>
-        <div id="status-ex-21" style="text-align:center; font-size:13px; font-weight:800; margin-top:8px;"></div>
-      </div>
+      
     </div>
 
     <!-- =====================================================================
@@ -1061,12 +1102,12 @@ O primeiro R de reloj é um R forte.
         <span class="stage-progress-tag" id="sec-count-3">0 / 4</span>
       </div>
 
-      <!-- EXERCÍCIO 22 -->
+      <!-- EXERCÍCIO 21 -->
       <div class="ex-card" id="card-ex-22">
-        <div class="ex-question">22. Pronúncia Rápida Final (Tempo e Quantidade):</div>
+        <div class="ex-question">21. Pronúncia Rápida Final (O que aprendeu Hoje):</div>
         <div class="mic-area" id="cards-fala-box-22">
           <div style="font-size:12px; font-weight:900; color:#134074; margin-bottom:6px;" id="cards-counter-22">6 CARDS • TEMPO E QUANTIDADE</div>
-          <div style="font-size:22px; font-weight:900; color:#0b2545; margin-bottom:4px;" id="cards-es-22">Ahora • Tarde • Siempre • Poco • Mucho • Todo</div>
+          <div style="font-size:22px; font-weight:900; color:#0b2545; margin-bottom:4px;" id="cards-es-22">Hola • Tarde • Nombre • Mucho • Gusto • Mañana</div>
           <div style="font-size:13px; font-weight:700; color:#5c677d; margin-bottom:10px;" id="cards-pt-22">Pratique todas as palavras principais da aula!</div>
           <button class="btn-check" id="btn-start-cards-22" onclick="iniciarRodadaCardsFala()">🎙️ Iniciar Rodada Final</button>
           <button class="mic-btn" id="mic-ex-22" style="display:none;">🎙️</button>
@@ -1080,7 +1121,7 @@ O primeiro R de reloj é um R forte.
         <div id="flashcards-mount-23">
           <div class="flashcard-box">
             <div style="font-size:13px; font-weight:800; color:#5c677d;">
-              Mochila • Guarda-chuva • Celular • Cafeteria • Bolo • Sobremesa • Chovendo • Bolo de chocolate
+              Mochila • Guarda-chuva • Relógio • Cafeteria • Bolo • Calendário • Dia • Noite
             </div>
             <button class="btn-check" onclick="iniciarEx23ImagensFaladas()">🎙️ Iniciar Flashcards Visuais</button>
           </div>
@@ -1202,6 +1243,7 @@ O primeiro R de reloj é um R forte.
        LÓGICA JAVASCRIPT DA AULA 6 (ESTEIRA LATERAL POR SEÇÃO)
   ===================================================================== -->
   <script>
+    
     const URL_AULAS_BASICAS = 'https://weyload.github.io/Fale-Tela-inicial/aulas_basicas.html';
     const LESSON_ID = 'aula6_basica';
     const TOTAL_EXERCICIOS = 25;
@@ -2283,15 +2325,15 @@ O primeiro R de reloj é um R forte.
     }
 
     /* =====================================================================
-       8. CARDS DE FALA — RODADA FINAL (EXERCÍCIO 22)
+       8. CARDS DE FALA — PRONUNCIA RÁPIDA (EXERCÍCIO 22)
     ===================================================================== */
     const CARDS_RODADA_22 = [
-      { es: 'Ahora', pt: 'Agora' },
+      { es: 'Hola', pt: 'Olá' },
       { es: 'Tarde', pt: 'Tarde' },
-      { es: 'Siempre', pt: 'Sempre' },
-      { es: 'Poco', pt: 'Pouco' },
+      { es: 'Nombre', pt: 'Nome' },
       { es: 'Mucho', pt: 'Muito' },
-      { es: 'Todo', pt: 'Tudo' }
+      { es: 'Gusto', pt: 'Prazer' },
+      { es: 'Mañana', pt: 'Amanhã' }
     ];
 
     function iniciarRodadaCardsFala() {
@@ -2348,28 +2390,28 @@ O primeiro R de reloj é um R forte.
     }
 
     /* =====================================================================
-       9. FLASHCARDS VISUAIS FALADOS (EXERCÍCIO 23)
+       9. VOCABULÁRIO VIZUAL (EXERCÍCIO 23)
     ===================================================================== */
     const IMG_PATHS_23 = {
-      guarda_chuva: 'guarda_chuva.jpg',
+      guarda_chuva: 'https://weyload.github.io/Fale-Tela-inicial/guarda_chuva.jpg',
       cafeteria: 'https://weyload.github.io/Aula1/cafeteria.jpg',
-      celular: 'https://weyload.github.io/Aula1/celular.jpg',
+      relogio: 'https://weyload.github.io/Fale-Tela-inicial/relogio_pulso.jpg',
       mochila: 'https://weyload.github.io/Aula1/mochila.jpg',
-      capi_sombrinha: 'https://weyload.github.io/Fale-Tela-inicial/dia_chuva.jpg',
-      sobremesa: 'https://weyload.github.io/Aula2/Sobremesa.jpg',
+      calendário: 'https://weyload.github.io/Fale-Tela-inicial/calendario.jpg',
+      noite: 'https://weyload.github.io/Aula2/NoiteEscura.png',
       bolo: 'https://weyload.github.io/Aula2/bolo.png',
-      bolo_choco: 'https://weyload.github.io/Aula2/boloChoco.jpg'
+      dia: 'https://weyload.github.io/Fale-Tela-inicial/manhaDia.jpg'
     };
 
     const DADOS_EX23_IMAGENS = [
       { img: IMG_PATHS_23.mochila, pt: 'Mochila', es: 'Mochila' },
       { img: IMG_PATHS_23.guarda_chuva, pt: 'Guarda-chuva', es: 'Paraguas' },
-      { img: IMG_PATHS_23.celular, pt: 'Celular', es: 'Celular' },
+      { img: IMG_PATHS_23.relogio, pt: 'Relógio', es: 'Reloj' },
       { img: IMG_PATHS_23.cafeteria, pt: 'Cafeteria', es: 'Cafetería' },
       { img: IMG_PATHS_23.bolo, pt: 'Bolo', es: 'Pastel' },
-      { img: IMG_PATHS_23.sobremesa, pt: 'Sobremesa', es: 'Postre' },
-      { img: IMG_PATHS_23.capi_sombrinha, pt: 'Chovendo', es: 'Lloviendo' },
-      { img: IMG_PATHS_23.bolo_choco, pt: 'Bolo de chocolate', es: 'Pastel de chocolate' }
+      { img: IMG_PATHS_23.noite, pt: 'Noite', es: 'Noche' },
+      { img: IMG_PATHS_23.calendário, pt: 'Calenário', es: 'Calendario' },
+      { img: IMG_PATHS_23.dia, pt: 'Manhã', es: 'Mañana' }
     ];
 
     let timerFlash23 = null;
@@ -3172,6 +3214,90 @@ O primeiro R de reloj é um R forte.
       iniciarExercicioDialogo24();
       inicializarJogoAstro25();
     })();
+
+    function normalizarTexto17(txt) {
+  return txt
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "") // remove acentos
+    .replace(/[.,!?;:"'()]/g, "")    // remove pontuação
+    .trim();
+}
+
+function verificarPerguntas17() {
+  const gabarito = [
+    {
+      inputId: "q17-1",
+      fbId: "fb-q17-1",
+      aceitas: ["conversa", "bate-papo", "bate papo", "papo", "dialogo", "prosa"],
+      dica: "💡 Dica: No texto, refere-se a conversar com amigos. (Ex: conversa / bate-papo)"
+    },
+    {
+      inputId: "q17-2",
+      fbId: "fb-q17-2",
+      aceitas: ["pressa", "rapidez", "urgencia", "correria"],
+      dica: "💡 Dica: É o oposto de calma. (Ex: pressa)"
+    },
+    {
+      inputId: "q17-3",
+      fbId: "fb-q17-3",
+      aceitas: ["demasiada", "muita", "excessiva", "em excesso", "demais", "exagerada"],
+      dica: "💡 Dica: Indica algo além da conta. (Ex: muita / excessiva / demais)"
+    }
+  ];
+
+  let acertos = 0;
+
+  gabarito.forEach(item => {
+    const inputEl = document.getElementById(item.inputId);
+    const fbEl = document.getElementById(item.fbId);
+    const respostaUsuario = normalizarTexto17(inputEl.value);
+
+    inputEl.classList.remove("correct", "incorrect");
+
+    if (!respostaUsuario) {
+      inputEl.classList.add("incorrect");
+      fbEl.style.color = "#d97706";
+      fbEl.textContent = "✏️ Escreva uma resposta antes de verificar.";
+      return;
+    }
+
+    // Verifica se a resposta contém ou corresponde a alguma palavra aceita
+    const acertou = item.aceitas.some(
+      palavra => respostaUsuario === palavra || respostaUsuario.includes(palavra)
+    );
+
+    if (acertou) {
+      acertos++;
+      inputEl.classList.add("correct");
+      fbEl.style.color = "#16a34a";
+      fbEl.textContent = "🎉 Correto! Muito bem.";
+    } else {
+      inputEl.classList.add("incorrect");
+      fbEl.style.color = "#d97706";
+      fbEl.textContent = item.dica;
+    }
+  });
+
+  // Se o seu arquivo tiver uma função global de progresso/conclusão de card, ela pode ser chamada aqui:
+  if (acertos === 3) {
+    const card = document.getElementById("card-ex-17");
+    if (card) card.style.borderColor = "#22c55e";
+  }
+}
+
+function limparPerguntas17() {
+  ["q17-1", "q17-2", "q17-3"].forEach((id, index) => {
+    const inputEl = document.getElementById(id);
+    const fbEl = document.getElementById("fb-q17-" + (index + 1));
+    inputEl.value = "";
+    inputEl.classList.remove("correct", "incorrect");
+    fbEl.textContent = "";
+  });
+
+  const card = document.getElementById("card-ex-17");
+  if (card) card.style.borderColor = "";
+}
   </script>
 </body>
 </html>
