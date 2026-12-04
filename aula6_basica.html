@@ -197,6 +197,58 @@
     .pt-text { font-size: 13px; font-weight: 700; color: #5c677d; line-height: 1.45; }
     .hl { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
 
+    /* PLAYER SIMPLES DE ÁUDIO (CHORO DO KIKO) */
+    .mini-audio-player {
+      background: #ffffff;
+      border: 2px solid #e1e9f0;
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      max-width: 480px;
+      margin: 0 auto 18px;
+    }
+    .player-btn {
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.15s, background-color 0.2s;
+    }
+    .player-btn:active { transform: scale(0.92); }
+    .btn-play-kiko { background: #ffb703; color: #0b2545; }
+    .btn-play-kiko.tocando { background: #2ec4b6; color: #ffffff; }
+    .btn-stop-kiko { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
+    .player-progress-bar {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+    }
+    .player-progress-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #134074;
+      border: 2px solid #ffb703;
+      cursor: pointer;
+    }
+
     /* =====================================================================
        [GUIA DE ESTILO 05] SEPARADORES DE ETAPA E CAIXAS DE DICA
     ===================================================================== */
@@ -281,7 +333,7 @@
     .img-exercise-frame img { width: 100%; height: 100%; object-fit: cover; }
 
     /* Bate-papo com botões */
-    .chat-prompt-box { background: #134074; color: #ffffff; padding: 12px 14px; border-radius: 14px; margin-bottom: 10px; }
+    .chat-prompt-box { background: #0a750a; color: #ffffff; padding: 12px 14px; border-radius: 14px; margin-bottom: 10px; }
     .answer-slots { min-height: 46px; background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 12px; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
     .word-bank { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
     .word-chip { background: #eef4f8; border: 1.5px solid #cbd5e1; color: #0b2545; padding: 7px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
@@ -350,7 +402,7 @@
     .btn-small-hear { background: #d0e1f9; color: #134074; border: none; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 900; cursor: pointer; }
 
     /* =====================================================================
-       EXERCÍCIO 21 — FLASHCARDS VISUAIS FALADOS
+       EXERCÍCIO 23 — FLASHCARDS VISUAIS FALADOS
     ===================================================================== */
     .flashcard-box { background: #eef4f8; border: 2px solid #d0e1f9; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; transition: all 0.25s; }
     .flashcard-box.hit { background: #e6faf8; border-color: #2ec4b6; }
@@ -362,7 +414,7 @@
     .flash-meta-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 900; color: #134074; }
 
     /* =====================================================================
-       EXERCÍCIO 22 — DIÁLOGO EM 3 PARTES
+       EXERCÍCIO 24 — DIÁLOGO EM 3 PARTES
     ===================================================================== */
     .dialogue-step-block { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 2px dashed #d0e1f9; }
     .dialogue-step-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
@@ -383,7 +435,7 @@
     .builder-feedback { font-size: 13px; font-weight: 800; margin-top: 8px; min-height: 18px; text-align: center; }
 
     /* =====================================================================
-       EXERCÍCIO 23 — CHUVA DE PALAVRAS (ASTEROIDES MODERNIZADO • 3 FASES)
+       EXERCÍCIO 25 — CHUVA DE PALAVRAS (ASTEROIDES MODERNIZADO • 3 FASES)
     ===================================================================== */
     .astro-shell {
       position: relative;
@@ -471,7 +523,7 @@
       height: 335px;
       touch-action: none;
     }
-    #astro-canvas-23 {
+    #astro-canvas-25 {
       width: 100%;
       height: 100%;
       display: block;
@@ -596,7 +648,7 @@
 
       <!-- BLOCO DEMONSTRATIVO -->
       <div class="demo-media-card">
-        <img class="demo-media-img" src="passos_areia.jpg" alt="Priemiros Passos" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/passos_areia.jpg';">
+        <img class="demo-media-img" src="passos_areia.jpg" alt="Primeiros Passos" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/passos_areia.jpg';">
         <div class="demo-media-caption">
           <strong>Seu primeiro kit de sobrevivência em espanhol</strong><br><br>
             Olá — <strong>Hola</strong><br>
@@ -623,73 +675,73 @@
       </div>
 
       <!-- DIÁLOGO INTRODUTÓRIO COM MP3 -->
-<div class="dialogue-card">
-  <audio id="player-dialogo" preload="auto"></audio>
-  <div class="dialogue-header-bar">
-    <div>
-      <h2 class="dialogue-header">🗣️ Seu primeiro diálogo</h2>
-      <span class="dialogue-sub">Toque no play ou em qualquer fala para ouvir</span>
-    </div>
-    <div class="dialogue-controls">
-      <button type="button" class="btn-play-all" id="btn-dialogo-play" onclick="alternarLeituraDialogo()">
-        ▶️ Ouvir Diálogo
-      </button>
-      <button type="button" class="btn-stop-audio" id="btn-dialogo-stop" onclick="pararLeituraDialogo()" disabled>
-        ⏹️ Parar
-      </button>
-    </div>
-  </div>
+      <div class="dialogue-card">
+        <audio id="player-dialogo" preload="auto"></audio>
+        <div class="dialogue-header-bar">
+          <div>
+            <h2 class="dialogue-header">🗣️ Seu primeiro diálogo</h2>
+            <span class="dialogue-sub">Toque no play ou em qualquer fala para ouvir</span>
+          </div>
+          <div class="dialogue-controls">
+            <button type="button" class="btn-play-all" id="btn-dialogo-play" onclick="alternarLeituraDialogo()">
+              ▶️ Ouvir Diálogo
+            </button>
+            <button type="button" class="btn-stop-audio" id="btn-dialogo-stop" onclick="pararLeituraDialogo()" disabled>
+              ⏹️ Parar
+            </button>
+          </div>
+        </div>
 
-  <div class="dialogue-line" id="fala-0" onclick="lerFalaUnica(0)">
-    <div class="es-text">
-      <strong style="color:#2563eb;">María:</strong> ¡Hola! ¡<span class="hl">Buenos días</span>!
-    </div>
-    <div class="pt-text">
-      Olá! <span class="hl">Bom dia</span>!
-    </div>
-  </div>
+        <div class="dialogue-line" id="fala-0" onclick="lerFalaUnica(0)">
+          <div class="es-text">
+            <strong style="color:#2563eb;">María:</strong> ¡Hola! ¡<span class="hl">Buenos días</span>!
+          </div>
+          <div class="pt-text">
+            Olá! <span class="hl">Bom dia</span>!
+          </div>
+        </div>
 
-  <div class="dialogue-line speaker-b" id="fala-1" onclick="lerFalaUnica(1)">
-    <div class="es-text">
-      <strong style="color:#db2777;">Pedro:</strong> ¡Hola! <span class="hl">Me llamo</span> Pedro. ¿Cómo te <span class="hl">llamas</span>?
-    </div>
-    <div class="pt-text">
-      Olá! <span class="hl">Meu nome é</span> Pedro. Como você se <span class="hl">chama</span>?
-    </div>
-  </div>
+        <div class="dialogue-line speaker-b" id="fala-1" onclick="lerFalaUnica(1)">
+          <div class="es-text">
+            <strong style="color:#db2777;">Pedro:</strong> ¡Hola! <span class="hl">Me llamo</span> Pedro. ¿Cómo te <span class="hl">llamas</span>?
+          </div>
+          <div class="pt-text">
+            Olá! <span class="hl">Meu nome é</span> Pedro. Como você se <span class="hl">chama</span>?
+          </div>
+        </div>
 
-  <div class="dialogue-line" id="fala-2" onclick="lerFalaUnica(2)">
-    <div class="es-text">
-      <strong style="color:#2563eb;">María:</strong> <span class="hl">Me llamo</span> Ana. ¡<span class="hl">Mucho gusto</span>!
-    </div>
-    <div class="pt-text">
-      <span class="hl">Meu nome é</span> Ana. <span class="hl">Muito prazer</span>!
-    </div>
-  </div>
+        <div class="dialogue-line" id="fala-2" onclick="lerFalaUnica(2)">
+          <div class="es-text">
+            <strong style="color:#2563eb;">María:</strong> <span class="hl">Me llamo</span> Ana. ¡<span class="hl">Mucho gusto</span>!
+          </div>
+          <div class="pt-text">
+            <span class="hl">Meu nome é</span> Ana. <span class="hl">Muito prazer</span>!
+          </div>
+        </div>
 
-  <div class="dialogue-line speaker-b" id="fala-3" onclick="lerFalaUnica(3)">
-    <div class="es-text">
-      <strong style="color:#db2777;">Pedro:</strong> ¡<span class="hl">Mucho gusto</span>! <span class="hl">Gracias</span>. ¡Hasta luego!
-    </div>
-    <div class="pt-text">
-      <span class="hl">Muito prazer</span>! <span class="hl">Obrigado</span>. Até logo!
-    </div>
-  </div>
+        <div class="dialogue-line speaker-b" id="fala-3" onclick="lerFalaUnica(3)">
+          <div class="es-text">
+            <strong style="color:#db2777;">Pedro:</strong> ¡<span class="hl">Mucho gusto</span>! <span class="hl">Gracias</span>. ¡Hasta luego!
+          </div>
+          <div class="pt-text">
+            <span class="hl">Muito prazer</span>! <span class="hl">Obrigado</span>. Até logo!
+          </div>
+        </div>
 
-  <div class="dialogue-line" id="fala-4" onclick="lerFalaUnica(4)">
-    <div class="es-text">
-      <strong style="color:#2563eb;">María:</strong> ¡<span class="hl">Hasta mañana</span>!
-    </div>
-    <div class="pt-text">
-      <span class="hl">Até amanhã</span>!
-    </div>
-  </div>
-</div>
+        <div class="dialogue-line" id="fala-4" onclick="lerFalaUnica(4)">
+          <div class="es-text">
+            <strong style="color:#2563eb;">María:</strong> ¡<span class="hl">Hasta mañana</span>!
+          </div>
+          <div class="pt-text">
+            <span class="hl">Até amanhã</span>!
+          </div>
+        </div>
+      </div>
 
       <!-- ETAPA 1 -->
       <div class="stage-divider">
         <span>ETAPA 1 • PRIMEIRAS PALAVRAS PARA APRENDER HOJE</span>
-        <span class="stage-progress-tag" id="sec-count-0">0 / 8</span>
+        <span class="stage-progress-tag" id="sec-count-0">0 / 7</span>
       </div>
 
       <div class="tip-box">
@@ -716,281 +768,150 @@
         </div>
       </div>
 
-<!-- EXERCÍCIO 3 -->
+      <!-- EXERCÍCIO 3 -->
       <div class="ex-card" id="card-ex-3">
         <div class="ex-question">3. O que significa "Boa Tarde"</div>
         <div class="options-list">
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(2, this, true)">Buenas Tardes</button>
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(2, this, false)">Buenas Noches</button>
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(2, this, false)">Siempre</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(3, this, true)">Buenas Tardes</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(3, this, false)">Buenas Noches</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(3, this, false)">Siempre</button>
         </div>
       </div>
 
-<!-- EXERCÍCIO 7 -->
-      <div class="ex-card" id="card-ex-7">
-        <div class="ex-question">4. Combine os pares (Tempo): Toque em português e depois na tradução em espanhol:</div>
-        <div class="pairs-grid" id="pairs-ex-7"></div>
-        <div id="pairs-count-7" style="text-align:center; font-size:12px; font-weight:800; color:#5c677d; margin-top:8px;">0 de 5 pares combinados</div>
-      </div>
-    </div>
-
       <!-- EXERCÍCIO 4 -->
-      <div class="ex-card" id="card-ex-3b">
+      <div class="ex-card" id="card-ex-4">
+        <div class="ex-question">4. Combine os pares (Tempo): Toque em português e depois na tradução em espanhol:</div>
+        <div class="pairs-grid" id="pairs-ex-4"></div>
+        <div id="pairs-count-4" style="text-align:center; font-size:12px; font-weight:800; color:#5c677d; margin-top:8px;">0 de 5 pares combinados</div>
+      </div>
+
+      <!-- EXERCÍCIO 5 -->
+      <div class="ex-card" id="card-ex-5">
         <div class="ex-question">5. Diga a palavra "Reloj" <span style="color: #1566d1;">(Relógio) </span> no microfone:</div>
         <div style="text-align:center; margin-bottom:10px;">
           <button class="btn-small-hear" onclick="falarEspanhol('reloj')">🔊 Ouvir "reloj"</button>
         </div>
         <div class="mic-area">
-          <button class="mic-btn" id="mic-ex-3b" onclick="executarAperteEFale('3b', 'Mientras', 'Mientras')">🎙️</button>
-          <div class="mic-status" id="status-ex-3b">Toque no microfone amarelo para falar</div>
+          <button class="mic-btn" id="mic-ex-5" onclick="executarAperteEFale(5, 'Reloj', 'Reloj')">🎙️</button>
+          <div class="mic-status" id="status-ex-5">Toque no microfone amarelo para falar</div>
         </div>
       </div>
 
-<!-- MASCOTE DO LADO DIREITO -->
-<div class="mascot-section-right">
-  <div class="speech-bubble-right">
-    <span class="typed-text" data-texto="Como pronunciar o R de reloj?
+      <!-- MASCOTE DO LADO DIREITO -->
+      <div class="mascot-section-right">
+        <div class="speech-bubble-right">
+          <span class="typed-text" data-texto="Como pronunciar o R de reloj?
 O primeiro R de reloj é um R forte.
 - A ponta da língua deve ficar próxima à região atrás dos dentes superiores.
 - Você produz uma pequena vibração da língua.
 - Não é o R parecendo rrrr do português brasileiro, como em rua, mas um r parecido com o que o kiko do chaves fazia ao chorar"></span><span class="cursor"></span>
-  </div>
+        </div>
+        <img class="capybara-avatar-right" src="cap_quadro_lado esquerdo.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_quadro_lado esquerdo.png';">
+      </div>
 
-  <img class="capybara-avatar-right" src="cap_quadro_lado esquerdo.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_quadro_lado esquerdo.png';">
-</div>
+      <!-- PLAYER DE ÁUDIO SIMPLES (PLAY, STOP E BARRINHA DE PROGRESSO) -->
+      <div class="mini-audio-player">
+        <audio id="audio-kiko" src="https://weyload.github.io/Fale-Tela-inicial/choro-do-kiko-chaves.mp3" preload="metadata"></audio>
+        <button type="button" class="player-btn btn-play-kiko" id="btn-play-kiko" onclick="tocarOuPausarKiko()" title="Play">
+          ▶️
+        </button>
+        <button type="button" class="player-btn btn-stop-kiko" onclick="pararAudioKiko()" title="Stop">
+          ⏹️
+        </button>
+        <input type="range" class="player-progress-bar" id="barra-kiko" value="0" min="0" max="100" step="0.1" oninput="arrastarBarraKiko(this.value)">
+      </div>
 
-<!//-----------------------------------------------Inicio bloco do player ------------- //>
-<!-- PLAYER DE ÁUDIO SIMPLES (PLAY, STOP E BARRINHA DE PROGRESSO) -->
-<style>
-  .mini-audio-player {
-    background: #ffffff;
-    border: 2px solid #e1e9f0;
-    border-radius: 16px;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    max-width: 480px;
-    margin: 12px auto;
-  }
-
-  .player-btn {
-    border: none;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    font-size: 16px;
-    font-weight: 900;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: transform 0.15s, background-color 0.2s;
-  }
-
-  .player-btn:active {
-    transform: scale(0.92);
-  }
-
-  .btn-play-kiko {
-    background: #ffb703;
-    color: #0b2545;
-  }
-
-  .btn-play-kiko.tocando {
-    background: #2ec4b6;
-    color: #ffffff;
-  }
-
-  .btn-stop-kiko {
-    background: #fee2e2;
-    color: #b91c1c;
-    border: 1.5px solid #fca5a5;
-  }
-
-  .player-progress-bar {
-    flex: 1;
-    -webkit-appearance: none;
-    appearance: none;
-    height: 8px;
-    background: #e2e8f0;
-    border-radius: 8px;
-    outline: none;
-    cursor: pointer;
-  }
-
-  .player-progress-bar::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: #134074;
-    border: 2px solid #ffb703;
-    cursor: pointer;
-  }
-
-</style>
-
-<div class="mini-audio-player">
-  <audio id="audio-kiko" src="https://weyload.github.io/Fale-Tela-inicial/choro-do-kiko-chaves.mp3" preload="metadata"></audio>
-
-  <button type="button" class="player-btn btn-play-kiko" id="btn-play-kiko" onclick="tocarOuPausarKiko()" title="Play">
-    ▶️
-  </button>
-
-  <button type="button" class="player-btn btn-stop-kiko" onclick="pararAudioKiko()" title="Stop">
-    ⏹️
-  </button>
-
-  <input type="range" class="player-progress-bar" id="barra-kiko" value="0" min="0" max="100" step="0.1" oninput="arrastarBarraKiko(this.value)">
-</div>
-
-<script>
-  const audioKiko = document.getElementById('audio-kiko');
-  const btnPlayKiko = document.getElementById('btn-play-kiko');
-  const barraKiko = document.getElementById('barra-kiko');
-
-  function tocarOuPausarKiko() {
-    if (audioKiko.paused) {
-      audioKiko.play();
-      btnPlayKiko.textContent = '⏸️';
-      btnPlayKiko.classList.add('tocando');
-    } else {
-      audioKiko.pause();
-      btnPlayKiko.textContent = '▶️';
-      btnPlayKiko.classList.remove('tocando');
-    }
-  }
-
-  function pararAudioKiko() {
-    audioKiko.pause();
-    audioKiko.currentTime = 0;
-    barraKiko.value = 0;
-    btnPlayKiko.textContent = '▶️';
-    btnPlayKiko.classList.remove('tocando');
-  }
-
-  // Atualiza a barrinha conforme o áudio toca
-  audioKiko.addEventListener('timeupdate', () => {
-    if (audioKiko.duration) {
-      barraKiko.value = (audioKiko.currentTime / audioKiko.duration) * 100;
-    }
-  });
-
-  // Permite avançar ou voltar tocando/arrastando na barrinha
-  function arrastarBarraKiko(valor) {
-    if (audioKiko.duration) {
-      audioKiko.currentTime = (valor / 100) * audioKiko.duration;
-    }
-  }
-
-  // Reseta o botão quando o áudio termina sozinho
-  audioKiko.addEventListener('ended', () => {
-    pararAudioKiko();
-  });
-</script>
-  <!//-----------------------------------------------Fim bloco do player ------------- //>
-      <!-- EXERCÍCIO 4 -->
-      <div class="ex-card" id="card-ex-4">
-        <div class="ex-question">5B. Veja a imagem e diga o nome dela em espanhol no microfone:</div>
+      <!-- EXERCÍCIO 6 -->
+      <div class="ex-card" id="card-ex-6">
+        <div class="ex-question">6. Veja a imagem e diga o nome dela em espanhol no microfone:</div>
         <div class="mic-area">
           <div class="img-exercise-frame">
             <img src="relogio_pulso.jpg" alt="Relógio" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/relogio_pulso.jpg'">
           </div>
           <div style="font-weight:900; margin-bottom:8px;">Português: Relógio</div>
-          <button class="mic-btn" id="mic-ex-4" onclick="executarAperteEFale(4, 'Reloj', 'Reloj')">🎙️</button>
-          <div class="mic-status" id="status-ex-4">Toque no microfone para falar "Reloj"</div>
+          <button class="mic-btn" id="mic-ex-6" onclick="executarAperteEFale(6, 'Reloj', 'Reloj')">🎙️</button>
+          <div class="mic-status" id="status-ex-6">Toque no microfone para falar "Reloj"</div>
         </div>
       </div>
 
-      <!-- EXERCÍCIO 5 -->
-      <div class="ex-card" id="card-ex-5">
-        <div class="ex-question">6. Veja a imagem e diga o nome dela em espanhol no microfone:</div>
+      <!-- EXERCÍCIO 7 -->
+      <div class="ex-card" id="card-ex-7">
+        <div class="ex-question">7. Veja a imagem e diga o nome dela em espanhol no microfone:</div>
         <div class="mic-area">
           <div class="img-exercise-frame">
             <img src="calendario.jpg" alt="Calendário" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/calendario.jpg'">
           </div>
           <div style="font-weight:900; margin-bottom:8px;">Português: Calendário</div>
-          <button class="mic-btn" id="mic-ex-5" onclick="executarAperteEFale(5, 'Calendario', 'Calendario')">🎙️</button>
-          <div class="mic-status" id="status-ex-5">Toque no microfone para falar "Calendario"</div>
+          <button class="mic-btn" id="mic-ex-7" onclick="executarAperteEFale(7, 'Calendario', 'Calendario')">🎙️</button>
+          <div class="mic-status" id="status-ex-7">Toque no microfone para falar "Calendario"</div>
         </div>
       </div>
 
-      <!-- EXERCÍCIO 6 -->
-      <div class="ex-card" id="card-ex-6">
-        <div class="ex-question">7. Como você pergunta "Qual o seu nome?" em espanhol?</div>
-        <div class="options-list">
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(6, this, false)">¿Cuántos días tienes?</button>
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(6, this, true)">¿Cómo te llamas?</button>
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(6, this, false)">¿Dónde está la cafetería?</button>
-        </div>
+      <!-- DICA RÁPIDA JUNTO DO EXERCÍCIO 7 (MESMA ABA) -->
+      <div class="tip-box">
+        💡 <strong>Dica rápida:</strong> Sempre que tiver dois, <strong>"ll"</strong> <em>(dois éles)</em> juntos, eles terão som de <em>"LH"</em> no espanhol.
       </div>
-<div class="tip-box">
-        💡 <strong>Dica rápida:</strong> Sempre que tiver dois, <strong>"ll"</strong> <em>(dois éles)</em> juntos, eles terão som de <em>"LH"</em> no espanhol.</strong>
-      </div>
+    </div>
 
     <!-- =====================================================================
-         COLUNA / SEÇÃO 1: ETAPA 2 • QUANTIDADES E EXPRESSÕES DO CLIMA (8 A 14)
+         COLUNA / SEÇÃO 1: ETAPA 2 • CONVERSA E GENTILEZA (EXERCÍCIOS 8 A 14)
     ===================================================================== -->
     <div class="section-slide" id="section-slide-1">
       <div class="stage-divider">
         <span>ETAPA 2 • CONVERSA E GENTILEZA</span>
-        <span class="stage-progress-tag" id="sec-count-1">0 / 8</span>
-      </div>
-<!-- EXERCÍCIO 10 -->
-      <div class="ex-card" id="card-ex-10">
-        <div class="ex-question">8. Toque para ouvir em espanhol e marque o significado correto:</div>
-        <div class="audio-banner" onclick="falarEspanhol('Me llamo Pablo. Mucho Gusto!')">
-          <div class="audio-icon-circle">🔊</div>
-          <div>
-            <div style="font-weight:900; font-size:14px;">Ouvir expressão em espanhol</div>
-            <div style="font-size:11.5px; color:#cbd5e1;">Toque para repetir quantas vezes quiser</div>
-          </div>
-        </div>
-        <div class="options-list">
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(10, this, false)">Tenho muita fome agora</button>
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(10, this, true)">Meu nome é Pablo. Muito Prazer!</button>
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(10, this, false)">Não tenho nenhum guarda-chuva</button>
-        </div>
+        <span class="stage-progress-tag" id="sec-count-1">0 / 7</span>
       </div>
 
       <!-- EXERCÍCIO 8 -->
       <div class="ex-card" id="card-ex-8">
-        <div class="ex-question">8. Veja a imagem e diga o nome dela em espanhol:</div>
-        <div class="mic-area">
-          <div class="img-exercise-frame">
-            <img src="https://weyload.github.io/Fale-Tela-inicial/dia_chuva.jpg" alt="Chovendo">
-          </div>
-          <div style="font-weight:900; margin-bottom:8px;">Português: Chovendo</div>
-          <button class="mic-btn" id="mic-ex-8" onclick="executarAperteEFale(8, 'lloviendo', 'lloviendo')">🎙️</button>
-          <div class="mic-status" id="status-ex-8">Toque no microfone para falar "lloviendo"</div>
+        <div class="ex-question">8. Como você pergunta "Qual o seu nome?" em espanhol?</div>
+        <div class="options-list">
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(8, this, false)">¿Cuántos días tienes?</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(8, this, true)">¿Cómo te llamas?</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(8, this, false)">¿Dónde está la cafetería?</button>
         </div>
       </div>
 
       <!-- EXERCÍCIO 9 -->
       <div class="ex-card" id="card-ex-9">
-        <div class="ex-question">9. Veja a imagem e diga em espanhol ("Pouco"):</div>
-        <div class="mic-area">
-          <div class="img-exercise-frame">
-            <img src="poca_agua.jpg" alt="Pouca água" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/copo_poucoVazio.jpg'">
+        <div class="ex-question">9. Toque para ouvir em espanhol e marque o significado correto:</div>
+        <div class="audio-banner" onclick="falarEspanhol('Me llamo Pablo. Mucho Gusto!')">
+          <div class="audio-icon-circle">🔊</div>
+          <div>
+            <div style="font-weight:900; font-size:14px;">Ouvir expressão em espanhol</div>
+            <div style="font-size:11.5px; color:#cbd5e1;">Toque para ouvir</div>
           </div>
-          <div style="font-weight:900; margin-bottom:8px;">Português: Pouco (Un poco)</div>
-          <button class="mic-btn" id="mic-ex-9" onclick="executarAperteEFale(9, 'Poco', 'Poco')">🎙️</button>
-          <div class="mic-status" id="status-ex-9">Toque no microfone para falar "Poco"</div>
+        </div>
+        <div class="options-list">
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(9, this, false)">Tenho muita fome agora</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(9, this, true)">Meu nome é Pablo. Muito Prazer!</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(9, this, false)">Não tenho nenhum guarda-chuva</button>
         </div>
       </div>
 
-      
+      <!-- EXERCÍCIO 10 -->
+      <div class="ex-card" id="card-ex-10">
+        <div class="ex-question">10. Ouça a frase em espanhol e marque a tradução correta:</div>
+        <div class="audio-banner" onclick="falarEspanhol('Mucho Gusto Pablo. Mi nombre es Maria')">
+          <div class="audio-icon-circle">🔊</div>
+          <div>
+            <div style="font-weight:900; font-size:14px;">Ouvir frase em espanhol</div>
+            <div style="font-size:11.5px; color:#cbd5e1;">Toque para ouvir</div>
+          </div>
+        </div>
+        <div class="options-list">
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(10, this, true)">Muito Prazer Pablo. Me chamo Maria.</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(10, this, false)">Ontem fez muito frio na minha mochila</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(10, this, false)">Sempre chove pouco nesta semana</button>
+        </div>
+      </div>
 
       <!-- EXERCÍCIO 11 -->
       <div class="ex-card" id="card-ex-11">
-        <div class="ex-question">11. Monte uma resposta para a pergunta tocando nas palavras na ordem certa:</div>
+        <div class="ex-question">11. Monte sua resposta:</div>
         <div class="chat-prompt-box">
-          <div style="font-weight:900; color:#ffb703; font-size:15px;">🗣️ ¿Cuántos pasteles quieres?</div>
-          <div style="font-size:12px; color:#cbd5e1; margin-top:3px;">Quantos bolos você quer? (Ex: Só um, por favor)</div>
+          <div style="font-weight:900; color:#ffb703; font-size:15px;">🗣️ Faça uma despedida em espanhol: <span style="color: white;"> <em> Gracias por venir. Hasta luego.</em></span></div>
+          <div style="font-size:12px; color:#cbd5e1; margin-top:3px;">Obrigado(a)! Até amanhã.</div>
         </div>
         <div class="answer-slots" id="slots-ex-11"></div>
         <div class="word-bank" id="bank-ex-11"></div>
@@ -1002,41 +923,24 @@ O primeiro R de reloj é um R forte.
 
       <!-- EXERCÍCIO 12 -->
       <div class="ex-card" id="card-ex-12">
-        <div class="ex-question">12. Ouça a frase em espanhol e marque a tradução correta:</div>
-        <div class="audio-banner" onclick="falarEspanhol('Hoy hace demasiado calor en la cafetería')">
-          <div class="audio-icon-circle">🔊</div>
-          <div>
-            <div style="font-weight:900; font-size:14px;">Ouvir frase em espanhol</div>
-            <div style="font-size:11.5px; color:#cbd5e1;">Revisando "calor" e "cafetería" + "demasiado"</div>
-          </div>
+        <div class="ex-question">12. Toque no espaço em branco e digite a palavra que falta em espanhol:</div>
+        <div class="fill-sentence-box">
+          "Buenas <input type="text" class="fill-input" id="input-ex-12" placeholder="digite..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') verificarDigitacao(12, ['suficiente'], 'No tengo suficiente tiempo hoy')"> tiempo hoy."<br>
+          <span style="font-size:12.5px; color:#5c677d; font-weight:700;">(Não tenho <strong>suficiente</strong> tempo hoje)</span>
         </div>
-        <div class="options-list">
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(12, this, true)">Hoje está fazendo calor demais na cafeteria</button>
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(12, this, false)">Ontem fez muito frio na minha mochila</button>
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(12, this, false)">Sempre chove pouco nesta semana</button>
-        </div>
+        <button class="btn-check" style="width:100%;" onclick="verificarDigitacao(12, ['suficiente'], 'No tengo suficiente tiempo hoy')">Verificar Palavra</button>
+        <div id="status-ex-12" style="text-align:center; font-size:13px; font-weight:800; margin-top:8px;"></div>
       </div>
 
       <!-- EXERCÍCIO 13 -->
       <div class="ex-card" id="card-ex-13">
         <div class="ex-question">13. Toque no espaço em branco e digite a palavra que falta em espanhol:</div>
         <div class="fill-sentence-box">
-          "No tengo <input type="text" class="fill-input" id="input-ex-13" placeholder="digite..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') verificarDigitacao(13, ['suficiente'], 'No tengo suficiente tiempo hoy')"> tiempo hoy."<br>
-          <span style="font-size:12.5px; color:#5c677d; font-weight:700;">(Não tenho <strong>suficiente</strong> tempo hoje)</span>
-        </div>
-        <button class="btn-check" style="width:100%;" onclick="verificarDigitacao(13, ['suficiente'], 'No tengo suficiente tiempo hoy')">Verificar Palavra</button>
-        <div id="status-ex-13" style="text-align:center; font-size:13px; font-weight:800; margin-top:8px;"></div>
-      </div>
-
-      <!-- EXERCÍCIO 13-B -->
-      <div class="ex-card" id="card-ex-13b">
-        <div class="ex-question">13B. Toque no espaço em branco e digite a palavra que falta em espanhol:</div>
-        <div class="fill-sentence-box">
-          "Qué lindo día <input type="text" class="fill-input" id="input-ex-13b" placeholder="digite..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') verificarDigitacao('13b', ['soleado'], 'Qué lindo día soleado hoy')"> hoy."<br>
+          "Qué lindo día <input type="text" class="fill-input" id="input-ex-13" placeholder="digite..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') verificarDigitacao(13, ['soleado'], 'Qué lindo día soleado hoy')"> hoy."<br>
           <span style="font-size:12.5px; color:#5c677d; font-weight:700;">(Que lindo dia <strong>ensolarado</strong> hoje)</span>
         </div>
-        <button class="btn-check" style="width:100%;" onclick="verificarDigitacao('13b', ['soleado'], 'Qué lindo día soleado hoy')">Verificar Palavra</button>
-        <div id="status-ex-13b" style="text-align:center; font-size:13px; font-weight:800; margin-top:8px;"></div>
+        <button class="btn-check" style="width:100%;" onclick="verificarDigitacao(13, ['soleado'], 'Qué lindo día soleado hoy')">Verificar Palavra</button>
+        <div id="status-ex-13" style="text-align:center; font-size:13px; font-weight:800; margin-top:8px;"></div>
       </div>
 
       <!-- EXERCÍCIO 14 -->
@@ -1048,124 +952,150 @@ O primeiro R de reloj é um R forte.
     </div>
 
     <!-- =====================================================================
-         COLUNA / SEÇÃO 2: ETAPA 3 • LEITURA GUIADA E PRONÚNCIA ATIVA (15 A 20)
+         COLUNA / SEÇÃO 2: ETAPA 3 • LEITURA GUIADA E PRONÚNCIA ATIVA (15 A 21)
     ===================================================================== -->
     <div class="section-slide" id="section-slide-2">
       <div class="stage-divider">
         <span>ETAPA 3 • LEITURA GUIADA E PRONÚNCIA ATIVA</span>
-        <span class="stage-progress-tag" id="sec-count-2">0 / 6</span>
+        <span class="stage-progress-tag" id="sec-count-2">0 / 7</span>
       </div>
 
       <!-- EXERCÍCIO 15 -->
       <div class="ex-card" id="card-ex-15">
-        <div class="ex-question">15. Leitura Guiada: Ouça o texto sobre o ritmo de vida na Espanha:</div>
+        <div class="ex-question">15. Veja a imagem e diga o nome dela em espanhol:</div>
+        <div class="mic-area">
+          <div class="img-exercise-frame">
+            <img src="https://weyload.github.io/Fale-Tela-inicial/dia_chuva.jpg" alt="Chovendo">
+          </div>
+          <div style="font-weight:900; margin-bottom:8px;">Português: Chovendo</div>
+          <button class="mic-btn" id="mic-ex-15" onclick="executarAperteEFale(15, 'lloviendo', 'lloviendo')">🎙️</button>
+          <div class="mic-status" id="status-ex-15">Toque no microfone para falar "lloviendo"</div>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO 16 -->
+      <div class="ex-card" id="card-ex-16">
+        <div class="ex-question">16. Veja a imagem e diga em espanhol ("Pouco"):</div>
+        <div class="mic-area">
+          <div class="img-exercise-frame">
+            <img src="poca_agua.jpg" alt="Pouca água" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/copo_poucoVazio.jpg'">
+          </div>
+          <div style="font-weight:900; margin-bottom:8px;">Português: Pouco (Un poco)</div>
+          <button class="mic-btn" id="mic-ex-16" onclick="executarAperteEFale(16, 'Poco', 'Poco')">🎙️</button>
+          <div class="mic-status" id="status-ex-16">Toque no microfone para falar "Poco"</div>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO 17 -->
+      <div class="ex-card" id="card-ex-17">
+        <div class="ex-question">17. Leitura Guiada: Ouça o texto sobre o ritmo de vida na Espanha:</div>
         <div style="font-size:12.5px; font-weight:700; color:#5c677d; margin-bottom:10px;">
           Toque em <strong>Iniciar Leitura</strong> para acompanhar cada palavra. Você pode pausar e <strong>segurar o dedo sobre qualquer palavra já lida</strong> para ver a tradução!
         </div>
-        <div class="reading-box" id="reading-text-15"></div>
+        <div class="reading-box" id="reading-text-17"></div>
         <div style="display:flex; gap:8px; margin-top:12px;">
           <button class="btn-check" id="btn-read-start" onclick="iniciarLeituraGuiada()">▶️ Iniciar Leitura</button>
           <button class="btn-clear" onclick="pausarLeituraGuiada()">⏸️ Pausar</button>
         </div>
       </div>
 
-      <!-- EXERCÍCIO 16 -->
-      <div class="ex-card" id="card-ex-16">
-        <div class="ex-question">16. Desafio de Memória: Como se diz "Sempre" em espanhol?</div>
-        <div class="mic-area">
-          <div style="font-size:18px; font-weight:900; color:#0b2545; margin-bottom:8px;">Português: SEMPRE</div>
-          <button class="mic-btn" id="mic-ex-16" onclick="executarAperteEFale(16, 'Siempre', 'Siempre')">🎙️</button>
-          <div class="mic-status" id="status-ex-16">Fale a tradução em espanhol no microfone</div>
-        </div>
-      </div>
-
-      <!-- EXERCÍCIO 17 -->
-      <div class="ex-card" id="card-ex-17">
-        <div class="ex-question">17. Esteira Rápida: Fale 1 palavra por vez conforme desliza:</div>
-        <div style="font-size:12.5px; font-weight:700; color:#5c677d; margin-bottom:10px; text-align:center;">
-          Frase: <em>"Agora tenho pouco tempo"</em>
-        </div>
-        <div class="conveyor-pills" id="conveyor-pills-17"></div>
-        <div class="conveyor-box" id="conveyor-box-17">
-          <div id="conveyor-badge-17" style="display:inline-block; background:#cbd5e1; color:#0b2545; font-size:11px; font-weight:900; padding:3px 10px; border-radius:14px; margin-bottom:6px;">⏸️ PRONTO</div>
-          <div id="conveyor-word-17" style="font-size:22px; font-weight:900; color:#0b2545;">Toque para começar</div>
-          <div class="timer-bar"><div class="timer-fill" id="conveyor-fill-17"></div></div>
-        </div>
-        <button class="btn-check" id="btn-start-conveyor-17" style="width:100%; margin-top:10px;" onclick="iniciarEsteiraAula6()">▶️ Iniciar Esteira</button>
-        <div class="mic-status" id="conveyor-status-17" style="margin-top:8px;">Leia as 4 palavras acima e inicie</div>
-      </div>
-
       <!-- EXERCÍCIO 18 -->
       <div class="ex-card" id="card-ex-18">
-        <div class="ex-question">18. Monte a frase: "Ontem cheguei muito tarde":</div>
-        <div class="chat-prompt-box">
-          <div style="font-weight:900; color:#ffb703; font-size:15px;">🗣️ ¿Cuándo llegaste a la cafetería?</div>
-          <div style="font-size:12px; color:#cbd5e1; margin-top:3px;">Quando você chegou na cafeteria? (Ontem cheguei muito tarde)</div>
-        </div>
-        <div class="answer-slots" id="slots-ex-18"></div>
-        <div class="word-bank" id="bank-ex-18"></div>
-        <div class="chat-btn-row">
-          <button class="btn-clear" onclick="limparBatePapo(18)">Limpar</button>
-          <button class="btn-check" onclick="verificarBatePapo(18)">Verificar Resposta</button>
+        <div class="ex-question">18. Desafio de Memória: Como se diz "Sempre" em espanhol?</div>
+        <div class="mic-area">
+          <div style="font-size:18px; font-weight:900; color:#0b2545; margin-bottom:8px;">Português: SEMPRE</div>
+          <button class="mic-btn" id="mic-ex-18" onclick="executarAperteEFale(18, 'Siempre', 'Siempre')">🎙️</button>
+          <div class="mic-status" id="status-ex-18">Fale a tradução em espanhol no microfone</div>
         </div>
       </div>
 
       <!-- EXERCÍCIO 19 -->
       <div class="ex-card" id="card-ex-19">
-        <div class="ex-question">19. Toque no espaço em branco e digite a palavra que falta em espanhol:</div>
-        <div class="fill-sentence-box">
-          "¿<input type="text" class="fill-input" id="input-ex-19" placeholder="digite..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') verificarDigitacao(19, ['cuantas', 'cuántas'], '¿Cuántas mochilas tienes en casa?')"> mochilas tienes en casa?"<br>
-          <span style="font-size:12.5px; color:#5c677d; font-weight:700;">(<strong>Quantas</strong> mochilas você tem em casa?)</span>
+        <div class="ex-question">19. Esteira Rápida: Fale 1 palavra por vez conforme desliza:</div>
+        <div style="font-size:12.5px; font-weight:700; color:#5c677d; margin-bottom:10px; text-align:center;">
+          Frase: <em>"Agora tenho pouco tempo"</em>
         </div>
-        <button class="btn-check" style="width:100%;" onclick="verificarDigitacao(19, ['cuantas', 'cuántas'], '¿Cuántas mochilas tienes en casa?')">Verificar Palavra</button>
-        <div id="status-ex-19" style="text-align:center; font-size:13px; font-weight:800; margin-top:8px;"></div>
+        <div class="conveyor-pills" id="conveyor-pills-19"></div>
+        <div class="conveyor-box" id="conveyor-box-19">
+          <div id="conveyor-badge-19" style="display:inline-block; background:#cbd5e1; color:#0b2545; font-size:11px; font-weight:900; padding:3px 10px; border-radius:14px; margin-bottom:6px;">⏸️ PRONTO</div>
+          <div id="conveyor-word-19" style="font-size:22px; font-weight:900; color:#0b2545;">Toque para começar</div>
+          <div class="timer-bar"><div class="timer-fill" id="conveyor-fill-19"></div></div>
+        </div>
+        <button class="btn-check" id="btn-start-conveyor-19" style="width:100%; margin-top:10px;" onclick="iniciarEsteiraAula6()">▶️ Iniciar Esteira</button>
+        <div class="mic-status" id="conveyor-status-19" style="margin-top:8px;">Leia as 4 palavras acima e inicie</div>
       </div>
 
       <!-- EXERCÍCIO 20 -->
       <div class="ex-card" id="card-ex-20">
-        <div class="ex-question">20. Pronúncia Rápida Final (Tempo e Quantidade):</div>
-        <div class="mic-area" id="cards-fala-box-20">
-          <div style="font-size:12px; font-weight:900; color:#134074; margin-bottom:6px;" id="cards-counter-20">6 CARDS • TEMPO E QUANTIDADE</div>
-          <div style="font-size:22px; font-weight:900; color:#0b2545; margin-bottom:4px;" id="cards-es-20">Ahora • Tarde • Siempre • Poco • Mucho • Todo</div>
-          <div style="font-size:13px; font-weight:700; color:#5c677d; margin-bottom:10px;" id="cards-pt-20">Pratique todas as palavras principais da aula!</div>
-          <button class="btn-check" id="btn-start-cards-20" onclick="iniciarRodadaCardsFala()">🎙️ Iniciar Rodada Final</button>
-          <button class="mic-btn" id="mic-ex-20" style="display:none;">🎙️</button>
-          <div class="mic-status" id="status-ex-20" style="margin-top:6px;"></div>
+        <div class="ex-question">20. Monte a frase: "Ontem cheguei muito tarde":</div>
+        <div class="chat-prompt-box">
+          <div style="font-weight:900; color:#ffb703; font-size:15px;">🗣️ ¿Cuándo llegaste a la cafetería?</div>
+          <div style="font-size:12px; color:#cbd5e1; margin-top:3px;">Quando você chegou na cafeteria? (Ontem cheguei muito tarde)</div>
         </div>
-      </div>
-    </div>
-
-    <!-- =====================================================================
-         COLUNA / SEÇÃO 3: ETAPA EXTRA • VOCABULÁRIO VISUAL, DIÁLOGO E JOGO (21 A 23)
-    ===================================================================== -->
-    <div class="section-slide" id="section-slide-3">
-      <div class="stage-divider">
-        <span>Etapa Extra • Vocabulário Visual, Diálogo e Desafio</span>
-        <span class="stage-progress-tag" id="sec-count-3">0 / 3</span>
+        <div class="answer-slots" id="slots-ex-20"></div>
+        <div class="word-bank" id="bank-ex-20"></div>
+        <div class="chat-btn-row">
+          <button class="btn-clear" onclick="limparBatePapo(20)">Limpar</button>
+          <button class="btn-check" onclick="verificarBatePapo(20)">Verificar Resposta</button>
+        </div>
       </div>
 
       <!-- EXERCÍCIO 21 -->
       <div class="ex-card" id="card-ex-21">
-        <div class="ex-question">21. Vocabulário Visual (8 imagens): Veja cada imagem e fale o nome em espanhol:</div>
-        <div id="flashcards-mount-21">
-          <div class="flashcard-box">
-            <div style="font-size:13px; font-weight:800; color:#5c677d;">
-              Mochila • Guarda-chuva • Celular • Cafeteria • Bolo • Sobremesa • Chovendo • Bolo de chocolate
-            </div>
-            <button class="btn-check" onclick="iniciarEx21ImagensFaladas()">🎙️ Iniciar Flashcards Visuais</button>
-          </div>
+        <div class="ex-question">21. Toque no espaço em branco e digite a palavra que falta em espanhol:</div>
+        <div class="fill-sentence-box">
+          "¿<input type="text" class="fill-input" id="input-ex-21" placeholder="digite..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') verificarDigitacao(21, ['cuantas', 'cuántas'], '¿Cuántas mochilas tienes en casa?')"> mochilas tienes en casa?"<br>
+          <span style="font-size:12.5px; color:#5c677d; font-weight:700;">(<strong>Quantas</strong> mochilas você tem em casa?)</span>
         </div>
+        <button class="btn-check" style="width:100%;" onclick="verificarDigitacao(21, ['cuantas', 'cuántas'], '¿Cuántas mochilas tienes en casa?')">Verificar Palavra</button>
+        <div id="status-ex-21" style="text-align:center; font-size:13px; font-weight:800; margin-top:8px;"></div>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         COLUNA / SEÇÃO 3: ETAPA EXTRA • VOCABULÁRIO VISUAL, DIÁLOGO E JOGO (22 A 25)
+    ===================================================================== -->
+    <div class="section-slide" id="section-slide-3">
+      <div class="stage-divider">
+        <span>Etapa Extra • Vocabulário Visual, Diálogo e Desafio</span>
+        <span class="stage-progress-tag" id="sec-count-3">0 / 4</span>
       </div>
 
       <!-- EXERCÍCIO 22 -->
       <div class="ex-card" id="card-ex-22">
-        <div class="ex-question">22. Na fila da cafeteria (3 partes): Complete a conversa entre Carlos e María:</div>
-        <div id="dialogue-container-22"></div>
+        <div class="ex-question">22. Pronúncia Rápida Final (Tempo e Quantidade):</div>
+        <div class="mic-area" id="cards-fala-box-22">
+          <div style="font-size:12px; font-weight:900; color:#134074; margin-bottom:6px;" id="cards-counter-22">6 CARDS • TEMPO E QUANTIDADE</div>
+          <div style="font-size:22px; font-weight:900; color:#0b2545; margin-bottom:4px;" id="cards-es-22">Ahora • Tarde • Siempre • Poco • Mucho • Todo</div>
+          <div style="font-size:13px; font-weight:700; color:#5c677d; margin-bottom:10px;" id="cards-pt-22">Pratique todas as palavras principais da aula!</div>
+          <button class="btn-check" id="btn-start-cards-22" onclick="iniciarRodadaCardsFala()">🎙️ Iniciar Rodada Final</button>
+          <button class="mic-btn" id="mic-ex-22" style="display:none;">🎙️</button>
+          <div class="mic-status" id="status-ex-22" style="margin-top:6px;"></div>
+        </div>
       </div>
 
-      <!-- EXERCÍCIO 23 — CHUVA DE PALAVRAS (ASTEROIDES MODERNIZADO • 3 FASES) -->
+      <!-- EXERCÍCIO 23 -->
       <div class="ex-card" id="card-ex-23">
-        <div class="ex-question">23. Chuva de Palavras (3 Fases): Toque na tradução certa antes que caia!</div>
+        <div class="ex-question">23. Vocabulário Visual (8 imagens): Veja cada imagem e fale o nome em espanhol:</div>
+        <div id="flashcards-mount-23">
+          <div class="flashcard-box">
+            <div style="font-size:13px; font-weight:800; color:#5c677d;">
+              Mochila • Guarda-chuva • Celular • Cafeteria • Bolo • Sobremesa • Chovendo • Bolo de chocolate
+            </div>
+            <button class="btn-check" onclick="iniciarEx23ImagensFaladas()">🎙️ Iniciar Flashcards Visuais</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO 24 -->
+      <div class="ex-card" id="card-ex-24">
+        <div class="ex-question">24. Na fila da cafeteria (3 partes): Complete a conversa entre Carlos e María:</div>
+        <div id="dialogue-container-24"></div>
+      </div>
+
+      <!-- EXERCÍCIO 25 — CHUVA DE PALAVRAS (ASTEROIDES MODERNIZADO • 3 FASES) -->
+      <div class="ex-card" id="card-ex-25">
+        <div class="ex-question">25. Chuva de Palavras (3 Fases): Toque na tradução certa antes que caia!</div>
         <div style="font-size:12.5px; font-weight:700; color:#5c677d; margin-bottom:10px;">
           Observe a palavra em <strong>Espanhol</strong> no visor e toque na cápsula correspondente em <strong>Português</strong>.
         </div>
@@ -1173,35 +1103,35 @@ O primeiro R de reloj é um R forte.
         <div class="astro-shell">
           <div class="astro-hud">
             <div class="astro-stats-row">
-              <span class="astro-pill">Fase <strong id="astro-fase-23">1</strong>/3</span>
-              <span class="astro-pill teal">Acertos <strong id="astro-prog-23">0</strong>/<span id="astro-meta-23">8</span></span>
-              <span class="astro-pill">⏱️ <strong id="astro-timer-23">00:00</strong></span>
+              <span class="astro-pill">Fase <strong id="astro-fase-25">1</strong>/3</span>
+              <span class="astro-pill teal">Acertos <strong id="astro-prog-25">0</strong>/<span id="astro-meta-25">8</span></span>
+              <span class="astro-pill">⏱️ <strong id="astro-timer-25">00:00</strong></span>
             </div>
             <div class="astro-target-card">
               <div>
                 <span class="astro-target-label">Alvo em Espanhol</span>
-                <div class="astro-target-word" id="astro-target-23">AHORA</div>
+                <div class="astro-target-word" id="astro-target-25">AHORA</div>
               </div>
-              <button type="button" class="astro-hear-btn" onclick="ouvirAlvoAstro23()" title="Ouvir palavra">🔊</button>
+              <button type="button" class="astro-hear-btn" onclick="ouvirAlvoAstro25()" title="Ouvir palavra">🔊</button>
             </div>
           </div>
 
           <div class="astro-arena">
-            <canvas id="astro-canvas-23"></canvas>
+            <canvas id="astro-canvas-25"></canvas>
 
-            <div class="astro-overlay" id="astro-overlay-23">
-              <div style="font-size:38px; margin-bottom:6px;" id="astro-ov-icon-23">🚀</div>
-              <div class="astro-overlay-title" id="astro-ov-title-23">Chuva de Palavras</div>
-              <div class="astro-overlay-sub" id="astro-ov-desc-23">
+            <div class="astro-overlay" id="astro-overlay-25">
+              <div style="font-size:38px; margin-bottom:6px;" id="astro-ov-icon-25">🚀</div>
+              <div class="astro-overlay-title" id="astro-ov-title-25">Chuva de Palavras</div>
+              <div class="astro-overlay-sub" id="astro-ov-desc-25">
                 3 fases rápidas com o vocabulário de Tempo e Quantidade. Fase 1 começa com 2 opções!
               </div>
-              <div class="astro-summary-row" id="astro-ov-stats-23" style="display:none;">
-                <span class="astro-stat-chip" style="color:#2ec4b6;">✅ Acertos: <span id="astro-ov-hits-23">8</span></span>
-                <span class="astro-stat-chip" style="color:#fca5a5;">❌ Erros: <span id="astro-ov-misses-23">0</span></span>
-                <span class="astro-stat-chip" style="color:#ffffff;">⏱️ <span id="astro-ov-time-23">00:00</span></span>
+              <div class="astro-summary-row" id="astro-ov-stats-25" style="display:none;">
+                <span class="astro-stat-chip" style="color:#2ec4b6;">✅ Acertos: <span id="astro-ov-hits-25">8</span></span>
+                <span class="astro-stat-chip" style="color:#fca5a5;">❌ Erros: <span id="astro-ov-misses-25">0</span></span>
+                <span class="astro-stat-chip" style="color:#ffffff;">⏱️ <span id="astro-ov-time-25">00:00</span></span>
               </div>
-              <div class="astro-record-badge" id="astro-ov-record-23">★ NOVO RECORDE NA FASE! ★</div>
-              <button type="button" class="astro-btn-action" id="astro-ov-btn-23" onclick="iniciarOuAvancarAstro23()">
+              <div class="astro-record-badge" id="astro-ov-record-25">★ NOVO RECORDE NA FASE! ★</div>
+              <button type="button" class="astro-btn-action" id="astro-ov-btn-25" onclick="iniciarOuAvancarAstro25()">
                 🚀 Iniciar Fase 1
               </button>
             </div>
@@ -1277,27 +1207,27 @@ O primeiro R de reloj é um R forte.
     const TOTAL_EXERCICIOS = 25;
     const concluidosSet = new Set();
 
-    // Definição das 4 colunas/seções da Aula 6
+    // Definição das 4 colunas/seções da Aula 6 (7 em 7 exercícios)
     const SECOES_AULA6 = [
       {
         titulo: 'Seção 1 de 4 • Introdução & Etapa 1',
-        nomeCurto: 'Etapa 1: Vocabulário de Tempo e Quantidade',
-        exercicios: ['1', '2', '3', '3b', '4', '5', '6', '7']
+        nomeCurto: 'Etapa 1: Primeiras Palavras (1 a 7)',
+        exercicios: ['1', '2', '3', '4', '5', '6', '7']
       },
       {
         titulo: 'Seção 2 de 4 • Etapa 2',
-        nomeCurto: 'Etapa 2: Quantidades e Expressões do Clima',
-        exercicios: ['8', '9', '10', '11', '12', '13', '13b', '14']
+        nomeCurto: 'Etapa 2: Conversa e Gentileza (8 a 14)',
+        exercicios: ['8', '9', '10', '11', '12', '13', '14']
       },
       {
         titulo: 'Seção 3 de 4 • Etapa 3',
-        nomeCurto: 'Etapa 3: Leitura Guiada e Pronúncia Ativa',
-        exercicios: ['15', '16', '17', '18', '19', '20']
+        nomeCurto: 'Etapa 3: Leitura e Pronúncia Ativa (15 a 21)',
+        exercicios: ['15', '16', '17', '18', '19', '20', '21']
       },
       {
         titulo: 'Seção 4 de 4 • Etapa Extra',
-        nomeCurto: 'Etapa Extra: Visual, Diálogo e Chuva de Palavras',
-        exercicios: ['21', '22', '23']
+        nomeCurto: 'Etapa Extra: Visual, Diálogo e Desafio (22 a 25)',
+        exercicios: ['22', '23', '24', '25']
       }
     ];
 
@@ -1315,6 +1245,19 @@ O primeiro R de reloj é um R forte.
     let ouvindoCallback = null;
     let timestampUltimoAceite = 0;
     let timerVozGeral = null;
+    let sharedAudioCtx = null;
+
+    function obterAudioContext() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+      if (!sharedAudioCtx) {
+        sharedAudioCtx = new AudioContextClass();
+      }
+      if (sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      return sharedAudioCtx;
+    }
 
     function isSecaoConcluida(idx) {
       return SECOES_AULA6[idx].exercicios.every(id => concluidosSet.has(id));
@@ -1392,7 +1335,7 @@ O primeiro R de reloj é um R forte.
       }
 
       if (secaoAtual === 3) {
-        redimensionarCanvasAstro23();
+        redimensionarCanvasAstro25();
       }
 
       atualizarInterfaceSecoes();
@@ -1548,15 +1491,65 @@ O primeiro R de reloj é um R forte.
     }
 
     /* =====================================================================
-       MOTORES DE ÁUDIO (DIÁLOGO MP3 + TTS + SOM DE ACERTO)
+       PLAYER SIMPLES DO CHORO DO KIKO
+    ===================================================================== */
+    const audioKiko = document.getElementById('audio-kiko');
+    const btnPlayKiko = document.getElementById('btn-play-kiko');
+    const barraKiko = document.getElementById('barra-kiko');
+
+    function tocarOuPausarKiko() {
+      if (!audioKiko) return;
+      if (audioKiko.paused) {
+        pararTodosAudios();
+        audioKiko.play().then(() => {
+          btnPlayKiko.textContent = '⏸️';
+          btnPlayKiko.classList.add('tocando');
+        }).catch(() => {});
+      } else {
+        audioKiko.pause();
+        btnPlayKiko.textContent = '▶️';
+        btnPlayKiko.classList.remove('tocando');
+      }
+    }
+
+    function pararAudioKiko() {
+      if (!audioKiko) return;
+      audioKiko.pause();
+      audioKiko.currentTime = 0;
+      if (barraKiko) barraKiko.value = 0;
+      if (btnPlayKiko) {
+        btnPlayKiko.textContent = '▶️';
+        btnPlayKiko.classList.remove('tocando');
+      }
+    }
+
+    if (audioKiko) {
+      audioKiko.addEventListener('timeupdate', () => {
+        if (audioKiko.duration) {
+          barraKiko.value = (audioKiko.currentTime / audioKiko.duration) * 100;
+        }
+      });
+      audioKiko.addEventListener('ended', () => {
+        pararAudioKiko();
+      });
+    }
+
+    function arrastarBarraKiko(valor) {
+      if (audioKiko && audioKiko.duration) {
+        audioKiko.currentTime = (valor / 100) * audioKiko.duration;
+      }
+    }
+
+    /* =====================================================================
+       MOTORES DE ÁUDIO (DIÁLOGO MP3 + TTS + SOM DE ACERTO E VITÓRIA)
     ===================================================================== */
     const audiosDialogoAula6 = [
-  'aula1_fala1.mp3',
-  'aula1_fala2.mp3',
-  'aula1_fala3.mp3',
-  'aula1_fala4.mp3',
-  'aula1_fala5.mp3'
-];
+      'aula1_fala1.mp3',
+      'aula1_fala2.mp3',
+      'aula1_fala3.mp3',
+      'aula1_fala4.mp3',
+      'aula1_fala5.mp3'
+    ];
 
     let dialogoEstado = 'parado';
     let dialogoIndiceAtual = 0;
@@ -1594,6 +1587,7 @@ O primeiro R de reloj é um R forte.
 
     function tocarFaixaDialogo(indice, modoSequencial) {
       pararApenasTtsEOutrosAudios();
+      pararAudioKiko();
       const player = obterPlayerDialogo();
       if (!player) return;
 
@@ -1701,13 +1695,14 @@ O primeiro R de reloj é um R forte.
     function pararTodosAudios() {
       pararLeituraDialogo();
       pararApenasTtsEOutrosAudios();
+      pararAudioKiko();
     }
 
     function limparMotoresAtivos() {
       if (leituraTimer) { clearTimeout(leituraTimer); leituraTimer = null; }
-      if (intervaloEsteira17) { clearInterval(intervaloEsteira17); intervaloEsteira17 = null; }
-      if (typeof timerFlash21 !== 'undefined' && timerFlash21) { clearTimeout(timerFlash21); timerFlash21 = null; }
-      if (typeof pausarJogoAstro23 === 'function') { pausarJogoAstro23(); }
+      if (intervaloEsteira19) { clearInterval(intervaloEsteira19); intervaloEsteira19 = null; }
+      if (typeof timerFlash23 !== 'undefined' && timerFlash23) { clearTimeout(timerFlash23); timerFlash23 = null; }
+      if (typeof pausarJogoAstro25 === 'function') { pausarJogoAstro25(); }
       pararTodosAudios();
       aguardandoVoz = false;
       sessaoVozAtiva = null;
@@ -1729,28 +1724,49 @@ O primeiro R de reloj é um R forte.
 
     function tocarSomAcerto() {
       try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioContext();
+        const ctx = obterAudioContext();
+        if (!ctx) return;
+        const agora = ctx.currentTime;
         [523.25, 783.99].forEach((freq, i) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'sine';
           osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.2, ctx.currentTime + i * 0.09);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * 0.09 + 0.25);
+          gain.gain.setValueAtTime(0.22, agora + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.0001, agora + i * 0.09 + 0.25);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + i * 0.09);
-          osc.stop(ctx.currentTime + i * 0.09 + 0.25);
+          osc.start(agora + i * 0.09);
+          osc.stop(agora + i * 0.09 + 0.25);
         });
+      } catch (e) {}
+    }
+
+    function tocarSomErro() {
+      try {
+        const ctx = obterAudioContext();
+        if (!ctx) return;
+        const agora = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(185, agora);
+        osc.frequency.linearRampToValueAtTime(140, agora + 0.18);
+        gain.gain.setValueAtTime(0.14, agora);
+        gain.gain.exponentialRampToValueAtTime(0.0001, agora + 0.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(agora);
+        osc.stop(agora + 0.2);
       } catch (e) {}
     }
 
     function normalizarTexto(txt) {
       return (txt || '').toLowerCase().trim()
-        .replace(/[¿?¡!.,]/g, '')
+        .replace(/[¿?¡!.,;:]/g, '')
         .replace(/[áéíóú]/g, m => ({ 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u' }[m]))
-        .replace(/ñ/g, 'n');
+        .replace(/ñ/g, 'n')
+        .replace(/\s+/g, ' ');
     }
 
     /* =====================================================================
@@ -1810,7 +1826,7 @@ O primeiro R de reloj é um R forte.
     }
 
     /* =====================================================================
-       1. MÚLTIPLA ESCOLHA
+       1. MÚLTIPLA ESCOLHA (EXERCÍCIOS 1, 2, 3, 8, 9, 10)
     ===================================================================== */
     function verificarMultiplaEscolha(numEx, btn, acertou) {
       const card = document.getElementById(`card-ex-${numEx}`);
@@ -1821,11 +1837,12 @@ O primeiro R de reloj é um R forte.
       } else {
         btn.classList.add('wrong');
         btn.disabled = true;
+        tocarSomErro();
       }
     }
 
     /* =====================================================================
-       2. APERTE E FALE & TRADUZA A IMAGEM
+       2. APERTE E FALE & TRADUZA A IMAGEM (EXERCÍCIOS 5, 6, 7, 15, 16, 18)
     ===================================================================== */
     function executarAperteEFale(numEx, palavraAlvo, fallback) {
       const micBtn = document.getElementById(`mic-ex-${numEx}`);
@@ -1861,15 +1878,16 @@ O primeiro R de reloj é um R forte.
         } else {
           statusEl.style.color = '#e63946';
           statusEl.textContent = `Ouvi "${falado}". Toque no microfone e tente dizer "${palavraAlvo}"!`;
+          tocarSomErro();
         }
       });
     }
 
     /* =====================================================================
-       3. MONTE A DUPLA (EXERCÍCIOS 7 E 14)
+       3. MONTE A DUPLA (EXERCÍCIOS 4 E 14) — COM SOM DE ACERTO E VOZ EM ESPANHOL
     ===================================================================== */
     const DADOS_PARES = {
-      7: [
+      4: [
         { pt: 'Agora', es: 'Ahora' },
         { pt: 'Ontem', es: 'Ayer' },
         { pt: 'Olá', es: 'Hola' },
@@ -1888,6 +1906,7 @@ O primeiro R de reloj é um R forte.
     function inicializarMonteADupla(numEx) {
       const lista = DADOS_PARES[numEx];
       const container = document.getElementById(`pairs-ex-${numEx}`);
+      if (!container || !lista) return;
       const esquerda = [...lista].sort(() => Math.random() - 0.5);
       const direita = [...lista].sort(() => Math.random() - 0.5);
 
@@ -1938,17 +1957,30 @@ O primeiro R de reloj é um R forte.
       function checarPar() {
         if (!selPt || !selEs) return;
         if (selPt.dataset.val === selEs.dataset.val) {
+          const palavraEspanhol = selEs.dataset.val;
           selPt.classList.remove('active');
           selEs.classList.remove('active');
           selPt.classList.add('matched');
           selEs.classList.add('matched');
           combinados++;
           document.getElementById(`pairs-count-${numEx}`).textContent = `${combinados} de ${lista.length} pares combinados`;
-          if (combinados === lista.length) marcarExercicioConcluido(numEx, 15);
+
+          // Emite som de acerto e fala a palavra em espanhol após acertar o par
+          tocarSomAcerto();
+          setTimeout(() => {
+            falarEspanhol(palavraEspanhol.replace(/\.\.+/g, ''));
+          }, 180);
+
+          if (combinados === lista.length) {
+            setTimeout(() => {
+              marcarExercicioConcluido(numEx, 15);
+            }, 450);
+          }
         } else {
           const b1 = selPt, b2 = selEs;
           b1.classList.add('wrong');
           b2.classList.add('wrong');
+          tocarSomErro();
           setTimeout(() => {
             b1.classList.remove('wrong', 'active');
             b2.classList.remove('wrong', 'active');
@@ -1960,24 +1992,25 @@ O primeiro R de reloj é um R forte.
     }
 
     /* =====================================================================
-       4. BATE PAPO COM BOTÕES (EX. 11 E 18)
+       4. BATE PAPO COM BOTÕES (EXERCÍCIOS 11 E 20)
     ===================================================================== */
     const DADOS_BATE_PAPO = {
       11: {
-        correta: ['Solo', 'uno,', 'por', 'favor'],
-        banco: ['por', 'demasiado', 'Solo', 'favor', 'uno,', 'nunca']
+        correta: ['Gracias!', 'Hasta', 'mañana.'],
+        banco: ['Hasta', 'demasiado', 'Gracias!', 'favor', 'mañana.']
       },
-      18: {
+      20: {
         correta: ['Ayer', 'llegué', 'muy', 'tarde'],
         banco: ['tarde', 'siempre', 'Ayer', 'muy', 'llegué', 'temprano']
       }
     };
-    const escolhasBatePapo = { 11: [], 18: [] };
+    const escolhasBatePapo = { 11: [], 20: [] };
 
     function renderizarBatePapo(numEx) {
       const dados = DADOS_BATE_PAPO[numEx];
       const slotsEl = document.getElementById(`slots-ex-${numEx}`);
       const bankEl = document.getElementById(`bank-ex-${numEx}`);
+      if (!dados || !slotsEl || !bankEl) return;
 
       slotsEl.innerHTML = escolhasBatePapo[numEx].length === 0
         ? '<span style="font-size:12px; color:#94a3b8; font-weight:700;">Toque nas palavras abaixo para montar...</span>'
@@ -2005,7 +2038,10 @@ O primeiro R de reloj é um R forte.
       if (concluidosSet.has(String(numEx))) return;
       const dados = DADOS_BATE_PAPO[numEx];
       const montada = escolhasBatePapo[numEx].map(i => dados.banco[i]);
-      if (montada.join(' ') === dados.correta.join(' ')) {
+      const normMontada = normalizarTexto(montada.join(' '));
+      const normCorreta = normalizarTexto(dados.correta.join(' '));
+
+      if (normMontada === normCorreta) {
         falarEspanhol(montada.join(' '));
         marcarExercicioConcluido(numEx, 15);
         document.getElementById(`slots-ex-${numEx}`).style.borderColor = '#2ec4b6';
@@ -2013,12 +2049,13 @@ O primeiro R de reloj é um R forte.
       } else {
         const slotsEl = document.getElementById(`slots-ex-${numEx}`);
         slotsEl.style.borderColor = '#e63946';
+        tocarSomErro();
         setTimeout(() => { slotsEl.style.borderColor = '#94a3b8'; }, 700);
       }
     }
 
     /* =====================================================================
-       5. COMPLETE A FRASE DIGITANDO (EXERCÍCIOS 13, 13B E 19)
+       5. COMPLETE A FRASE DIGITANDO (EXERCÍCIOS 12, 13 E 21)
     ===================================================================== */
     function verificarDigitacao(numEx, respostasAceitas, fraseCompletaEs) {
       const input = document.getElementById(`input-ex-${numEx}`);
@@ -2036,13 +2073,14 @@ O primeiro R de reloj é um R forte.
         input.style.borderColor = '#e63946';
         status.style.color = '#e63946';
         status.textContent = 'Ops! Confira a grafia e tente novamente.';
+        tocarSomErro();
       }
     }
 
     /* =====================================================================
-       6. LEITURA DE 1 MINUTO (EXERCÍCIO 15)
+       6. LEITURA DE 1 MINUTO (EXERCÍCIO 17)
     ===================================================================== */
-    const TEXTO_LEITURA_15 = [
+    const TEXTO_LEITURA_17 = [
       { es: 'En', pt: 'Na' }, { es: 'España,', pt: 'Espanha,' }, { es: 'el', pt: 'o' },
       { es: 'horario', pt: 'horário' }, { es: 'del', pt: 'do' }, { es: 'día', pt: 'dia' },
       { es: 'es', pt: 'é' }, { es: 'un', pt: 'um' }, { es: 'poco', pt: 'pouco' },
@@ -2062,11 +2100,12 @@ O primeiro R de reloj é um R forte.
     let indiceLeitura = 0;
     let palavrasJaLidas = new Set();
 
-    function montarTextoLeitura15() {
-      const box = document.getElementById('reading-text-15');
+    function montarTextoLeitura17() {
+      const box = document.getElementById('reading-text-17');
       const tooltip = document.getElementById('word-tooltip');
+      if (!box) return;
 
-      box.innerHTML = TEXTO_LEITURA_15.map((item, idx) =>
+      box.innerHTML = TEXTO_LEITURA_17.map((item, idx) =>
         `<span class="read-word" id="rw-${idx}" data-idx="${idx}" oncontextmenu="return false;">${item.es}</span>`
       ).join(' ');
 
@@ -2076,7 +2115,7 @@ O primeiro R de reloj é um R forte.
         const mostrarTraducao = () => {
           if (!palavrasJaLidas.has(idx)) return;
           const rect = span.getBoundingClientRect();
-          tooltip.textContent = `🇧🇷 ${TEXTO_LEITURA_15[idx].pt}`;
+          tooltip.textContent = `🇧🇷 ${TEXTO_LEITURA_17[idx].pt}`;
           tooltip.style.left = `${Math.min(window.innerWidth - 160, Math.max(12, rect.left))}px`;
           tooltip.style.top = `${Math.max(10, rect.top - 40)}px`;
           tooltip.style.display = 'block';
@@ -2094,14 +2133,14 @@ O primeiro R de reloj é um R forte.
 
     function iniciarLeituraGuiada() {
       pausarLeituraGuiada();
-      if (indiceLeitura >= TEXTO_LEITURA_15.length) {
+      if (indiceLeitura >= TEXTO_LEITURA_17.length) {
         indiceLeitura = 0;
       }
 
       const btnStart = document.getElementById('btn-read-start');
       if (btnStart) btnStart.textContent = '▶️ Lendo...';
 
-      const textoRestante = TEXTO_LEITURA_15.slice(indiceLeitura).map(w => w.es).join(' ');
+      const textoRestante = TEXTO_LEITURA_17.slice(indiceLeitura).map(w => w.es).join(' ');
       if (window.AppInventor) {
         window.AppInventor.setWebViewString("Falar_" + textoRestante);
       } else if ('speechSynthesis' in window) {
@@ -2114,10 +2153,10 @@ O primeiro R de reloj é um R forte.
 
       function destacarProxima() {
         document.querySelectorAll('.read-word').forEach(el => el.classList.remove('speaking'));
-        if (indiceLeitura >= TEXTO_LEITURA_15.length) {
+        if (indiceLeitura >= TEXTO_LEITURA_17.length) {
           leituraTimer = null;
           if (btnStart) btnStart.textContent = '▶️ Ler Novamente';
-          marcarExercicioConcluido(15, 20);
+          marcarExercicioConcluido(17, 20);
           return;
         }
         const atualEl = document.getElementById(`rw-${indiceLeitura}`);
@@ -2125,7 +2164,7 @@ O primeiro R de reloj é um R forte.
           atualEl.classList.add('speaking', 'read-done');
           palavrasJaLidas.add(indiceLeitura);
         }
-        const duracaoPalavra = Math.max(360, TEXTO_LEITURA_15[indiceLeitura].es.length * 76);
+        const duracaoPalavra = Math.max(360, TEXTO_LEITURA_17[indiceLeitura].es.length * 76);
         indiceLeitura++;
         leituraTimer = setTimeout(destacarProxima, duracaoPalavra);
       }
@@ -2140,25 +2179,26 @@ O primeiro R de reloj é um R forte.
       }
       pararTodosAudios();
       const btnStart = document.getElementById('btn-read-start');
-      if (btnStart && indiceLeitura > 0 && indiceLeitura < TEXTO_LEITURA_15.length) {
+      if (btnStart && indiceLeitura > 0 && indiceLeitura < TEXTO_LEITURA_17.length) {
         btnStart.textContent = '▶️ Continuar Leitura';
       }
     }
 
     /* =====================================================================
-       7. ESTEIRA RÁPIDA (EXERCÍCIO 17)
+       7. ESTEIRA RÁPIDA (EXERCÍCIO 19)
     ===================================================================== */
-    const BLOCOS_ESTEIRA_17 = [
+    const BLOCOS_ESTEIRA_19 = [
       { pt: 'Agora', es: 'Ahora', tempo: 3400 },
       { pt: 'Tenho', es: 'Tengo', tempo: 3400 },
       { pt: 'Pouco', es: 'Poco', tempo: 3400 },
       { pt: 'Tempo', es: 'Tiempo', tempo: 3600 }
     ];
-    let intervaloEsteira17 = null;
+    let intervaloEsteira19 = null;
 
-    function renderPillsEsteira17(idxAtual = -1, estados = []) {
-      const el = document.getElementById('conveyor-pills-17');
-      el.innerHTML = BLOCOS_ESTEIRA_17.map((b, i) => {
+    function renderPillsEsteira19(idxAtual = -1, estados = []) {
+      const el = document.getElementById('conveyor-pills-19');
+      if (!el) return;
+      el.innerHTML = BLOCOS_ESTEIRA_19.map((b, i) => {
         let cls = 'c-pill';
         if (estados[i] === 'green') cls += ' green';
         else if (estados[i] === 'yellow') cls += ' yellow';
@@ -2169,25 +2209,25 @@ O primeiro R de reloj é um R forte.
     }
 
     function iniciarEsteiraAula6() {
-      document.getElementById('btn-start-conveyor-17').style.display = 'none';
-      const estados = new Array(BLOCOS_ESTEIRA_17.length).fill('pending');
+      document.getElementById('btn-start-conveyor-19').style.display = 'none';
+      const estados = new Array(BLOCOS_ESTEIRA_19.length).fill('pending');
       let idx = 0;
 
       function rodarPalavra() {
-        if (idx >= BLOCOS_ESTEIRA_17.length) {
-          document.getElementById('conveyor-badge-17').textContent = '✅ CONCLUÍDO!';
-          document.getElementById('conveyor-word-17').textContent = 'Ahora tengo poco tiempo';
+        if (idx >= BLOCOS_ESTEIRA_19.length) {
+          document.getElementById('conveyor-badge-19').textContent = '✅ CONCLUÍDO!';
+          document.getElementById('conveyor-word-19').textContent = 'Ahora tengo poco tiempo';
           falarEspanhol('Ahora tengo poco tiempo');
-          marcarExercicioConcluido(17, 15);
+          marcarExercicioConcluido(19, 15);
           return;
         }
 
-        const bloco = BLOCOS_ESTEIRA_17[idx];
-        const box = document.getElementById('conveyor-box-17');
-        const badge = document.getElementById('conveyor-badge-17');
-        const wordEl = document.getElementById('conveyor-word-17');
-        const fill = document.getElementById('conveyor-fill-17');
-        const status = document.getElementById('conveyor-status-17');
+        const bloco = BLOCOS_ESTEIRA_19[idx];
+        const box = document.getElementById('conveyor-box-19');
+        const badge = document.getElementById('conveyor-badge-19');
+        const wordEl = document.getElementById('conveyor-word-19');
+        const fill = document.getElementById('conveyor-fill-19');
+        const status = document.getElementById('conveyor-status-19');
         let resolvido = false;
 
         box.className = 'conveyor-box';
@@ -2196,7 +2236,7 @@ O primeiro R de reloj é um R forte.
         badge.style.background = '#fef3c7';
         badge.style.color = '#92400e';
         badge.textContent = '⏳ PREPARE-SE...';
-        renderPillsEsteira17(idx, estados);
+        renderPillsEsteira19(idx, estados);
 
         setTimeout(() => {
           if (resolvido) return;
@@ -2206,11 +2246,11 @@ O primeiro R de reloj é um R forte.
           status.textContent = `Diga "${bloco.pt}" em espanhol`;
 
           const inicio = Date.now();
-          intervaloEsteira17 = setInterval(() => {
+          intervaloEsteira19 = setInterval(() => {
             const dec = Date.now() - inicio;
             fill.style.width = `${Math.max(0, 100 - (dec / bloco.tempo) * 100)}%`;
             if (dec >= bloco.tempo && !resolvido) {
-              clearInterval(intervaloEsteira17);
+              clearInterval(intervaloEsteira19);
               finalizar(false);
             }
           }, 80);
@@ -2220,7 +2260,7 @@ O primeiro R de reloj é um R forte.
             const nf = normalizarTexto(falado);
             const na = normalizarTexto(bloco.es);
             if (nf.includes(na) || (na.includes(nf) && nf.length >= 3)) {
-              clearInterval(intervaloEsteira17);
+              clearInterval(intervaloEsteira19);
               finalizar(true);
             }
           });
@@ -2234,7 +2274,7 @@ O primeiro R de reloj é um R forte.
           box.classList.add(acertou ? 'green' : 'yellow');
           badge.textContent = acertou ? `✅ ${bloco.es.toUpperCase()}` : `🟡 ${bloco.es.toUpperCase()}`;
           if (acertou) tocarSomAcerto();
-          renderPillsEsteira17(idx, estados);
+          renderPillsEsteira19(idx, estados);
           setTimeout(() => { idx++; rodarPalavra(); }, 950);
         }
       }
@@ -2243,9 +2283,9 @@ O primeiro R de reloj é um R forte.
     }
 
     /* =====================================================================
-       8. CARDS DE FALA — RODADA FINAL (EXERCÍCIO 20)
+       8. CARDS DE FALA — RODADA FINAL (EXERCÍCIO 22)
     ===================================================================== */
-    const CARDS_RODADA_20 = [
+    const CARDS_RODADA_22 = [
       { es: 'Ahora', pt: 'Agora' },
       { es: 'Tarde', pt: 'Tarde' },
       { es: 'Siempre', pt: 'Sempre' },
@@ -2255,26 +2295,26 @@ O primeiro R de reloj é um R forte.
     ];
 
     function iniciarRodadaCardsFala() {
-      document.getElementById('btn-start-cards-20').style.display = 'none';
-      const micBtn = document.getElementById('mic-ex-20');
+      document.getElementById('btn-start-cards-22').style.display = 'none';
+      const micBtn = document.getElementById('mic-ex-22');
       micBtn.style.display = 'flex';
       let idx = 0;
 
       function mostrarCard() {
-        if (idx >= CARDS_RODADA_20.length) {
+        if (idx >= CARDS_RODADA_22.length) {
           micBtn.style.display = 'none';
-          document.getElementById('cards-es-20').textContent = '🎉 ¡Excelente trabajo!';
-          document.getElementById('cards-pt-20').textContent = 'Você completou todos os 6 cards!';
-          document.getElementById('status-ex-20').textContent = '';
-          marcarExercicioConcluido(20, 20);
+          document.getElementById('cards-es-22').textContent = '🎉 ¡Excelente trabajo!';
+          document.getElementById('cards-pt-22').textContent = 'Você completou todos os 6 cards!';
+          document.getElementById('status-ex-22').textContent = '';
+          marcarExercicioConcluido(22, 20);
           return;
         }
 
-        const item = CARDS_RODADA_20[idx];
-        const statusEl = document.getElementById('status-ex-20');
-        document.getElementById('cards-counter-20').textContent = `CARD ${idx + 1} DE ${CARDS_RODADA_20.length}`;
-        document.getElementById('cards-es-20').textContent = item.es.toUpperCase();
-        document.getElementById('cards-pt-20').textContent = item.pt;
+        const item = CARDS_RODADA_22[idx];
+        const statusEl = document.getElementById('status-ex-22');
+        document.getElementById('cards-counter-22').textContent = `CARD ${idx + 1} DE ${CARDS_RODADA_22.length}`;
+        document.getElementById('cards-es-22').textContent = item.es.toUpperCase();
+        document.getElementById('cards-pt-22').textContent = item.pt;
         statusEl.style.color = '#5c677d';
         statusEl.textContent = '⏳ Preparando microfone...';
 
@@ -2295,6 +2335,7 @@ O primeiro R de reloj é um R forte.
             } else {
               statusEl.style.color = '#e63946';
               statusEl.textContent = `Ouvi "${falado}". Toque no mic e tente de novo!`;
+              tocarSomErro();
             }
           });
         }
@@ -2307,9 +2348,9 @@ O primeiro R de reloj é um R forte.
     }
 
     /* =====================================================================
-       9. FLASHCARDS VISUAIS FALADOS (EXERCÍCIO 21)
+       9. FLASHCARDS VISUAIS FALADOS (EXERCÍCIO 23)
     ===================================================================== */
-    const IMG_PATHS_21 = {
+    const IMG_PATHS_23 = {
       guarda_chuva: 'guarda_chuva.jpg',
       cafeteria: 'https://weyload.github.io/Aula1/cafeteria.jpg',
       celular: 'https://weyload.github.io/Aula1/celular.jpg',
@@ -2320,55 +2361,55 @@ O primeiro R de reloj é um R forte.
       bolo_choco: 'https://weyload.github.io/Aula2/boloChoco.jpg'
     };
 
-    const DADOS_EX21_IMAGENS = [
-      { img: IMG_PATHS_21.mochila, pt: 'Mochila', es: 'Mochila' },
-      { img: IMG_PATHS_21.guarda_chuva, pt: 'Guarda-chuva', es: 'Paraguas' },
-      { img: IMG_PATHS_21.celular, pt: 'Celular', es: 'Celular' },
-      { img: IMG_PATHS_21.cafeteria, pt: 'Cafeteria', es: 'Cafetería' },
-      { img: IMG_PATHS_21.bolo, pt: 'Bolo', es: 'Pastel' },
-      { img: IMG_PATHS_21.sobremesa, pt: 'Sobremesa', es: 'Postre' },
-      { img: IMG_PATHS_21.capi_sombrinha, pt: 'Chovendo', es: 'Lloviendo' },
-      { img: IMG_PATHS_21.bolo_choco, pt: 'Bolo de chocolate', es: 'Pastel de chocolate' }
+    const DADOS_EX23_IMAGENS = [
+      { img: IMG_PATHS_23.mochila, pt: 'Mochila', es: 'Mochila' },
+      { img: IMG_PATHS_23.guarda_chuva, pt: 'Guarda-chuva', es: 'Paraguas' },
+      { img: IMG_PATHS_23.celular, pt: 'Celular', es: 'Celular' },
+      { img: IMG_PATHS_23.cafeteria, pt: 'Cafeteria', es: 'Cafetería' },
+      { img: IMG_PATHS_23.bolo, pt: 'Bolo', es: 'Pastel' },
+      { img: IMG_PATHS_23.sobremesa, pt: 'Sobremesa', es: 'Postre' },
+      { img: IMG_PATHS_23.capi_sombrinha, pt: 'Chovendo', es: 'Lloviendo' },
+      { img: IMG_PATHS_23.bolo_choco, pt: 'Bolo de chocolate', es: 'Pastel de chocolate' }
     ];
 
-    let timerFlash21 = null;
+    let timerFlash23 = null;
 
-    function iniciarEx21ImagensFaladas() {
-      const filaCards = DADOS_EX21_IMAGENS.map(item => ({ ...item, isRetry: false }));
+    function iniciarEx23ImagensFaladas() {
+      const filaCards = DADOS_EX23_IMAGENS.map(item => ({ ...item, isRetry: false }));
       let cardIdx = 0;
       let tentativasNoAtual = 0;
-      const mount = document.getElementById('flashcards-mount-21');
+      const mount = document.getElementById('flashcards-mount-23');
 
       function mostrarCardImagem(abrirMicAutomatico = true) {
-        if (timerFlash21) clearTimeout(timerFlash21);
+        if (timerFlash23) clearTimeout(timerFlash23);
         limparMotoresAtivos();
 
         const item = filaCards[cardIdx];
         const tagRevisao = item.isRetry ? ' (Revisão)' : '';
 
         mount.innerHTML = `
-          <div class="flashcard-box" id="flash-box-21">
+          <div class="flashcard-box" id="flash-box-23">
             <div class="flash-meta-bar">
               <span>🖼️ Vocabulário Visual</span>
               <span>${cardIdx + 1} / ${filaCards.length}${tagRevisao}</span>
             </div>
             <div class="flash-img-frame">
-              <img src="${item.img}" alt="${item.pt}">
+              <img src="${item.img}" alt="${item.pt}" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/${item.img}'">
             </div>
             <div class="flash-hint-pt">${item.pt}</div>
-            <div class="flash-reveal-es" id="flash-es-hint-21"></div>
-            <button class="btn-small-hear" onclick="revelarEOuvirCard21('${item.es.replace(/'/g, "\\'")}')">💡 Preciso de ajuda / Ouvir</button>
-            <button class="mic-btn" id="flash-mic-21">🎙️</button>
-            <div class="mic-status" id="flash-status-21">⏳ Preparando próximo card...</div>
+            <div class="flash-reveal-es" id="flash-es-hint-23"></div>
+            <button class="btn-small-hear" onclick="revelarEOuvirCard23('${item.es.replace(/'/g, "\\'")}')">💡 Preciso de ajuda / Ouvir</button>
+            <button class="mic-btn" id="flash-mic-23">🎙️</button>
+            <div class="mic-status" id="flash-status-23">⏳ Preparando próximo card...</div>
           </div>
         `;
 
-        const micBtn = document.getElementById('flash-mic-21');
-        const statusEl = document.getElementById('flash-status-21');
-        const box = document.getElementById('flash-box-21');
+        const micBtn = document.getElementById('flash-mic-23');
+        const statusEl = document.getElementById('flash-status-23');
+        const box = document.getElementById('flash-box-23');
 
         function ativarMicrofoneCard() {
-          if (timerFlash21) clearTimeout(timerFlash21);
+          if (timerFlash23) clearTimeout(timerFlash23);
           box.classList.remove('miss');
           micBtn.classList.add('listening');
           statusEl.style.color = '#1b7f75';
@@ -2387,12 +2428,12 @@ O primeiro R de reloj é um R forte.
             if (acertou) {
               box.classList.remove('miss');
               box.classList.add('hit');
-              document.getElementById('flash-es-hint-21').textContent = `✅ ${item.es}`;
+              document.getElementById('flash-es-hint-23').textContent = `✅ ${item.es}`;
               statusEl.style.color = '#1b7f75';
               statusEl.textContent = `Muito bem! ("${falado}")`;
               tocarSomAcerto();
 
-              timerFlash21 = setTimeout(() => {
+              timerFlash23 = setTimeout(() => {
                 cardIdx++;
                 tentativasNoAtual = 0;
                 if (cardIdx < filaCards.length) {
@@ -2405,24 +2446,25 @@ O primeiro R de reloj é um R forte.
                       <div style="font-size:13px; font-weight:700; color:#0b2545;">Você pronunciou todas as 8 imagens corretamente!</div>
                     </div>
                   `;
-                  marcarExercicioConcluido(21, 25);
+                  marcarExercicioConcluido(23, 25);
                 }
               }, 1600);
             } else {
               tentativasNoAtual++;
               box.classList.add('miss');
+              tocarSomErro();
 
               if (tentativasNoAtual < 2 && !item.isRetry) {
                 statusEl.style.color = '#e63946';
                 statusEl.textContent = `Ouvi "${falado}". Preparando microfone...`;
-                timerFlash21 = setTimeout(() => {
+                timerFlash23 = setTimeout(() => {
                   ativarMicrofoneCard();
                 }, 2200);
               } else {
                 filaCards.push({ ...item, isRetry: true });
                 statusEl.style.color = '#e63946';
                 statusEl.textContent = `⏭️ Ouvi "${falado}". Vamos tentar "${item.es}" no final!`;
-                timerFlash21 = setTimeout(() => {
+                timerFlash23 = setTimeout(() => {
                   cardIdx++;
                   tentativasNoAtual = 0;
                   mostrarCardImagem(true);
@@ -2435,23 +2477,23 @@ O primeiro R de reloj é um R forte.
         micBtn.onclick = ativarMicrofoneCard;
 
         if (abrirMicAutomatico) {
-          timerFlash21 = setTimeout(ativarMicrofoneCard, 2200);
+          timerFlash23 = setTimeout(ativarMicrofoneCard, 2200);
         }
       }
 
       mostrarCardImagem(true);
     }
 
-    function revelarEOuvirCard21(textoEs) {
-      const el = document.getElementById('flash-es-hint-21');
+    function revelarEOuvirCard23(textoEs) {
+      const el = document.getElementById('flash-es-hint-23');
       if (el) el.textContent = textoEs;
       falarEspanhol(textoEs);
     }
 
     /* =====================================================================
-       10. DIÁLOGO NA FILA DA CAFETERIA (EXERCÍCIO 22)
+       10. DIÁLOGO NA FILA DA CAFETERIA (EXERCÍCIO 24)
     ===================================================================== */
-    const CONFIG_DIALOGO_22 = {
+    const CONFIG_DIALOGO_24 = {
       etapas: [
         {
           badge: 'Turno 1 de 3 — Elogio na fila',
@@ -2501,22 +2543,22 @@ O primeiro R de reloj é um R forte.
       ]
     };
 
-    const estadoDialogo22 = {
+    const estadoDialogo24 = {
       etapasConcluidas: new Set(),
       selecionadas: {}
     };
 
-    function iniciarExercicioDialogo22() {
-      const container = document.getElementById('dialogue-container-22');
+    function iniciarExercicioDialogo24() {
+      const container = document.getElementById('dialogue-container-24');
       if (!container) return;
 
       container.innerHTML = '';
-      CONFIG_DIALOGO_22.etapas.forEach((etapa, idx) => {
-        estadoDialogo22.selecionadas[idx] = [];
+      CONFIG_DIALOGO_24.etapas.forEach((etapa, idx) => {
+        estadoDialogo24.selecionadas[idx] = [];
 
         const stepDiv = document.createElement('div');
         stepDiv.className = 'dialogue-step-block';
-        stepDiv.id = `step-22-${idx}`;
+        stepDiv.id = `step-24-${idx}`;
         if (idx > 0) stepDiv.style.display = 'none';
 
         stepDiv.innerHTML = `
@@ -2525,44 +2567,44 @@ O primeiro R de reloj é um R forte.
             <div class="dialogue-prompt-es">${etapa.perguntaEs}</div>
             <div class="dialogue-prompt-pt">${etapa.perguntaPt}</div>
           </div>
-          <div class="sentence-builder-area" id="builder-area-22-${idx}">
+          <div class="sentence-builder-area" id="builder-area-24-${idx}">
             <span class="fixed-word-chip">${etapa.palavraInicial}</span>
           </div>
-          <div class="word-bank-area" id="word-bank-22-${idx}"></div>
+          <div class="word-bank-area" id="word-bank-24-${idx}"></div>
           <div class="builder-actions">
-            <button class="btn-clear-sentence" onclick="limparEtapaDialogo22(${idx})">Limpar</button>
-            <button class="btn-check-sentence" onclick="verificarEtapaDialogo22(${idx})">Verificar Resposta</button>
+            <button class="btn-clear-sentence" onclick="limparEtapaDialogo24(${idx})">Limpar</button>
+            <button class="btn-check-sentence" onclick="verificarEtapaDialogo24(${idx})">Verificar Resposta</button>
           </div>
-          <div class="builder-feedback" id="feedback-22-${idx}"></div>
+          <div class="builder-feedback" id="feedback-24-${idx}"></div>
         `;
 
         container.appendChild(stepDiv);
 
-        const bank = document.getElementById(`word-bank-22-${idx}`);
+        const bank = document.getElementById(`word-bank-24-${idx}`);
         etapa.palavras.forEach((item) => {
           const btn = document.createElement('button');
           btn.className = 'word-chip';
-          btn.id = `chip-22-${idx}-${item.id}`;
+          btn.id = `chip-24-${idx}-${item.id}`;
           btn.textContent = item.texto;
-          btn.onclick = () => alternarPalavraEtapa22(idx, item);
+          btn.onclick = () => alternarPalavraEtapa24(idx, item);
           bank.appendChild(btn);
         });
       });
     }
 
-    function alternarPalavraEtapa22(idx, item) {
-      if (estadoDialogo22.etapasConcluidas.has(idx)) return;
+    function alternarPalavraEtapa24(idx, item) {
+      if (estadoDialogo24.etapasConcluidas.has(idx)) return;
 
       falarEspanhol(item.fala);
 
-      const area = document.getElementById(`builder-area-22-${idx}`);
-      const feedback = document.getElementById(`feedback-22-${idx}`);
+      const area = document.getElementById(`builder-area-24-${idx}`);
+      const feedback = document.getElementById(`feedback-24-${idx}`);
       area.classList.remove('wrong');
       feedback.textContent = '';
 
-      const lista = estadoDialogo22.selecionadas[idx];
+      const lista = estadoDialogo24.selecionadas[idx];
       const pos = lista.findIndex(p => p.id === item.id);
-      const chipBanco = document.getElementById(`chip-22-${idx}-${item.id}`);
+      const chipBanco = document.getElementById(`chip-24-${idx}-${item.id}`);
 
       if (pos === -1) {
         lista.push(item);
@@ -2570,43 +2612,43 @@ O primeiro R de reloj é um R forte.
 
         const chipResposta = document.createElement('button');
         chipResposta.className = 'word-chip in-answer';
-        chipResposta.id = `ans-22-${idx}-${item.id}`;
+        chipResposta.id = `ans-24-${idx}-${item.id}`;
         chipResposta.textContent = item.texto;
-        chipResposta.onclick = () => alternarPalavraEtapa22(idx, item);
+        chipResposta.onclick = () => alternarPalavraEtapa24(idx, item);
         area.appendChild(chipResposta);
       } else {
         lista.splice(pos, 1);
-        const chipResposta = document.getElementById(`ans-22-${idx}-${item.id}`);
+        const chipResposta = document.getElementById(`ans-24-${idx}-${item.id}`);
         if (chipResposta) chipResposta.remove();
         chipBanco.style.display = 'inline-block';
       }
     }
 
-    function limparEtapaDialogo22(idx) {
-      if (estadoDialogo22.etapasConcluidas.has(idx)) return;
+    function limparEtapaDialogo24(idx) {
+      if (estadoDialogo24.etapasConcluidas.has(idx)) return;
 
-      const etapa = CONFIG_DIALOGO_22.etapas[idx];
-      estadoDialogo22.selecionadas[idx] = [];
+      const etapa = CONFIG_DIALOGO_24.etapas[idx];
+      estadoDialogo24.selecionadas[idx] = [];
 
-      const area = document.getElementById(`builder-area-22-${idx}`);
-      const feedback = document.getElementById(`feedback-22-${idx}`);
+      const area = document.getElementById(`builder-area-24-${idx}`);
+      const feedback = document.getElementById(`feedback-24-${idx}`);
       area.classList.remove('wrong');
       area.innerHTML = `<span class="fixed-word-chip">${etapa.palavraInicial}</span>`;
       feedback.textContent = '';
 
       etapa.palavras.forEach((item) => {
-        const chipBanco = document.getElementById(`chip-22-${idx}-${item.id}`);
+        const chipBanco = document.getElementById(`chip-24-${idx}-${item.id}`);
         if (chipBanco) chipBanco.style.display = 'inline-block';
       });
     }
 
-    function verificarEtapaDialogo22(idx) {
-      if (estadoDialogo22.etapasConcluidas.has(idx)) return;
+    function verificarEtapaDialogo24(idx) {
+      if (estadoDialogo24.etapasConcluidas.has(idx)) return;
 
-      const etapa = CONFIG_DIALOGO_22.etapas[idx];
-      const area = document.getElementById(`builder-area-22-${idx}`);
-      const feedback = document.getElementById(`feedback-22-${idx}`);
-      const sequencia = estadoDialogo22.selecionadas[idx].map(p => p.texto).join(' ');
+      const etapa = CONFIG_DIALOGO_24.etapas[idx];
+      const area = document.getElementById(`builder-area-24-${idx}`);
+      const feedback = document.getElementById(`feedback-24-${idx}`);
+      const sequencia = estadoDialogo24.selecionadas[idx].map(p => p.texto).join(' ');
 
       if (etapa.validas.includes(sequencia)) {
         const fraseMontada = `${etapa.palavraInicial} ${sequencia}`.replace(/\s+/g, ' ').trim();
@@ -2617,31 +2659,32 @@ O primeiro R de reloj é um R forte.
         feedback.style.color = '#1b7f75';
         feedback.textContent = `✅ ¡Excelente! "${fraseFinal}"`;
 
-        document.querySelectorAll(`#step-22-${idx} button`).forEach(b => b.disabled = true);
-        estadoDialogo22.etapasConcluidas.add(idx);
+        document.querySelectorAll(`#step-24-${idx} button`).forEach(b => b.disabled = true);
+        estadoDialogo24.etapasConcluidas.add(idx);
 
         tocarSomAcerto();
         setTimeout(() => falarEspanhol(fraseFinal), 250);
 
-        const proximaEtapa = document.getElementById(`step-22-${idx + 1}`);
+        const proximaEtapa = document.getElementById(`step-24-${idx + 1}`);
         if (proximaEtapa) {
           proximaEtapa.style.display = 'block';
         }
 
-        if (estadoDialogo22.etapasConcluidas.size >= CONFIG_DIALOGO_22.etapas.length) {
-          marcarExercicioConcluido(22, 20);
+        if (estadoDialogo24.etapasConcluidas.size >= CONFIG_DIALOGO_24.etapas.length) {
+          marcarExercicioConcluido(24, 20);
         }
       } else {
         area.classList.add('wrong');
         feedback.style.color = '#e63946';
         feedback.textContent = '❌ Ordem incorreta ou incompleta. Toque em "Limpar" e tente novamente!';
+        tocarSomErro();
       }
     }
 
     /* =====================================================================
-       11. CHUVA DE PALAVRAS — ASTEROIDES MODERNIZADO (EXERCÍCIO 23 • 3 FASES)
+       11. CHUVA DE PALAVRAS — ASTEROIDES MODERNIZADO (EXERCÍCIO 25 • 3 FASES)
     ===================================================================== */
-    const VOCAB_ASTRO_23 = [
+    const VOCAB_ASTRO_25 = [
       { pt: 'Agora', es: 'Ahora' },
       { pt: 'Hoje', es: 'Hoy' },
       { pt: 'Ontem', es: 'Ayer' },
@@ -2666,13 +2709,13 @@ O primeiro R de reloj é um R forte.
       { pt: 'Calendário', es: 'Calendario' }
     ];
 
-    const CONFIG_FASES_ASTRO_23 = [
+    const CONFIG_FASES_ASTRO_25 = [
       { fase: 1, opcoes: 2, velocidade: 1.05, meta: 8 },
       { fase: 2, opcoes: 3, velocidade: 1.30, meta: 8 },
       { fase: 3, opcoes: 3, velocidade: 1.55, meta: 8 }
     ];
 
-    const astro23 = {
+    const astro25 = {
       canvas: null,
       ctx: null,
       width: 320,
@@ -2694,126 +2737,126 @@ O primeiro R de reloj é um R forte.
       flashErroAlpha: 0
     };
 
-    function inicializarJogoAstro23() {
-      const canvas = document.getElementById('astro-canvas-23');
+    function inicializarJogoAstro25() {
+      const canvas = document.getElementById('astro-canvas-25');
       if (!canvas) return;
-      astro23.canvas = canvas;
-      astro23.ctx = canvas.getContext('2d');
-      redimensionarCanvasAstro23();
+      astro25.canvas = canvas;
+      astro25.ctx = canvas.getContext('2d');
+      redimensionarCanvasAstro25();
 
-      astro23.estrelas = Array.from({ length: 34 }, () => ({
-        x: Math.random() * astro23.width,
-        y: Math.random() * astro23.height,
+      astro25.estrelas = Array.from({ length: 34 }, () => ({
+        x: Math.random() * astro25.width,
+        y: Math.random() * astro25.height,
         r: Math.random() * 1.6 + 0.5,
         speed: Math.random() * 0.25 + 0.08,
         alpha: Math.random() * 0.6 + 0.3
       }));
 
       canvas.addEventListener('pointerdown', (e) => {
-        if (!astro23.rodando) return;
+        if (!astro25.rodando) return;
         const rect = canvas.getBoundingClientRect();
         const tx = e.clientX - rect.left;
         const ty = e.clientY - rect.top;
 
-        for (let i = 0; i < astro23.asteroides.length; i++) {
-          const a = astro23.asteroides[i];
+        for (let i = 0; i < astro25.asteroides.length; i++) {
+          const a = astro25.asteroides[i];
           if (tx >= a.x && tx <= a.x + a.width && ty >= a.y && ty <= a.y + a.height) {
-            processarJogadaAstro23(a.isCorrect, a.x + a.width / 2, a.y + a.height / 2);
+            processarJogadaAstro25(a.isCorrect, a.x + a.width / 2, a.y + a.height / 2);
             break;
           }
         }
       });
 
-      window.addEventListener('resize', redimensionarCanvasAstro23);
-      desenharFundoAstro23();
+      window.addEventListener('resize', redimensionarCanvasAstro25);
+      desenharFundoAstro25();
     }
 
-    function redimensionarCanvasAstro23() {
-      if (!astro23.canvas) return;
-      const arena = astro23.canvas.parentElement;
+    function redimensionarCanvasAstro25() {
+      if (!astro25.canvas) return;
+      const arena = astro25.canvas.parentElement;
       if (!arena) return;
       const w = arena.clientWidth || 320;
       const h = arena.clientHeight || 335;
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      astro23.width = w;
-      astro23.height = h;
-      astro23.canvas.width = w * dpr;
-      astro23.canvas.height = h * dpr;
-      astro23.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!astro23.rodando) desenharFundoAstro23();
+      astro25.width = w;
+      astro25.height = h;
+      astro25.canvas.width = w * dpr;
+      astro25.canvas.height = h * dpr;
+      astro25.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!astro25.rodando) desenharFundoAstro25();
     }
 
-    function formatarTempoAstro23(ms) {
+    function formatarTempoAstro25(ms) {
       const totalSeg = Math.floor(ms / 1000);
       const min = String(Math.floor(totalSeg / 60)).padStart(2, '0');
       const seg = String(totalSeg % 60).padStart(2, '0');
       return `${min}:${seg}`;
     }
 
-    function pausarJogoAstro23() {
-      astro23.rodando = false;
-      if (astro23.rafId) {
-        cancelAnimationFrame(astro23.rafId);
-        astro23.rafId = null;
+    function pausarJogoAstro25() {
+      astro25.rodando = false;
+      if (astro25.rafId) {
+        cancelAnimationFrame(astro25.rafId);
+        astro25.rafId = null;
       }
-      if (astro23.timerInterval) {
-        clearInterval(astro23.timerInterval);
-        astro23.timerInterval = null;
-      }
-    }
-
-    function ouvirAlvoAstro23() {
-      if (astro23.alvoAtual) {
-        falarEspanhol(astro23.alvoAtual.es);
+      if (astro25.timerInterval) {
+        clearInterval(astro25.timerInterval);
+        astro25.timerInterval = null;
       }
     }
 
-    function iniciarOuAvancarAstro23() {
-      redimensionarCanvasAstro23();
-      if (astro23.concluido) {
-        astro23.faseIdx = 0;
-        astro23.concluido = false;
+    function ouvirAlvoAstro25() {
+      if (astro25.alvoAtual) {
+        falarEspanhol(astro25.alvoAtual.es);
+      }
+    }
+
+    function iniciarOuAvancarAstro25() {
+      redimensionarCanvasAstro25();
+      if (astro25.concluido) {
+        astro25.faseIdx = 0;
+        astro25.concluido = false;
       }
 
-      const cfg = CONFIG_FASES_ASTRO_23[astro23.faseIdx];
-      astro23.acertos = 0;
-      astro23.erros = 0;
-      astro23.particulas = [];
-      astro23.flashErroAlpha = 0;
-      astro23.rodando = true;
-      astro23.inicioFaseMs = Date.now();
+      const cfg = CONFIG_FASES_ASTRO_25[astro25.faseIdx];
+      astro25.acertos = 0;
+      astro25.erros = 0;
+      astro25.particulas = [];
+      astro25.flashErroAlpha = 0;
+      astro25.rodando = true;
+      astro25.inicioFaseMs = Date.now();
 
-      document.getElementById('astro-fase-23').textContent = cfg.fase;
-      document.getElementById('astro-meta-23').textContent = cfg.meta;
-      document.getElementById('astro-prog-23').textContent = '0';
-      document.getElementById('astro-timer-23').textContent = '00:00';
-      document.getElementById('astro-overlay-23').classList.add('hidden');
+      document.getElementById('astro-fase-25').textContent = cfg.fase;
+      document.getElementById('astro-meta-25').textContent = cfg.meta;
+      document.getElementById('astro-prog-25').textContent = '0';
+      document.getElementById('astro-timer-25').textContent = '00:00';
+      document.getElementById('astro-overlay-25').classList.add('hidden');
 
-      if (astro23.timerInterval) clearInterval(astro23.timerInterval);
-      astro23.timerInterval = setInterval(() => {
-        if (astro23.rodando) {
-          document.getElementById('astro-timer-23').textContent = formatarTempoAstro23(Date.now() - astro23.inicioFaseMs);
+      if (astro25.timerInterval) clearInterval(astro25.timerInterval);
+      astro25.timerInterval = setInterval(() => {
+        if (astro25.rodando) {
+          document.getElementById('astro-timer-25').textContent = formatarTempoAstro25(Date.now() - astro25.inicioFaseMs);
         }
       }, 500);
 
-      gerarRodadaAstro23();
-      loopAstro23();
+      gerarRodadaAstro25();
+      loopAstro25();
     }
 
-    function gerarRodadaAstro23() {
-      const cfg = CONFIG_FASES_ASTRO_23[astro23.faseIdx];
-      let candidatos = VOCAB_ASTRO_23.filter(v => !astro23.ultimosAlvos.includes(v.es));
-      if (candidatos.length === 0) candidatos = VOCAB_ASTRO_23;
+    function gerarRodadaAstro25() {
+      const cfg = CONFIG_FASES_ASTRO_25[astro25.faseIdx];
+      let candidatos = VOCAB_ASTRO_25.filter(v => !astro25.ultimosAlvos.includes(v.es));
+      if (candidatos.length === 0) candidatos = VOCAB_ASTRO_25;
 
       const escolhido = candidatos[Math.floor(Math.random() * candidatos.length)];
-      astro23.alvoAtual = escolhido;
-      astro23.ultimosAlvos.push(escolhido.es);
-      if (astro23.ultimosAlvos.length > 7) astro23.ultimosAlvos.shift();
+      astro25.alvoAtual = escolhido;
+      astro25.ultimosAlvos.push(escolhido.es);
+      if (astro25.ultimosAlvos.length > 7) astro25.ultimosAlvos.shift();
 
-      document.getElementById('astro-target-23').textContent = escolhido.es.toUpperCase();
-      document.getElementById('astro-prog-23').textContent = astro23.acertos;
+      document.getElementById('astro-target-25').textContent = escolhido.es.toUpperCase();
+      document.getElementById('astro-prog-25').textContent = astro25.acertos;
 
-      const distratores = [...VOCAB_ASTRO_23]
+      const distratores = [...VOCAB_ASTRO_25]
         .filter(v => v.es !== escolhido.es)
         .sort(() => Math.random() - 0.5)
         .slice(0, cfg.opcoes - 1);
@@ -2821,11 +2864,11 @@ O primeiro R de reloj é um R forte.
       const opcoes = [escolhido, ...distratores].sort(() => Math.random() - 0.5);
 
       const margem = 8;
-      const larguraColuna = astro23.width / cfg.opcoes;
+      const larguraColuna = astro25.width / cfg.opcoes;
       const pillW = Math.min(132, larguraColuna - margem * 2);
       const pillH = 44;
 
-      astro23.asteroides = opcoes.map((op, i) => {
+      astro25.asteroides = opcoes.map((op, i) => {
         const x = larguraColuna * i + (larguraColuna - pillW) / 2;
         return {
           word: op.pt.toUpperCase(),
@@ -2839,11 +2882,11 @@ O primeiro R de reloj é um R forte.
       });
     }
 
-    function criarExplosaoAstro23(cx, cy, cor) {
+    function criarExplosaoAstro25(cx, cy, cor) {
       for (let i = 0; i < 16; i++) {
         const ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.3;
         const vel = Math.random() * 3.2 + 1.2;
-        astro23.particulas.push({
+        astro25.particulas.push({
           x: cx,
           y: cy,
           vx: Math.cos(ang) * vel,
@@ -2854,63 +2897,64 @@ O primeiro R de reloj é um R forte.
       }
     }
 
-    function processarJogadaAstro23(acertou, cx, cy) {
-      const cfg = CONFIG_FASES_ASTRO_23[astro23.faseIdx];
+    function processarJogadaAstro25(acertou, cx, cy) {
+      const cfg = CONFIG_FASES_ASTRO_25[astro25.faseIdx];
 
       if (acertou) {
-        astro23.acertos++;
+        astro25.acertos++;
         tocarSomAcerto();
-        criarExplosaoAstro23(cx, cy, '#2ec4b6');
+        criarExplosaoAstro25(cx, cy, '#2ec4b6');
       } else {
-        astro23.erros++;
-        astro23.flashErroAlpha = 0.35;
-        criarExplosaoAstro23(cx, cy, '#e63946');
+        astro25.erros++;
+        astro25.flashErroAlpha = 0.35;
+        tocarSomErro();
+        criarExplosaoAstro25(cx, cy, '#e63946');
       }
 
-      document.getElementById('astro-prog-23').textContent = astro23.acertos;
+      document.getElementById('astro-prog-25').textContent = astro25.acertos;
 
-      if (astro23.acertos >= cfg.meta) {
-        pausarJogoAstro23();
-        const tempoMs = Date.now() - astro23.inicioFaseMs;
+      if (astro25.acertos >= cfg.meta) {
+        pausarJogoAstro25();
+        const tempoMs = Date.now() - astro25.inicioFaseMs;
         const faseNumero = cfg.fase;
-        const novoRecorde = !astro23.recordes[faseNumero] || tempoMs < astro23.recordes[faseNumero];
-        if (novoRecorde) astro23.recordes[faseNumero] = tempoMs;
+        const novoRecorde = !astro25.recordes[faseNumero] || tempoMs < astro25.recordes[faseNumero];
+        if (novoRecorde) astro25.recordes[faseNumero] = tempoMs;
 
-        const overlay = document.getElementById('astro-overlay-23');
-        const iconEl = document.getElementById('astro-ov-icon-23');
-        const titleEl = document.getElementById('astro-ov-title-23');
-        const descEl = document.getElementById('astro-ov-desc-23');
-        const statsRow = document.getElementById('astro-ov-stats-23');
-        const recEl = document.getElementById('astro-ov-record-23');
-        const btnEl = document.getElementById('astro-ov-btn-23');
+        const overlay = document.getElementById('astro-overlay-25');
+        const iconEl = document.getElementById('astro-ov-icon-25');
+        const titleEl = document.getElementById('astro-ov-title-25');
+        const descEl = document.getElementById('astro-ov-desc-25');
+        const statsRow = document.getElementById('astro-ov-stats-25');
+        const recEl = document.getElementById('astro-ov-record-25');
+        const btnEl = document.getElementById('astro-ov-btn-25');
 
         statsRow.style.display = 'flex';
-        document.getElementById('astro-ov-hits-23').textContent = astro23.acertos;
-        document.getElementById('astro-ov-misses-23').textContent = astro23.erros;
-        document.getElementById('astro-ov-time-23').textContent = formatarTempoAstro23(tempoMs);
+        document.getElementById('astro-ov-hits-25').textContent = astro25.acertos;
+        document.getElementById('astro-ov-misses-25').textContent = astro25.erros;
+        document.getElementById('astro-ov-time-25').textContent = formatarTempoAstro25(tempoMs);
         recEl.style.display = novoRecorde ? 'inline-block' : 'none';
 
-        if (astro23.faseIdx < CONFIG_FASES_ASTRO_23.length - 1) {
-          astro23.faseIdx++;
-          const proxFase = CONFIG_FASES_ASTRO_23[astro23.faseIdx];
-          iconEl.textContent = astro23.erros === 0 ? '🌟' : '⚡';
-          titleEl.textContent = astro23.erros === 0 ? `Fase ${faseNumero} Impecável!` : `Fase ${faseNumero} Concluída!`;
+        if (astro25.faseIdx < CONFIG_FASES_ASTRO_25.length - 1) {
+          astro25.faseIdx++;
+          const proxFase = CONFIG_FASES_ASTRO_25[astro25.faseIdx];
+          iconEl.textContent = astro25.erros === 0 ? '🌟' : '⚡';
+          titleEl.textContent = astro25.erros === 0 ? `Fase ${faseNumero} Impecável!` : `Fase ${faseNumero} Concluída!`;
           descEl.textContent = `Prepare-se: a Fase ${proxFase.fase} terá ${proxFase.opcoes} opções descendo mais rápido!`;
           btnEl.textContent = `🚀 Iniciar Fase ${proxFase.fase}`;
         } else {
-          astro23.concluido = true;
+          astro25.concluido = true;
           iconEl.textContent = '🏆';
           titleEl.textContent = 'Desafio Concluído!';
           descEl.textContent = 'Você venceu todas as 3 fases da Chuva de Palavras!';
           btnEl.textContent = '🔄 Jogar Novamente';
-          marcarExercicioConcluido(23, 30);
+          marcarExercicioConcluido(25, 30);
         }
 
         overlay.classList.remove('hidden');
         return;
       }
 
-      gerarRodadaAstro23();
+      gerarRodadaAstro25();
     }
 
     function desenharCapsulaArredondada(ctx, x, y, w, h, r) {
@@ -2927,17 +2971,17 @@ O primeiro R de reloj é um R forte.
       ctx.closePath();
     }
 
-    function desenharFundoAstro23() {
-      const ctx = astro23.ctx;
+    function desenharFundoAstro25() {
+      const ctx = astro25.ctx;
       if (!ctx) return;
-      ctx.clearRect(0, 0, astro23.width, astro23.height);
+      ctx.clearRect(0, 0, astro25.width, astro25.height);
 
-      astro23.estrelas.forEach((st) => {
-        if (astro23.rodando) {
+      astro25.estrelas.forEach((st) => {
+        if (astro25.rodando) {
           st.y += st.speed;
-          if (st.y > astro23.height) {
+          if (st.y > astro25.height) {
             st.y = 0;
-            st.x = Math.random() * astro23.width;
+            st.x = Math.random() * astro25.width;
           }
         }
         ctx.fillStyle = `rgba(255, 255, 255, ${st.alpha})`;
@@ -2947,17 +2991,16 @@ O primeiro R de reloj é um R forte.
       });
     }
 
-    function loopAstro23() {
-      if (!astro23.rodando) return;
-      const ctx = astro23.ctx;
-      desenharFundoAstro23();
+    function loopAstro25() {
+      if (!astro25.rodando) return;
+      const ctx = astro25.ctx;
+      desenharFundoAstro25();
 
       let caiuAlvoCorreto = false;
 
-      astro23.asteroides.forEach((ast) => {
+      astro25.asteroides.forEach((ast) => {
         ast.y += ast.speed;
 
-        // Sombra suave + cápsula moderna Fale&Go
         ctx.save();
         const grad = ctx.createLinearGradient(ast.x, ast.y, ast.x, ast.y + ast.height);
         grad.addColorStop(0, '#1e4e8c');
@@ -2971,7 +3014,6 @@ O primeiro R de reloj é um R forte.
         ctx.strokeStyle = '#2ec4b6';
         ctx.stroke();
 
-        // Ajuste automático da fonte Nunito
         let fontSize = 14;
         ctx.font = `900 ${fontSize}px Nunito, sans-serif`;
         while (ctx.measureText(ast.word).width > ast.width - 14 && fontSize > 9) {
@@ -2985,19 +3027,18 @@ O primeiro R de reloj é um R forte.
         ctx.fillText(ast.word, ast.x + ast.width / 2, ast.y + ast.height / 2 + 1);
         ctx.restore();
 
-        if (ast.y > astro23.height && ast.isCorrect) {
+        if (ast.y > astro25.height && ast.isCorrect) {
           caiuAlvoCorreto = true;
         }
       });
 
-      // Partículas de acerto/erro
-      for (let i = astro23.particulas.length - 1; i >= 0; i--) {
-        const p = astro23.particulas[i];
+      for (let i = astro25.particulas.length - 1; i >= 0; i--) {
+        const p = astro25.particulas[i];
         p.x += p.vx;
         p.y += p.vy;
         p.life -= 0.045;
         if (p.life <= 0) {
-          astro23.particulas.splice(i, 1);
+          astro25.particulas.splice(i, 1);
           continue;
         }
         ctx.fillStyle = p.color;
@@ -3008,18 +3049,18 @@ O primeiro R de reloj é um R forte.
         ctx.globalAlpha = 1;
       }
 
-      if (astro23.flashErroAlpha > 0) {
-        ctx.fillStyle = `rgba(230, 57, 70, ${astro23.flashErroAlpha})`;
-        ctx.fillRect(0, 0, astro23.width, astro23.height);
-        astro23.flashErroAlpha = Math.max(0, astro23.flashErroAlpha - 0.03);
+      if (astro25.flashErroAlpha > 0) {
+        ctx.fillStyle = `rgba(230, 57, 70, ${astro25.flashErroAlpha})`;
+        ctx.fillRect(0, 0, astro25.width, astro25.height);
+        astro25.flashErroAlpha = Math.max(0, astro25.flashErroAlpha - 0.03);
       }
 
       if (caiuAlvoCorreto) {
-        processarJogadaAstro23(false, astro23.width / 2, astro23.height - 20);
+        processarJogadaAstro25(false, astro25.width / 2, astro25.height - 20);
       }
 
-      if (astro23.rodando) {
-        astro23.rafId = requestAnimationFrame(loopAstro23);
+      if (astro25.rodando) {
+        astro25.rafId = requestAnimationFrame(loopAstro25);
       }
     }
 
@@ -3028,7 +3069,7 @@ O primeiro R de reloj é um R forte.
     ===================================================================== */
     function confirmExit() {
       pausarLeituraGuiada();
-      pausarJogoAstro23();
+      pausarJogoAstro25();
       if (concluidosSet.size < TOTAL_EXERCICIOS) {
         document.getElementById('exit-modal').classList.add('show');
       } else {
@@ -3054,7 +3095,7 @@ O primeiro R de reloj é um R forte.
         setTimeout(() => {
           playVictorySound();
           document.getElementById('victory-modal').classList.add('show');
-        }, 650);
+        }, 550);
       }
     }
 
@@ -3074,20 +3115,21 @@ O primeiro R de reloj é um R forte.
 
     function playVictorySound() {
       try {
-        const AudioContext = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioContext();
-        const notes = [261.63, 329.63, 392.00, 523.25];
+        const ctx = obterAudioContext();
+        if (!ctx) return;
+        const agora = ctx.currentTime;
+        const notes = [261.63, 329.63, 392.00, 523.25, 659.25];
         notes.forEach((freq, index) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'triangle';
           osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.3, ctx.currentTime + index * 0.12);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + index * 0.12 + 0.4);
+          gain.gain.setValueAtTime(0.28, agora + index * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.0001, agora + index * 0.11 + 0.45);
           osc.connect(gain);
           gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + index * 0.12);
-          osc.stop(ctx.currentTime + index * 0.12 + 0.4);
+          osc.start(agora + index * 0.11);
+          osc.stop(agora + index * 0.11 + 0.45);
         });
       } catch (e) {}
     }
@@ -3106,6 +3148,11 @@ O primeiro R de reloj é um R forte.
     });
     window.addEventListener('pagehide', limparMotoresAtivos);
 
+    // Desbloqueia contexto de áudio no primeiro toque na tela
+    document.addEventListener('pointerdown', () => {
+      obterAudioContext();
+    }, { once: true });
+
     // Inicialização dos componentes dinâmicos + registro na trilha
     (function initAula6() {
       const visitadas = JSON.parse(localStorage.getItem('faleandgo_visited_lessons') || '[]');
@@ -3116,14 +3163,14 @@ O primeiro R de reloj é um R forte.
 
       iniciarBaloesMascote();
       atualizarPlacarTopo();
-      inicializarMonteADupla(7);
+      inicializarMonteADupla(4);
       inicializarMonteADupla(14);
       renderizarBatePapo(11);
-      renderizarBatePapo(18);
-      montarTextoLeitura15();
-      renderPillsEsteira17();
-      iniciarExercicioDialogo22();
-      inicializarJogoAstro23();
+      renderizarBatePapo(20);
+      montarTextoLeitura17();
+      renderPillsEsteira19();
+      iniciarExercicioDialogo24();
+      inicializarJogoAstro25();
     })();
   </script>
 </body>
