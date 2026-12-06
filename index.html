@@ -54,7 +54,7 @@
       margin-bottom: 30px;
     }
 
-       .capybara-splash {
+    .capybara-splash {
       width: 150px;
       height: 150px;
       border-radius: 50%;
@@ -62,7 +62,6 @@
       border: 3px solid #ffb703;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
     }
-
 
     /* --- TELA INICIAL (TRILHA DO VIAJANTE) --- */
     #main-app {
@@ -137,7 +136,7 @@
     .map-container {
       flex: 1;
       overflow-y: auto;
-      padding: 20px 20px 100px 20px;
+      padding: 20px 24px 100px 24px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -195,33 +194,38 @@
       50% { opacity: 0; }
     }
 
-    /* ANIMAÇÃO DA SETA "COMECE POR AQUI" */
-    .start-here-pointer {
-      width: 100%;
-      max-width: 340px;
+    /* SETA SOBREPONDO A BORDA ESQUERDA DO BOTÃO (METADE FORA, METADE BALANÇANDO SOBRE O BOTÃO) */
+    .arrow-overlap-left {
+      position: absolute;
+      left: -20px;
+      top: 50%;
+      width: 40px;
+      height: 40px;
+      z-index: 6;
+      pointer-events: none;
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: -10px;
+      justify-content: center;
+      filter: drop-shadow(0 4px 8px rgba(11, 37, 69, 0.35));
+      animation: swayArrowOverlap 1.1s ease-in-out infinite;
     }
 
-    .arrow-badge {
+    @keyframes swayArrowOverlap {
+      0%, 100% { transform: translate(0, -50%); }
+      50% { transform: translate(12px, -50%); }
+    }
+
+    .start-here-tag {
       background: #ffb703;
       color: #0b2545;
-      font-size: 13px;
+      font-size: 10.5px;
       font-weight: 900;
-      padding: 6px 14px;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 12px rgba(255, 183, 3, 0.4);
-      animation: slideArrow 1.2s ease-in-out infinite;
-    }
-
-    @keyframes slideArrow {
-      0%, 100% { transform: translateX(0); }
-      50% { transform: translateX(10px); }
+      padding: 3px 9px;
+      border-radius: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      box-shadow: 0 2px 6px rgba(255, 183, 3, 0.35);
+      white-space: nowrap;
     }
 
     /* AVISO DISCRETO DE DESBLOQUEIO DOS CENÁRIOS */
@@ -267,6 +271,8 @@
       border: 3px solid #ffb703;
       background: linear-gradient(135deg, #ffffff 0%, #fffdf5 100%);
       box-shadow: 0 8px 24px rgba(255, 183, 3, 0.25);
+      overflow: visible;
+      padding-left: 24px;
     }
 
     /* ESTADO BLOQUEADO / ESMAECIDO */
@@ -303,12 +309,15 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .station-subtitle {
       font-size: 12px;
       color: #6c757d;
       font-weight: 700;
+      margin-top: 2px;
     }
 
     .lock-badge {
@@ -426,6 +435,7 @@
       cursor: pointer;
       font-size: 14px;
     }
+
     /* --- CARTÃO DE PATENTE E PROGRESSO DE XP --- */
     .rank-card {
       width: 100%;
@@ -552,7 +562,7 @@
 </head>
 <body>
 
-    <!-- 1. TELA DE SPLASH -->
+  <!-- 1. TELA DE SPLASH -->
   <div id="splash-screen">
     <img src="GifCapiTur.gif" class="capybara-splash" alt="Capivara Viajante">
     <div class="splash-logo">Fale<span>&Go</span></div>
@@ -604,6 +614,7 @@
           <span id="rank-next-goal">Próxima: 150 XP</span>
         </div>
       </div>
+
       <!-- BANNER DE BOAS-VINDAS DA CAPIVARA -->
       <div class="welcome-banner">
         <div class="capybara-avatar">
@@ -614,16 +625,21 @@
         </div>
       </div>
 
-      <!-- SETA ANIMADA DA ESQUERDA PARA A DIREITA -->
-      <div class="start-here-pointer">
-        <div class="arrow-badge">👇 Comece por aqui</div>
-      </div>
-
-      <!-- CARD 0: AULAS BÁSICAS (SEMPRE LIBERADO) -->
+      <!-- CARD 0: AULAS BÁSICAS COM SETA SOBREPONDO A ESQUERDA -->
       <div class="station-card featured" onclick="window.location.href='aulas_basicas.html'">
+        <!-- SETA ANIMADA DA ESQUERDA PARA A DIREITA (METADE FORA, METADE SOBRE O BOTÃO) -->
+        <div class="arrow-overlap-left" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 13H19V7L32 18L19 29V23H4V13Z" fill="#ffb703" stroke="#0b2545" stroke-width="2.5" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
         <div class="station-icon" style="background: #fff4d8;">📚</div>
         <div class="station-info">
-          <div class="station-title">Aulas Básicas</div>
+          <div class="station-title">
+            <span>Aulas Básicas</span>
+            <span class="start-here-tag">Comece por aqui</span>
+          </div>
           <div class="station-subtitle">Alfabeto, sons, frases e provas</div>
         </div>
       </div>
@@ -732,6 +748,7 @@
       </div>
     </div>
   </div>
+
   <!-- MODAL DO PASSAPORTE (GALERIA DE PATENTES) -->
   <div id="passport-modal" class="modal-overlay">
     <div class="modal-box">
@@ -809,11 +826,11 @@
     let etapasRestantes = 8;
 
     function verificarDesbloqueioCenarios() {
-      // Aulas 1,2,3 e 5,6,7 precisam ser visitadas; Provas 4 e 8 precisam ser concluídas (>=60%)
+      // Aulas migradas para o repositório único Fale-Tela-inicial
       const aulasParaVisitar = [
         'aula1_primeiras_palavras',
-        'aula2_amizade',
-        'aula3_clima',
+        'aula2_basica',
+        'aula3_basica',
         'aula5_basica',
         'aula6_basica',
         'aula7_basica'
@@ -892,7 +909,7 @@
       }
     }
 
-  // 5. INICIALIZAÇÃO GERAL (SPLASH APENAS NA ABERTURA DO APP)
+    // 5. INICIALIZAÇÃO GERAL (SPLASH APENAS NA ABERTURA DO APP)
     window.addEventListener('load', () => {
       atualizarDiasEProgresso();
       verificarDesbloqueioCenarios();
@@ -902,13 +919,11 @@
       const main = document.getElementById('main-app');
 
       if (sessionStorage.getItem('faleandgo_splash_shown')) {
-        // Já abriu o app nessa sessão: pula o splash direto para o menu!
         splash.style.display = 'none';
         main.style.transition = 'none';
         main.style.opacity = '1';
         document.getElementById("typed-welcome").innerHTML = welcomeMessage;
       } else {
-        // Primeira abertura do app: exibe o splash de 2,5s normalmente
         sessionStorage.setItem('faleandgo_splash_shown', 'true');
         setTimeout(() => {
           splash.style.opacity = '0';
@@ -918,7 +933,7 @@
         }, 2500);
       }
     });
-    // Atualiza caso volte do cache do navegador
+
     window.addEventListener('pageshow', () => {
       atualizarDiasEProgresso();
       verificarDesbloqueioCenarios();
@@ -929,13 +944,13 @@
       if (lang === 'es') return;
       alert('🚧 Este idioma está em construção e estará disponível em breve!');
     }
-    // 7. SISTEMA DE PATENTES POR XP (ESCALA PROGRESSIVA ATÉ 2000 XP)
-    // Dica: Quando adicionar mais aulas no futuro, basta ajustar os valores de "xpMin" abaixo!
+
+    // 7. SISTEMA DE PATENTES POR XP
     const PATENTES_FALEANDGO = [
-      { nivel: 1, xpMin: 100,    icone: '🎒', nome: 'Turista Curioso',      premio: 'Acesso à trilha básica' },
+      { nivel: 1, xpMin: 100,  icone: '🎒', nome: 'Turista Curioso',      premio: 'Acesso à trilha básica' },
       { nivel: 2, xpMin: 200,  icone: '🧭', nome: 'Explorador Iniciante', premio: 'Selo de Primeiros Passos' },
       { nivel: 3, xpMin: 400,  icone: '🥉', nome: 'Viajante Bronze',      premio: 'Medalha Bronze no Passaporte' },
-      { nivel: 4, xpMin: 1000,  icone: '🥈', nome: 'Viajante Prata',       premio: 'Medalha Prata de Conversação' },
+      { nivel: 4, xpMin: 1000, icone: '🥈', nome: 'Viajante Prata',       premio: 'Medalha Prata de Conversação' },
       { nivel: 5, xpMin: 1600, icone: '🥇', nome: 'Viajante Ouro',        premio: 'Medalha Ouro de Fluência' },
       { nivel: 6, xpMin: 2500, icone: '👑', nome: 'Embaixador Poliglota', premio: 'Título Máximo do Fale&Go' }
     ];
@@ -971,7 +986,6 @@
         document.getElementById('rank-next-goal').textContent = 'Patente Máxima Alcançada!';
       }
 
-      // Verifica se subiu de patente para exibir o modal comemorativo uma única vez
       const maiorNivelComemorado = parseInt(localStorage.getItem('faleandgo_celebrated_rank') || '1', 10);
       if (patenteAtual.nivel > maiorNivelComemorado) {
         localStorage.setItem('faleandgo_celebrated_rank', String(patenteAtual.nivel));
