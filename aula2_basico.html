@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Aula 2 - Primeiros Cumprimentos - Parte 2 | Fale&Go</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    /* --- MASCOTE À DIREITA + BALÃO DE FALA --- */
+    .mascot-section-right {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .speech-bubble-right {
+      background: #ffffff;
+      color: #0b2545;
+      padding: 14px 18px;
+      border-radius: 18px;
+      border-top-right-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.4;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      min-height: 70px;
+      position: relative;
+      flex: 1;
+    }
+
+    .capybara-avatar-right {
+      height: 110px;
+      width: auto;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    /* =====================================================================
+       [GUIA DE ESTILO 01] CONFIGURAÇÕES GERAIS E TOPO FIXO
+    ===================================================================== */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; user-select: none; -webkit-user-select: none; }
+    body { background-color: #0b2545; color: #ffffff; min-height: 100vh; padding-bottom: 36px; overflow-x: hidden; display: flex; flex-direction: column; }
+
+    .header { background: #081c33; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); position: sticky; top: 0; z-index: 100; }
+    .header-left { display: flex; align-items: center; gap: 10px; }
+    .back-btn { background: rgba(255,255,255,0.1); border: none; color: #ffb703; font-size: 20px; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .header-title { font-size: 15px; font-weight: 900; color: #ffffff; line-height: 1.25; }
+    .xp-badge { background: rgba(255, 183, 3, 0.18); border: 1px solid #ffb703; color: #ffb703; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 900; white-space: nowrap; }
+
+    /* =====================================================================
+       [GUIA DE ESTILO 01-B] BARRA DE ETAPAS (ESTEIRA POR SEÇÃO) + CARROSSEL
+    ===================================================================== */
+    .steps-bar-wrap { max-width: 520px; width: 100%; margin: 0 auto; padding: 12px 16px 2px; }
+    .steps-bar { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; }
+    .step-dot { height: 10px; flex: 1; border-radius: 10px; background: rgba(255,255,255,0.18); transition: all 0.3s ease; cursor: default; }
+    .step-dot.unlocked { cursor: pointer; }
+    .step-dot.active { background: #ffffff; box-shadow: 0 0 8px rgba(255,255,255,0.65); }
+    .step-dot.done { background: #2ec4b6; }
+    .step-dot.skipped { background: #ffb703; }
+    .steps-meta-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; font-weight: 800; color: #cbd5e1; }
+    .steps-meta-badge { background: rgba(46, 196, 182, 0.18); border: 1px solid #2ec4b6; color: #2ec4b6; padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: 900; }
+
+    .container { max-width: 520px; width: 100%; margin: 0 auto; padding: 12px 16px 24px; flex: 1; touch-action: pan-y; }
+
+    .section-slide {
+      display: none;
+      width: 100%;
+    }
+    .section-slide.active {
+      display: block;
+      animation: slideInFromRight 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .section-slide.active.from-left {
+      animation: slideInFromLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes slideInFromRight {
+      0% { opacity: 0; transform: translateX(52px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInFromLeft {
+      0% { opacity: 0; transform: translateX(-52px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Botões de Navegação entre Seções */
+    .section-nav-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 6px;
+    }
+    .btn-prev-section {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+      color: #e2e8f0;
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      flex: 1;
+      transition: all 0.2s;
+    }
+    .btn-prev-section:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+    .btn-prev-section:not(:disabled):active { transform: scale(0.98); background: rgba(255, 255, 255, 0.2); }
+
+    .btn-skip-section {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(255, 183, 3, 0.7);
+      color: #ffb703;
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      flex: 1;
+      transition: all 0.2s;
+    }
+    .btn-skip-section.next-unlocked {
+      background: rgba(46, 196, 182, 0.18);
+      border-color: #2ec4b6;
+      color: #2ec4b6;
+    }
+    .btn-skip-section:active { transform: scale(0.98); }
+
+    .swipe-hint {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      color: #94a3b8;
+      margin-top: 10px;
+    }
+
+    /* =====================================================================
+       [GUIA DE ESTILO 02] CABEÇALHO DO PERSONAGEM ESQUERDA
+    ===================================================================== */
+    .mascot-section { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+    .capybara-avatar { height: 110px; width: auto; display: block; flex-shrink: 0; }
+    .speech-bubble { background: #ffffff; color: #0b2545; padding: 14px 18px; border-radius: 18px; border-top-left-radius: 4px; font-size: 14px; font-weight: 700; line-height: 1.4; box-shadow: 0 6px 16px rgba(0,0,0,0.2); min-height: 70px; position: relative; flex: 1; }
+    .cursor { display: inline-block; width: 2px; height: 14px; background-color: #0b2545; margin-left: 2px; animation: blink 0.7s infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+    /* =====================================================================
+       [GUIA DE ESTILO 03] BLOCO DEMONSTRATIVO (FOTO + LEGENDA EDITÁVEL)
+    ===================================================================== */
+    .demo-media-card {
+      background: #ffffff;
+      color: #0b2545;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+      border: 2px solid #e1e9f0;
+    }
+    .demo-media-img { width: 100%; height: auto; max-height: 230px; display: block; object-fit: cover; background: #eef4f8; }
+    .demo-media-caption {
+      padding: 14px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0b2545;
+      background: #f8fafc;
+      border-top: 1px solid #e1e9f0;
+      line-height: 1.65;
+      text-align: center;
+    }
+
+    /* =====================================================================
+       [GUIA DE ESTILO 04] TEXTO FALA (DIÁLOGO INTRODUTÓRIO COM MP3)
+    ===================================================================== */
+    .dialogue-card { background: #ffffff; color: #0b2545; border-radius: 20px; padding: 18px; margin-bottom: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.18); border: 2px solid #e1e9f0; }
+    .dialogue-header-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2px solid #3b82f6; padding-bottom: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .dialogue-header { font-size: 17px; font-weight: 900; color: #0b2545; margin: 0; }
+    .dialogue-sub { font-size: 12.5px; font-weight: 700; color: #5c677d; display: block; }
+    .dialogue-controls { display: flex; align-items: center; gap: 8px; }
+    .btn-play-all { background: #ffb703; color: #0b2545; border: none; padding: 9px 15px; border-radius: 50px; font-weight: 900; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 10px rgba(255, 183, 3, 0.35); transition: transform 0.15s; }
+    .btn-play-all:active { transform: scale(0.95); }
+    .btn-play-all.playing { background: #2ec4b6; color: #ffffff; }
+    .btn-stop-audio { background: #fee2e2; color: #b91c1c; border: 2px solid #fca5a5; padding: 8px 12px; border-radius: 50px; font-weight: 900; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: transform 0.15s, opacity 0.2s; }
+    .btn-stop-audio:active { transform: scale(0.94); }
+    .btn-stop-audio:disabled { opacity: 0.4; cursor: default; }
+
+    .dialogue-line { background: #f8fafc; border-radius: 0 12px 12px 0; padding: 12px 14px; margin-bottom: 12px; border-left: 4px solid #2563eb; cursor: pointer; transition: all 0.25s ease; }
+    .dialogue-line:last-child { margin-bottom: 0; }
+    .dialogue-line.speaker-b { border-left-color: #db2777; }
+    .dialogue-line:active { transform: scale(0.99); }
+    .dialogue-line.falando-agora { background-color: #fffbeb; box-shadow: 0 0 0 2px #ffb703; transform: scale(1.01); }
+    .es-text { font-size: 14.5px; font-weight: 800; color: #0b2545; line-height: 1.55; margin-bottom: 4px; }
+    .pt-text { font-size: 13px; font-weight: 700; color: #5c677d; line-height: 1.45; }
+    .hl { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
+
+    /* =====================================================================
+       [GUIA DE ESTILO 05] SEPARADORES DE ETAPA E CAIXAS DE DICA
+    ===================================================================== */
+    .stage-divider {
+      background: linear-gradient(90deg, #0e325c 0%, #134074 100%);
+      border-left: 5px solid #2ec4b6;
+      padding: 12px 16px;
+      border-radius: 14px;
+      margin: 6px 0 14px;
+      font-size: 13px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      text-transform: uppercase;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .stage-progress-tag {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffb703;
+      padding: 3px 9px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .tip-box {
+      background: rgba(46, 196, 182, 0.14);
+      border: 1.5px solid #2ec4b6;
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+    .tip-box strong { color: #ffb703; }
+
+    /* =====================================================================
+       [GUIA DE ESTILO 06] CARTÕES DE EXERCÍCIO PADRÃO
+    ===================================================================== */
+    .ex-card {
+      background: #ffffff;
+      color: #0b2545;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+      border: 2.5px solid #e1e9f0;
+      transition: border-color 0.25s;
+    }
+    .ex-card.completed { border-color: #2ec4b6; }
+    .ex-question { font-size: 15.5px; font-weight: 900; color: #0b2545; margin-bottom: 14px; line-height: 1.35; }
+
+    /* Opções de Múltipla Escolha */
+    .options-list { display: flex; flex-direction: column; gap: 9px; }
+    .opt-btn { background: #eef4f8; border: 2px solid #d0e1f9; padding: 13px 15px; border-radius: 14px; font-weight: 800; font-size: 14.5px; color: #0b2545; cursor: pointer; text-align: left; transition: all 0.18s; }
+    .opt-btn.correct { background: #2ec4b6 !important; border-color: #2ec4b6 !important; color: #ffffff !important; }
+    .opt-btn.wrong { background: #e63946 !important; border-color: #e63946 !important; color: #ffffff !important; }
+
+    /* Áudio "Ouça e escolha" */
+    .audio-banner { background: #134074; color: #ffffff; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; cursor: pointer; }
+    .audio-icon-circle { width: 42px; height: 42px; border-radius: 50%; background: #ffb703; color: #0b2545; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+
+    /* Microfone Semáforo */
+    .mic-area { background: #eef4f8; border-radius: 16px; padding: 16px; text-align: center; border: 2px solid #d0e1f9; }
+    .mic-btn { width: 58px; height: 58px; border-radius: 50%; background: #ffb703; border: none; color: #0b2545; font-size: 25px; cursor: pointer; box-shadow: 0 5px 14px rgba(255, 183, 3, 0.4); display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; transition: background-color 0.25s; }
+    .mic-btn.listening { animation: pulseGreen 1.1s infinite; background: #2ec4b6; color: #ffffff; }
+    @keyframes pulseGreen {
+      0% { box-shadow: 0 0 0 0 rgba(46, 196, 182, 0.75); }
+      70% { box-shadow: 0 0 0 16px rgba(46, 196, 182, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(46, 196, 182, 0); }
+    }
+    .mic-status { font-size: 13px; font-weight: 800; color: #5c677d; }
+
+    /* EXERCÍCIO: IMAGEM + BOTÃO OUVIR GRANDE + ESCOLHA DE GRAFIA */
+    .listen-obj-area {
+      background: #eef4f8;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+      border: 2px solid #d0e1f9;
+    }
+    .img-exercise-frame { width: 165px; height: 150px; margin: 0 auto 12px; border-radius: 16px; overflow: hidden; border: 2px solid #d0e1f9; background: #ffffff; display: flex; align-items: center; justify-content: center; }
+    .img-exercise-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .btn-ouvir-grande {
+      background: #ffb703;
+      color: #0b2545;
+      border: none;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 5px 14px rgba(255, 183, 3, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.15s;
+    }
+    .btn-ouvir-grande:active { transform: scale(0.96); }
+    .listen-reveal-box {
+      display: none;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 2px dashed #cbd5e1;
+      animation: fadeReveal 0.25s ease;
+    }
+    .listen-reveal-box.visible { display: block; }
+    @keyframes fadeReveal {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .listen-prompt-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0b2545;
+      margin-bottom: 10px;
+    }
+    .dual-opt-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .dual-opt-btn {
+      background: #ffffff;
+      border: 2px solid #d0e1f9;
+      padding: 13px 10px;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #0b2545;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .dual-opt-btn.correct { background: #2ec4b6 !important; border-color: #2ec4b6 !important; color: #ffffff !important; }
+    .dual-opt-btn.wrong { background: #e63946 !important; border-color: #e63946 !important; color: #ffffff !important; }
+
+    /* Bate-papo com botões (Monte sua resposta) */
+    .chat-prompt-box { background: #0a750a; color: #ffffff; padding: 12px 14px; border-radius: 14px; margin-bottom: 10px; }
+    .answer-slots { min-height: 46px; background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 12px; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .word-chip { background: #eef4f8; border: 1.5px solid #cbd5e1; color: #0b2545; padding: 7px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+    .word-chip.selected { background: #134074; color: #ffffff; border-color: #134074; }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+    .chat-btn-row { display: flex; gap: 8px; }
+    .btn-clear { background: #e2e8f0; color: #0b2545; border: none; padding: 11px 14px; border-radius: 12px; font-weight: 900; font-size: 13.5px; cursor: pointer; }
+    .btn-check { background: #ffb703; color: #0b2545; border: none; padding: 11px 16px; border-radius: 12px; font-weight: 900; font-size: 14px; cursor: pointer; flex: 1; }
+
+    /* Monte a dupla */
+    .pairs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pair-col { display: flex; flex-direction: column; gap: 8px; }
+    .pair-col-header { text-align: center; font-size: 11px; font-weight: 900; background: #eef4f8; color: #5c677d; padding: 5px; border-radius: 8px; }
+    .pair-btn { background: #eef4f8; border: 2px solid #d0e1f9; padding: 11px 8px; border-radius: 12px; font-size: 13.5px; font-weight: 800; color: #0b2545; cursor: pointer; text-align: center; transition: all 0.15s; }
+    .pair-btn.active { background: #ffb703; border-color: #f59e0b; color: #0b2545; }
+    .pair-btn.matched { background: #2ec4b6; border-color: #2ec4b6; color: #ffffff; pointer-events: none; }
+    .pair-btn.wrong { background: #e63946; border-color: #e63946; color: #ffffff; }
+
+    /* Modais de Vitória, Pendências e Confirmação de Saída */
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+    .modal-overlay.show { display: flex; opacity: 1; visibility: visible; }
+    .modal-box { background: #ffffff; color: #0b2545; padding: 24px; border-radius: 20px; text-align: center; max-width: 380px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+    .modal-title { font-size: 18px; font-weight: 900; margin-bottom: 8px; }
+    .modal-desc { font-size: 14px; color: #5c677d; font-weight: 700; line-height: 1.4; }
+    #victory-modal .modal-box { max-width: 340px; }
+    .btn-primary { background: #ffb703; color: #0b2545; border: none; padding: 12px; border-radius: 12px; font-weight: 900; flex: 1; cursor: pointer; }
+    .btn-secondary { background: #e1e9f0; color: #0b2545; border: none; padding: 12px; border-radius: 12px; font-weight: 900; flex: 1; cursor: pointer; }
+    .btn-continue { background: #ffb703; color: #0b2545; border: none; padding: 14px 28px; border-radius: 50px; font-weight: 900; font-size: 16px; margin-top: 20px; cursor: pointer; width: 100%; }
+    .btn-small-hear { background: #d0e1f9; color: #134074; border: none; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 900; cursor: pointer; }
+
+    /* =====================================================================
+       VOCABULÁRIO VISUAL (FLASHCARDS VISUAIS FALADOS)
+    ===================================================================== */
+    .flashcard-box { background: #eef4f8; border: 2px solid #d0e1f9; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; transition: all 0.25s; }
+    .flashcard-box.hit { background: #e6faf8; border-color: #2ec4b6; }
+    .flashcard-box.miss { background: #ffeaea; border-color: #e63946; }
+    .flash-img-frame { width: 170px; height: 150px; border-radius: 16px; overflow: hidden; background: #ffffff; border: 2px solid #d0e1f9; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .flash-img-frame img { width: 100%; height: 100%; object-fit: cover; }
+    .flash-hint-pt { font-size: 15px; font-weight: 900; color: #0b2545; }
+    .flash-reveal-es { font-size: 18px; font-weight: 900; color: #134074; min-height: 24px; }
+    .flash-meta-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 900; color: #134074; }
+
+    /* =====================================================================
+       CHUVA DE PALAVRAS (ASTEROIDES MODERNIZADO • 3 FASES)
+    ===================================================================== */
+    .astro-shell {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, #133b6e 0%, #07172e 65%, #040d1a 100%);
+      border: 2.5px solid #1d4ed8;
+      box-shadow: inset 0 0 28px rgba(46, 196, 182, 0.18), 0 8px 20px rgba(11, 37, 69, 0.25);
+    }
+    .astro-hud {
+      background: rgba(8, 28, 51, 0.92);
+      backdrop-filter: blur(6px);
+      padding: 10px 12px 12px;
+      border-bottom: 2px solid rgba(46, 196, 182, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 3;
+    }
+    .astro-stats-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .astro-pill {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+    .astro-pill strong { color: #ffb703; }
+    .astro-pill.teal strong { color: #2ec4b6; }
+    .astro-target-card {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(19, 64, 116, 0.95) 0%, rgba(11, 37, 69, 0.98) 100%);
+      border: 1.5px solid #2ec4b6;
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+    .astro-target-label {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: #2ec4b6;
+      text-transform: uppercase;
+      display: block;
+    }
+    .astro-target-word {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 8px rgba(46, 196, 182, 0.45);
+    }
+    .astro-hear-btn {
+      background: rgba(255, 183, 3, 0.18);
+      border: 1.5px solid #ffb703;
+      color: #ffb703;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .astro-hear-btn:active { transform: scale(0.92); }
+    .astro-arena {
+      position: relative;
+      width: 100%;
+      height: 335px;
+      touch-action: none;
+    }
+    #astro-canvas-25 {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .astro-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 19, 38, 0.92);
+      backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      z-index: 5;
+      color: #ffffff;
+    }
+    .astro-overlay.hidden {
+      display: none;
+    }
+    .astro-overlay-title {
+      font-size: 21px;
+      font-weight: 900;
+      color: #ffb703;
+      margin-bottom: 6px;
+    }
+    .astro-overlay-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      max-width: 290px;
+    }
+    .astro-summary-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .astro-stat-chip {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+    .astro-record-badge {
+      background: rgba(255, 183, 3, 0.2);
+      border: 1px solid #ffb703;
+      color: #ffb703;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .astro-btn-action {
+      background: linear-gradient(135deg, #ffb703 0%, #fb8500 100%);
+      color: #0b2545;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 183, 3, 0.35);
+      transition: transform 0.15s;
+    }
+    .astro-btn-action:active { transform: scale(0.96); }
+  </style>
+</head>
+<body>
+
+  <!-- =====================================================================
+       [SEÇÃO HTML 01] TOPO FIXO DA AULA 2
+  ===================================================================== -->
+  <div class="header">
+    <div class="header-left">
+      <button class="back-btn" onclick="confirmExit()">←</button>
+      <div class="header-title">Aula 2 • Primeiros Cumprimentos - Parte 2</div>
+    </div>
+    <div class="xp-badge" id="xp-display">⭐ 0 XP</div>
+  </div>
+
+  <!-- =====================================================================
+       [SEÇÃO HTML 01-B] ESTEIRA DE ETAPAS (ABAS DIVIDIDAS A CADA 8 EXERCÍCIOS)
+  ===================================================================== -->
+  <div class="steps-bar-wrap">
+    <div class="steps-bar" id="steps-bar">
+      <div class="step-dot active unlocked" id="sec-dot-0" onclick="irParaSecaoSeDesbloqueada(0)"></div>
+      <div class="step-dot" id="sec-dot-1" onclick="irParaSecaoSeDesbloqueada(1)"></div>
+    </div>
+    <div class="steps-meta-row">
+      <span id="section-step-label">Aba 1 de 2 • Exercícios 1 a 8</span>
+      <span class="steps-meta-badge" id="progress-counter">0 / 15 concluídos</span>
+    </div>
+  </div>
+
+  <div class="container" id="swipe-area">
+
+    <!-- =====================================================================
+         ABA / SEÇÃO 0: EXERCÍCIOS 1 A 8
+    ===================================================================== -->
+    <div class="section-slide active" id="section-slide-0">
+
+      <!-- BALÃO DE MASCOTE À ESQUERDA -->
+      <div class="mascot-section">
+        <img class="capybara-avatar" src="cap_vareta_livro_ladodireito.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladodireito.png';">
+        <div class="speech-bubble">
+          <span class="typed-text" data-texto="Nesta nova aula vamos continuar aprendendo expressões para conhecer e cumprimentos."></span><span class="cursor"></span>
+        </div>
+      </div>
+
+      <!-- BLOCO DEMONSTRATIVO -->
+      <div class="demo-media-card">
+        <img class="demo-media-img" src="saludo.jpg" alt="Cumprimentos e Objetos" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/saludo.jpg';">
+        <div class="demo-media-caption">
+          <strong>Palavras de estudo nesta aula</strong><br><br>
+          Até breve — <strong>Hasta pronto</strong><br>
+          Até mais — <strong>Nos vemos</strong><br>
+          Muito obrigado(a) — <strong>Muchas gracias</strong><br>
+          Bonito(a) — <strong>Bonito / Bonita</strong><br>
+          Até logo — <strong>Hasta luego</strong><br>
+          Garfo — <strong>Tenedor</strong><br>
+          Xícara — <strong>Taza</strong><br>
+          Copo — <strong>Vaso</strong><br>
+          Gostaria — <strong>Me gustaría</strong><br>
+          Claro! — <strong>¡Claro!</strong>
+        </div>
+      </div>
+
+      <!-- DIÁLOGO INTRODUTÓRIO COM MP3 -->
+      <div class="dialogue-card">
+        <audio id="player-dialogo" preload="auto"></audio>
+        <div class="dialogue-header-bar">
+          <div>
+            <h2 class="dialogue-header">🗣️ Diálogo na Cafeteria</h2>
+            <span class="dialogue-sub">Toque no play ou em qualquer fala para ouvir</span>
+          </div>
+          <div class="dialogue-controls">
+            <button type="button" class="btn-play-all" id="btn-dialogo-play" onclick="alternarLeituraDialogo()">
+              ▶️ Ouvir Diálogo
+            </button>
+            <button type="button" class="btn-stop-audio" id="btn-dialogo-stop" onclick="pararLeituraDialogo()" disabled>
+              ⏹️ Parar
+            </button>
+          </div>
+        </div>
+
+        <!-- Fala 1: Masculino -->
+        <div class="dialogue-line" id="fala-0" onclick="lerFalaUnica(0)">
+          <div class="es-text">
+            <strong style="color:#2563eb;">Carlos:</strong> ¡Hola, Sofía! Qué <span class="hl">bonito</span> lugar. <span class="hl">Me gustaría</span> tomar un café.
+          </div>
+          <div class="pt-text">
+            Olá, Sofía! Que lugar <span class="hl">bonito</span>. <span class="hl">Gostaria</span> de tomar um café.
+          </div>
+        </div>
+
+        <!-- Fala 2: Feminino -->
+        <div class="dialogue-line speaker-b" id="fala-1" onclick="lerFalaUnica(1)">
+          <div class="es-text">
+            <strong style="color:#db2777;">Sofía:</strong> ¡<span class="hl">Claro!</span> Aquí tienes una <span class="hl">taza</span> de café, un <span class="hl">vaso</span> de agua y un <span class="hl">tenedor</span> para el pastel.
+          </div>
+          <div class="pt-text">
+            <span class="hl">Claro!</span> Aqui está uma <span class="hl">xícara</span> de café, um <span class="hl">copo</span> de água e um <span class="hl">garfo</span> para o bolo.
+          </div>
+        </div>
+
+        <!-- Fala 3: Masculino -->
+        <div class="dialogue-line" id="fala-2" onclick="lerFalaUnica(2)">
+          <div class="es-text">
+            <strong style="color:#2563eb;">Carlos:</strong> ¡<span class="hl">Muchas gracias</span>, Sofía! Eres muy amable.
+          </div>
+          <div class="pt-text">
+            <span class="hl">Muito obrigado</span>, Sofía! Você é muito gentil.
+          </div>
+        </div>
+
+        <!-- Fala 4: Feminino -->
+        <div class="dialogue-line speaker-b" id="fala-3" onclick="lerFalaUnica(3)">
+          <div class="es-text">
+            <strong style="color:#db2777;">Sofía:</strong> De nada, Carlos. Ya me voy. ¡<span class="hl">Hasta luego</span>!
+          </div>
+          <div class="pt-text">
+            De nada, Carlos. Já estou indo. <span class="hl">Até logo</span>!
+          </div>
+        </div>
+
+        <!-- Fala 5: Masculino -->
+        <div class="dialogue-line" id="fala-4" onclick="lerFalaUnica(4)">
+          <div class="es-text">
+            <strong style="color:#2563eb;">Carlos:</strong> ¡<span class="hl">Hasta pronto</span>! ¡<span class="hl">Nos vemos</span>!
+          </div>
+          <div class="pt-text">
+            <span class="hl">Até breve</span>! <span class="hl">Até mais</span>!
+          </div>
+        </div>
+      </div>
+
+      <!-- ETAPA 1 -->
+      <div class="stage-divider">
+        <span>Etapa 1. Primeiras palavras para aprender hoje.</span>
+        <span class="stage-progress-tag" id="sec-count-0">0 / 8</span>
+      </div>
+
+      <!-- EXERCÍCIO 1: COMBINE OS PARES -->
+      <div class="ex-card" id="card-ex-1">
+        <div class="ex-question">1. Combine os pares: Toque em português e depois na tradução em espanhol:</div>
+        <div id="pairs-round-tag-1" style="text-align:center; font-size:12px; font-weight:900; color:#134074; margin-bottom:8px;">Rodada 1 de 2</div>
+        <div class="pairs-grid" id="pairs-ex-1"></div>
+        <div id="pairs-count-1" style="text-align:center; font-size:12px; font-weight:800; color:#5c677d; margin-top:8px;">0 de 10 pares combinados</div>
+      </div>
+
+      <!-- EXERCÍCIO 2 (EXERCÍCIO 1 MODELO: O QUE SIGNIFICA -> ATÉ BREVE) -->
+      <div class="ex-card" id="card-ex-2">
+        <div class="ex-question">2. O que significa: "Hasta pronto"?</div>
+        <div class="options-list">
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(2, this, false)">Muito obrigado</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(2, this, true)">Até breve</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(2, this, false)">Gostaria</button>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO 3 (EXERCÍCIO 1 MODELO: O QUE SIGNIFICA -> ATÉ MAIS) -->
+      <div class="ex-card" id="card-ex-3">
+        <div class="ex-question">3. O que significa: "Nos vemos"?</div>
+        <div class="options-list">
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(3, this, true)">Até mais</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(3, this, false)">Claro!</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(3, this, false)">Bonito</button>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO 4 (EXERCÍCIO 1 MODELO: O QUE SIGNIFICA -> MUITO OBRIGADO(A)) -->
+      <div class="ex-card" id="card-ex-4">
+        <div class="ex-question">4. O que significa: "Muchas gracias"?</div>
+        <div class="options-list">
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(4, this, false)">Até logo</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(4, this, false)">Até breve</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(4, this, true)">Muito Obrigado(a)</button>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO 5 (EXERCÍCIO 1 MODELO: O QUE SIGNIFICA -> BONITO(A)) -->
+      <div class="ex-card" id="card-ex-5">
+        <div class="ex-question">5. O que significa: "Bonito / Bonita"?</div>
+        <div class="options-list">
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(5, this, true)">Bonito(a)</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(5, this, false)">Garfo</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(5, this, false)">Xícara</button>
+        </div>
+      </div>
+
+      <!-- ETAPA 2 -->
+      <div class="stage-divider">
+        <span>Etapa 2. Afinando os ouvidos.</span>
+      </div>
+
+      <!-- BALÃO DE MASCOTE À ESQUERDA -->
+      <div class="mascot-section">
+        <img class="capybara-avatar" src="cap_vareta_livro_ladodireito.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladodireito.png';">
+        <div class="speech-bubble">
+          <span class="typed-text" data-texto="Que tal ouvir algumas expressões para ir reconhecendo as palavras e a diferença nos sons de algumas palavras."></span><span class="cursor"></span>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO 6 (EXERCÍCIO 9 MODELO: TOQUE PARA OUVIR 1) -->
+      <div class="ex-card" id="card-ex-6">
+        <div class="ex-question">6. Toque para ouvir em espanhol e marque o significado correto:</div>
+        <div class="audio-banner" onclick="falarEspanhol('¡Claro! Me gustaría una taza de café.')">
+          <div class="audio-icon-circle">🔊</div>
+          <div>
+            <div style="font-weight:900; font-size:14px;">Ouvir expressão em espanhol</div>
+            <div style="font-size:11.5px; color:#cbd5e1;">Toque para ouvir</div>
+          </div>
+        </div>
+        <div class="options-list">
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(6, this, false)">Muito obrigado! Até logo.</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(6, this, true)">Claro! Gostaria de uma xícara de café.</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(6, this, false)">Que copo bonito! Até breve.</button>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO 7 (EXERCÍCIO 9 MODELO: TOQUE PARA OUVIR 2) -->
+      <div class="ex-card" id="card-ex-7">
+        <div class="ex-question">7. Toque para ouvir em espanhol e marque o significado correto:</div>
+        <div class="audio-banner" onclick="falarEspanhol('Muchas gracias. ¡Hasta pronto!')">
+          <div class="audio-icon-circle">🔊</div>
+          <div>
+            <div style="font-weight:900; font-size:14px;">Ouvir expressão em espanhol</div>
+            <div style="font-size:11.5px; color:#cbd5e1;">Toque para ouvir</div>
+          </div>
+        </div>
+        <div class="options-list">
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(7, this, true)">Muito obrigado(a). Até breve!</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(7, this, false)">Gostaria de um garfo. Até mais!</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(7, this, false)">Claro! Que lugar bonito.</button>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO 8 (EXERCÍCIO 9 MODELO: TOQUE PARA OUVIR 3) -->
+      <div class="ex-card" id="card-ex-8">
+        <div class="ex-question">8. Toque para ouvir em espanhol e marque o significado correto:</div>
+        <div class="audio-banner" onclick="falarEspanhol('¡Hasta luego! Nos vemos pronto.')">
+          <div class="audio-icon-circle">🔊</div>
+          <div>
+            <div style="font-weight:900; font-size:14px;">Ouvir expressão em espanhol</div>
+            <div style="font-size:11.5px; color:#cbd5e1;">Toque para ouvir</div>
+          </div>
+        </div>
+        <div class="options-list">
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(8, this, false)">Muito obrigado pelo copo e pela xícara.</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(8, this, false)">Claro! Gostaria de ir agora.</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(8, this, true)">Até logo! Até mais (nos vemos em breve).</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- =====================================================================
+         ABA / SEÇÃO 1: EXERCÍCIOS 9 A 15
+    ===================================================================== -->
+    <div class="section-slide" id="section-slide-1">
+      <div class="stage-divider">
+        <span>ETAPA 2 & PRÁTICA FINAL • EXERCÍCIOS 9 A 15</span>
+        <span class="stage-progress-tag" id="sec-count-1">0 / 7</span>
+      </div>
+
+      <!-- MASCOTE DO LADO DIREITO -->
+      <div class="mascot-section-right">
+        <div class="speech-bubble-right">
+          <span class="typed-text" data-texto="Atenção a essa diferença importante! Em espanhol: xícara (com alça, para café ou chá) se diz 'taza'; copo comum (de água ou suco) se diz 'vaso' (não confunda com vaso de plantas, que é 'maceta'); e taça (com haste/pé, para vinho ou brindes) se diz 'copa'!"></span><span class="cursor"></span>
+        </div>
+        <img class="capybara-avatar-right" src="cap_quadro_lado esquerdo.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_quadro_lado esquerdo.png';">
+      </div>
+
+      <!-- EXERCÍCIO 9: IMAGEM XÍCARA + OUVIR -->
+      <div class="ex-card" id="card-ex-9">
+        <div class="ex-question">9. Observe a imagem e toque no botão para ouvir o nome em espanhol:</div>
+        <div class="listen-obj-area">
+          <div class="img-exercise-frame">
+            <img src="xicara.jpg" alt="Xícara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/xicara.jpg';">
+          </div>
+          <button type="button" class="btn-ouvir-grande" onclick="ouvirObjetoExercicio(9, 'Taza')">🔊 OUVIR</button>
+
+          <div class="listen-reveal-box" id="reveal-ex-9">
+            <div class="listen-prompt-title">Qual o nome desse objeto em espanhol?</div>
+            <div class="dual-opt-row">
+              <button type="button" class="dual-opt-btn" onclick="verificarEscolhaObjeto(9, this, true)">Taza</button>
+              <button type="button" class="dual-opt-btn" onclick="verificarEscolhaObjeto(9, this, false)">Vaso</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO: IMAGEM + OUVIR (TAÇA) -->
+      <div class="ex-card" id="card-ex-10">
+        <div class="ex-question">10. Observe a imagem e toque no botão para ouvir o nome em espanhol:</div>
+        <div class="listen-obj-area">
+          <div class="img-exercise-frame">
+            <img src="taca.jpg" alt="Taça" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/taca.jpg';">
+          </div>
+          <button type="button" class="btn-ouvir-grande" onclick="ouvirObjetoExercicio(10, 'Copa')">🔊 OUVIR</button>
+
+          <div class="listen-reveal-box" id="reveal-ex-10">
+            <div class="listen-prompt-title">Qual o nome desse objeto em espanhol?</div>
+            <div class="dual-opt-row">
+              <button type="button" class="dual-opt-btn" onclick="verificarEscolhaObjeto(10, this, false)">Taza</button>
+              <button type="button" class="dual-opt-btn" onclick="verificarEscolhaObjeto(10, this, true)">Copa</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO 11: IMAGEM GARFO + OUVIR -->
+      <div class="ex-card" id="card-ex-11">
+        <div class="ex-question">11. Observe a imagem e toque no botão para ouvir o nome em espanhol:</div>
+        <div class="listen-obj-area">
+          <div class="img-exercise-frame">
+            <img src="garfo.jpg" alt="Garfo" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/garfo.jpg';">
+          </div>
+          <button type="button" class="btn-ouvir-grande" onclick="ouvirObjetoExercicio(11, 'Tenedor')">🔊 OUVIR</button>
+
+          <div class="listen-reveal-box" id="reveal-ex-11">
+            <div class="listen-prompt-title">Qual o nome desse objeto em espanhol?</div>
+            <div class="dual-opt-row">
+              <button type="button" class="dual-opt-btn" onclick="verificarEscolhaObjeto(11, this, true)">Tenedor</button>
+              <button type="button" class="dual-opt-btn" onclick="verificarEscolhaObjeto(11, this, false)">Cuchara</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO 12 (EXERCÍCIO 11 MODELO: MONTE SUA RESPOSTA - VERSÃO 1) -->
+      <div class="ex-card" id="card-ex-12">
+        <div class="ex-question">12. Monte sua resposta:</div>
+        <div class="chat-prompt-box">
+          <div style="font-weight:900; color:#ffb703; font-size:15px;">🗣️ Peça um café com educação: <span style="color: white;"><em>¡Claro! Me gustaría un café.</em></span></div>
+          <div style="font-size:12px; color:#cbd5e1; margin-top:3px;">Claro! Gostaria de um café.</div>
+        </div>
+        <div class="answer-slots" id="slots-ex-12"></div>
+        <div class="word-bank" id="bank-ex-12"></div>
+        <div class="chat-btn-row">
+          <button class="btn-clear" onclick="limparBatePapo(12)">Limpar</button>
+          <button class="btn-check" onclick="verificarBatePapo(12)">Verificar Resposta</button>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO 13 (EXERCÍCIO 11 MODELO: MONTE SUA RESPOSTA - VERSÃO 2) -->
+      <div class="ex-card" id="card-ex-13">
+        <div class="ex-question">13. Monte sua resposta:</div>
+        <div class="chat-prompt-box">
+          <div style="font-weight:900; color:#ffb703; font-size:15px;">🗣️ Agradeça e despeça-se: <span style="color: white;"><em>Muchas gracias. ¡Hasta pronto!</em></span></div>
+          <div style="font-size:12px; color:#cbd5e1; margin-top:3px;">Muito obrigado(a). Até breve!</div>
+        </div>
+        <div class="answer-slots" id="slots-ex-13"></div>
+        <div class="word-bank" id="bank-ex-13"></div>
+        <div class="chat-btn-row">
+          <button class="btn-clear" onclick="limparBatePapo(13)">Limpar</button>
+          <button class="btn-check" onclick="verificarBatePapo(13)">Verificar Resposta</button>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO 14: VOCABULÁRIO VISUAL (8 IMAGENS) -->
+      <div class="ex-card" id="card-ex-14">
+        <div class="ex-question">14. Vocabulário Visual (8 imagens): Veja cada imagem e fale o nome em espanhol:</div>
+        <div id="flashcards-mount-14">
+          <div class="flashcard-box">
+            <div style="font-size:13px; font-weight:800; color:#5c677d;">
+              Mochila • Sapato • Colher • Faca • Garfo • Xícara • Copo • Taça
+            </div>
+            <button class="btn-check" onclick="iniciarEx14ImagensFaladas()">🎙️ Iniciar Vocabulário Visual</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO 15: CHUVA DE PALAVRAS (3 FASES) -->
+      <div class="ex-card" id="card-ex-15">
+        <div class="ex-question">15. Chuva de Palavras (3 Fases): Toque na tradução certa antes que caia!</div>
+        <div style="font-size:12.5px; font-weight:700; color:#5c677d; margin-bottom:10px;">
+          Observe a palavra em <strong>Espanhol</strong> no visor e toque na cápsula correspondente em <strong>Português</strong>.
+        </div>
+
+        <div class="astro-shell">
+          <div class="astro-hud">
+            <div class="astro-stats-row">
+              <span class="astro-pill">Fase <strong id="astro-fase-15">1</strong>/3</span>
+              <span class="astro-pill teal">Acertos <strong id="astro-prog-15">0</strong>/<span id="astro-meta-15">8</span></span>
+              <span class="astro-pill">⏱️ <strong id="astro-timer-15">00:00</strong></span>
+            </div>
+            <div class="astro-target-card">
+              <div>
+                <span class="astro-target-label">Alvo em Espanhol</span>
+                <div class="astro-target-word" id="astro-target-15">HASTA PRONTO</div>
+              </div>
+              <button type="button" class="astro-hear-btn" onclick="ouvirAlvoAstro15()" title="Ouvir palavra">🔊</button>
+            </div>
+          </div>
+
+          <div class="astro-arena">
+            <canvas id="astro-canvas-15"></canvas>
+
+            <div class="astro-overlay" id="astro-overlay-15">
+              <div style="font-size:38px; margin-bottom:6px;" id="astro-ov-icon-15">🚀</div>
+              <div class="astro-overlay-title" id="astro-ov-title-15">Chuva de Palavras</div>
+              <div class="astro-overlay-sub" id="astro-ov-desc-15">
+                3 fases rápidas com as expressões e palavras desta aula. Fase 1 começa com 2 opções!
+              </div>
+              <div class="astro-summary-row" id="astro-ov-stats-15" style="display:none;">
+                <span class="astro-stat-chip" style="color:#2ec4b6;">✅ Acertos: <span id="astro-ov-hits-15">8</span></span>
+                <span class="astro-stat-chip" style="color:#fca5a5;">❌ Erros: <span id="astro-ov-misses-15">0</span></span>
+                <span class="astro-stat-chip" style="color:#ffffff;">⏱️ <span id="astro-ov-time-15">00:00</span></span>
+              </div>
+              <div class="astro-record-badge" id="astro-ov-record-15">★ NOVO RECORDE NA FASE! ★</div>
+              <button type="button" class="astro-btn-action" id="astro-ov-btn-15" onclick="iniciarOuAvancarAstro15()">
+                🚀 Iniciar Fase 1
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- =====================================================================
+         BARRA DE DESLIZE LATERAL COM BOTÕES NO FINAL DA PÁGINA
+    ===================================================================== -->
+    <div class="section-nav-controls" id="section-nav-controls">
+      <button type="button" class="btn-prev-section" id="btn-prev-section" onclick="voltarSecaoAnterior()" disabled>
+        ← Etapa Anterior
+      </button>
+      <button type="button" class="btn-skip-section" id="btn-skip-section" onclick="pularOuAvancarSecao()">
+        Pular Etapa →
+      </button>
+    </div>
+    <div class="swipe-hint" id="swipe-hint">
+      Complete esta aba para deslizar para a próxima, ou toque em "Pular Etapa"
+    </div>
+
+  </div>
+
+  <!-- MODAL DE PENDÊNCIAS AO FINAL DA ÚLTIMA SEÇÃO -->
+  <div id="skipped-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="font-size: 46px; margin-bottom: 8px;">⏭️</div>
+      <div class="modal-title">Você ainda tem etapas incompletas!</div>
+      <div class="modal-desc" id="skipped-modal-desc" style="margin-bottom: 14px;">
+        Algumas abas foram puladas ou ficaram com exercícios pendentes.
+      </div>
+      <div id="skipped-sections-list" style="display:flex; flex-direction:column; gap:8px; margin-bottom:14px;"></div>
+      <button class="btn-secondary" style="width:100%;" onclick="fecharModalPendencias()">Fechar aviso</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE VITÓRIA -->
+  <div id="victory-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="font-size: 60px;">🏆</div>
+      <div style="font-size: 26px; font-weight: 900; color: #2ec4b6; margin-top: 10px;">¡Excelente Trabajo!</div>
+      <p style="font-size: 14px; font-weight: 700; color: #6c757d; margin-top: 8px;">
+        Você completou todos os 15 exercícios da Aula 2 e dominou os novos cumprimentos e palavras em espanhol!
+      </p>
+      <div style="margin-top: 15px; background: #eef4f8; padding: 12px; border-radius: 12px; font-weight: 800; color: #ffb703;">
+        🌟 +120 XP Ganhos | Progresso Salvo
+      </div>
+      <button class="btn-continue" onclick="voltarParaTrilha()">Voltar para a Trilha</button>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMAÇÃO DE SAÍDA -->
+  <div id="exit-modal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="font-size: 40px; margin-bottom: 10px;">⚠️</div>
+      <div class="modal-title">Ainda há exercícios incompletos!</div>
+      <div class="modal-desc">Deseja terminar depois? Seu progresso atual ficará salvo.</div>
+      <div style="display: flex; gap: 10px; width: 100%; margin-top: 15px;">
+        <button class="btn-secondary" onclick="closeExitModal()">Não, continuar</button>
+        <button class="btn-primary" onclick="exitLesson()">Sim, sair</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       LÓGICA JAVASCRIPT DA AULA 2 (ID: aula2_basica)
+  ===================================================================== -->
+  <script>
+    const URL_AULAS_BASICAS = 'https://weyload.github.io/Fale-Tela-inicial/aulas_basicas.html';
+    const LESSON_ID = 'aula2_basica';
+    const TOTAL_EXERCICIOS = 15;
+    const concluidosSet = new Set();
+
+    // Divisão em abas a cada 8 exercícios (Aba 1: 1 a 8 | Aba 2: 9 a 15)
+    const SECOES_AULA2 = [
+      {
+        titulo: 'Aba 1 de 2 • Exercícios 1 a 8',
+        nomeCurto: 'Aba 1: Cumprimentos e Audição (1 a 8)',
+        exercicios: ['1', '2', '3', '4', '5', '6', '7', '8']
+      },
+      {
+        titulo: 'Aba 2 de 2 • Exercícios 9 a 15',
+        nomeCurto: 'Aba 2: Objetos, Frases e Desafio (9 a 15)',
+        exercicios: ['9', '10', '11', '12', '13', '14', '15']
+      }
+    ];
+
+    let secaoAtual = 0;
+    const secoesDesbloqueadas = new Set([0]);
+    const secoesPuladas = new Set();
+    let timerAutoAvancoSecao = null;
+
+    // Variáveis globais de áudio e microfone blindado
+    let audioMp3Atual = null;
+    let utterLeituraAtual = null;
+    let sessaoVozCounter = 0;
+    let sessaoVozAtiva = null;
+    let aguardandoVoz = false;
+    let ouvindoCallback = null;
+    let timestampUltimoAceite = 0;
+    let timerVozGeral = null;
+    let sharedAudioCtx = null;
+
+    function obterAudioContext() {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioContextClass) return null;
+      if (!sharedAudioCtx) {
+        sharedAudioCtx = new AudioContextClass();
+      }
+      if (sharedAudioCtx.state === 'suspended') {
+        sharedAudioCtx.resume().catch(() => {});
+      }
+      return sharedAudioCtx;
+    }
+
+    function isSecaoConcluida(idx) {
+      return SECOES_AULA2[idx].exercicios.every(id => concluidosSet.has(id));
+    }
+
+    function atualizarInterfaceSecoes() {
+      SECOES_AULA2.forEach((sec, idx) => {
+        const dot = document.getElementById(`sec-dot-${idx}`);
+        const feitasNaSecao = sec.exercicios.filter(id => concluidosSet.has(id)).length;
+        const countTag = document.getElementById(`sec-count-${idx}`);
+        if (countTag) countTag.textContent = `${feitasNaSecao} / ${sec.exercicios.length}`;
+
+        if (!dot) return;
+        dot.className = 'step-dot';
+        if (secoesDesbloqueadas.has(idx)) dot.classList.add('unlocked');
+        if (isSecaoConcluida(idx)) {
+          secoesPuladas.delete(idx);
+          dot.classList.add('done');
+        } else if (secoesPuladas.has(idx)) {
+          dot.classList.add('skipped');
+        }
+        if (idx === secaoAtual) dot.classList.add('active');
+      });
+
+      const labelEl = document.getElementById('section-step-label');
+      if (labelEl) labelEl.textContent = SECOES_AULA2[secaoAtual].titulo;
+
+      const btnPrev = document.getElementById('btn-prev-section');
+      const btnSkip = document.getElementById('btn-skip-section');
+      const hintEl = document.getElementById('swipe-hint');
+
+      if (btnPrev) btnPrev.disabled = (secaoAtual === 0);
+
+      if (btnSkip) {
+        const proximaJaLiberada = (secaoAtual < SECOES_AULA2.length - 1) && secoesDesbloqueadas.has(secaoAtual + 1);
+        if (secaoAtual === SECOES_AULA2.length - 1) {
+          btnSkip.className = 'btn-skip-section';
+          btnSkip.textContent = isSecaoConcluida(secaoAtual) ? 'Concluir Aula 🏆' : 'Pular / Ver Pendências →';
+        } else if (proximaJaLiberada) {
+          btnSkip.className = 'btn-skip-section next-unlocked';
+          btnSkip.textContent = 'Próxima Aba →';
+        } else {
+          btnSkip.className = 'btn-skip-section';
+          btnSkip.textContent = 'Pular Etapa →';
+        }
+      }
+
+      if (hintEl) {
+        hintEl.textContent = secaoAtual > 0
+          ? '⇄ Arraste para a direita para rever a Aba 1 ou avance abaixo'
+          : 'Complete esta aba para deslizar para a próxima, ou toque em "Pular Etapa"';
+      }
+    }
+
+    function trocarParaSecao(novoIdx, direcao = 'next') {
+      if (novoIdx < 0 || novoIdx >= SECOES_AULA2.length || novoIdx === secaoAtual) return;
+      if (timerAutoAvancoSecao) {
+        clearTimeout(timerAutoAvancoSecao);
+        timerAutoAvancoSecao = null;
+      }
+      limparMotoresAtivos();
+
+      const slideAntigo = document.getElementById(`section-slide-${secaoAtual}`);
+      if (slideAntigo) slideAntigo.classList.remove('active', 'from-left');
+
+      secaoAtual = novoIdx;
+      secoesDesbloqueadas.add(novoIdx);
+
+      const slideNovo = document.getElementById(`section-slide-${secaoAtual}`);
+      if (slideNovo) {
+        slideNovo.classList.remove('from-left');
+        void slideNovo.offsetWidth;
+        if (direcao === 'prev') slideNovo.classList.add('from-left');
+        slideNovo.classList.add('active');
+      }
+
+      if (secaoAtual === 1) {
+        redimensionarCanvasAstro15();
+      }
+
+      atualizarInterfaceSecoes();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function irParaSecaoSeDesbloqueada(idx) {
+      if (!secoesDesbloqueadas.has(idx) || idx === secaoAtual) return;
+      const dir = idx < secaoAtual ? 'prev' : 'next';
+      trocarParaSecao(idx, dir);
+    }
+
+    function voltarSecaoAnterior() {
+      if (secaoAtual > 0) {
+        trocarParaSecao(secaoAtual - 1, 'prev');
+      }
+    }
+
+    function pularOuAvancarSecao() {
+      if (!isSecaoConcluida(secaoAtual)) {
+        secoesPuladas.add(secaoAtual);
+      }
+
+      if (secaoAtual < SECOES_AULA2.length - 1) {
+        secoesDesbloqueadas.add(secaoAtual + 1);
+        trocarParaSecao(secaoAtual + 1, 'next');
+      } else {
+        atualizarInterfaceSecoes();
+        if (concluidosSet.size >= TOTAL_EXERCICIOS) {
+          checkCompletion();
+        } else {
+          abrirModalPendencias();
+        }
+      }
+    }
+
+    function abrirModalPendencias() {
+      const listEl = document.getElementById('skipped-sections-list');
+      listEl.innerHTML = '';
+      SECOES_AULA2.forEach((sec, idx) => {
+        if (!isSecaoConcluida(idx)) {
+          const faltam = sec.exercicios.filter(id => !concluidosSet.has(id)).length;
+          const btn = document.createElement('button');
+          btn.className = 'btn-primary';
+          btn.style.width = '100%';
+          btn.textContent = `Ir para ${sec.nomeCurto} (faltam ${faltam})`;
+          btn.onclick = () => {
+            fecharModalPendencias();
+            trocarParaSecao(idx, idx < secaoAtual ? 'prev' : 'next');
+          };
+          listEl.appendChild(btn);
+        }
+      });
+      document.getElementById('skipped-modal').classList.add('show');
+    }
+
+    function fecharModalPendencias() {
+      document.getElementById('skipped-modal').classList.remove('show');
+    }
+
+    // Gesto horizontal (Swipe)
+    (function configurarSwipeSecoes() {
+      let toqueInicioX = 0;
+      let toqueInicioY = 0;
+
+      window.addEventListener('load', () => {
+        const area = document.getElementById('swipe-area');
+        if (!area) return;
+
+        area.addEventListener('touchstart', (e) => {
+          if (e.touches.length !== 1) return;
+          toqueInicioX = e.touches[0].clientX;
+          toqueInicioY = e.touches[0].clientY;
+        }, { passive: true });
+
+        area.addEventListener('touchend', (e) => {
+          if (!toqueInicioX || e.changedTouches.length !== 1) return;
+          const deltaX = e.changedTouches[0].clientX - toqueInicioX;
+          const deltaY = e.changedTouches[0].clientY - toqueInicioY;
+          toqueInicioX = 0;
+          toqueInicioY = 0;
+
+          if (Math.abs(deltaX) > 85 && Math.abs(deltaX) > Math.abs(deltaY) * 1.6) {
+            if (deltaX > 0 && secaoAtual > 0) {
+              voltarSecaoAnterior();
+            } else if (deltaX < 0 && secaoAtual < SECOES_AULA2.length - 1 && secoesDesbloqueadas.has(secaoAtual + 1)) {
+              trocarParaSecao(secaoAtual + 1, 'next');
+            }
+          }
+        }, { passive: true });
+      });
+    })();
+
+    function iniciarBaloesMascote() {
+      const observador = new IntersectionObserver((entradas, obs) => {
+        entradas.forEach((entrada) => {
+          if (entrada.isIntersecting) {
+            const elemento = entrada.target;
+            const texto = elemento.getAttribute('data-texto') || '';
+            let index = 0;
+
+            function digitar() {
+              if (index < texto.length) {
+                elemento.textContent += texto.charAt(index);
+                index++;
+                setTimeout(digitar, 28);
+              }
+            }
+
+            digitar();
+            obs.unobserve(elemento);
+          }
+        });
+      }, { threshold: 0.25 });
+
+      document.querySelectorAll('.typed-text').forEach((el) => observador.observe(el));
+    }
+
+    function atualizarPlacarTopo() {
+      const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+      document.getElementById('xp-display').textContent = `⭐ ${xpAtual} XP`;
+      document.getElementById('progress-counter').textContent = `${concluidosSet.size} / ${TOTAL_EXERCICIOS} concluídos`;
+      atualizarInterfaceSecoes();
+    }
+
+    function marcarExercicioConcluido(numEx, xpGanho = 10) {
+      const chave = String(numEx);
+      if (concluidosSet.has(chave)) return;
+      concluidosSet.add(chave);
+      const card = document.getElementById(`card-ex-${chave}`);
+      if (card) card.classList.add('completed');
+
+      const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+      localStorage.setItem('faleandgo_xp', String(xpAtual + xpGanho));
+      atualizarPlacarTopo();
+      tocarSomAcerto();
+
+      const idxSecaoDesteEx = SECOES_AULA2.findIndex(sec => sec.exercicios.includes(chave));
+      if (idxSecaoDesteEx !== -1 && isSecaoConcluida(idxSecaoDesteEx)) {
+        secoesPuladas.delete(idxSecaoDesteEx);
+        if (idxSecaoDesteEx < SECOES_AULA2.length - 1) {
+          secoesDesbloqueadas.add(idxSecaoDesteEx + 1);
+          atualizarInterfaceSecoes();
+          if (idxSecaoDesteEx === secaoAtual) {
+            timerAutoAvancoSecao = setTimeout(() => {
+              trocarParaSecao(idxSecaoDesteEx + 1, 'next');
+            }, 950);
+          }
+        }
+      }
+
+      checkCompletion();
+    }
+
+    /* =====================================================================
+       MOTORES DE ÁUDIO (DIÁLOGO MP3 MASC/FEM + TTS + SOM DE ACERTO E VITÓRIA)
+    ===================================================================== */
+    const audiosDialogoAula2 = [
+      'aula2_fala1_masc.mp3',
+      'aula2_fala2_fem.mp3',
+      'aula2_fala3_masc.mp3',
+      'aula2_fala4_fem.mp3',
+      'aula2_fala5_masc.mp3'
+    ];
+
+    let dialogoEstado = 'parado';
+    let dialogoIndiceAtual = 0;
+    let dialogoModoSequencial = false;
+
+    function obterPlayerDialogo() {
+      return document.getElementById('player-dialogo');
+    }
+
+    function destacarFalaDialogo(indice) {
+      document.querySelectorAll('.dialogue-line').forEach((el, i) => {
+        el.classList.toggle('falando-agora', i === indice);
+      });
+    }
+
+    function atualizarBotoesDialogo() {
+      const btnPlay = document.getElementById('btn-dialogo-play');
+      const btnStop = document.getElementById('btn-dialogo-stop');
+      if (!btnPlay || !btnStop) return;
+
+      if (dialogoEstado === 'tocando') {
+        btnPlay.classList.add('playing');
+        btnPlay.innerHTML = '⏸️ Pausar';
+        btnStop.disabled = false;
+      } else if (dialogoEstado === 'pausado') {
+        btnPlay.classList.remove('playing');
+        btnPlay.innerHTML = '▶️ Continuar';
+        btnStop.disabled = false;
+      } else {
+        btnPlay.classList.remove('playing');
+        btnPlay.innerHTML = '▶️ Ouvir Diálogo';
+        btnStop.disabled = true;
+      }
+    }
+
+    function tocarFaixaDialogo(indice, modoSequencial) {
+      pararApenasTtsEOutrosAudios();
+      const player = obterPlayerDialogo();
+      if (!player) return;
+
+      dialogoIndiceAtual = indice;
+      dialogoModoSequencial = modoSequencial;
+      dialogoEstado = 'tocando';
+      atualizarBotoesDialogo();
+      destacarFalaDialogo(indice);
+
+      player.pause();
+      player.src = audiosDialogoAula2[indice];
+      player.load();
+
+      player.onplay = () => {
+        if (dialogoEstado === 'tocando') {
+          destacarFalaDialogo(dialogoIndiceAtual);
+        }
+      };
+
+      player.onended = () => {
+        if (dialogoEstado !== 'tocando') return;
+
+        if (dialogoModoSequencial && dialogoIndiceAtual + 1 < audiosDialogoAula2.length) {
+          dialogoIndiceAtual++;
+          destacarFalaDialogo(dialogoIndiceAtual);
+          player.src = audiosDialogoAula2[dialogoIndiceAtual];
+          player.play().catch(() => pararLeituraDialogo());
+        } else {
+          pararLeituraDialogo();
+        }
+      };
+
+      player.onerror = () => {
+        pararLeituraDialogo();
+      };
+
+      player.play().catch(() => {
+        pararLeituraDialogo();
+      });
+    }
+
+    function alternarLeituraDialogo() {
+      const player = obterPlayerDialogo();
+      if (!player) return;
+
+      if (dialogoEstado === 'tocando') {
+        player.pause();
+        dialogoEstado = 'pausado';
+        atualizarBotoesDialogo();
+      } else if (dialogoEstado === 'pausado') {
+        dialogoEstado = 'tocando';
+        atualizarBotoesDialogo();
+        player.play().catch(() => {
+          tocarFaixaDialogo(dialogoIndiceAtual, dialogoModoSequencial);
+        });
+      } else {
+        tocarFaixaDialogo(0, true);
+      }
+    }
+
+    function lerFalaUnica(indice) {
+      tocarFaixaDialogo(indice, false);
+    }
+
+    function pararLeituraDialogo() {
+      dialogoEstado = 'parado';
+      dialogoIndiceAtual = 0;
+      dialogoModoSequencial = false;
+
+      const player = obterPlayerDialogo();
+      if (player) {
+        try {
+          player.onplay = null;
+          player.onended = null;
+          player.onerror = null;
+          player.pause();
+          player.currentTime = 0;
+          player.removeAttribute('src');
+        } catch (e) {}
+      }
+
+      destacarFalaDialogo(-1);
+      atualizarBotoesDialogo();
+    }
+
+    function pararApenasTtsEOutrosAudios() {
+      if (audioMp3Atual) {
+        try { audioMp3Atual.pause(); audioMp3Atual.currentTime = 0; } catch (e) {}
+        audioMp3Atual = null;
+      }
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.pause();
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+      utterLeituraAtual = null;
+      if (window.AppInventor) {
+        try {
+          window.AppInventor.setWebViewString("PararVoz_" + Date.now());
+        } catch (e) {}
+      }
+    }
+
+    function pararTodosAudios() {
+      pararLeituraDialogo();
+      pararApenasTtsEOutrosAudios();
+    }
+
+    function limparMotoresAtivos() {
+      if (typeof timerFlash14 !== 'undefined' && timerFlash14) { clearTimeout(timerFlash14); timerFlash14 = null; }
+      if (typeof pausarJogoAstro15 === 'function') { pausarJogoAstro15(); }
+      pararTodosAudios();
+      aguardandoVoz = false;
+      sessaoVozAtiva = null;
+      ouvindoCallback = null;
+      if (timerVozGeral) { clearTimeout(timerVozGeral); timerVozGeral = null; }
+    }
+
+    function falarEspanhol(texto, onDone) {
+      pararTodosAudios();
+      if (window.AppInventor) {
+        window.AppInventor.setWebViewString("Falar_" + texto);
+        if (onDone) setTimeout(onDone, 900);
+      } else if ('speechSynthesis' in window) {
+        const u = new SpeechSynthesisUtterance(texto);
+        u.lang = 'es-ES';
+        u.rate = 0.92;
+        if (onDone) {
+          u.onend = onDone;
+          u.onerror = onDone;
+        }
+        window.speechSynthesis.speak(u);
+      } else if (onDone) {
+        onDone();
+      }
+    }
+
+    function tocarSomAcerto() {
+      try {
+        const ctx = obterAudioContext();
+        if (!ctx) return;
+        const agora = ctx.currentTime;
+        [523.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.22, agora + i * 0.09);
+          gain.gain.exponentialRampToValueAtTime(0.0001, agora + i * 0.09 + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(agora + i * 0.09);
+          osc.stop(agora + i * 0.09 + 0.25);
+        });
+      } catch (e) {}
+    }
+
+    function tocarSomErro() {
+      try {
+        const ctx = obterAudioContext();
+        if (!ctx) return;
+        const agora = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(185, agora);
+        osc.frequency.linearRampToValueAtTime(140, agora + 0.18);
+        gain.gain.setValueAtTime(0.14, agora);
+        gain.gain.exponentialRampToValueAtTime(0.0001, agora + 0.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(agora);
+        osc.stop(agora + 0.2);
+      } catch (e) {}
+    }
+
+    function normalizarTexto(txt) {
+      return (txt || '').toLowerCase().trim()
+        .replace(/[¿?¡!.,;:]/g, '')
+        .replace(/[áéíóú]/g, m => ({ 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u' }[m]))
+        .replace(/ñ/g, 'n')
+        .replace(/\s+/g, ' ');
+    }
+
+    /* =====================================================================
+       MICROFONE UNIFICADO BLINDADO
+    ===================================================================== */
+    function iniciarEscutaUnificada(fallbackSimulado, callback) {
+      const agora = Date.now();
+      const atrasoSeguranca = Math.max(0, 1200 - (agora - timestampUltimoAceite));
+
+      sessaoVozCounter++;
+      const minhaSessao = sessaoVozCounter;
+      sessaoVozAtiva = minhaSessao;
+      aguardandoVoz = false;
+
+      ouvindoCallback = (textoRecebido) => {
+        if (!aguardandoVoz || sessaoVozAtiva !== minhaSessao) return;
+        const limpo = (textoRecebido || '').trim();
+        if (!limpo) return;
+
+        aguardandoVoz = false;
+        sessaoVozAtiva = null;
+        timestampUltimoAceite = Date.now();
+        callback(limpo);
+      };
+
+      if (timerVozGeral) clearTimeout(timerVozGeral);
+      timerVozGeral = setTimeout(() => {
+        if (sessaoVozAtiva !== minhaSessao) return;
+        aguardandoVoz = true;
+
+        if (window.AppInventor) {
+          window.AppInventor.setWebViewString("OuvirVoz_" + Date.now());
+          return;
+        }
+
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+          setTimeout(() => { if (ouvindoCallback) ouvindoCallback(fallbackSimulado); }, 700);
+          return;
+        }
+
+        const rec = new SpeechRecognition();
+        rec.lang = 'es-ES';
+        rec.onresult = (ev) => {
+          if (ouvindoCallback) ouvindoCallback(ev.results[0][0].transcript);
+        };
+        rec.onerror = () => { aguardandoVoz = false; };
+        rec.start();
+      }, atrasoSeguranca);
+    }
+
+    function receberTextoVoz(textoOuvido) {
+      const limpo = (textoOuvido || '').trim();
+      if (limpo && aguardandoVoz && ouvindoCallback) {
+        ouvindoCallback(limpo);
+      }
+    }
+
+    /* =====================================================================
+       1. MÚLTIPLA ESCOLHA (EXERCÍCIOS 2, 3, 4, 5, 6, 7, 8)
+    ===================================================================== */
+    function verificarMultiplaEscolha(numEx, btn, acertou) {
+      const card = document.getElementById(`card-ex-${numEx}`);
+      if (acertou) {
+        btn.classList.add('correct');
+        card.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+        marcarExercicioConcluido(numEx, 10);
+      } else {
+        btn.classList.add('wrong');
+        btn.disabled = true;
+        tocarSomErro();
+      }
+    }
+
+    /* =====================================================================
+       2. MONTE A DUPLA (EXERCÍCIO 1 — TODAS AS 10 PALAVRAS DO BLOCO DEMONSTRATIVO)
+    ===================================================================== */
+    const DADOS_PARES_1 = [
+      [
+        { pt: 'Até breve', es: 'Hasta pronto' },
+        { pt: 'Até mais', es: 'Nos vemos' },
+        { pt: 'Muito obrigado(a)', es: 'Muchas gracias' },
+        { pt: 'Bonito(a)', es: 'Bonito / Bonita' },
+        { pt: 'Até logo', es: 'Hasta luego' }
+      ],
+      [
+        { pt: 'Garfo', es: 'Tenedor' },
+        { pt: 'Xícara', es: 'Taza' },
+        { pt: 'Copo', es: 'Vaso' },
+        { pt: 'Gostaria', es: 'Me gustaría' },
+        { pt: 'Claro!', es: '¡Claro!' }
+      ]
+    ];
+
+    function inicializarMonteADuplaAula2() {
+      const container = document.getElementById('pairs-ex-1');
+      if (!container) return;
+      let rodada = 0;
+      let totalCombinados = 0;
+
+      function montarRodada(rIdx) {
+        const lista = DADOS_PARES_1[rIdx];
+        const tag = document.getElementById('pairs-round-tag-1');
+        if (tag) tag.textContent = `Rodada ${rIdx + 1} de 2`;
+
+        const esquerda = [...lista].sort(() => Math.random() - 0.5);
+        const direita = [...lista].sort(() => Math.random() - 0.5);
+
+        let selPt = null;
+        let selEs = null;
+        let combinadosRodada = 0;
+
+        container.innerHTML = `
+          <div class="pair-col" id="col-pt-1">
+            <div class="pair-col-header">🇧🇷 PORTUGUÊS</div>
+          </div>
+          <div class="pair-col" id="col-es-1">
+            <div class="pair-col-header">🇪🇸 ESPAÑOL</div>
+          </div>
+        `;
+
+        const colPt = document.getElementById('col-pt-1');
+        const colEs = document.getElementById('col-es-1');
+
+        esquerda.forEach(item => {
+          const btn = document.createElement('button');
+          btn.className = 'pair-btn';
+          btn.textContent = item.pt;
+          btn.dataset.val = item.es;
+          btn.onclick = () => {
+            colPt.querySelectorAll('.pair-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selPt = btn;
+            checarPar();
+          };
+          colPt.appendChild(btn);
+        });
+
+        direita.forEach(item => {
+          const btn = document.createElement('button');
+          btn.className = 'pair-btn';
+          btn.textContent = item.es;
+          btn.dataset.val = item.es;
+          btn.onclick = () => {
+            colEs.querySelectorAll('.pair-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selEs = btn;
+            checarPar();
+          };
+          colEs.appendChild(btn);
+        });
+
+        function checarPar() {
+          if (!selPt || !selEs) return;
+          if (selPt.dataset.val === selEs.dataset.val) {
+            const palavraEspanhol = selEs.dataset.val.split('/')[0].trim();
+            selPt.classList.remove('active');
+            selEs.classList.remove('active');
+            selPt.classList.add('matched');
+            selEs.classList.add('matched');
+            combinadosRodada++;
+            totalCombinados++;
+            document.getElementById('pairs-count-1').textContent = `${totalCombinados} de 10 pares combinados`;
+
+            tocarSomAcerto();
+            setTimeout(() => {
+              falarEspanhol(palavraEspanhol);
+            }, 180);
+
+            if (combinadosRodada === lista.length) {
+              if (rodada === 0) {
+                rodada = 1;
+                setTimeout(() => montarRodada(1), 650);
+              } else {
+                setTimeout(() => {
+                  marcarExercicioConcluido(1, 15);
+                }, 450);
+              }
+            }
+          } else {
+            const b1 = selPt, b2 = selEs;
+            b1.classList.add('wrong');
+            b2.classList.add('wrong');
+            tocarSomErro();
+            setTimeout(() => {
+              b1.classList.remove('wrong', 'active');
+              b2.classList.remove('wrong', 'active');
+            }, 450);
+          }
+          selPt = null;
+          selEs = null;
+        }
+      }
+
+      montarRodada(0);
+    }
+
+    /* =====================================================================
+       3. EXERCÍCIO: IMAGEM + OUVIR (XÍCARA, COPO, GARFO -> EX 9, 10, 11)
+    ===================================================================== */
+    function ouvirObjetoExercicio(numEx, termoEs) {
+      const revealBox = document.getElementById(`reveal-ex-${numEx}`);
+      falarEspanhol(termoEs, () => {
+        if (revealBox) revealBox.classList.add('visible');
+      });
+      setTimeout(() => {
+        if (revealBox) revealBox.classList.add('visible');
+      }, 950);
+    }
+
+    function verificarEscolhaObjeto(numEx, btn, acertou) {
+      const card = document.getElementById(`card-ex-${numEx}`);
+      if (acertou) {
+        btn.classList.add('correct');
+        card.querySelectorAll('.dual-opt-btn').forEach(b => b.disabled = true);
+        marcarExercicioConcluido(numEx, 12);
+      } else {
+        btn.classList.add('wrong');
+        btn.disabled = true;
+        tocarSomErro();
+      }
+    }
+
+    /* =====================================================================
+       4. MONTE SUA RESPOSTA (EXERCÍCIOS 12 E 13)
+    ===================================================================== */
+    const DADOS_BATE_PAPO = {
+      12: {
+        correta: ['¡Claro!', 'Me', 'gustaría', 'un', 'café.'],
+        banco: ['un', '¡Claro!', 'tenedor', 'gustaría', 'Me', 'café.']
+      },
+      13: {
+        correta: ['Muchas', 'gracias.', '¡Hasta', 'pronto!'],
+        banco: ['¡Hasta', 'vaso', 'gracias.', 'pronto!', 'Muchas', 'bonito']
+      }
+    };
+    const escolhasBatePapo = { 12: [], 13: [] };
+
+    function renderizarBatePapo(numEx) {
+      const dados = DADOS_BATE_PAPO[numEx];
+      const slotsEl = document.getElementById(`slots-ex-${numEx}`);
+      const bankEl = document.getElementById(`bank-ex-${numEx}`);
+      if (!dados || !slotsEl || !bankEl) return;
+
+      slotsEl.innerHTML = escolhasBatePapo[numEx].length === 0
+        ? '<span style="font-size:12px; color:#94a3b8; font-weight:700;">Toque nas palavras abaixo para montar...</span>'
+        : escolhasBatePapo[numEx].map(idx => `<span class="word-chip selected">${dados.banco[idx]}</span>`).join('');
+
+      bankEl.innerHTML = dados.banco.map((palavra, idx) => {
+        const usada = escolhasBatePapo[numEx].includes(idx) ? 'used' : '';
+        return `<button class="word-chip ${usada}" onclick="selecionarPalavraChat(${numEx}, ${idx})">${palavra}</button>`;
+      }).join('');
+    }
+
+    function selecionarPalavraChat(numEx, idx) {
+      if (concluidosSet.has(String(numEx))) return;
+      falarEspanhol(DADOS_BATE_PAPO[numEx].banco[idx]);
+      escolhasBatePapo[numEx].push(idx);
+      renderizarBatePapo(numEx);
+    }
+
+    function limparBatePapo(numEx) {
+      if (concluidosSet.has(String(numEx))) return;
+      escolhasBatePapo[numEx] = [];
+      renderizarBatePapo(numEx);
+    }
+
+    function verificarBatePapo(numEx) {
+      if (concluidosSet.has(String(numEx))) return;
+      const dados = DADOS_BATE_PAPO[numEx];
+      const montada = escolhasBatePapo[numEx].map(i => dados.banco[i]);
+      const normMontada = normalizarTexto(montada.join(' '));
+      const normCorreta = normalizarTexto(dados.correta.join(' '));
+
+      if (normMontada === normCorreta) {
+        falarEspanhol(montada.join(' '));
+        marcarExercicioConcluido(numEx, 15);
+        document.getElementById(`slots-ex-${numEx}`).style.borderColor = '#2ec4b6';
+        document.getElementById(`slots-ex-${numEx}`).style.background = '#e6faf8';
+      } else {
+        const slotsEl = document.getElementById(`slots-ex-${numEx}`);
+        slotsEl.style.borderColor = '#e63946';
+        tocarSomErro();
+        setTimeout(() => { slotsEl.style.borderColor = '#94a3b8'; }, 700);
+      }
+    }
+
+    /* =====================================================================
+       5. VOCABULÁRIO VISUAL (EXERCÍCIO 14: MOCHILA, SAPATO, COLHER, FACA, GARFO, XÍCARA, COPO)
+    ===================================================================== */
+    const DADOS_EX14_IMAGENS = [
+      { img: 'mochila.jpg', fallback: 'https://weyload.github.io/Aula1/mochila.jpg', pt: 'Mochila', es: 'Mochila' },
+      { img: 'sapato.jpg', fallback: 'https://weyload.github.io/Fale-Tela-inicial/sapato.jpg', pt: 'Sapato', es: 'Zapato' },
+      { img: 'colher.jpg', fallback: 'https://weyload.github.io/Fale-Tela-inicial/colher.jpg', pt: 'Colher', es: 'Cuchara' },
+      { img: 'faca.jpg', fallback: 'https://weyload.github.io/Fale-Tela-inicial/faca.jpg', pt: 'Faca', es: 'Cuchillo' },
+      { img: 'garfo.jpg', fallback: 'https://weyload.github.io/Fale-Tela-inicial/garfo.jpg', pt: 'Garfo', es: 'Tenedor' },
+      { img: 'xicara.jpg', fallback: 'https://weyload.github.io/Fale-Tela-inicial/xicara.jpg', pt: 'Xícara', es: 'Taza' },
+      { img: 'copo.jpg', fallback: 'https://weyload.github.io/Fale-Tela-inicial/copo.jpg', pt: 'Copo', es: 'Vaso' },
+      { img: 'taca.jpg', fallback: 'https://weyload.github.io/Fale-Tela-inicial/taca.jpg', pt: 'Taça', es: 'Copa' }
+    ];
+
+    let timerFlash14 = null;
+
+    function iniciarEx14ImagensFaladas() {
+      const filaCards = DADOS_EX14_IMAGENS.map(item => ({ ...item, isRetry: false }));
+      let cardIdx = 0;
+      let tentativasNoAtual = 0;
+      const mount = document.getElementById('flashcards-mount-14');
+
+      function mostrarCardImagem(abrirMicAutomatico = true) {
+        if (timerFlash14) clearTimeout(timerFlash14);
+        limparMotoresAtivos();
+
+        const item = filaCards[cardIdx];
+        const tagRevisao = item.isRetry ? ' (Revisão)' : '';
+
+        mount.innerHTML = `
+          <div class="flashcard-box" id="flash-box-14">
+            <div class="flash-meta-bar">
+              <span>🖼️ Vocabulário Visual</span>
+              <span>${cardIdx + 1} / ${filaCards.length}${tagRevisao}</span>
+            </div>
+            <div class="flash-img-frame">
+              <img src="${item.img}" alt="${item.pt}" onerror="this.onerror=null; this.src='${item.fallback}';">
+            </div>
+            <div class="flash-hint-pt">${item.pt}</div>
+            <div class="flash-reveal-es" id="flash-es-hint-14"></div>
+            <button class="btn-small-hear" onclick="revelarEOuvirCard14('${item.es.replace(/'/g, "\\'")}')">💡 Preciso de ajuda / Ouvir</button>
+            <button class="mic-btn" id="flash-mic-14">🎙️</button>
+            <div class="mic-status" id="flash-status-14">⏳ Preparando próximo card...</div>
+          </div>
+        `;
+
+        const micBtn = document.getElementById('flash-mic-14');
+        const statusEl = document.getElementById('flash-status-14');
+        const box = document.getElementById('flash-box-14');
+
+        function ativarMicrofoneCard() {
+          if (timerFlash14) clearTimeout(timerFlash14);
+          box.classList.remove('miss');
+          micBtn.classList.add('listening');
+          statusEl.style.color = '#1b7f75';
+          statusEl.textContent = '🎙️ Ouvindo... Fale em espanhol agora!';
+
+          iniciarEscutaUnificada(item.es, (falado) => {
+            micBtn.classList.remove('listening');
+            const normFalado = normalizarTexto(falado);
+            const normAlvo = normalizarTexto(item.es);
+
+            const equivalencias = {
+              'zapato': ['zapato', 'sapato'],
+              'cuchara': ['cuchara', 'cuxara'],
+              'cuchillo': ['cuchillo', 'cuxilho', 'cuchiyo'],
+              'tenedor': ['tenedor'],
+              'taza': ['taza', 'tasa'],
+              'vaso': ['vaso', 'baso'],
+              'mochila': ['mochila'],
+              'copa': ['copa']
+            };
+            const aceitas = equivalencias[normAlvo] || [normAlvo];
+
+            const acertou = normFalado !== '' && aceitas.some(a =>
+              normFalado.includes(a) || (a.includes(normFalado) && normFalado.length >= 3)
+            );
+
+            if (acertou) {
+              box.classList.remove('miss');
+              box.classList.add('hit');
+              document.getElementById('flash-es-hint-14').textContent = `✅ ${item.es}`;
+              statusEl.style.color = '#1b7f75';
+              statusEl.textContent = `Muito bem! ("${falado}")`;
+              tocarSomAcerto();
+
+              timerFlash14 = setTimeout(() => {
+                cardIdx++;
+                tentativasNoAtual = 0;
+                if (cardIdx < filaCards.length) {
+                  mostrarCardImagem(true);
+                } else {
+                  mount.innerHTML = `
+                    <div class="flashcard-box hit">
+                      <div style="font-size:32px;">🎉</div>
+                      <div style="font-size:16px; font-weight:900; color:#1b7f75;">Vocabulário Visual Concluído!</div>
+                      <div style="font-size:13px; font-weight:700; color:#0b2545;">Você pronunciou todas as 8 imagens corretamente!</div>
+                    </div>
+                  `;
+                  marcarExercicioConcluido(14, 25);
+                }
+              }, 1600);
+            } else {
+              tentativasNoAtual++;
+              box.classList.add('miss');
+              tocarSomErro();
+
+              if (tentativasNoAtual < 2 && !item.isRetry) {
+                statusEl.style.color = '#e63946';
+                statusEl.textContent = `Ouvi "${falado}". Preparando microfone...`;
+                timerFlash14 = setTimeout(() => {
+                  ativarMicrofoneCard();
+                }, 2200);
+              } else {
+                filaCards.push({ ...item, isRetry: true });
+                statusEl.style.color = '#e63946';
+                statusEl.textContent = `⏭️ Ouvi "${falado}". Vamos tentar "${item.es}" no final!`;
+                timerFlash14 = setTimeout(() => {
+                  cardIdx++;
+                  tentativasNoAtual = 0;
+                  mostrarCardImagem(true);
+                }, 1800);
+              }
+            }
+          });
+        }
+
+        micBtn.onclick = ativarMicrofoneCard;
+
+        if (abrirMicAutomatico) {
+          timerFlash14 = setTimeout(ativarMicrofoneCard, 2200);
+        }
+      }
+
+      mostrarCardImagem(true);
+    }
+
+    function revelarEOuvirCard14(textoEs) {
+      const el = document.getElementById('flash-es-hint-14');
+      if (el) el.textContent = textoEs;
+      falarEspanhol(textoEs);
+    }
+
+    /* =====================================================================
+       6. CHUVA DE PALAVRAS — ASTEROIDES MODERNIZADO (EXERCÍCIO 15 • 3 FASES)
+    ===================================================================== */
+    const VOCAB_ASTRO_15 = [
+      { pt: 'Até breve', es: 'Hasta pronto' },
+      { pt: 'Até mais', es: 'Nos vemos' },
+      { pt: 'Muito obrigado', es: 'Muchas gracias' },
+      { pt: 'Bonito', es: 'Bonito' },
+      { pt: 'Até logo', es: 'Hasta luego' },
+      { pt: 'Garfo', es: 'Tenedor' },
+      { pt: 'Xícara', es: 'Taza' },
+      { pt: 'Copo', es: 'Vaso' },
+      { pt: 'Gostaria', es: 'Me gustaría' },
+      { pt: 'Claro!', es: '¡Claro!' }
+    ];
+
+    const CONFIG_FASES_ASTRO_15 = [
+      { fase: 1, opcoes: 2, velocidade: 1.05, meta: 8 },
+      { fase: 2, opcoes: 3, velocidade: 1.30, meta: 8 },
+      { fase: 3, opcoes: 3, velocidade: 1.55, meta: 8 }
+    ];
+
+    const astro15 = {
+      canvas: null,
+      ctx: null,
+      width: 320,
+      height: 335,
+      faseIdx: 0,
+      acertos: 0,
+      erros: 0,
+      alvoAtual: null,
+      asteroides: [],
+      particulas: [],
+      estrelas: [],
+      ultimosAlvos: [],
+      rodando: false,
+      concluido: false,
+      rafId: null,
+      timerInterval: null,
+      inicioFaseMs: 0,
+      recordes: {},
+      flashErroAlpha: 0
+    };
+
+    function inicializarJogoAstro15() {
+      const canvas = document.getElementById('astro-canvas-15');
+      if (!canvas) return;
+      astro15.canvas = canvas;
+      astro15.ctx = canvas.getContext('2d');
+      redimensionarCanvasAstro15();
+
+      astro15.estrelas = Array.from({ length: 34 }, () => ({
+        x: Math.random() * astro15.width,
+        y: Math.random() * astro15.height,
+        r: Math.random() * 1.6 + 0.5,
+        speed: Math.random() * 0.25 + 0.08,
+        alpha: Math.random() * 0.6 + 0.3
+      }));
+
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!astro15.rodando) return;
+        const rect = canvas.getBoundingClientRect();
+        const tx = e.clientX - rect.left;
+        const ty = e.clientY - rect.top;
+
+        for (let i = 0; i < astro15.asteroides.length; i++) {
+          const a = astro15.asteroides[i];
+          if (tx >= a.x && tx <= a.x + a.width && ty >= a.y && ty <= a.y + a.height) {
+            processarJogadaAstro15(a.isCorrect, a.x + a.width / 2, a.y + a.height / 2);
+            break;
+          }
+        }
+      });
+
+      window.addEventListener('resize', redimensionarCanvasAstro15);
+      desenharFundoAstro15();
+    }
+
+    function redimensionarCanvasAstro15() {
+      if (!astro15.canvas) return;
+      const arena = astro15.canvas.parentElement;
+      if (!arena) return;
+      const w = arena.clientWidth || 320;
+      const h = arena.clientHeight || 335;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      astro15.width = w;
+      astro15.height = h;
+      astro15.canvas.width = w * dpr;
+      astro15.canvas.height = h * dpr;
+      astro15.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!astro15.rodando) desenharFundoAstro15();
+    }
+
+    function formatarTempoAstro15(ms) {
+      const totalSeg = Math.floor(ms / 1000);
+      const min = String(Math.floor(totalSeg / 60)).padStart(2, '0');
+      const seg = String(totalSeg % 60).padStart(2, '0');
+      return `${min}:${seg}`;
+    }
+
+    function pausarJogoAstro15() {
+      astro15.rodando = false;
+      if (astro15.rafId) {
+        cancelAnimationFrame(astro15.rafId);
+        astro15.rafId = null;
+      }
+      if (astro15.timerInterval) {
+        clearInterval(astro15.timerInterval);
+        astro15.timerInterval = null;
+      }
+    }
+
+    function ouvirAlvoAstro15() {
+      if (astro15.alvoAtual) {
+        falarEspanhol(astro15.alvoAtual.es);
+      }
+    }
+
+    function iniciarOuAvancarAstro15() {
+      redimensionarCanvasAstro15();
+      if (astro15.concluido) {
+        astro15.faseIdx = 0;
+        astro15.concluido = false;
+      }
+
+      const cfg = CONFIG_FASES_ASTRO_15[astro15.faseIdx];
+      astro15.acertos = 0;
+      astro15.erros = 0;
+      astro15.particulas = [];
+      astro15.flashErroAlpha = 0;
+      astro15.rodando = true;
+      astro15.inicioFaseMs = Date.now();
+
+      document.getElementById('astro-fase-15').textContent = cfg.fase;
+      document.getElementById('astro-meta-15').textContent = cfg.meta;
+      document.getElementById('astro-prog-15').textContent = '0';
+      document.getElementById('astro-timer-15').textContent = '00:00';
+      document.getElementById('astro-overlay-15').classList.add('hidden');
+
+      if (astro15.timerInterval) clearInterval(astro15.timerInterval);
+      astro15.timerInterval = setInterval(() => {
+        if (astro15.rodando) {
+          document.getElementById('astro-timer-15').textContent = formatarTempoAstro15(Date.now() - astro15.inicioFaseMs);
+        }
+      }, 500);
+
+      gerarRodadaAstro15();
+      loopAstro15();
+    }
+
+    function gerarRodadaAstro15() {
+      const cfg = CONFIG_FASES_ASTRO_15[astro15.faseIdx];
+      let candidatos = VOCAB_ASTRO_15.filter(v => !astro15.ultimosAlvos.includes(v.es));
+      if (candidatos.length === 0) candidatos = VOCAB_ASTRO_15;
+
+      const escolhido = candidatos[Math.floor(Math.random() * candidatos.length)];
+      astro15.alvoAtual = escolhido;
+      astro15.ultimosAlvos.push(escolhido.es);
+      if (astro15.ultimosAlvos.length > 5) astro15.ultimosAlvos.shift();
+
+      document.getElementById('astro-target-15').textContent = escolhido.es.toUpperCase();
+      document.getElementById('astro-prog-15').textContent = astro15.acertos;
+
+      const distratores = [...VOCAB_ASTRO_15]
+        .filter(v => v.es !== escolhido.es)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, cfg.opcoes - 1);
+
+      const opcoes = [escolhido, ...distratores].sort(() => Math.random() - 0.5);
+
+      const margem = 8;
+      const larguraColuna = astro15.width / cfg.opcoes;
+      const pillW = Math.min(132, larguraColuna - margem * 2);
+      const pillH = 44;
+
+      astro15.asteroides = opcoes.map((op, i) => {
+        const x = larguraColuna * i + (larguraColuna - pillW) / 2;
+        return {
+          word: op.pt.toUpperCase(),
+          isCorrect: op.es === escolhido.es,
+          x,
+          y: -pillH - (i * 22 + Math.random() * 26),
+          width: pillW,
+          height: pillH,
+          speed: cfg.velocidade + Math.random() * 0.25
+        };
+      });
+    }
+
+    function criarExplosaoAstro15(cx, cy, cor) {
+      for (let i = 0; i < 16; i++) {
+        const ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.3;
+        const vel = Math.random() * 3.2 + 1.2;
+        astro15.particulas.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * vel,
+          vy: Math.sin(ang) * vel,
+          life: 1,
+          color: cor
+        });
+      }
+    }
+
+    function processarJogadaAstro15(acertou, cx, cy) {
+      const cfg = CONFIG_FASES_ASTRO_15[astro15.faseIdx];
+
+      if (acertou) {
+        astro15.acertos++;
+        tocarSomAcerto();
+        criarExplosaoAstro15(cx, cy, '#2ec4b6');
+      } else {
+        astro15.erros++;
+        astro15.flashErroAlpha = 0.35;
+        tocarSomErro();
+        criarExplosaoAstro15(cx, cy, '#e63946');
+      }
+
+      document.getElementById('astro-prog-15').textContent = astro15.acertos;
+
+      if (astro15.acertos >= cfg.meta) {
+        pausarJogoAstro15();
+        const tempoMs = Date.now() - astro15.inicioFaseMs;
+        const faseNumero = cfg.fase;
+        const novoRecorde = !astro15.recordes[faseNumero] || tempoMs < astro15.recordes[faseNumero];
+        if (novoRecorde) astro15.recordes[faseNumero] = tempoMs;
+
+        const overlay = document.getElementById('astro-overlay-15');
+        const iconEl = document.getElementById('astro-ov-icon-15');
+        const titleEl = document.getElementById('astro-ov-title-15');
+        const descEl = document.getElementById('astro-ov-desc-15');
+        const statsRow = document.getElementById('astro-ov-stats-15');
+        const recEl = document.getElementById('astro-ov-record-15');
+        const btnEl = document.getElementById('astro-ov-btn-15');
+
+        statsRow.style.display = 'flex';
+        document.getElementById('astro-ov-hits-15').textContent = astro15.acertos;
+        document.getElementById('astro-ov-misses-15').textContent = astro15.erros;
+        document.getElementById('astro-ov-time-15').textContent = formatarTempoAstro15(tempoMs);
+        recEl.style.display = novoRecorde ? 'inline-block' : 'none';
+
+        if (astro15.faseIdx < CONFIG_FASES_ASTRO_15.length - 1) {
+          astro15.faseIdx++;
+          const proxFase = CONFIG_FASES_ASTRO_15[astro15.faseIdx];
+          iconEl.textContent = astro15.erros === 0 ? '🌟' : '⚡';
+          titleEl.textContent = astro15.erros === 0 ? `Fase ${faseNumero} Impecável!` : `Fase ${faseNumero} Concluída!`;
+          descEl.textContent = `Prepare-se: a Fase ${proxFase.fase} terá ${proxFase.opcoes} opções descendo mais rápido!`;
+          btnEl.textContent = `🚀 Iniciar Fase ${proxFase.fase}`;
+        } else {
+          astro15.concluido = true;
+          iconEl.textContent = '🏆';
+          titleEl.textContent = 'Desafio Concluído!';
+          descEl.textContent = 'Você venceu todas as 3 fases da Chuva de Palavras!';
+          btnEl.textContent = '🔄 Jogar Novamente';
+          marcarExercicioConcluido(15, 30);
+        }
+
+        overlay.classList.remove('hidden');
+        return;
+      }
+
+      gerarRodadaAstro15();
+    }
+
+    function desenharCapsulaArredondada(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function desenharFundoAstro15() {
+      const ctx = astro15.ctx;
+      if (!ctx) return;
+      ctx.clearRect(0, 0, astro15.width, astro15.height);
+
+      astro15.estrelas.forEach((st) => {
+        if (astro15.rodando) {
+          st.y += st.speed;
+          if (st.y > astro15.height) {
+            st.y = 0;
+            st.x = Math.random() * astro15.width;
+          }
+        }
+        ctx.fillStyle = `rgba(255, 255, 255, ${st.alpha})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function loopAstro15() {
+      if (!astro15.rodando) return;
+      const ctx = astro15.ctx;
+      desenharFundoAstro15();
+
+      let caiuAlvoCorreto = false;
+
+      astro15.asteroides.forEach((ast) => {
+        ast.y += ast.speed;
+
+        ctx.save();
+        const grad = ctx.createLinearGradient(ast.x, ast.y, ast.x, ast.y + ast.height);
+        grad.addColorStop(0, '#1e4e8c');
+        grad.addColorStop(1, '#0f2d54');
+
+        desenharCapsulaArredondada(ctx, ast.x, ast.y, ast.width, ast.height, 14);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#2ec4b6';
+        ctx.stroke();
+
+        let fontSize = 14;
+        ctx.font = `900 ${fontSize}px Nunito, sans-serif`;
+        while (ctx.measureText(ast.word).width > ast.width - 14 && fontSize > 9) {
+          fontSize--;
+          ctx.font = `900 ${fontSize}px Nunito, sans-serif`;
+        }
+
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(ast.word, ast.x + ast.width / 2, ast.y + ast.height / 2 + 1);
+        ctx.restore();
+
+        if (ast.y > astro15.height && ast.isCorrect) {
+          caiuAlvoCorreto = true;
+        }
+      });
+
+      for (let i = astro15.particulas.length - 1; i >= 0; i--) {
+        const p = astro15.particulas[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.045;
+        if (p.life <= 0) {
+          astro15.particulas.splice(i, 1);
+          continue;
+        }
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      if (astro15.flashErroAlpha > 0) {
+        ctx.fillStyle = `rgba(230, 57, 70, ${astro15.flashErroAlpha})`;
+        ctx.fillRect(0, 0, astro15.width, astro15.height);
+        astro15.flashErroAlpha = Math.max(0, astro15.flashErroAlpha - 0.03);
+      }
+
+      if (caiuAlvoCorreto) {
+        processarJogadaAstro15(false, astro15.width / 2, astro15.height - 20);
+      }
+
+      if (astro15.rodando) {
+        astro15.rafId = requestAnimationFrame(loopAstro15);
+      }
+    }
+
+    /* =====================================================================
+       CONTROLES DE SAÍDA, VITÓRIA AUTOMÁTICA E SALVAMENTO
+    ===================================================================== */
+    function confirmExit() {
+      pausarJogoAstro15();
+      if (concluidosSet.size < TOTAL_EXERCICIOS) {
+        document.getElementById('exit-modal').classList.add('show');
+      } else {
+        voltarParaTrilha();
+      }
+    }
+
+    function closeExitModal() {
+      document.getElementById('exit-modal').classList.remove('show');
+    }
+
+    function exitLesson() {
+      limparMotoresAtivos();
+      voltarParaTrilha();
+    }
+
+    function checkCompletion() {
+      if (concluidosSet.size >= TOTAL_EXERCICIOS) {
+        const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+        localStorage.setItem('faleandgo_xp', String(xpAtual + 120));
+        atualizarPlacarTopo();
+        marcarAulaConcluida();
+        setTimeout(() => {
+          playVictorySound();
+          document.getElementById('victory-modal').classList.add('show');
+        }, 550);
+      }
+    }
+
+    function marcarAulaConcluida() {
+      const concluidas = JSON.parse(localStorage.getItem('faleandgo_completed_lessons') || '[]');
+      if (!concluidas.includes(LESSON_ID)) {
+        concluidas.push(LESSON_ID);
+      }
+      if (!concluidas.includes('aula2')) {
+        concluidas.push('aula2');
+      }
+      localStorage.setItem('faleandgo_completed_lessons', JSON.stringify(concluidas));
+
+      let streak = parseInt(localStorage.getItem('faleandgo_streak') || '1', 10);
+      localStorage.setItem('faleandgo_streak', String(streak + 1));
+    }
+
+    function playVictorySound() {
+      try {
+        const ctx = obterAudioContext();
+        if (!ctx) return;
+        const agora = ctx.currentTime;
+        const notes = [261.63, 329.63, 392.00, 523.25, 659.25];
+        notes.forEach((freq, index) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.28, agora + index * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.0001, agora + index * 0.11 + 0.45);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(agora + index * 0.11);
+          osc.stop(agora + index * 0.11 + 0.45);
+        });
+      } catch (e) {}
+    }
+
+    function voltarParaTrilha() {
+      limparMotoresAtivos();
+      if (document.referrer && document.referrer.includes('weyload.github.io') && document.referrer !== window.location.href) {
+        window.location.href = document.referrer;
+      } else {
+        window.location.href = URL_AULAS_BASICAS;
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) limparMotoresAtivos();
+    });
+    window.addEventListener('pagehide', limparMotoresAtivos);
+
+    document.addEventListener('pointerdown', () => {
+      obterAudioContext();
+    }, { once: true });
+
+    // Inicialização dos componentes dinâmicos + registro na trilha
+    (function initAula2() {
+      const visitadas = JSON.parse(localStorage.getItem('faleandgo_visited_lessons') || '[]');
+      if (!visitadas.includes(LESSON_ID)) {
+        visitadas.push(LESSON_ID);
+        localStorage.setItem('faleandgo_visited_lessons', JSON.stringify(visitadas));
+      }
+
+      iniciarBaloesMascote();
+      atualizarPlacarTopo();
+      inicializarMonteADuplaAula2();
+      renderizarBatePapo(12);
+      renderizarBatePapo(13);
+      inicializarJogoAstro15();
+    })();
+  </script>
+</body>
+</html>
