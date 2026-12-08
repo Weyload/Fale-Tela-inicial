@@ -788,11 +788,148 @@
       <!-- BALÃO DE MASCOTE À DIREITA (OBSERVAÇÃO DO Ñ E DO J) -->
       <div class="mascot-section-right">
         <div class="speech-bubble-right">
-          <span class="typed-text" data-texto="Observação importante de pronúncia: em espanhol, a palavra 'baño' tem o som de NH, como em português ('bá-nho'). Já o J de 'ayudar' não aparece aqui, mas quando estudarmos palavras como 'jamón', vou explicar aquele som forte de garganta característico do espanhol da Espanha!"></span><span class="cursor"></span>
+          <span class="typed-text" data-texto="Em espanhol, a palavra 'baño' tem o som de NH, como em português ('bá-nho')."></span><span class="cursor"></span>
         </div>
         <img class="capybara-avatar-right" src="cap_quadro_lado esquerdo.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_quadro_lado esquerdo.png';">
       </div>
+<!-- BALÃO DE MASCOTE À ESQUERDA -->
+      <div class="mascot-section">
+        <img class="capybara-avatar" src="cap_caderno_ladodireito.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_caderno_ladodireito.png';">
+        <div class="speech-bubble">
+          <span class="typed-text" data-texto="Já o 'J' de ajudar (som de Y) 'ayudar' não aparece aqui. Quando o 'J' vem seguido da letra 'A' o som é semelhante a um 'R' arrastado: Viarrrar. [▶]"></span><span class="cursor"></span>
+        </div>
+      </div>
+      <!-- PLAYER DE ÁUDIO SIMPLES (PLAY, STOP E BARRINHA DE PROGRESSO) -->
+<style>
+  .mini-audio-player {
+    background: #ffffff;
+    border: 2px solid #e1e9f0;
+    border-radius: 16px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    max-width: 480px;
+    margin: 12px auto;
+  }
 
+  .player-btn {
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.15s, background-color 0.2s;
+  }
+
+  .player-btn:active {
+    transform: scale(0.92);
+  }
+
+  .btn-play-kiko {
+    background: #ffb703;
+    color: #0b2545;
+  }
+
+  .btn-play-kiko.tocando {
+    background: #2ec4b6;
+    color: #ffffff;
+  }
+
+  .btn-stop-kiko {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1.5px solid #fca5a5;
+  }
+
+  .player-progress-bar {
+    flex: 1;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+  }
+
+  .player-progress-bar::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #134074;
+    border: 2px solid #ffb703;
+    cursor: pointer;
+  }
+</style>
+
+<div class="mini-audio-player">
+  <audio id="audio-kiko" src="https://weyload.github.io/Fale-Tela-inicial/Corte_voy_a_viajar.mp3" preload="metadata"></audio>
+
+  <button type="button" class="player-btn btn-play-kiko" id="btn-play-kiko" onclick="tocarOuPausarKiko()" title="Play">
+    ▶️
+  </button>
+
+  <button type="button" class="player-btn btn-stop-kiko" onclick="pararAudioKiko()" title="Stop">
+    ⏹️
+  </button>
+
+  <input type="range" class="player-progress-bar" id="barra-kiko" value="0" min="0" max="100" step="0.1" oninput="arrastarBarraKiko(this.value)">
+</div>
+
+<script>
+  const audioKiko = document.getElementById('audio-kiko');
+  const btnPlayKiko = document.getElementById('btn-play-kiko');
+  const barraKiko = document.getElementById('barra-kiko');
+
+  function tocarOuPausarKiko() {
+    if (audioKiko.paused) {
+      audioKiko.play();
+      btnPlayKiko.textContent = '⏸️';
+      btnPlayKiko.classList.add('tocando');
+    } else {
+      audioKiko.pause();
+      btnPlayKiko.textContent = '▶️';
+      btnPlayKiko.classList.remove('tocando');
+    }
+  }
+
+  function pararAudioKiko() {
+    audioKiko.pause();
+    audioKiko.currentTime = 0;
+    barraKiko.value = 0;
+    btnPlayKiko.textContent = '▶️';
+    btnPlayKiko.classList.remove('tocando');
+  }
+
+  // Atualiza a barrinha conforme o áudio toca
+  audioKiko.addEventListener('timeupdate', () => {
+    if (audioKiko.duration) {
+      barraKiko.value = (audioKiko.currentTime / audioKiko.duration) * 100;
+    }
+  });
+
+  // Permite avançar ou voltar tocando/arrastando na barrinha
+  function arrastarBarraKiko(valor) {
+    if (audioKiko.duration) {
+      audioKiko.currentTime = (valor / 100) * audioKiko.duration;
+    }
+  }
+
+  // Reseta o botão quando o áudio termina sozinho
+  audioKiko.addEventListener('ended', () => {
+    pararAudioKiko();
+  });
+</script>
       <!-- EXERCÍCIO 2: MÚLTIPLA ESCOLHA -->
       <div class="ex-card" id="card-ex-2">
         <div class="ex-question">2. O que significa: "¿Cuánto cuesta?"</div>
@@ -1408,18 +1545,36 @@
     }
 
     /* =====================================================================
-       MOTORES DE ÁUDIO (DIÁLOGO + TTS + SOM DE ACERTO E VITÓRIA)
+       MOTORES DE ÁUDIO DO DIÁLOGO (SEQUÊNCIA DE MP3 COM FALLBACK TTS)
     ===================================================================== */
-    const falasDialogoAula3 = [
-      'Disculpe, ¿puede ayudarme? ¿Dónde está el baño?',
-      'Sí, claro. Está al fondo a la derecha.',
-      'Muchas gracias. Y una botella de agua, por favor. ¿Cuánto cuesta?',
-      'Cuesta dos euros. Aquí tiene la cuenta.',
-      'Perdón, ¿puedo pagar con tarjeta?',
-      '¡Por supuesto! De nada.'
+    const faixasDialogoAula3 = [
+      {
+        arquivo: 'aula3_fala1.mp3',
+        texto: 'Disculpe, ¿puede ayudarme? ¿Dónde está el baño?'
+      },
+      {
+        arquivo: 'aula3_fala2.mp3',
+        texto: 'Sí, claro. Está al fondo a la derecha.'
+      },
+      {
+        arquivo: 'aula3_fala3.mp3',
+        texto: 'Que bueno! Muchas gracias. Quisiera una botella de agua, por favor. ¿Cuánto cuesta?'
+      },
+      {
+        arquivo: 'aula3_fala4.mp3',
+        texto: 'Cuesta dos euros. Como desea pagar.'
+      },
+      {
+        arquivo: 'aula3_fala5.mp3',
+        texto: 'Perdón, ¿puedo pagar con tarjeta?'
+      },
+      {
+        arquivo: 'aula3_fala6.mp3',
+        texto: '¡Por supuesto! Voy a buscar la terminal de tarjeta'
+      }
     ];
 
-    let dialogoEstado = 'parado';
+    let dialogoEstado = 'parado'; // 'parado' | 'tocando' | 'pausado'
     let dialogoIndiceAtual = 0;
     let dialogoModoSequencial = false;
 
@@ -1438,6 +1593,10 @@
         btnPlay.classList.add('playing');
         btnPlay.innerHTML = '⏸️ Pausar';
         btnStop.disabled = false;
+      } else if (dialogoEstado === 'pausado') {
+        btnPlay.classList.remove('playing');
+        btnPlay.innerHTML = '▶️ Continuar';
+        btnStop.disabled = false;
       } else {
         btnPlay.classList.remove('playing');
         btnPlay.innerHTML = '▶️ Ouvir Diálogo';
@@ -1446,6 +1605,13 @@
     }
 
     function tocarFaixaDialogo(indice, modoSequencial) {
+      const player = document.getElementById('player-dialogo');
+      const faixa = faixasDialogoAula3[indice];
+      if (!player || !faixa) {
+        pararLeituraDialogo();
+        return;
+      }
+
       pararApenasTtsEOutrosAudios();
       dialogoIndiceAtual = indice;
       dialogoModoSequencial = modoSequencial;
@@ -1453,39 +1619,50 @@
       atualizarBotoesDialogo();
       destacarFalaDialogo(indice);
 
-      const texto = falasDialogoAula3[indice];
-      if (window.AppInventor) {
-        window.AppInventor.setWebViewString("Falar_" + texto);
-        setTimeout(() => {
-          if (dialogoEstado !== 'tocando') return;
-          if (dialogoModoSequencial && dialogoIndiceAtual + 1 < falasDialogoAula3.length) {
-            tocarFaixaDialogo(dialogoIndiceAtual + 1, true);
-          } else {
-            pararLeituraDialogo();
-          }
-        }, 2600);
-      } else if ('speechSynthesis' in window) {
-        const u = new SpeechSynthesisUtterance(texto);
-        u.lang = 'es-ES';
-        u.rate = 0.92;
-        u.onend = () => {
-          if (dialogoEstado !== 'tocando') return;
-          if (dialogoModoSequencial && dialogoIndiceAtual + 1 < falasDialogoAula3.length) {
-            tocarFaixaDialogo(dialogoIndiceAtual + 1, true);
-          } else {
-            pararLeituraDialogo();
-          }
-        };
-        u.onerror = () => pararLeituraDialogo();
-        window.speechSynthesis.speak(u);
-      } else {
-        pararLeituraDialogo();
-      }
+      const avancarOuFinalizar = () => {
+        if (dialogoEstado !== 'tocando') return;
+        if (dialogoModoSequencial && dialogoIndiceAtual + 1 < faixasDialogoAula3.length) {
+          tocarFaixaDialogo(dialogoIndiceAtual + 1, true);
+        } else {
+          pararLeituraDialogo();
+        }
+      };
+
+      player.onended = avancarOuFinalizar;
+      player.onerror = () => {
+        // Fallback para TTS caso o MP3 ainda não esteja hospedado
+        if (window.AppInventor) {
+          window.AppInventor.setWebViewString("Falar_" + faixa.texto);
+          setTimeout(avancarOuFinalizar, 2600);
+        } else if ('speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance(faixa.texto);
+          u.lang = 'es-ES';
+          u.rate = 0.92;
+          u.onend = avancarOuFinalizar;
+          u.onerror = () => pararLeituraDialogo();
+          window.speechSynthesis.speak(u);
+        } else {
+          pararLeituraDialogo();
+        }
+      };
+
+      player.src = faixa.arquivo;
+      player.load();
+      player.play().catch(() => {
+        if (player.onerror) player.onerror();
+      });
     }
 
     function alternarLeituraDialogo() {
+      const player = document.getElementById('player-dialogo');
       if (dialogoEstado === 'tocando') {
-        pararLeituraDialogo();
+        if (player) player.pause();
+        dialogoEstado = 'pausado';
+        atualizarBotoesDialogo();
+      } else if (dialogoEstado === 'pausado' && player && player.src) {
+        dialogoEstado = 'tocando';
+        atualizarBotoesDialogo();
+        player.play().catch(() => tocarFaixaDialogo(dialogoIndiceAtual, dialogoModoSequencial));
       } else {
         tocarFaixaDialogo(0, true);
       }
@@ -1496,6 +1673,13 @@
     }
 
     function pararLeituraDialogo() {
+      const player = document.getElementById('player-dialogo');
+      if (player) {
+        try {
+          player.pause();
+          player.currentTime = 0;
+        } catch (e) {}
+      }
       dialogoEstado = 'parado';
       dialogoIndiceAtual = 0;
       dialogoModoSequencial = false;
@@ -1716,7 +1900,7 @@
         { pt: 'Por favor', es: 'Por favor' },
         { pt: 'De nada', es: 'De nada' },
         { pt: 'Perdão', es: 'Perdón' },
-        { pt: 'Com licença / Desculpe', es: 'Disculpe' },
+        { pt: 'Com licença', es: 'Con permiso' },
         { pt: 'Quanto custa?', es: '¿Cuánto cuesta?' }
       ],
       [
