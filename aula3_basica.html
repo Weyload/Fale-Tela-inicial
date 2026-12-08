@@ -149,7 +149,7 @@
     .cursor { display: inline-block; width: 2px; height: 14px; background-color: #0b2545; margin-left: 2px; animation: blink 0.7s infinite; }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
-    /* =====================================================================
+/* =====================================================================
        [GUIA DE ESTILO 03] BLOCO DEMONSTRATIVO (FOTO + LEGENDA EDITÁVEL)
     ===================================================================== */
     .demo-media-card {
@@ -170,18 +170,8 @@
       background: #f8fafc;
       border-top: 1px solid #e1e9f0;
       line-height: 1.65;
-      text-align: left;
+      text-align: center;
     }
-    .vocab-study-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 4px;
-      border-bottom: 1px dashed #cbd5e1;
-      gap: 8px;
-    }
-    .vocab-study-row:last-child { border-bottom: none; }
-    .vocab-pron { font-size: 11.5px; color: #134074; font-weight: 800; background: #e0f2fe; padding: 2px 8px; border-radius: 8px; white-space: nowrap; }
 
     /* =====================================================================
        [GUIA DE ESTILO 04] TEXTO FALA (DIÁLOGO INTRODUTÓRIO COM MP3)
@@ -682,27 +672,29 @@
 
       <!-- BALÃO DE MASCOTE À ESQUERDA -->
       <div class="mascot-section">
-        <img class="capybara-avatar" src="cap_vareta_livro_ladodireito.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladodireito.png';">
+        <img class="capybara-avatar" src="cap_pensando_ladodireito.jpg" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_pensando_ladodireito.jpg';">
         <div class="speech-bubble">
-          <span class="typed-text" data-texto="¡Hola de nuevo! Hoje você vai aprender palavras essenciais para pedir ajuda, perguntar preços, encontrar lugares e ser super educado em qualquer viagem!"></span><span class="cursor"></span>
+          <span class="typed-text" data-texto="¡Hola de nuevo! Hoje você vai aprender palavras essenciais para pedir ajuda, perguntar preços e encontrar lugares!"></span><span class="cursor"></span>
         </div>
       </div>
 
-      <!-- BLOCO DEMONSTRATIVO COM AS 10 EXPRESSÕES E PRONÚNCIA -->
+    <!-- BLOCO DEMONSTRATIVO -->
       <div class="demo-media-card">
-        <img class="demo-media-img" src="cafeteria.jpg" alt="Cafeteria em espanhol" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cafeteria.jpg';">
+        <img class="demo-media-img" src="passos_areia.jpg" alt="Primeiros Passos" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/passos_areia.jpg';">
         <div class="demo-media-caption">
-          <div style="text-align:center; margin-bottom:10px; font-size:15px;"><strong>Palavras e expressões de estudo nesta aula</strong></div>
-          <div class="vocab-study-row"><span>Por favor — <strong>Por favor</strong></span><span class="vocab-pron">Pôr favór</span></div>
-          <div class="vocab-study-row"><span>De nada — <strong>De nada</strong></span><span class="vocab-pron">Dê náda</span></div>
-          <div class="vocab-study-row"><span>Perdão — <strong>Perdón</strong></span><span class="vocab-pron">Perdôn</span></div>
-          <div class="vocab-study-row"><span>Com licença / Desculpe — <strong>Disculpe</strong></span><span class="vocab-pron">Dis-cúl-pe</span></div>
-          <div class="vocab-study-row"><span>Quanto custa? — <strong>¿Cuánto cuesta?</strong></span><span class="vocab-pron">Cuân-to cuês-ta?</span></div>
-          <div class="vocab-study-row"><span>Onde fica...? — <strong>¿Dónde está...?</strong></span><span class="vocab-pron">Dôn-de es-tá?</span></div>
-          <div class="vocab-study-row"><span>Água — <strong>Agua</strong></span><span class="vocab-pron">Á-gua</span></div>
-          <div class="vocab-study-row"><span>Banheiro — <strong>Baño</strong></span><span class="vocab-pron">Bá-nho</span></div>
-          <div class="vocab-study-row"><span>A conta — <strong>La cuenta</strong></span><span class="vocab-pron">La cuên-ta</span></div>
-          <div class="vocab-study-row"><span>Pode me ajudar? — <strong>¿Puede ayudarme?</strong></span><span class="vocab-pron">Puê-de a-iu-dár-me?</span></div>
+          <strong>Seu primeiro kit de sobrevivência em espanhol</strong><br><br>
+            Por favor — <strong> Por favor</strong><br>
+            De nada — <strong>De nada</strong><br>
+            Perdão — <strong>Perdón</strong><br>
+            Com licença — <strong>Con permiso</strong><br>
+            Quanto custa — <strong>Cuánto cuesta</strong><br>
+            Onde fica? — <strong>Donde esta?</strong><br>
+            Muito prazer — <strong>Mucho gusto</strong><br>
+            Água — <strong>Agua</strong><br>
+            Banheiro — <strong>Baño</strong><br>
+            A conta — <strong>La cuenta</strong><br>
+            Pode me ajudar? — <strong>Puede ayudarme?</strong><br>
+            Cartão de Crédido — <strong>Tarjeta</strong>
         </div>
       </div>
 
