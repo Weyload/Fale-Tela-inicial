@@ -440,81 +440,15 @@
     .pair-btn.matched { background: #2ec4b6; border-color: #2ec4b6; color: #ffffff; pointer-events: none; }
     .pair-btn.wrong { background: #e63946; border-color: #e63946; color: #ffffff; }
 
-    /* Leitura Guiada (Ex 17) */
-    .reading-box { background: #f8fafc; border: 2px solid #d0e1f9; border-radius: 16px; padding: 15px; font-size: 15px; font-weight: 700; line-height: 1.85; color: #0b2545; position: relative; }
-    .read-word { display: inline-block; padding: 1px 4px; border-radius: 6px; transition: background-color 0.15s; cursor: pointer; }
-    .read-word.speaking { background: #ffb703; color: #0b2545; font-weight: 900; transform: scale(1.05); }
-    .read-word.read-done { border-bottom: 1.5px dotted #2ec4b6; }
-    .word-tooltip {
-      position: fixed;
-      background: #0b2545;
-      color: #ffb703;
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 900;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
-      border: 1.5px solid #2ec4b6;
-      z-index: 999;
-      pointer-events: none;
-      display: none;
-    }
-    .vocab-questions-17 {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 2px dashed #cbd5e1;
-    }
-    .vocab-title-17 {
-      font-size: 14px;
-      font-weight: 900;
-      color: #0b2545;
-      margin-bottom: 12px;
-    }
-    .vocab-item-17 {
-      margin-bottom: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .vocab-item-17 label {
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #334155;
-    }
-    .vocab-input-17 {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 10px 12px;
-      font-size: 14px;
-      font-weight: 700;
-      color: #0b2545;
-      background: #f8fafc;
-      border: 2px solid #cbd5e1;
-      border-radius: 10px;
-      outline: none;
-      user-select: text;
-      -webkit-user-select: text;
-      transition: border-color 0.2s, background 0.2s;
-    }
-    .vocab-input-17:focus {
-      border-color: #134074;
-      background: #ffffff;
-    }
-    .vocab-input-17.correct {
-      border-color: #2ec4b6;
-      background: #e6faf8;
-      color: #1b7f75;
-    }
-    .vocab-input-17.incorrect {
-      border-color: #e63946;
-      background: #fff1f2;
-      color: #b91c1c;
-    }
-    .vocab-feedback-17 {
-      font-size: 12.5px;
-      font-weight: 800;
-      min-height: 16px;
-    }
+    /* Minijogo Chuva de Palavras (Ex 17) */
+    .rain-game-wrap { background: #081c33; border-radius: 16px; padding: 12px; color: #ffffff; }
+    .rain-hud { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 900; gap: 6px; flex-wrap: wrap; }
+    .rain-target-bar { background: #134074; border: 2px solid #ffb703; border-radius: 12px; padding: 8px; text-align: center; font-size: 14px; font-weight: 900; margin-bottom: 8px; }
+    .rain-canvas { width: 100%; height: 330px; background: linear-gradient(180deg, #0b2545 0%, #134074 100%); border-radius: 12px; display: block; touch-action: none; cursor: pointer; }
+    .rain-controls { display: flex; gap: 8px; margin-top: 8px; }
+    .rain-btn { flex: 1; padding: 10px; border: none; border-radius: 10px; font-weight: 900; font-size: 13px; cursor: pointer; }
+    .rain-btn.primary { background: #ffb703; color: #0b2545; }
+    .rain-btn.secondary { background: rgba(255,255,255,0.16); color: #ffffff; }
 
     /* Modais de Vitória, Pendências e Confirmação de Saída */
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
@@ -542,9 +476,6 @@
   </style>
 </head>
 <body>
-
-  <!-- Balão flutuante de tradução para o exercício de leitura guiada -->
-  <div class="word-tooltip" id="word-tooltip"></div>
 
   <!-- =====================================================================
        [SEÇÃO HTML 01] TOPO FIXO DA AULA 3
@@ -836,7 +767,7 @@
     ===================================================================== -->
     <div class="section-slide" id="section-slide-1">
       <div class="stage-divider">
-        <span>ETAPA 3 • ESCREVER, FALAR, MONTAR E LER (9 A 17)</span>
+        <span>ETAPA 3 • ESCREVER, FALAR, MONTAR E JOGAR (9 A 17)</span>
         <span class="stage-progress-tag" id="sec-count-1">0 / 9</span>
       </div>
 
@@ -970,45 +901,25 @@
         </div>
       </div>
 
-      <!-- EXERCÍCIO 17: LEITURA GUIADA SOBRE TAPAS + 3 PERGUNTAS -->
+      <!-- EXERCÍCIO 17: MINIJOGO CHUVA DE PALAVRAS (3 FASES / 20 PALAVRAS) -->
       <div class="ex-card" id="card-ex-17">
-        <div class="ex-question">17. Leitura Guiada: Ouça o texto em espanhol sobre o costume das tapas:</div>
-        <div style="font-size:12.5px; font-weight:700; color:#5c677d; margin-bottom:10px;">
-          Toque em <strong>Iniciar Leitura</strong> para acompanhar cada palavra. Você pode pausar e <strong>tocar ou segurar o dedo sobre qualquer palavra</strong> para ver a tradução!
-        </div>
-
-        <div class="reading-box" id="reading-text-17"></div>
-
-        <div style="display:flex; gap:8px; margin-top:12px;">
-          <button class="btn-check" id="btn-read-start" onclick="iniciarLeituraGuiada()">▶️ Iniciar Leitura</button>
-          <button class="btn-clear" onclick="pausarLeituraGuiada()">⏸️ Pausar</button>
-        </div>
-
-        <!-- Bloco das 3 Perguntas sobre o texto -->
-        <div class="vocab-questions-17">
-          <div class="vocab-title-17">✍️ Responda de acordo com o texto:</div>
-
-          <div class="vocab-item-17">
-            <label for="q17-1">1. O que significa <strong>"tapas"</strong>?</label>
-            <input type="text" id="q17-1" class="vocab-input-17" placeholder="Digite aqui..." autocomplete="off">
-            <div class="vocab-feedback-17" id="fb-q17-1"></div>
+        <div class="ex-question">17. Chuva de Palavras (3 Fases): Toque na palavra em espanhol que traduz o pedido:</div>
+        <div class="rain-game-wrap">
+          <div class="rain-hud">
+            <span id="rain-phase-17" style="color:#2ec4b6;">Fase 1/3</span>
+            <span id="rain-score-17">Acertos: 0/7</span>
+            <span id="rain-lives-17">❤️❤️❤️</span>
           </div>
-
-          <div class="vocab-item-17">
-            <label for="q17-2">2. O que são <strong>"patatas bravas"</strong>?</label>
-            <input type="text" id="q17-2" class="vocab-input-17" placeholder="Digite aqui..." autocomplete="off">
-            <div class="vocab-feedback-17" id="fb-q17-2"></div>
+          <div class="rain-target-bar">
+            Toque em: <span id="rain-target-17" style="color:#ffb703; font-size:16px;">Clique em Iniciar</span>
           </div>
-
-          <div class="vocab-item-17">
-            <label for="q17-3">3. O que significa a expressão <strong>"¡Vamos de tapas!"</strong>?</label>
-            <input type="text" id="q17-3" class="vocab-input-17" placeholder="Digite aqui..." autocomplete="off">
-            <div class="vocab-feedback-17" id="fb-q17-3"></div>
+          <canvas id="rain-canvas-17" class="rain-canvas" width="440" height="330"></canvas>
+          <div class="rain-controls">
+            <button class="rain-btn primary" id="rain-btn-start-17" onclick="iniciarOuPausarChuva17()">▶️ Iniciar Jogo</button>
+            <button class="rain-btn secondary" onclick="reiniciarChuva17()">🔄 Reiniciar</button>
           </div>
-
-          <div style="display:flex; gap:8px; margin-top:14px;">
-            <button class="btn-check" onclick="verificarPerguntas17()">✅ Verificar Respostas</button>
-            <button class="btn-clear" onclick="limparPerguntas17()">🗑️ Limpar</button>
+          <div id="rain-status-17" style="text-align:center; font-size:12px; font-weight:800; color:#cbd5e1; margin-top:8px;">
+            Vença as 3 fases revisando todas as 20 palavras!
           </div>
         </div>
       </div>
@@ -1051,7 +962,7 @@
       <div style="font-size: 60px;">🏆</div>
       <div style="font-size: 26px; font-weight: 900; color: #2ec4b6; margin-top: 10px;">¡Excelente Trabajo!</div>
       <p style="font-size: 14px; font-weight: 700; color: #6c757d; margin-top: 8px;">
-        Você completou todos os 17 exercícios da Aula 3 e já sabe pedir ajuda, perguntar preços e ler sobre a cultura das tapas!
+        Você completou todos os 17 exercícios da Aula 3, praticou gentilezas e venceu a Chuva de Palavras!
       </p>
       <div style="margin-top: 15px; background: #eef4f8; padding: 12px; border-radius: 12px; font-weight: 800; color: #ffb703;">
         🌟 +120 XP Ganhos | Progresso Salvo
@@ -1091,7 +1002,7 @@
       },
       {
         titulo: 'Aba 2 de 2 • Exercícios 9 a 17',
-        nomeCurto: 'Aba 2: Prática e Leitura Guiada (9 a 17)',
+        nomeCurto: 'Aba 2: Prática e Chuva de Palavras (9 a 17)',
         exercicios: ['9', '10', '11', '12', '13', '14', '15', '16', '17']
       }
     ];
@@ -1571,7 +1482,7 @@
     }
 
     function limparMotoresAtivos() {
-      if (typeof pausarLeituraGuiada === 'function') { pausarLeituraGuiada(); }
+      if (typeof pausarChuva17 === 'function') { pausarChuva17(); }
       pararTodosAudios();
       aguardandoVoz = false;
       sessaoVozAtiva = null;
@@ -1989,246 +1900,273 @@
     }
 
     /* =====================================================================
-       6. LEITURA GUIADA SOBRE TAPAS + 3 PERGUNTAS (EXERCÍCIO 17)
+       6. MINIJOGO: CHUVA DE PALAVRAS (3 FASES / 20 PALAVRAS - EXERCÍCIO 17)
     ===================================================================== */
-    const TEXTO_LEITURA_17 = [
-      { es: 'Es', pt: 'É' },
-      { es: 'la', pt: 'o' },
-      { es: 'costumbre', pt: 'costume' },
-      { es: 'de', pt: 'de' },
-      { es: 'salir', pt: 'sair' },
-      { es: 'con', pt: 'com' },
-      { es: 'amigos,', pt: 'amigos,' },
-      { es: 'visitar', pt: 'visitar' },
-      { es: 'bares', pt: 'bares' },
-      { es: 'y', pt: 'e' },
-      { es: 'comer', pt: 'comer' },
-      { es: 'pequeñas', pt: 'pequenas' },
-      { es: 'porciones', pt: 'porções' },
-      { es: 'de', pt: 'de' },
-      { es: 'comida', pt: 'comida' },
-      { es: 'llamadas', pt: 'chamadas' },
-      { es: 'tapas.', pt: 'tapas (petiscos).', br: true },
-      { es: 'Algunas', pt: 'Algumas' },
-      { es: 'tapas', pt: 'tapas' },
-      { es: 'famosas:', pt: 'famosas:', br: true },
-      { es: 'Patatas', pt: 'Batatas' },
-      { es: 'bravas:', pt: 'bravas:' },
-      { es: 'patatas', pt: 'batatas' },
-      { es: 'con', pt: 'com' },
-      { es: 'salsa.', pt: 'molho.', br: true },
-      { es: 'Croquetas:', pt: 'Croquetes:' },
-      { es: 'croquetas', pt: 'croquetes' },
-      { es: 'cremosas.', pt: 'cremosos.', br: true },
-      { es: 'Tortilla', pt: 'Tortilha' },
-      { es: 'española:', pt: 'espanhola:' },
-      { es: 'una', pt: 'uma' },
-      { es: 'especie', pt: 'espécie' },
-      { es: 'de', pt: 'de' },
-      { es: 'tortilla', pt: 'omelete' },
-      { es: 'de', pt: 'de' },
-      { es: 'patata.', pt: 'batata.', br: true },
-      { es: 'Y', pt: 'E' },
-      { es: 'una', pt: 'uma' },
-      { es: 'expresión', pt: 'expressão' },
-      { es: 'que', pt: 'que' },
-      { es: 'vas', pt: 'você vai' },
-      { es: 'a', pt: 'a' },
-      { es: 'oír', pt: 'ouvir' },
-      { es: 'bastante:', pt: 'bastante:', br: true },
-      { es: '¡Vamos', pt: 'Vamos' },
-      { es: 'de', pt: 'de / comer' },
-      { es: 'tapas!', pt: 'tapas!', br: true },
-      { es: 'Significa:', pt: 'Significa:' },
-      { es: '¡Vamos', pt: 'Vamos' },
-      { es: 'a', pt: 'sair para' },
-      { es: 'salir', pt: 'sair' },
-      { es: 'a', pt: 'para' },
-      { es: 'comer', pt: 'comer' },
-      { es: 'tapas!', pt: 'tapas!', br: true },
-      { es: 'Es', pt: 'É' },
-      { es: 'una', pt: 'uma' },
-      { es: 'manera', pt: 'maneira' },
-      { es: 'muy', pt: 'muito' },
-      { es: 'española', pt: 'espanhola' },
-      { es: 'de', pt: 'de' },
-      { es: 'disfrutar', pt: 'aproveitar' },
-      { es: 'la', pt: 'a' },
-      { es: 'compañía', pt: 'companhia' },
-      { es: 'de', pt: 'dos' },
-      { es: 'los', pt: 'os' },
-      { es: 'amigos.', pt: 'amigos.' }
+    const FASES_CHUVA_17 = [
+      {
+        nome: 'Fase 1/3',
+        velBase: 0.72,
+        intervaloSpawn: 1750,
+        palavras: [
+          { pt: 'Olá', es: 'Hola' },
+          { pt: 'Obrigado', es: 'Gracias' },
+          { pt: 'Até logo', es: 'Hasta luego' },
+          { pt: 'Amanhã', es: 'Mañana' },
+          { pt: 'Bom dia', es: 'Buenos días' },
+          { pt: 'Boa tarde', es: 'Buenas tardes' },
+          { pt: 'Boa noite', es: 'Buenas noches' }
+        ]
+      },
+      {
+        nome: 'Fase 2/3',
+        velBase: 0.90,
+        intervaloSpawn: 1550,
+        palavras: [
+          { pt: 'Sapato', es: 'Zapato' },
+          { pt: 'Colher', es: 'Cuchara' },
+          { pt: 'Faca', es: 'Cuchillo' },
+          { pt: 'Xícara', es: 'Taza' },
+          { pt: 'Taça', es: 'Copa' },
+          { pt: 'Copo', es: 'Vaso' },
+          { pt: 'Garfo', es: 'Tenedor' }
+        ]
+      },
+      {
+        nome: 'Fase 3/3',
+        velBase: 1.08,
+        intervaloSpawn: 1380,
+        palavras: [
+          { pt: 'Bonito (hermoso)', es: 'Hermoso' },
+          { pt: 'Com licença (con permiso)', es: 'Con permiso' },
+          { pt: 'Quanto custa (cuánto cuesta)', es: 'Cuánto cuesta' },
+          { pt: 'Banheiro', es: 'Baño' },
+          { pt: 'A conta', es: 'La cuenta' },
+          { pt: 'Viajar', es: 'Viajar' }
+        ]
+      }
     ];
 
-    let leituraTimer17 = null;
-    let leituraIndice17 = 0;
-    let leituraAtiva17 = false;
+    const jogoChuva17 = {
+      rodando: false,
+      faseIdx: 0,
+      acertosFase: 0,
+      vidas: 3,
+      alvoAtual: null,
+      filaAlvosFase: [],
+      gotas: [],
+      ultimoSpawn: 0,
+      animId: null
+    };
 
-    function inicializarLeituraGuiada17() {
-      const box = document.getElementById('reading-text-17');
-      const tooltip = document.getElementById('word-tooltip');
-      if (!box) return;
-
-      box.innerHTML = TEXTO_LEITURA_17.map((item, idx) => {
-        const quebra = item.br ? '<br>' : ' ';
-        return `<span class="read-word" id="rw17-${idx}" data-pt="${item.pt}" data-es="${item.es}">${item.es}</span>${quebra}`;
-      }).join('');
-
-      box.querySelectorAll('.read-word').forEach(span => {
-        const mostrarTraducao = () => {
-          const pt = span.getAttribute('data-pt');
-          const es = span.getAttribute('data-es');
-          tooltip.textContent = `${es} → ${pt}`;
-          const rect = span.getBoundingClientRect();
-          tooltip.style.display = 'block';
-          tooltip.style.left = Math.min(window.innerWidth - 170, Math.max(12, rect.left)) + 'px';
-          tooltip.style.top = Math.max(54, rect.top - 38) + 'px';
-          if (!leituraAtiva17) {
-            falarEspanhol(es);
-          }
-        };
-        const esconderTraducao = () => {
-          tooltip.style.display = 'none';
-        };
-
-        span.addEventListener('pointerdown', mostrarTraducao);
-        span.addEventListener('pointerup', () => setTimeout(esconderTraducao, 1400));
-        span.addEventListener('pointerleave', esconderTraducao);
-      });
+    function atualizarHudChuva17() {
+      const faseObj = FASES_CHUVA_17[jogoChuva17.faseIdx];
+      document.getElementById('rain-phase-17').textContent = faseObj.nome;
+      document.getElementById('rain-score-17').textContent = `Acertos: ${jogoChuva17.acertosFase}/${faseObj.palavras.length}`;
+      document.getElementById('rain-lives-17').textContent = '❤️'.repeat(Math.max(0, jogoChuva17.vidas)) || '💔';
     }
 
-    function obterFraseAtualDaLeitura(indiceInicio) {
-      let fim = indiceInicio;
-      while (fim < TEXTO_LEITURA_17.length && !TEXTO_LEITURA_17[fim].br) {
-        fim++;
-      }
-      if (fim < TEXTO_LEITURA_17.length) fim++; // inclui a palavra com br: true
-      const palavras = TEXTO_LEITURA_17.slice(indiceInicio, fim).map(w => w.es);
-      return {
-        texto: palavras.join(' '),
-        proximoIndice: fim
-      };
+    function prepararFilaAlvosChuva17() {
+      const faseObj = FASES_CHUVA_17[jogoChuva17.faseIdx];
+      jogoChuva17.filaAlvosFase = [...faseObj.palavras].sort(() => Math.random() - 0.5);
     }
 
-    function tocarBlocoLeitura17() {
-      if (!leituraAtiva17) return;
-
-      if (leituraIndice17 >= TEXTO_LEITURA_17.length) {
-        pausarLeituraGuiada();
-        return;
+    function escolherNovoAlvoChuva17() {
+      if (jogoChuva17.filaAlvosFase.length === 0) {
+        prepararFilaAlvosChuva17();
       }
-
-      const bloco = obterFraseAtualDaLeitura(leituraIndice17);
-      const inicioBloco = leituraIndice17;
-      const fimBloco = bloco.proximoIndice;
-      let palavraAtual = inicioBloco;
-
-      if (leituraTimer17) clearInterval(leituraTimer17);
-
-      const marcarPalavra = (idx) => {
-        if (idx > 0) {
-          const ant = document.getElementById(`rw17-${idx - 1}`);
-          if (ant) {
-            ant.classList.remove('speaking');
-            ant.classList.add('read-done');
-          }
-        }
-        const atual = document.getElementById(`rw17-${idx}`);
-        if (atual) atual.classList.add('speaking');
-      };
-
-      marcarPalavra(palavraAtual);
-      palavraAtual++;
-      leituraIndice17 = palavraAtual;
-
-      leituraTimer17 = setInterval(() => {
-        if (!leituraAtiva17) return;
-        if (palavraAtual < fimBloco) {
-          marcarPalavra(palavraAtual);
-          palavraAtual++;
-          leituraIndice17 = palavraAtual;
-        } else {
-          clearInterval(leituraTimer17);
-          leituraTimer17 = null;
-        }
-      }, 380);
-
-      falarEspanhol(bloco.texto, () => {
-        if (!leituraAtiva17) return;
-        if (leituraTimer17) {
-          clearInterval(leituraTimer17);
-          leituraTimer17 = null;
-        }
-        while (palavraAtual < fimBloco) {
-          marcarPalavra(palavraAtual);
-          palavraAtual++;
-        }
-        const ultima = document.getElementById(`rw17-${fimBloco - 1}`);
-        if (ultima) {
-          ultima.classList.remove('speaking');
-          ultima.classList.add('read-done');
-        }
-        leituraIndice17 = fimBloco;
-
-        if (leituraIndice17 < TEXTO_LEITURA_17.length) {
-          setTimeout(tocarBlocoLeitura17, 250);
-        } else {
-          pausarLeituraGuiada();
-        }
-      });
+      jogoChuva17.alvoAtual = jogoChuva17.filaAlvosFase.shift();
+      document.getElementById('rain-target-17').textContent = jogoChuva17.alvoAtual.pt;
     }
 
-    function iniciarLeituraGuiada() {
-      if (leituraAtiva17) return;
-      if (leituraIndice17 >= TEXTO_LEITURA_17.length) {
-        leituraIndice17 = 0;
-        document.querySelectorAll('.read-word').forEach(el => el.classList.remove('speaking', 'read-done'));
-      }
-
-      leituraAtiva17 = true;
-      const btnStart = document.getElementById('btn-read-start');
-      if (btnStart) btnStart.textContent = '▶️ Lendo...';
-      tocarBlocoLeitura17();
-    }
-
-    function pausarLeituraGuiada() {
-      leituraAtiva17 = false;
-      if (leituraTimer17) {
-        clearInterval(leituraTimer17);
-        leituraTimer17 = null;
-      }
-      const btnStart = document.getElementById('btn-read-start');
-      if (btnStart) {
-        btnStart.textContent = (leituraIndice17 > 0 && leituraIndice17 < TEXTO_LEITURA_17.length)
-          ? '▶️ Continuar'
-          : '▶️ Iniciar Leitura';
-      }
-      pararApenasTtsEOutrosAudios();
-    }
-
-    function aplicarFeedback17(inputId, fbId, acertou, respostaModelo) {
-      const inp = document.getElementById(inputId);
-      const fb = document.getElementById(fbId);
-      inp.classList.remove('correct', 'incorrect');
-      if (acertou) {
-        inp.classList.add('correct');
-        fb.style.color = '#1b7f75';
-        fb.textContent = `✅ Correto! (${respostaModelo})`;
+    function gerarGotaChuva17(canvas) {
+      const faseObj = FASES_CHUVA_17[jogoChuva17.faseIdx];
+      const temAlvoNaTela = jogoChuva17.gotas.some(g => g.es === jogoChuva17.alvoAtual.es);
+      let escolhida;
+      if (!temAlvoNaTela) {
+        escolhida = jogoChuva17.alvoAtual;
       } else {
-        inp.classList.add('incorrect');
-        fb.style.color = '#b45309';
-        fb.textContent = `💡 Dica: toque nas palavras do texto acima para ver a tradução.`;
+        const pool = faseObj.palavras;
+        escolhida = pool[Math.floor(Math.random() * pool.length)];
+      }
+      const largura = Math.max(108, escolhida.es.length * 10 + 28);
+      const x = 14 + Math.random() * (canvas.width - largura - 28);
+      jogoChuva17.gotas.push({
+        es: escolhida.es,
+        pt: escolhida.pt,
+        x,
+        y: -36,
+        w: largura,
+        h: 36,
+        vy: faseObj.velBase + Math.random() * 0.25
+      });
+    }
+
+    function desenharChuva17() {
+      const canvas = document.getElementById('rain-canvas-17');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+      for (let i = 1; i <= 4; i++) {
+        ctx.beginPath();
+        ctx.moveTo(0, i * 66);
+        ctx.lineTo(canvas.width, i * 66);
+        ctx.stroke();
+      }
+
+      jogoChuva17.gotas.forEach(g => {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.roundRect(g.x, g.y, g.w, g.h, 12);
+        ctx.fill();
+
+        ctx.strokeStyle = '#ffb703';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#0b2545';
+        ctx.font = '800 13.5px Nunito, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(g.es, g.x + g.w / 2, g.y + g.h / 2);
+      });
+    }
+
+    function loopChuva17(timestamp) {
+      if (!jogoChuva17.rodando) return;
+      const canvas = document.getElementById('rain-canvas-17');
+      const faseObj = FASES_CHUVA_17[jogoChuva17.faseIdx];
+
+      if (timestamp - jogoChuva17.ultimoSpawn > faseObj.intervaloSpawn) {
+        gerarGotaChuva17(canvas);
+        jogoChuva17.ultimoSpawn = timestamp;
+      }
+
+      for (let i = jogoChuva17.gotas.length - 1; i >= 0; i--) {
+        const g = jogoChuva17.gotas[i];
+        g.y += g.vy;
+        if (g.y > canvas.height) {
+          if (g.es === jogoChuva17.alvoAtual.es) {
+            jogoChuva17.vidas--;
+            atualizarHudChuva17();
+            tocarSomErro();
+            if (jogoChuva17.vidas <= 0) {
+              encerrarChuva17(false);
+              return;
+            }
+          }
+          jogoChuva17.gotas.splice(i, 1);
+        }
+      }
+
+      desenharChuva17();
+      jogoChuva17.animId = requestAnimationFrame(loopChuva17);
+    }
+
+    function pausarChuva17() {
+      jogoChuva17.rodando = false;
+      if (jogoChuva17.animId) {
+        cancelAnimationFrame(jogoChuva17.animId);
+        jogoChuva17.animId = null;
+      }
+      const btn = document.getElementById('rain-btn-start-17');
+      if (btn && btn.textContent.includes('Pausar')) {
+        btn.textContent = '▶️ Continuar';
       }
     }
 
-    function limparPerguntas17() {
-      ['q17-1', 'q17-2', 'q17-3'].forEach(id => {
-        const el = document.getElementById(id);
-        el.value = '';
-        el.classList.remove('correct', 'incorrect');
-      });
-      ['fb-q17-1', 'fb-q17-2', 'fb-q17-3'].forEach(id => {
-        document.getElementById(id).textContent = '';
+    function iniciarOuPausarChuva17() {
+      const btn = document.getElementById('rain-btn-start-17');
+      if (jogoChuva17.rodando) {
+        pausarChuva17();
+      } else {
+        if (!jogoChuva17.alvoAtual) {
+          prepararFilaAlvosChuva17();
+          escolherNovoAlvoChuva17();
+        }
+        jogoChuva17.rodando = true;
+        btn.textContent = '⏸️ Pausar';
+        jogoChuva17.ultimoSpawn = performance.now();
+        jogoChuva17.animId = requestAnimationFrame(loopChuva17);
+      }
+    }
+
+    function reiniciarChuva17() {
+      pausarChuva17();
+      jogoChuva17.faseIdx = 0;
+      jogoChuva17.acertosFase = 0;
+      jogoChuva17.vidas = 3;
+      jogoChuva17.gotas = [];
+      prepararFilaAlvosChuva17();
+      escolherNovoAlvoChuva17();
+      atualizarHudChuva17();
+      document.getElementById('rain-btn-start-17').textContent = '▶️ Iniciar Jogo';
+      document.getElementById('rain-status-17').textContent = 'Vença as 3 fases revisando todas as 20 palavras!';
+      desenharChuva17();
+    }
+
+    function encerrarChuva17(venceu) {
+      pausarChuva17();
+      const status = document.getElementById('rain-status-17');
+      document.getElementById('rain-btn-start-17').textContent = '▶️ Jogar Novamente';
+      if (venceu) {
+        status.style.color = '#2ec4b6';
+        status.textContent = '🏆 ¡Increíble! Você venceu todas as 3 fases com as 20 palavras!';
+        marcarExercicioConcluido(17, 25);
+      } else {
+        status.style.color = '#ffb703';
+        status.textContent = '💥 Fim das vidas! Toque em Reiniciar para tentar de novo.';
+      }
+    }
+
+    function configurarToqueCanvasChuva17() {
+      const canvas = document.getElementById('rain-canvas-17');
+      if (!canvas) return;
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!jogoChuva17.rodando) return;
+        const rect = canvas.getBoundingClientRect();
+        const scaleX = canvas.width / rect.width;
+        const scaleY = canvas.height / rect.height;
+        const clickX = (e.clientX - rect.left) * scaleX;
+        const clickY = (e.clientY - rect.top) * scaleY;
+
+        for (let i = jogoChuva17.gotas.length - 1; i >= 0; i--) {
+          const g = jogoChuva17.gotas[i];
+          if (clickX >= g.x - 6 && clickX <= g.x + g.w + 6 && clickY >= g.y - 6 && clickY <= g.y + g.h + 6) {
+            if (g.es === jogoChuva17.alvoAtual.es) {
+              falarEspanhol(g.es);
+              tocarSomAcerto();
+              jogoChuva17.gotas.splice(i, 1);
+              jogoChuva17.acertosFase++;
+              const faseObj = FASES_CHUVA_17[jogoChuva17.faseIdx];
+              atualizarHudChuva17();
+
+              if (jogoChuva17.acertosFase >= faseObj.palavras.length) {
+                if (jogoChuva17.faseIdx < FASES_CHUVA_17.length - 1) {
+                  jogoChuva17.faseIdx++;
+                  jogoChuva17.acertosFase = 0;
+                  jogoChuva17.gotas = [];
+                  prepararFilaAlvosChuva17();
+                  escolherNovoAlvoChuva17();
+                  atualizarHudChuva17();
+                  document.getElementById('rain-status-17').style.color = '#2ec4b6';
+                  document.getElementById('rain-status-17').textContent = `🚀 Avançou para a ${FASES_CHUVA_17[jogoChuva17.faseIdx].nome}!`;
+                } else {
+                  encerrarChuva17(true);
+                }
+              } else {
+                escolherNovoAlvoChuva17();
+              }
+            } else {
+              jogoChuva17.vidas--;
+              atualizarHudChuva17();
+              tocarSomErro();
+              if (jogoChuva17.vidas <= 0) encerrarChuva17(false);
+            }
+            break;
+          }
+        }
       });
     }
 
@@ -2331,7 +2269,8 @@
       inicializarMonteADuplaAula3();
       renderizarBatePapo(13);
       renderizarBatePapo(14);
-      inicializarLeituraGuiada17();
+      configurarToqueCanvasChuva17();
+      desenharChuva17();
     })();
   </script>
 </body>
