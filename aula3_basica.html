@@ -1554,7 +1554,6 @@
       }
       if ('speechSynthesis' in window) {
         try {
-          window.speechSynthesis.pause();
           window.speechSynthesis.cancel();
         } catch (e) {}
       }
@@ -2098,6 +2097,87 @@
       });
     }
 
+    function obterFraseAtualDaLeitura(indiceInicio) {
+      let fim = indiceInicio;
+      while (fim < TEXTO_LEITURA_17.length && !TEXTO_LEITURA_17[fim].br) {
+        fim++;
+      }
+      if (fim < TEXTO_LEITURA_17.length) fim++; // inclui a palavra com br: true
+      const palavras = TEXTO_LEITURA_17.slice(indiceInicio, fim).map(w => w.es);
+      return {
+        texto: palavras.join(' '),
+        proximoIndice: fim
+      };
+    }
+
+    function tocarBlocoLeitura17() {
+      if (!leituraAtiva17) return;
+
+      if (leituraIndice17 >= TEXTO_LEITURA_17.length) {
+        pausarLeituraGuiada();
+        return;
+      }
+
+      const bloco = obterFraseAtualDaLeitura(leituraIndice17);
+      const inicioBloco = leituraIndice17;
+      const fimBloco = bloco.proximoIndice;
+      let palavraAtual = inicioBloco;
+
+      if (leituraTimer17) clearInterval(leituraTimer17);
+
+      const marcarPalavra = (idx) => {
+        if (idx > 0) {
+          const ant = document.getElementById(`rw17-${idx - 1}`);
+          if (ant) {
+            ant.classList.remove('speaking');
+            ant.classList.add('read-done');
+          }
+        }
+        const atual = document.getElementById(`rw17-${idx}`);
+        if (atual) atual.classList.add('speaking');
+      };
+
+      marcarPalavra(palavraAtual);
+      palavraAtual++;
+      leituraIndice17 = palavraAtual;
+
+      leituraTimer17 = setInterval(() => {
+        if (!leituraAtiva17) return;
+        if (palavraAtual < fimBloco) {
+          marcarPalavra(palavraAtual);
+          palavraAtual++;
+          leituraIndice17 = palavraAtual;
+        } else {
+          clearInterval(leituraTimer17);
+          leituraTimer17 = null;
+        }
+      }, 380);
+
+      falarEspanhol(bloco.texto, () => {
+        if (!leituraAtiva17) return;
+        if (leituraTimer17) {
+          clearInterval(leituraTimer17);
+          leituraTimer17 = null;
+        }
+        while (palavraAtual < fimBloco) {
+          marcarPalavra(palavraAtual);
+          palavraAtual++;
+        }
+        const ultima = document.getElementById(`rw17-${fimBloco - 1}`);
+        if (ultima) {
+          ultima.classList.remove('speaking');
+          ultima.classList.add('read-done');
+        }
+        leituraIndice17 = fimBloco;
+
+        if (leituraIndice17 < TEXTO_LEITURA_17.length) {
+          setTimeout(tocarBlocoLeitura17, 250);
+        } else {
+          pausarLeituraGuiada();
+        }
+      });
+    }
+
     function iniciarLeituraGuiada() {
       if (leituraAtiva17) return;
       if (leituraIndice17 >= TEXTO_LEITURA_17.length) {
@@ -2106,26 +2186,9 @@
       }
 
       leituraAtiva17 = true;
-      const textoCompleto = TEXTO_LEITURA_17.map(w => w.es).join(' ');
-      falarEspanhol(textoCompleto);
-
-      leituraTimer17 = setInterval(() => {
-        if (!leituraAtiva17) return;
-        if (leituraIndice17 > 0) {
-          const ant = document.getElementById(`rw17-${leituraIndice17 - 1}`);
-          if (ant) {
-            ant.classList.remove('speaking');
-            ant.classList.add('read-done');
-          }
-        }
-        if (leituraIndice17 < TEXTO_LEITURA_17.length) {
-          const atual = document.getElementById(`rw17-${leituraIndice17}`);
-          if (atual) atual.classList.add('speaking');
-          leituraIndice17++;
-        } else {
-          pausarLeituraGuiada();
-        }
-      }, 360);
+      const btnStart = document.getElementById('btn-read-start');
+      if (btnStart) btnStart.textContent = '▶️ Lendo...';
+      tocarBlocoLeitura17();
     }
 
     function pausarLeituraGuiada() {
@@ -2134,27 +2197,13 @@
         clearInterval(leituraTimer17);
         leituraTimer17 = null;
       }
-      pararApenasTtsEOutrosAudios();
-    }
-
-    function verificarPerguntas17() {
-      const r1 = normalizarTexto(document.getElementById('q17-1').value);
-      const r2 = normalizarTexto(document.getElementById('q17-2').value);
-      const r3 = normalizarTexto(document.getElementById('q17-3').value);
-
-      const ok1 = r1.includes('porco') || r1.includes('porcoes') || r1.includes('comida') || r1.includes('petisco') || r1.includes('pequena');
-      const ok2 = r2.includes('batata') && (r2.includes('molho') || r2.includes('brava'));
-      const ok3 = r3.includes('vamos') && (r3.includes('tapas') || r3.includes('comer') || r3.includes('sair'));
-
-      aplicarFeedback17('q17-1', 'fb-q17-1', ok1, 'Pequenas porções de comida (petiscos).');
-      aplicarFeedback17('q17-2', 'fb-q17-2', ok2, 'Batatas com molho.');
-      aplicarFeedback17('q17-3', 'fb-q17-3', ok3, 'Vamos sair para comer tapas!');
-
-      if (ok1 && ok2 && ok3) {
-        marcarExercicioConcluido(17, 25);
-      } else {
-        tocarSomErro();
+      const btnStart = document.getElementById('btn-read-start');
+      if (btnStart) {
+        btnStart.textContent = (leituraIndice17 > 0 && leituraIndice17 < TEXTO_LEITURA_17.length)
+          ? '▶️ Continuar'
+          : '▶️ Iniciar Leitura';
       }
+      pararApenasTtsEOutrosAudios();
     }
 
     function aplicarFeedback17(inputId, fbId, acertou, respostaModelo) {
