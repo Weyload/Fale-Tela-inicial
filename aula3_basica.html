@@ -149,7 +149,7 @@
     .cursor { display: inline-block; width: 2px; height: 14px; background-color: #0b2545; margin-left: 2px; animation: blink 0.7s infinite; }
     @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
-/* =====================================================================
+    /* =====================================================================
        [GUIA DE ESTILO 03] BLOCO DEMONSTRATIVO (FOTO + LEGENDA EDITÁVEL)
     ===================================================================== */
     .demo-media-card {
@@ -171,6 +171,79 @@
       border-top: 1px solid #e1e9f0;
       line-height: 1.65;
       text-align: center;
+    }
+
+    /* =====================================================================
+       [GUIA DE ESTILO 03-B] MINI PLAYER DE ÁUDIO (KIKO / PRONÚNCIA DO J)
+    ===================================================================== */
+    .mini-audio-player {
+      background: #ffffff;
+      border: 2px solid #e1e9f0;
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+      max-width: 480px;
+      margin: 0 auto 18px;
+    }
+
+    .player-btn {
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      font-size: 16px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.15s, background-color 0.2s;
+    }
+
+    .player-btn:active {
+      transform: scale(0.92);
+    }
+
+    .btn-play-kiko {
+      background: #ffb703;
+      color: #0b2545;
+    }
+
+    .btn-play-kiko.tocando {
+      background: #2ec4b6;
+      color: #ffffff;
+    }
+
+    .btn-stop-kiko {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 1.5px solid #fca5a5;
+    }
+
+    .player-progress-bar {
+      flex: 1;
+      -webkit-appearance: none;
+      appearance: none;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 8px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .player-progress-bar::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #134074;
+      border: 2px solid #ffb703;
+      cursor: pointer;
     }
 
     /* =====================================================================
@@ -367,7 +440,7 @@
     .pair-btn.matched { background: #2ec4b6; border-color: #2ec4b6; color: #ffffff; pointer-events: none; }
     .pair-btn.wrong { background: #e63946; border-color: #e63946; color: #ffffff; }
 
-    /* Leitura Guiada (Ex 16) */
+    /* Leitura Guiada (Ex 17) */
     .reading-box { background: #f8fafc; border: 2px solid #d0e1f9; border-radius: 16px; padding: 15px; font-size: 15px; font-weight: 700; line-height: 1.85; color: #0b2545; position: relative; }
     .read-word { display: inline-block; padding: 1px 4px; border-radius: 6px; transition: background-color 0.15s; cursor: pointer; }
     .read-word.speaking { background: #ffb703; color: #0b2545; font-weight: 900; transform: scale(1.05); }
@@ -466,171 +539,6 @@
     .flash-hint-pt { font-size: 15px; font-weight: 900; color: #0b2545; }
     .flash-reveal-es { font-size: 18px; font-weight: 900; color: #134074; min-height: 24px; }
     .flash-meta-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 900; color: #134074; }
-
-    /* =====================================================================
-       CHUVA DE PALAVRAS (ASTEROIDES MODERNIZADO • 3 FASES)
-    ===================================================================== */
-    .astro-shell {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 20%, #133b6e 0%, #07172e 65%, #040d1a 100%);
-      border: 2.5px solid #1d4ed8;
-      box-shadow: inset 0 0 28px rgba(46, 196, 182, 0.18), 0 8px 20px rgba(11, 37, 69, 0.25);
-    }
-    .astro-hud {
-      background: rgba(8, 28, 51, 0.92);
-      backdrop-filter: blur(6px);
-      padding: 10px 12px 12px;
-      border-bottom: 2px solid rgba(46, 196, 182, 0.45);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      position: relative;
-      z-index: 3;
-    }
-    .astro-stats-row {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-    .astro-pill {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #e2e8f0;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 900;
-    }
-    .astro-pill strong { color: #ffb703; }
-    .astro-pill.teal strong { color: #2ec4b6; }
-    .astro-target-card {
-      width: 100%;
-      background: linear-gradient(135deg, rgba(19, 64, 116, 0.95) 0%, rgba(11, 37, 69, 0.98) 100%);
-      border: 1.5px solid #2ec4b6;
-      border-radius: 14px;
-      padding: 8px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
-    }
-    .astro-target-label {
-      font-size: 10.5px;
-      font-weight: 900;
-      letter-spacing: 0.6px;
-      color: #2ec4b6;
-      text-transform: uppercase;
-      display: block;
-    }
-    .astro-target-word {
-      font-size: 19px;
-      font-weight: 900;
-      color: #ffffff;
-      letter-spacing: 0.4px;
-      text-shadow: 0 2px 8px rgba(46, 196, 182, 0.45);
-    }
-    .astro-hear-btn {
-      background: rgba(255, 183, 3, 0.18);
-      border: 1.5px solid #ffb703;
-      color: #ffb703;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      font-size: 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .astro-hear-btn:active { transform: scale(0.92); }
-    .astro-arena {
-      position: relative;
-      width: 100%;
-      height: 335px;
-      touch-action: none;
-    }
-    #astro-canvas-15 {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .astro-overlay {
-      position: absolute;
-      inset: 0;
-      background: rgba(6, 19, 38, 0.92);
-      backdrop-filter: blur(5px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 18px;
-      z-index: 5;
-      color: #ffffff;
-    }
-    .astro-overlay.hidden {
-      display: none;
-    }
-    .astro-overlay-title {
-      font-size: 21px;
-      font-weight: 900;
-      color: #ffb703;
-      margin-bottom: 6px;
-    }
-    .astro-overlay-sub {
-      font-size: 13px;
-      font-weight: 700;
-      color: #cbd5e1;
-      line-height: 1.45;
-      margin-bottom: 12px;
-      max-width: 290px;
-    }
-    .astro-summary-row {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .astro-stat-chip {
-      background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 6px 12px;
-      border-radius: 12px;
-      font-size: 12.5px;
-      font-weight: 900;
-    }
-    .astro-record-badge {
-      background: rgba(255, 183, 3, 0.2);
-      border: 1px solid #ffb703;
-      color: #ffb703;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 900;
-      margin-bottom: 12px;
-      display: none;
-    }
-    .astro-btn-action {
-      background: linear-gradient(135deg, #ffb703 0%, #fb8500 100%);
-      color: #0b2545;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 14px;
-      font-size: 14.5px;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 5px 15px rgba(255, 183, 3, 0.35);
-      transition: transform 0.15s;
-    }
-    .astro-btn-action:active { transform: scale(0.96); }
   </style>
 </head>
 <body>
@@ -650,7 +558,7 @@
   </div>
 
   <!-- =====================================================================
-       [SEÇÃO HTML 01-B] ESTEIRA DE ETAPAS (ABAS DIVIDIDAS A CADA 8 EXERCÍCIOS)
+       [SEÇÃO HTML 01-B] ESTEIRA DE ETAPAS (ABA 1: 1 A 8 | ABA 2: 9 A 17)
   ===================================================================== -->
   <div class="steps-bar-wrap">
     <div class="steps-bar" id="steps-bar">
@@ -659,7 +567,7 @@
     </div>
     <div class="steps-meta-row">
       <span id="section-step-label">Aba 1 de 2 • Exercícios 1 a 8</span>
-      <span class="steps-meta-badge" id="progress-counter">0 / 16 concluídos</span>
+      <span class="steps-meta-badge" id="progress-counter">0 / 17 concluídos</span>
     </div>
   </div>
 
@@ -678,23 +586,23 @@
         </div>
       </div>
 
-    <!-- BLOCO DEMONSTRATIVO -->
+      <!-- BLOCO DEMONSTRATIVO -->
       <div class="demo-media-card">
-        <img class="demo-media-img" src="cafeteria_aula3.jpg" alt="Primeiros Passos" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/cafeteria_aula3.jpg';">
+        <img class="demo-media-img" src="cafeteria_aula3.jpg" alt="Primeiros Passos" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cafeteria_aula3.jpg';">
         <div class="demo-media-caption">
-          <strong>Palavras e expressoes desta aula.</strong><br><br>
-            Por favor — <strong> Por favor</strong><br>
-            De nada — <strong>De nada</strong><br>
-            Perdão — <strong>Perdón</strong><br>
-            Com licença — <strong>Con permiso</strong><br>
-            Quanto custa — <strong>Cuánto cuesta</strong><br>
-            Onde fica? — <strong>Donde esta?</strong><br>
-            Bonito(a) — <strong>Hermoso(a)</strong><br>
-            Água — <strong>Agua</strong><br>
-            Banheiro — <strong>Baño</strong><br>
-            A conta — <strong>La cuenta</strong><br>
-            Pode me ajudar? — <strong>Puede ayudarme?</strong><br>
-            Cartão de Crédido — <strong>Tarjeta</strong>
+          <strong>Palavras e expressões desta aula.</strong><br><br>
+          Por favor — <strong>Por favor</strong><br>
+          De nada — <strong>De nada</strong><br>
+          Perdão — <strong>Perdón</strong><br>
+          Com licença — <strong>Con permiso</strong><br>
+          Quanto custa — <strong>Cuánto cuesta</strong><br>
+          Onde fica? — <strong>Donde esta?</strong><br>
+          Bonito(a) — <strong>Hermoso(a)</strong><br>
+          Água — <strong>Agua</strong><br>
+          Banheiro — <strong>Baño</strong><br>
+          A conta — <strong>La cuenta</strong><br>
+          Pode me ajudar? — <strong>Puede ayudarme?</strong><br>
+          Cartão de Crédito — <strong>Tarjeta</strong>
         </div>
       </div>
 
@@ -717,7 +625,8 @@
         </div>
 
         <div class="dialogue-line" id="fala-0" onclick="lerFalaUnica(0)">
-          <div class="es-text"><p>Depois de chegar em uma cafeteria o cliente perguta:</br>
+          <div class="es-text">
+            <p>Depois de chegar em uma cafeteria o cliente pergunta:<br>
             <strong style="color:#2563eb;">Cliente:</strong> Disculpe, ¿<span class="hl">puede ayudarme</span>? ¿<span class="hl">Dónde está</span> el <span class="hl">baño</span>?</p>
           </div>
           <div class="pt-text">
@@ -745,10 +654,10 @@
 
         <div class="dialogue-line speaker-b" id="fala-3" onclick="lerFalaUnica(3)">
           <div class="es-text">
-            <strong style="color:#db2777;">Camarera:</strong> Cuesta dos euros. Como <span class="hl">desea</span>pagar?
+            <strong style="color:#db2777;">Camarera:</strong> Cuesta dos euros. Como <span class="hl">desea</span> pagar?
           </div>
           <div class="pt-text">
-            Custa dois euros. Como<span class="hl">deseja</span> pagar.
+            Custa dois euros. Como <span class="hl">deseja</span> pagar.
           </div>
         </div>
 
@@ -766,7 +675,7 @@
             <strong style="color:#db2777;">Camarera:</strong> ¡<span class="hl">Por supuesto!</span> Voy a buscar la terminal de <span class="hl">tarjeta.</span>
           </div>
           <div class="pt-text">
-            <span class="hl">Com certeza!</span> Vou buscar a maquina de <span class="hl">cartão</span>.
+            <span class="hl">Com certeza!</span> Vou buscar a máquina de <span class="hl">cartão</span>.
           </div>
         </div>
       </div>
@@ -785,151 +694,37 @@
         <div id="pairs-count-1" style="text-align:center; font-size:12px; font-weight:800; color:#5c677d; margin-top:8px;">0 de 10 pares combinados</div>
       </div>
 
-      <!-- BALÃO DE MASCOTE À DIREITA (OBSERVAÇÃO DO Ñ E DO J) -->
+      <!-- BALÃO DE MASCOTE À DIREITA (OBSERVAÇÃO DO Ñ) -->
       <div class="mascot-section-right">
         <div class="speech-bubble-right">
           <span class="typed-text" data-texto="Em espanhol, a palavra 'baño' tem o som de NH, como em português ('bá-nho')."></span><span class="cursor"></span>
         </div>
         <img class="capybara-avatar-right" src="cap_quadro_lado esquerdo.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_quadro_lado esquerdo.png';">
       </div>
-<!-- BALÃO DE MASCOTE À ESQUERDA -->
+
+      <!-- BALÃO DE MASCOTE À ESQUERDA (OBSERVAÇÃO DO J) -->
       <div class="mascot-section">
         <img class="capybara-avatar" src="cap_caderno_ladodireito.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_caderno_ladodireito.png';">
         <div class="speech-bubble">
           <span class="typed-text" data-texto="Já o 'J' de ajudar (som de Y) 'ayudar' não aparece aqui. Quando o 'J' vem seguido da letra 'A' o som é semelhante a um 'R' arrastado: Viarrrar. [▶]"></span><span class="cursor"></span>
         </div>
       </div>
+
       <!-- PLAYER DE ÁUDIO SIMPLES (PLAY, STOP E BARRINHA DE PROGRESSO) -->
-<style>
-  .mini-audio-player {
-    background: #ffffff;
-    border: 2px solid #e1e9f0;
-    border-radius: 16px;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
-    max-width: 480px;
-    margin: 12px auto;
-  }
+      <div class="mini-audio-player">
+        <audio id="audio-kiko" src="https://weyload.github.io/Fale-Tela-inicial/Corte_voy_a_viajar.mp3" preload="metadata"></audio>
 
-  .player-btn {
-    border: none;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    font-size: 16px;
-    font-weight: 900;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    transition: transform 0.15s, background-color 0.2s;
-  }
+        <button type="button" class="player-btn btn-play-kiko" id="btn-play-kiko" onclick="tocarOuPausarKiko()" title="Play">
+          ▶️
+        </button>
 
-  .player-btn:active {
-    transform: scale(0.92);
-  }
+        <button type="button" class="player-btn btn-stop-kiko" onclick="pararAudioKiko()" title="Stop">
+          ⏹️
+        </button>
 
-  .btn-play-kiko {
-    background: #ffb703;
-    color: #0b2545;
-  }
+        <input type="range" class="player-progress-bar" id="barra-kiko" value="0" min="0" max="100" step="0.1" oninput="arrastarBarraKiko(this.value)">
+      </div>
 
-  .btn-play-kiko.tocando {
-    background: #2ec4b6;
-    color: #ffffff;
-  }
-
-  .btn-stop-kiko {
-    background: #fee2e2;
-    color: #b91c1c;
-    border: 1.5px solid #fca5a5;
-  }
-
-  .player-progress-bar {
-    flex: 1;
-    -webkit-appearance: none;
-    appearance: none;
-    height: 8px;
-    background: #e2e8f0;
-    border-radius: 8px;
-    outline: none;
-    cursor: pointer;
-  }
-
-  .player-progress-bar::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: #134074;
-    border: 2px solid #ffb703;
-    cursor: pointer;
-  }
-</style>
-
-<div class="mini-audio-player">
-  <audio id="audio-kiko" src="https://weyload.github.io/Fale-Tela-inicial/Corte_voy_a_viajar.mp3" preload="metadata"></audio>
-
-  <button type="button" class="player-btn btn-play-kiko" id="btn-play-kiko" onclick="tocarOuPausarKiko()" title="Play">
-    ▶️
-  </button>
-
-  <button type="button" class="player-btn btn-stop-kiko" onclick="pararAudioKiko()" title="Stop">
-    ⏹️
-  </button>
-
-  <input type="range" class="player-progress-bar" id="barra-kiko" value="0" min="0" max="100" step="0.1" oninput="arrastarBarraKiko(this.value)">
-</div>
-
-<script>
-  const audioKiko = document.getElementById('audio-kiko');
-  const btnPlayKiko = document.getElementById('btn-play-kiko');
-  const barraKiko = document.getElementById('barra-kiko');
-
-  function tocarOuPausarKiko() {
-    if (audioKiko.paused) {
-      audioKiko.play();
-      btnPlayKiko.textContent = '⏸️';
-      btnPlayKiko.classList.add('tocando');
-    } else {
-      audioKiko.pause();
-      btnPlayKiko.textContent = '▶️';
-      btnPlayKiko.classList.remove('tocando');
-    }
-  }
-
-  function pararAudioKiko() {
-    audioKiko.pause();
-    audioKiko.currentTime = 0;
-    barraKiko.value = 0;
-    btnPlayKiko.textContent = '▶️';
-    btnPlayKiko.classList.remove('tocando');
-  }
-
-  // Atualiza a barrinha conforme o áudio toca
-  audioKiko.addEventListener('timeupdate', () => {
-    if (audioKiko.duration) {
-      barraKiko.value = (audioKiko.currentTime / audioKiko.duration) * 100;
-    }
-  });
-
-  // Permite avançar ou voltar tocando/arrastando na barrinha
-  function arrastarBarraKiko(valor) {
-    if (audioKiko.duration) {
-      audioKiko.currentTime = (valor / 100) * audioKiko.duration;
-    }
-  }
-
-  // Reseta o botão quando o áudio termina sozinho
-  audioKiko.addEventListener('ended', () => {
-    pararAudioKiko();
-  });
-</script>
       <!-- EXERCÍCIO 2: MÚLTIPLA ESCOLHA -->
       <div class="ex-card" id="card-ex-2">
         <div class="ex-question">2. O que significa: "¿Cuánto cuesta?"</div>
@@ -942,9 +737,9 @@
 
       <!-- EXERCÍCIO 3: MÚLTIPLA ESCOLHA -->
       <div class="ex-card" id="card-ex-3">
-        <div class="ex-question">3. O que significa: "Disculpe"?</div>
+        <div class="ex-question">3. O que significa: "Con permisso"?</div>
         <div class="options-list">
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(3, this, true)">Com licença / Desculpe</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(3, this, true)">Com licença</button>
           <button class="opt-btn" onclick="verificarMultiplaEscolha(3, this, false)">De nada</button>
           <button class="opt-btn" onclick="verificarMultiplaEscolha(3, this, false)">A conta</button>
         </div>
@@ -1003,7 +798,7 @@
       <!-- EXERCÍCIO 7: TOQUE PARA OUVIR 2 -->
       <div class="ex-card" id="card-ex-7">
         <div class="ex-question">7. Toque para ouvir em espanhol e marque o significado correto:</div>
-        <div class="audio-banner" onclick="falarEspanhol('La cuenta, por favor. ¿Cuánto cuesta?')">
+        <div class="audio-banner" onclick="falarEspanhol('La cuenta, por favor.')">
           <div class="audio-icon-circle">🔊</div>
           <div>
             <div style="font-weight:900; font-size:14px;">Ouvir expressão em espanhol</div>
@@ -1011,7 +806,7 @@
           </div>
         </div>
         <div class="options-list">
-          <button class="opt-btn" onclick="verificarMultiplaEscolha(7, this, true)">A conta, por favor. Quanto custa?</button>
+          <button class="opt-btn" onclick="verificarMultiplaEscolha(7, this, true)">A conta, por favor.</button>
           <button class="opt-btn" onclick="verificarMultiplaEscolha(7, this, false)">Pode me ajudar a achar a cafeteria?</button>
           <button class="opt-btn" onclick="verificarMultiplaEscolha(7, this, false)">Perdão, gostaria de um copo de água.</button>
         </div>
@@ -1037,12 +832,12 @@
     </div>
 
     <!-- =====================================================================
-         ABA / SEÇÃO 1: EXERCÍCIOS 9 A 16
+         ABA / SEÇÃO 1: EXERCÍCIOS 9 A 17 (9 EXERCÍCIOS JUNTOS NA ÚLTIMA ABA)
     ===================================================================== -->
     <div class="section-slide" id="section-slide-1">
       <div class="stage-divider">
-        <span>ETAPA 3 • ESCREVER, FALAR, MONTAR E LER (9 A 16)</span>
-        <span class="stage-progress-tag" id="sec-count-1">0 / 8</span>
+        <span>ETAPA 3 • ESCREVER, FALAR, MONTAR E LER (9 A 17)</span>
+        <span class="stage-progress-tag" id="sec-count-1">0 / 9</span>
       </div>
 
       <!-- MASCOTE DO LADO DIREITO (DICA SOBRE ACENTOS E INTERROGAÇÃO INVERTIDA) -->
@@ -1125,7 +920,7 @@
       <div class="ex-card" id="card-ex-13">
         <div class="ex-question">13. Monte sua pergunta em espanhol:</div>
         <div class="chat-prompt-box">
-          <div style="font-weight:900; color:#ffb703; font-size:15px;">🗣️ Peça ajuda com educação: <span style="color: white;"><em>Disculpe, ¿puede ayudarme?</em></span></div>
+          <div style="font-weight:900; color:#ffb703; font-size:15px;">🗣️ Peça ajuda com educação: <span style="color: white;"><em>Con permiso, ¿puede ayudarme?</em></span></div>
           <div style="font-size:12px; color:#cbd5e1; margin-top:3px;">Com licença, pode me ajudar?</div>
         </div>
         <div class="answer-slots" id="slots-ex-13"></div>
@@ -1151,21 +946,33 @@
         </div>
       </div>
 
-      <!-- EXERCÍCIO 15: PRONÚNCIA NO MICROFONE (FALAR) -->
+      <!-- EXERCÍCIO 15: PRONÚNCIA NO MICROFONE (FALAR 1) -->
       <div class="ex-card" id="card-ex-15">
-        <div class="ex-question">15. Hora de falar! Diga no microfone: "¿Puede ayudarme, por favor?"</div>
+        <div class="ex-question">15. Hora de falar! Diga no microfone: "¿Puede ayudarme?"</div>
         <div style="text-align:center; margin-bottom:10px;">
-          <button class="btn-small-hear" onclick="falarEspanhol('¿Puede ayudarme, por favor?')">🔊 Ouvir pronúncia</button>
+          <button class="btn-small-hear" onclick="falarEspanhol('¿Puede ayudarme?')">🔊 Ouvir pronúncia</button>
         </div>
         <div class="mic-area">
-          <button class="mic-btn" id="mic-ex-15" onclick="executarAperteEFale(15, 'puede ayudarme por favor', '¿Puede ayudarme, por favor?')">🎙️</button>
+          <button class="mic-btn" id="mic-ex-15" onclick="executarAperteEFale(15, 'puede ayudarme', '¿Puede ayudarme?')">🎙️</button>
           <div class="mic-status" id="status-ex-15">Toque no microfone amarelo para falar</div>
         </div>
       </div>
 
-      <!-- EXERCÍCIO 16: LEITURA GUIADA SOBRE TAPAS + 3 PERGUNTAS -->
+      <!-- EXERCÍCIO 16: PRONÚNCIA NO MICROFONE (FALAR 2) -->
+      <div class="ex-card" id="card-ex-16">
+        <div class="ex-question">16. Hora de falar! Diga no microfone: "Viajar"</div>
+        <div style="text-align:center; margin-bottom:10px;">
+          <button class="btn-small-hear" onclick="falarEspanhol('Viajar')">🔊 Ouvir pronúncia</button>
+        </div>
+        <div class="mic-area">
+          <button class="mic-btn" id="mic-ex-16" onclick="executarAperteEFale(16, 'viajar', 'Viajar')">🎙️</button>
+          <div class="mic-status" id="status-ex-16">Toque no microfone amarelo para falar</div>
+        </div>
+      </div>
+
+      <!-- EXERCÍCIO 17: LEITURA GUIADA SOBRE TAPAS + 3 PERGUNTAS -->
       <div class="ex-card" id="card-ex-17">
-        <div class="ex-question">16. Leitura Guiada: Ouça o texto em espanhol sobre o costume das tapas:</div>
+        <div class="ex-question">17. Leitura Guiada: Ouça o texto em espanhol sobre o costume das tapas:</div>
         <div style="font-size:12.5px; font-weight:700; color:#5c677d; margin-bottom:10px;">
           Toque em <strong>Iniciar Leitura</strong> para acompanhar cada palavra. Você pode pausar e <strong>tocar ou segurar o dedo sobre qualquer palavra</strong> para ver a tradução!
         </div>
@@ -1244,7 +1051,7 @@
       <div style="font-size: 60px;">🏆</div>
       <div style="font-size: 26px; font-weight: 900; color: #2ec4b6; margin-top: 10px;">¡Excelente Trabajo!</div>
       <p style="font-size: 14px; font-weight: 700; color: #6c757d; margin-top: 8px;">
-        Você completou todos os 16 exercícios da Aula 3 e já sabe pedir ajuda, perguntar preços e ler sobre a cultura das tapas!
+        Você completou todos os 17 exercícios da Aula 3 e já sabe pedir ajuda, perguntar preços e ler sobre a cultura das tapas!
       </p>
       <div style="margin-top: 15px; background: #eef4f8; padding: 12px; border-radius: 12px; font-weight: 800; color: #ffb703;">
         🌟 +120 XP Ganhos | Progresso Salvo
@@ -1272,10 +1079,10 @@
   <script>
     const URL_AULAS_BASICAS = 'https://weyload.github.io/Fale-Tela-inicial/aulas_basicas.html';
     const LESSON_ID = 'aula3_basica';
-    const TOTAL_EXERCICIOS = 16;
+    const TOTAL_EXERCICIOS = 17;
     const concluidosSet = new Set();
 
-    // Divisão em 2 abas de 8 exercícios (Aba 1: 1 a 8 | Aba 2: 9 a 15 + 17)
+    // Divisão em 2 abas: Aba 1 (1 a 8) | Aba 2 (9 a 17 -> 9 exercícios juntos na última aba)
     const SECOES_AULA3 = [
       {
         titulo: 'Aba 1 de 2 • Exercícios 1 a 8',
@@ -1283,9 +1090,9 @@
         exercicios: ['1', '2', '3', '4', '5', '6', '7', '8']
       },
       {
-        titulo: 'Aba 2 de 2 • Exercícios 9 a 16',
-        nomeCurto: 'Aba 2: Prática e Leitura Guiada (9 a 16)',
-        exercicios: ['9', '10', '11', '12', '13', '14', '15', '17']
+        titulo: 'Aba 2 de 2 • Exercícios 9 a 17',
+        nomeCurto: 'Aba 2: Prática e Leitura Guiada (9 a 17)',
+        exercicios: ['9', '10', '11', '12', '13', '14', '15', '16', '17']
       }
     ];
 
@@ -1545,6 +1352,58 @@
     }
 
     /* =====================================================================
+       MINI PLAYER DE ÁUDIO (KIKO / PRONÚNCIA DO J)
+    ===================================================================== */
+    const audioKiko = document.getElementById('audio-kiko');
+    const btnPlayKiko = document.getElementById('btn-play-kiko');
+    const barraKiko = document.getElementById('barra-kiko');
+
+    function tocarOuPausarKiko() {
+      if (!audioKiko) return;
+      if (audioKiko.paused) {
+        pararTodosAudios();
+        audioKiko.play().catch(() => {});
+        btnPlayKiko.textContent = '⏸️';
+        btnPlayKiko.classList.add('tocando');
+      } else {
+        audioKiko.pause();
+        btnPlayKiko.textContent = '▶️';
+        btnPlayKiko.classList.remove('tocando');
+      }
+    }
+
+    function pararAudioKiko() {
+      if (!audioKiko) return;
+      try {
+        audioKiko.pause();
+        audioKiko.currentTime = 0;
+      } catch (e) {}
+      if (barraKiko) barraKiko.value = 0;
+      if (btnPlayKiko) {
+        btnPlayKiko.textContent = '▶️';
+        btnPlayKiko.classList.remove('tocando');
+      }
+    }
+
+    if (audioKiko) {
+      audioKiko.addEventListener('timeupdate', () => {
+        if (audioKiko.duration && barraKiko) {
+          barraKiko.value = (audioKiko.currentTime / audioKiko.duration) * 100;
+        }
+      });
+
+      audioKiko.addEventListener('ended', () => {
+        pararAudioKiko();
+      });
+    }
+
+    function arrastarBarraKiko(valor) {
+      if (audioKiko && audioKiko.duration) {
+        audioKiko.currentTime = (valor / 100) * audioKiko.duration;
+      }
+    }
+
+    /* =====================================================================
        MOTORES DE ÁUDIO DO DIÁLOGO (SEQUÊNCIA DE MP3 COM FALLBACK TTS)
     ===================================================================== */
     const faixasDialogoAula3 = [
@@ -1630,7 +1489,6 @@
 
       player.onended = avancarOuFinalizar;
       player.onerror = () => {
-        // Fallback para TTS caso o MP3 ainda não esteja hospedado
         if (window.AppInventor) {
           window.AppInventor.setWebViewString("Falar_" + faixa.texto);
           setTimeout(avancarOuFinalizar, 2600);
@@ -1689,6 +1547,7 @@
     }
 
     function pararApenasTtsEOutrosAudios() {
+      pararAudioKiko();
       if (audioMp3Atual) {
         try { audioMp3Atual.pause(); audioMp3Atual.currentTime = 0; } catch (e) {}
         audioMp3Atual = null;
@@ -1859,8 +1718,7 @@
 
         const acertou = normFalado !== '' && (
           normFalado.includes(normAlvo) ||
-          normAlvo.includes(normFalado) && normFalado.length >= 5 ||
-          normFalado.includes('ayudarme')
+          (normAlvo.includes(normFalado) && normFalado.length >= 5)
         );
 
         if (acertou) {
@@ -2072,8 +1930,8 @@
     ===================================================================== */
     const DADOS_BATE_PAPO = {
       13: {
-        correta: ['Disculpe,', '¿puede', 'ayudarme?'],
-        banco: ['ayudarme?', 'Disculpe,', 'agua', '¿puede', 'cuenta']
+        correta: ['Con permiso,', '¿puede', 'ayudarme?'],
+        banco: ['ayudarme?', 'Con permiso,', 'agua', '¿puede', 'cuenta']
       },
       14: {
         correta: ['La', 'cuenta,', 'por', 'favor.', '¿Cuánto', 'cuesta?'],
@@ -2132,7 +1990,7 @@
     }
 
     /* =====================================================================
-       6. LEITURA GUIADA SOBRE TAPAS + 3 PERGUNTAS (EXERCÍCIO 16 / ID 17)
+       6. LEITURA GUIADA SOBRE TAPAS + 3 PERGUNTAS (EXERCÍCIO 17)
     ===================================================================== */
     const TEXTO_LEITURA_17 = [
       { es: 'Es', pt: 'É' },
@@ -2218,7 +2076,7 @@
       }).join('');
 
       box.querySelectorAll('.read-word').forEach(span => {
-        const mostrarTraducao = (e) => {
+        const mostrarTraducao = () => {
           const pt = span.getAttribute('data-pt');
           const es = span.getAttribute('data-es');
           tooltip.textContent = `${es} → ${pt}`;
