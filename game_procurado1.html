@@ -48,12 +48,30 @@
       overflow: hidden;
     }
 
-    /* Espaço reservado para o título "PROCURADO" já existente na imagem */
+        /* Título "PROCURADO" estilizado no topo do cartaz */
     #top-spacer {
       height: 19.5%;
       width: 100%;
       flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 8px;
+      z-index: 2;
     }
+
+    .wanted-banner-title {
+      font-family: 'Rye', serif;
+      font-size: clamp(2.1rem, 8.5vw, 3.1rem);
+      color: #4a1705;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-shadow:
+        0 2px 0 rgba(255, 244, 214, 0.55),
+        2px 3px 6px rgba(0, 0, 0, 0.45);
+      line-height: 1;
+    }
+
 
     /* Área da Palavra em Português logo abaixo de PROCURADO */
     #target-header {
@@ -333,8 +351,11 @@
 <body>
 
   <div id="poster-container">
-    <!-- Espaço reservado para o título "PROCURADO" da imagem -->
-    <div id="top-spacer"></div>
+        <!-- Título "PROCURADO" estilizado no topo -->
+    <div id="top-spacer">
+      <h1 class="wanted-banner-title">PROCURADO</h1>
+    </div>
+
 
     <!-- Palavra em Português -->
     <div id="target-header">
