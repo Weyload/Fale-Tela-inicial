@@ -26,7 +26,7 @@
       overflow: hidden;
     }
 
-    /* Container com a proporção exata da imagem procurado.png (1080x1440 -> 3:4) */
+    /* Container com a proporção da imagem procurado.png (3:4) */
     #poster-container {
       position: relative;
       width: 100vw;
@@ -34,7 +34,12 @@
       aspect-ratio: 3 / 4;
       max-height: 98vh;
       background-color: #d6b682;
-      background-image: url('procurado.png'), radial-gradient(circle, #e2c592 20%, #b5894c 85%, #5e3c19 100%);
+      /* Tenta primeiro na mesma pasta, depois no repositório/pasta fale-tela-inicial, e por fim textura de reserva */
+      background-image:
+        url('./procurado.png'),
+        url('https://weyload.github.io/fale-tela-inicial/procurado.png'),
+        url('../fale-tela-inicial/procurado.png'),
+        radial-gradient(circle, #e2c592 20%, #b5894c 85%, #5e3c19 100%);
       background-size: 100% 100%;
       background-position: center;
       background-repeat: no-repeat;
@@ -70,7 +75,7 @@
 
     #pt-word {
       font-family: 'Rye', serif;
-      font-size: clamp(1.5rem, 5.5vw, 2.15rem);
+      font-size: clamp(1.45rem, 5.4vw, 2.1rem);
       color: #3d1807;
       text-shadow: 1px 1px 0px rgba(255, 240, 210, 0.7);
       line-height: 1.15;
@@ -126,7 +131,7 @@
       animation: shake 0.35s ease-in-out;
     }
 
-    /* Barra de duração máxima de 4 segundos na base do botão */
+    /* Barra de duração máxima de 5 segundos na base do botão */
     .btn-timer-bar {
       position: absolute;
       bottom: 0;
@@ -135,7 +140,7 @@
       width: 100%;
       background-color: #f59e0b;
       transform-origin: left;
-      animation: shrinkTimer 4s linear forwards;
+      animation: shrinkTimer 5s linear forwards;
     }
 
     @keyframes popIn {
@@ -334,7 +339,7 @@
 
     <!-- Palavra em Português -->
     <div id="target-header">
-      <div id="round-indicator">Alvo 1 de 15</div>
+      <div id="round-indicator">Alvo 1 de 24</div>
       <div id="pt-word">Copo</div>
     </div>
 
@@ -361,7 +366,7 @@
       <h2>Duelo de Espanhol</h2>
       <p>
         Observe a palavra em português no topo.<br><br>
-        <strong>3 alvos</strong> em espanhol surgirão um a um (1 por segundo) e ficam na tela por apenas <strong>4 segundos</strong>.<br><br>
+        <strong>3 alvos</strong> em espanhol surgirão um a um (1 por segundo) e ficam na tela por até <strong>5 segundos</strong>.<br><br>
         Atire na tradução correta antes que ela desapareça!
       </p>
       <button class="action-btn" id="btn-start">Sacar Arma (Jogar)</button>
@@ -383,7 +388,7 @@
   </div>
 
   <script>
-    // As 15 palavras fornecidas com tradução correta e 2 opções incorretas em espanhol
+    // Lista ampliada com as 15 originais + novas palavras solicitadas
     const WORD_BANK = [
       { pt: "Copo", correct: "Vaso", wrong: ["Copa", "Taza"] },
       { pt: "Guarda-chuva", correct: "Paraguas", wrong: ["Sombrilla", "Abrigo"] },
@@ -399,7 +404,16 @@
       { pt: "Com licença", correct: "Con permiso", wrong: ["De nada", "Lo siento"] },
       { pt: "Lindo", correct: "Hermoso", wrong: ["Feo", "Cansado"] },
       { pt: "Até amanhã", correct: "Hasta mañana", wrong: ["Hasta luego", "Buenas noches"] },
-      { pt: "Bom dia", correct: "Buenos días", wrong: ["Buenas tardes", "Buenas noches"] }
+      { pt: "Bom dia", correct: "Buenos días", wrong: ["Buenas tardes", "Buenas noches"] },
+      { pt: "Sapato", correct: "Zapato", wrong: ["Sombrero", "Calcetín"] },
+      { pt: "Até mais", correct: "Hasta más", wrong: ["Hasta mañana", "Por favor"] },
+      { pt: "Mochila", correct: "Mochila", wrong: ["Maleta", "Bolsa"] },
+      { pt: "Ontem", correct: "Ayer", wrong: ["Hoy", "Mañana"] },
+      { pt: "Viajar", correct: "Viajar", wrong: ["Caminar", "Llegar"] },
+      { pt: "Relógio", correct: "Reloj", wrong: ["Espejo", "Calendario"] },
+      { pt: "Tal", correct: "Tal", wrong: ["Tan", "Todo"] },
+      { pt: "Até logo", correct: "Hasta luego", wrong: ["Hasta ayer", "De nada"] },
+      { pt: "Cartão de crédito", correct: "Tarjeta de crédito", wrong: ["Billete de banco", "Cuenta bancaria"] }
     ];
 
     // Posições seguras dentro da arena (em %) para os 3 botões não se sobreporem
@@ -417,7 +431,6 @@
     let roundTimeouts = [];
     let expiredButtonsCount = 0;
 
-    // Sintetizador de Áudio (Web Audio API) - Funciona offline sem arquivos externos
     let audioCtx = null;
 
     function initAudio() {
@@ -430,12 +443,10 @@
       }
     }
 
-    // Som de disparo realista
     function playGunshotSound() {
       initAudio();
       const now = audioCtx.currentTime;
 
-      // Ruído branco explosivo (pólvora)
       const bufferSize = audioCtx.sampleRate * 0.35;
       const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
       const output = noiseBuffer.getChannelData(0);
@@ -460,7 +471,6 @@
       noiseGain.connect(audioCtx.destination);
       whiteNoise.start(now);
 
-      // Impacto grave (punch do disparo)
       const osc = audioCtx.createOscillator();
       const oscGain = audioCtx.createGain();
       osc.type = 'triangle';
@@ -476,12 +486,10 @@
       osc.stop(now + 0.16);
     }
 
-    // Som de bala ricochete
     function playRicochetSound() {
       initAudio();
       const now = audioCtx.currentTime;
 
-      // Pequeno estalo inicial
       const clickOsc = audioCtx.createOscillator();
       const clickGain = audioCtx.createGain();
       clickOsc.type = 'square';
@@ -494,7 +502,6 @@
       clickOsc.start(now);
       clickOsc.stop(now + 0.05);
 
-      // Assovio metálico descendente característico de ricochete ("piiuuuu")
       const osc = audioCtx.createOscillator();
       const gain = audioCtx.createGain();
       osc.type = 'sine';
@@ -512,7 +519,6 @@
       osc.stop(now + 0.47);
     }
 
-    // Elementos DOM
     const arena = document.getElementById('arena');
     const ptWordEl = document.getElementById('pt-word');
     const roundIndicatorEl = document.getElementById('round-indicator');
@@ -585,14 +591,12 @@
       roundIndicatorEl.textContent = `Alvo ${currentIndex + 1} de ${WORD_BANK.length}`;
       ptWordEl.textContent = currentItem.pt;
 
-      // Prepara as 3 opções (1 certa + 2 erradas) e embaralha a ordem de aparição
       const options = shuffleArray([
         { text: currentItem.correct, isCorrect: true },
         { text: currentItem.wrong[0], isCorrect: false },
         { text: currentItem.wrong[1], isCorrect: false }
       ]);
 
-      // Embaralha também as zonas espaciais
       const zones = shuffleArray(SLOT_ZONES);
 
       // Cada botão surge 1 a 1 com intervalo de 1 segundo (0s, 1s, 2s)
@@ -606,14 +610,12 @@
           btn.className = 'word-btn';
           btn.textContent = opt.text;
 
-          // Posição dentro da zona com leve variação aleatória
           const zone = zones[idx];
           const posX = zone.xMin + Math.random() * (zone.xMax - zone.xMin);
           const posY = zone.yMin + Math.random() * (zone.yMax - zone.yMin);
           btn.style.left = `${posX}%`;
           btn.style.top = `${posY}%`;
 
-          // Barra visual de 4 segundos
           const timerBar = document.createElement('div');
           timerBar.className = 'btn-timer-bar';
           btn.appendChild(timerBar);
@@ -621,17 +623,16 @@
           btn.addEventListener('click', (e) => handleChoice(e, btn, opt.isCorrect, currentItem));
           arena.appendChild(btn);
 
-          // Cada botão permanece na tela por no máximo 4 segundos (4000ms)
+          // Cada botão permanece na tela por no máximo 5 segundos (5000ms)
           const expireTimer = setTimeout(() => {
             if (!roundActive || !btn.parentNode) return;
             btn.remove();
             expiredButtonsCount++;
 
-            // Se todos os 3 botões sumiram sem o jogador clicar na certa
             if (expiredButtonsCount >= 3 && roundActive) {
               handleTimeOut(currentItem);
             }
-          }, 4000);
+          }, 5000);
 
           roundTimeouts.push(expireTimer);
         }, spawnDelay);
@@ -645,7 +646,6 @@
       roundActive = false;
       clearRoundTimers();
 
-      // Marca visual do tiro no local do clique
       const rect = arena.getBoundingClientRect();
       spawnBulletHole(event.clientX - rect.left, event.clientY - rect.top);
 
@@ -664,7 +664,6 @@
         showToast(`Errou! Era "${currentItem.correct}"`, false);
       }
 
-      // Os botões somem e recomeça a próxima palavra
       setTimeout(() => {
         arena.innerHTML = '';
         currentIndex++;
@@ -699,7 +698,7 @@
       if (missedWords.length === 0) {
         missedTitleEl.textContent = 'Pontaria perfeita! Nenhum erro.';
         const li = document.createElement('li');
-        li.textContent = 'Você acertou todas as 15 palavras!';
+        li.textContent = `Você acertou todas as ${WORD_BANK.length} palavras!`;
         missedListEl.appendChild(li);
       } else {
         missedTitleEl.textContent = `Palavras que você errou (${missedWords.length}):`;
