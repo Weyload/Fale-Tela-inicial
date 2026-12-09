@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>Aulas Básicas | Fale&Go</title>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Rye&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -230,6 +230,51 @@
       background: linear-gradient(135deg, #ffffff 0%, #fffdf5 100%);
     }
 
+    /* CARD TEMÁTICO DO JOGO PROCURADO (VELHO OESTE / PERGAMINHO) */
+    .lesson-card.wanted-game-card {
+      background: radial-gradient(circle at top right, #f3dfb9 0%, #dfc08c 65%, #caa367 100%);
+      border: 3px dashed #5c2b12;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 0 18px rgba(92, 43, 18, 0.22);
+      color: #3a1807;
+      position: relative;
+    }
+
+    .wanted-game-card .card-tag {
+      color: #7c2d12;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .wanted-game-card .xp-pill {
+      background: #3a1807;
+      color: #fcd34d;
+      border: 1px solid #92400e;
+    }
+
+    .wanted-game-card .card-title {
+      font-family: 'Rye', serif;
+      font-size: 18px;
+      font-weight: 400;
+      color: #3a1807;
+      letter-spacing: 0.4px;
+      text-shadow: 1px 1px 0px rgba(255, 248, 231, 0.7);
+    }
+
+    .wanted-game-card .card-desc {
+      color: #4a220c;
+      font-weight: 800;
+    }
+
+    .wanted-game-card .wanted-btn {
+      background: linear-gradient(180deg, #6b3114 0%, #3a1807 100%);
+      color: #fcebd2;
+      border: 2px solid #240d02;
+      font-family: 'Rye', serif;
+      font-weight: 400;
+      letter-spacing: 0.6px;
+      box-shadow: 0 4px 12px rgba(58, 24, 7, 0.45);
+    }
+
     /* AURA NEON VERDE QUANDO A AULA/PROVA FOR CONCLUÍDA */
     .lesson-card.completed {
       border: 3px solid #00f59b;
@@ -336,6 +381,9 @@
       background: #cbd5e1;
       color: #475569;
       box-shadow: none;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      border: none;
     }
 
     .start-btn:active {
@@ -429,8 +477,8 @@
     <!-- Barra de Progresso para Liberar Cenários -->
     <div class="unlock-progress-card">
       <div class="unlock-progress-text">
-        <span id="unlock-status-label">🔓 Faltam 8 etapas para liberar os cenários</span>
-        <span id="unlock-fraction">0/8</span>
+        <span id="unlock-status-label">🔓 Faltam 11 etapas para liberar os cenários</span>
+        <span id="unlock-fraction">0/11</span>
       </div>
       <div class="progress-bar-bg">
         <div class="progress-bar-fill" id="unlock-progress-fill"></div>
@@ -438,11 +486,11 @@
     </div>
 
     <!-- ================================================= -->
-    <!-- ETAPA 1: PRIMEIROS PASSOS + PROVA 1               -->
+    <!-- ETAPA 1: PRIMEIROS PASSOS + REVISÃO + GAME + PROVA -->
     <!-- ================================================= -->
     <div class="stage-header">
       <div class="stage-title">Etapa 1 • Primeiros Passos</div>
-      <div class="stage-badge">Aulas 1 a 3 + Prova</div>
+      <div class="stage-badge">Aulas 1 a 3 + Jogo + Prova</div>
     </div>
 
     <div class="lessons-list">
@@ -491,8 +539,8 @@
           <button class="start-btn">Iniciar Aula (10 min) →</button>
         </div>
       </div>
-      
-<!-- REVISÃO ORAL OPCIONAL (100% PADRONIZADA COM OS DEMAIS CARDS) -->
+
+      <!-- REVISÃO ORAL OPCIONAL -->
       <div class="lesson-card" id="card-revisao1" onclick="window.location.href='revisao1_fala.html'" style="border-color: #2ec4b6; background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);">
         <div class="card-body">
           <div class="card-top-row">
@@ -508,7 +556,24 @@
           </button>
         </div>
       </div>
-      
+
+      <!-- JOGO PROCURADO (ENTRE A REVISÃO E A PROVA 1) -->
+      <div class="lesson-card wanted-game-card" id="card-game1" onclick="window.location.href='https://weyload.github.io/Fale-Tela-inicial/game_procurado1.html'">
+        <div class="card-body">
+          <div class="card-top-row">
+            <div class="card-tag">🤠 Desafio Rápido • Mini-Game</div>
+            <span class="xp-pill">🎯 Reforço</span>
+          </div>
+          <div class="card-title">PROCURADO: Duelo de Palavras</div>
+          <div class="card-desc">
+            Um jogo de tiro ao alvo para reforçar e fixar as palavras já aprendidas antes da prova!
+          </div>
+          <button class="start-btn wanted-btn">
+            🎯 Jogar Procurado →
+          </button>
+        </div>
+      </div>
+
       <!-- AULA 4 (PROVA 1 - EXIGE ENTRAR NAS 3 PRIMEIRAS) -->
       <div class="lesson-card exam-card locked" id="card-aula4" data-lesson-id="aula4_prova1" onclick="abrirAula('aula4_prova1', 'prova1.html')">
         <div class="card-body">
@@ -523,17 +588,20 @@
           <button class="start-btn" id="btn-aula4">🔒 Bloqueada (Entre nas Aulas 1 a 3)</button>
         </div>
       </div>
-      
+
+    </div>
+
     <!-- ================================================= -->
-    <!-- ETAPA 2: EXPANSÃO + PROVA 2 (LIBERA APÓS PROVA 1) -->
+    <!-- ETAPA 2: EXPANSÃO (AULAS 5 A 10 + REVISÃO + GAME + PROVA 2) -->
     <!-- ================================================= -->
     <div class="stage-header">
       <div class="stage-title">Etapa 2 • Expansão de Vocabulário</div>
-      <div class="stage-badge">Aulas 5 a 7 + Prova</div>
+      <div class="stage-badge">Aulas 5 a 10 + Prova</div>
     </div>
 
     <div class="lessons-list">
-<!-- AULA 5 -->
+
+      <!-- AULA 5 -->
       <div class="lesson-card locked" id="card-aula5" data-lesson-id="aula5_basica" onclick="abrirAula('aula5_basica', 'https://weyload.github.io/Fale-Tela-inicial/aula5.html')">
         <div class="card-body">
           <div class="card-top-row">
@@ -547,7 +615,6 @@
           <button class="start-btn" id="btn-aula5">🔒 Conclua a Prova 1 (60%)</button>
         </div>
       </div>
-    
 
       <!-- AULA 6 -->
       <div class="lesson-card locked" id="card-aula6" data-lesson-id="aula6_basica" onclick="abrirAula('aula6_basica', 'https://weyload.github.io/Fale-Tela-inicial/aula6_basica.html')">
@@ -579,43 +646,122 @@
         </div>
       </div>
 
-      <!-- AULA 8 (PROVA 2 - EXIGE ENTRAR NAS AULAS 5, 6 E 7) -->
-      <div class="lesson-card exam-card locked" id="card-aula8" data-lesson-id="aula8_prova2" onclick="abrirAula('aula8_prova2', '')">
+      <!-- AULA 8 -->
+      <div class="lesson-card locked" id="card-aula8" data-lesson-id="aula8_basica" onclick="abrirAula('aula8_basica', '')">
         <div class="card-body">
           <div class="card-top-row">
-            <div class="card-tag">📝 Lição 08 • Avaliação Final dos Cenários</div>
+            <div class="card-tag">Lição 08 • Compras e Valores</div>
+            <span class="xp-pill">🌟 +120 XP</span>
+          </div>
+          <div class="card-title">Perguntando Preços e Pagando <span class="status-slot"></span></div>
+          <div class="card-desc">
+            Aprenda a negociar, perguntar valores e falar formas de pagamento em espanhol.
+          </div>
+          <button class="start-btn" id="btn-aula8">🔒 Conclua a Prova 1 (60%)</button>
+        </div>
+      </div>
+
+      <!-- AULA 9 -->
+      <div class="lesson-card locked" id="card-aula9" data-lesson-id="aula9_basica" onclick="abrirAula('aula9_basica', '')">
+        <div class="card-body">
+          <div class="card-top-row">
+            <div class="card-tag">Lição 09 • Direções e Lugares</div>
+            <span class="xp-pill">🌟 +120 XP</span>
+          </div>
+          <div class="card-title">Como Chegar e Pedir Informações <span class="status-slot"></span></div>
+          <div class="card-desc">
+            Domine esquerda, direita, perto, longe e pontos de referência na cidade.
+          </div>
+          <button class="start-btn" id="btn-aula9">🔒 Conclua a Prova 1 (60%)</button>
+        </div>
+      </div>
+
+      <!-- AULA 10 -->
+      <div class="lesson-card locked" id="card-aula10" data-lesson-id="aula10_basica" onclick="abrirAula('aula10_basica', '')">
+        <div class="card-body">
+          <div class="card-top-row">
+            <div class="card-tag">Lição 10 • Situações de Viagem</div>
+            <span class="xp-pill">🌟 +130 XP</span>
+          </div>
+          <div class="card-title">Bagagem, Documentos e Transporte <span class="status-slot"></span></div>
+          <div class="card-desc">
+            Vocabulário essencial para se virar com segurança antes de entrar nos cenários.
+          </div>
+          <button class="start-btn" id="btn-aula10">🔒 Conclua a Prova 1 (60%)</button>
+        </div>
+      </div>
+
+      <!-- REVISÃO ORAL ETAPA 2 -->
+      <div class="lesson-card locked" id="card-revisao2" data-lesson-id="revisao2_fala" onclick="abrirAula('revisao2_fala', '')" style="border-color: #2ec4b6; background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);">
+        <div class="card-body">
+          <div class="card-top-row">
+            <div class="card-tag" style="color: #0d9488;">🎙️ Revisão Livre • Etapa 2</div>
+            <span class="xp-pill" style="background: #ccfbf1; color: #0f766e;">⭐ +150 XP</span>
+          </div>
+          <div class="card-title">Destrave a Fala (Aulas 5 a 10)</div>
+          <div class="card-desc">
+            Treine a pronúncia e revise todas as expressões aprendidas na Etapa 2.
+          </div>
+          <button class="start-btn" id="btn-revisao2" style="background: #2ec4b6; color: #ffffff; box-shadow: 0 4px 14px rgba(46, 196, 182, 0.4);">
+            🔒 Conclua a Prova 1 (60%)
+          </button>
+        </div>
+      </div>
+
+      <!-- JOGO PROCURADO 2 (ENTRE A REVISÃO E A PROVA 2) -->
+      <div class="lesson-card wanted-game-card locked" id="card-game2" data-lesson-id="game_procurado2" onclick="abrirAula('game_procurado2', '')">
+        <div class="card-body">
+          <div class="card-top-row">
+            <div class="card-tag">🤠 Desafio Rápido • Mini-Game 2</div>
+            <span class="xp-pill">🎯 Reforço</span>
+          </div>
+          <div class="card-title">PROCURADO: Duelo das Aulas 5 a 10</div>
+          <div class="card-desc">
+            Um jogo de tiro ao alvo para reforçar as palavras já aprendidas na Etapa 2!
+          </div>
+          <button class="start-btn wanted-btn" id="btn-game2">
+            🔒 Conclua a Prova 1 (60%)
+          </button>
+        </div>
+      </div>
+
+      <!-- LIÇÃO 11 (PROVA 2 - EXIGE ENTRAR NAS AULAS 5 A 10) -->
+      <div class="lesson-card exam-card locked" id="card-prova2" data-lesson-id="aula11_prova2" onclick="abrirAula('aula11_prova2', '')">
+        <div class="card-body">
+          <div class="card-top-row">
+            <div class="card-tag">📝 Lição 11 • Avaliação Final dos Cenários</div>
             <span class="xp-pill">🏆 +200 XP</span>
           </div>
           <div class="card-title">Prova 2: Passaporte para Viagem <span class="status-slot"></span></div>
           <div class="card-desc">
             Acerte pelo menos 60% para desbloquear Aeroporto, Hotel, Restaurante e todos os cenários!
           </div>
-          <button class="start-btn" id="btn-aula8">🔒 Bloqueada (Entre nas Aulas 5 a 7)</button>
+          <button class="start-btn" id="btn-prova2">🔒 Bloqueada (Entre nas Aulas 5 a 10)</button>
         </div>
       </div>
 
     </div>
 
     <!-- ================================================= -->
-    <!-- ETAPA 3: PRÁTICA AVANÇADA (AULAS 9 A 12 FUTURAS)  -->
+    <!-- ETAPA 3: PRÁTICA AVANÇADA (AULAS 12 A 15 FUTURAS) -->
     <!-- ================================================= -->
     <div class="stage-header">
       <div class="stage-title">Etapa 3 • Fluência Rápida</div>
-      <div class="stage-badge">Aulas 9 a 12</div>
+      <div class="stage-badge">Aulas 12 a 15</div>
     </div>
 
     <div class="lessons-list">
-      <div class="lesson-card locked" id="card-aula9" data-lesson-id="aula9_basica" onclick="abrirAula('aula9_basica', '')">
+      <div class="lesson-card locked" id="card-aula12" data-lesson-id="aula12_basica" onclick="abrirAula('aula12_basica', '')">
         <div class="card-body">
           <div class="card-top-row">
-            <div class="card-tag">Lição 09 a 12 • Em Breve</div>
+            <div class="card-tag">Lição 12 a 15 • Em Breve</div>
             <span class="xp-pill">🌟 +150 XP</span>
           </div>
           <div class="card-title">Conversação Avançada e Imprevistos</div>
           <div class="card-desc">
             Novas lições de aprofundamento que serão liberadas após a Prova 2.
           </div>
-          <button class="start-btn">🔒 Conclua a Prova 2 (60%)</button>
+          <button class="start-btn" id="btn-aula12">🔒 Conclua a Prova 2 (60%)</button>
         </div>
       </div>
     </div>
@@ -636,7 +782,7 @@
 
   <script>
     // 1. MÁQUINA DE ESCREVER PARA A CAPIVARA
-    const introMessage = "Escolha uma das aulas abaixo! Entre nas 3 primeiras lições para liberar a Prova 1.";
+    const introMessage = "Escolha uma das aulas abaixo! Entre nas 3 primeiras lições, treine no jogo Procurado e libere a Prova 1.";
     let typeIndex = 0;
 
     function typeWriterIntro() {
@@ -661,7 +807,7 @@
       const fezOuAbriu = (id) => visitadas.includes(id) || concluidas.includes(id);
       const passouProva = (id) => concluidas.includes(id);
 
-      // Regras de desbloqueio
+      // Regras de desbloqueio Etapa 1
       const etapa1Visitada =
         fezOuAbriu('aula1_primeiras_palavras') &&
         fezOuAbriu('aula2_amizade') &&
@@ -669,14 +815,18 @@
 
       const prova1Aprovada = passouProva('aula4_prova1');
 
+      // Regras de desbloqueio Etapa 2 (Aulas 5 a 10)
       const etapa2Visitada =
         fezOuAbriu('aula5_basica') &&
         fezOuAbriu('aula6_basica') &&
-        fezOuAbriu('aula7_basica');
+        fezOuAbriu('aula7_basica') &&
+        fezOuAbriu('aula8_basica') &&
+        fezOuAbriu('aula9_basica') &&
+        fezOuAbriu('aula10_basica');
 
-      const prova2Aprovada = passouProva('aula8_prova2');
+      const prova2Aprovada = passouProva('aula11_prova2');
 
-      // Configuração de cada card
+      // Configuração Etapa 1
       configurarCard('aula1_primeiras_palavras', true, '');
       configurarCard('aula2_amizade', true, '');
       configurarCard('aula3_clima', true, '');
@@ -689,45 +839,53 @@
         '🔒 Bloqueada (Entre nas Aulas 1 a 3)'
       );
 
+      // Configuração Etapa 2 (Aulas 5 a 10 + Revisão 2 + Game 2)
+      const msgBloqueioEtapa2 = 'Conclua a <strong>Prova 1 (Lição 04)</strong> acertando pelo menos <strong>60%</strong> para liberar as Aulas 5 a 10!';
+
+      ['aula5_basica', 'aula6_basica', 'aula7_basica', 'aula8_basica', 'aula9_basica', 'aula10_basica'].forEach((id) => {
+        configurarCard(
+          id,
+          prova1Aprovada,
+          msgBloqueioEtapa2,
+          'Iniciar Aula (10 min) →',
+          '🔒 Conclua a Prova 1 (60%)'
+        );
+      });
+
       configurarCard(
-        'aula5_basica',
+        'revisao2_fala',
         prova1Aprovada,
-        'Conclua a <strong>Prova 1 (Lição 04)</strong> acertando pelo menos <strong>60%</strong> para liberar as Aulas 5, 6 e 7!',
-        'Iniciar Aula (10 min) →',
-        '🔒 Conclua a Prova 1 (60%)'
-      );
-      configurarCard(
-        'aula6_basica',
-        prova1Aprovada,
-        'Conclua a <strong>Prova 1 (Lição 04)</strong> acertando pelo menos <strong>60%</strong> para liberar as Aulas 5, 6 e 7!',
-        'Iniciar Aula (10 min) →',
-        '🔒 Conclua a Prova 1 (60%)'
-      );
-      configurarCard(
-        'aula7_basica',
-        prova1Aprovada,
-        'Conclua a <strong>Prova 1 (Lição 04)</strong> acertando pelo menos <strong>60%</strong> para liberar as Aulas 5, 6 e 7!',
-        'Iniciar Aula (10 min) →',
+        msgBloqueioEtapa2,
+        '🎙️ Praticar Fala (Livre) →',
         '🔒 Conclua a Prova 1 (60%)'
       );
 
       configurarCard(
-        'aula8_prova2',
+        'game_procurado2',
+        prova1Aprovada,
+        msgBloqueioEtapa2,
+        '🎯 Jogar Procurado →',
+        '🔒 Conclua a Prova 1 (60%)'
+      );
+
+      configurarCard(
+        'aula11_prova2',
         prova1Aprovada && etapa2Visitada,
-        'Passe na <strong>Prova 1</strong> e entre nas <strong>Aulas 5, 6 e 7</strong> para liberar a <strong>Prova 2</strong>!',
+        'Passe na <strong>Prova 1</strong> e entre nas <strong>Aulas 5 a 10</strong> para liberar a <strong>Prova 2</strong>!',
         'Iniciar Prova 2 →',
-        '🔒 Bloqueada (Entre nas Aulas 5 a 7)'
+        '🔒 Bloqueada (Entre nas Aulas 5 a 10)'
       );
 
+      // Configuração Etapa 3 (Bloqueada até concluir Prova 2)
       configurarCard(
-        'aula9_basica',
+        'aula12_basica',
         prova2Aprovada,
-        'Conclua a <strong>Prova 2 (Lição 08)</strong> com pelo menos <strong>60%</strong> de acerto para liberar a Etapa 3!',
+        'Conclua a <strong>Prova 2 (Lição 11)</strong> com pelo menos <strong>60%</strong> de acerto para liberar a Etapa 3!',
         'Em breve →',
         '🔒 Conclua a Prova 2 (60%)'
       );
 
-      // Atualiza barra de progresso para liberar os cenários (8 etapas)
+      // Atualiza barra de progresso para liberar os cenários (11 etapas: 3 aulas + Prova 1 + 6 aulas + Prova 2)
       let etapasConcluidas = 0;
       if (fezOuAbriu('aula1_primeiras_palavras')) etapasConcluidas++;
       if (fezOuAbriu('aula2_amizade')) etapasConcluidas++;
@@ -736,12 +894,16 @@
       if (fezOuAbriu('aula5_basica')) etapasConcluidas++;
       if (fezOuAbriu('aula6_basica')) etapasConcluidas++;
       if (fezOuAbriu('aula7_basica')) etapasConcluidas++;
+      if (fezOuAbriu('aula8_basica')) etapasConcluidas++;
+      if (fezOuAbriu('aula9_basica')) etapasConcluidas++;
+      if (fezOuAbriu('aula10_basica')) etapasConcluidas++;
       if (prova2Aprovada) etapasConcluidas++;
 
-      const faltam = Math.max(0, 8 - etapasConcluidas);
-      const pct = Math.round((etapasConcluidas / 8) * 100);
+      const totalEtapas = 11;
+      const faltam = Math.max(0, totalEtapas - etapasConcluidas);
+      const pct = Math.round((etapasConcluidas / totalEtapas) * 100);
 
-      document.getElementById('unlock-fraction').textContent = `${etapasConcluidas}/8`;
+      document.getElementById('unlock-fraction').textContent = `${etapasConcluidas}/${totalEtapas}`;
       document.getElementById('unlock-progress-fill').style.width = `${pct}%`;
 
       const labelEl = document.getElementById('unlock-status-label');
@@ -794,7 +956,7 @@
       if (!urlDestino) {
         document.getElementById('lock-modal-title').textContent = '🚧 Em Construção';
         document.getElementById('lock-modal-desc').innerHTML =
-          'Esta lição está sendo preparada e estará disponível muito em breve!';
+          'Esta atividade está sendo preparada e estará disponível muito em breve!';
         document.getElementById('lock-info-modal').classList.add('show');
         return;
       }
