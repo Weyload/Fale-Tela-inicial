@@ -440,15 +440,170 @@
     .pair-btn.matched { background: #2ec4b6; border-color: #2ec4b6; color: #ffffff; pointer-events: none; }
     .pair-btn.wrong { background: #e63946; border-color: #e63946; color: #ffffff; }
 
-    /* Minijogo Chuva de Palavras (Ex 17) */
-    .rain-game-wrap { background: #081c33; border-radius: 16px; padding: 12px; color: #ffffff; }
-    .rain-hud { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 13px; font-weight: 900; gap: 6px; flex-wrap: wrap; }
-    .rain-target-bar { background: #134074; border: 2px solid #ffb703; border-radius: 12px; padding: 8px; text-align: center; font-size: 14px; font-weight: 900; margin-bottom: 8px; }
-    .rain-canvas { width: 100%; height: 330px; background: linear-gradient(180deg, #0b2545 0%, #134074 100%); border-radius: 12px; display: block; touch-action: none; cursor: pointer; }
-    .rain-controls { display: flex; gap: 8px; margin-top: 8px; }
-    .rain-btn { flex: 1; padding: 10px; border: none; border-radius: 10px; font-weight: 900; font-size: 13px; cursor: pointer; }
-    .rain-btn.primary { background: #ffb703; color: #0b2545; }
-    .rain-btn.secondary { background: rgba(255,255,255,0.16); color: #ffffff; }
+    /* =====================================================================
+       CHUVA DE PALAVRAS (ASTEROIDES MODERNIZADO • 3 FASES - EX 17)
+    ===================================================================== */
+    .astro-shell {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 20%, #133b6e 0%, #07172e 65%, #040d1a 100%);
+      border: 2.5px solid #1d4ed8;
+      box-shadow: inset 0 0 28px rgba(46, 196, 182, 0.18), 0 8px 20px rgba(11, 37, 69, 0.25);
+    }
+    .astro-hud {
+      background: rgba(8, 28, 51, 0.92);
+      backdrop-filter: blur(6px);
+      padding: 10px 12px 12px;
+      border-bottom: 2px solid rgba(46, 196, 182, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      position: relative;
+      z-index: 3;
+    }
+    .astro-stats-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+    .astro-pill {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+    }
+    .astro-pill strong { color: #ffb703; }
+    .astro-pill.teal strong { color: #2ec4b6; }
+    .astro-target-card {
+      width: 100%;
+      background: linear-gradient(135deg, rgba(19, 64, 116, 0.95) 0%, rgba(11, 37, 69, 0.98) 100%);
+      border: 1.5px solid #2ec4b6;
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    }
+    .astro-target-label {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      color: #2ec4b6;
+      text-transform: uppercase;
+      display: block;
+    }
+    .astro-target-word {
+      font-size: 20px;
+      font-weight: 900;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+      text-shadow: 0 2px 8px rgba(46, 196, 182, 0.45);
+    }
+    .astro-hear-btn {
+      background: rgba(255, 183, 3, 0.18);
+      border: 1.5px solid #ffb703;
+      color: #ffb703;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .astro-hear-btn:active { transform: scale(0.92); }
+    .astro-arena {
+      position: relative;
+      width: 100%;
+      height: 335px;
+      touch-action: none;
+    }
+    #astro-canvas-17 {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .astro-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 19, 38, 0.92);
+      backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      z-index: 5;
+      color: #ffffff;
+    }
+    .astro-overlay.hidden {
+      display: none;
+    }
+    .astro-overlay-title {
+      font-size: 21px;
+      font-weight: 900;
+      color: #ffb703;
+      margin-bottom: 6px;
+    }
+    .astro-overlay-sub {
+      font-size: 13px;
+      font-weight: 700;
+      color: #cbd5e1;
+      line-height: 1.45;
+      margin-bottom: 12px;
+      max-width: 290px;
+    }
+    .astro-summary-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .astro-stat-chip {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+    .astro-record-badge {
+      background: rgba(255, 183, 3, 0.2);
+      border: 1px solid #ffb703;
+      color: #ffb703;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .astro-btn-action {
+      background: linear-gradient(135deg, #ffb703 0%, #fb8500 100%);
+      color: #0b2545;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(255, 183, 3, 0.35);
+      transition: transform 0.15s;
+    }
+    .astro-btn-action:active { transform: scale(0.96); }
 
     /* Modais de Vitória, Pendências e Confirmação de Saída */
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
@@ -901,25 +1056,48 @@
         </div>
       </div>
 
-      <!-- EXERCÍCIO 17: MINIJOGO CHUVA DE PALAVRAS (3 FASES / 20 PALAVRAS) -->
+      <!-- EXERCÍCIO 17: CHUVA DE PALAVRAS (3 FASES) -->
       <div class="ex-card" id="card-ex-17">
-        <div class="ex-question">17. Chuva de Palavras (3 Fases): Toque na palavra em espanhol que traduz o pedido:</div>
-        <div class="rain-game-wrap">
-          <div class="rain-hud">
-            <span id="rain-phase-17" style="color:#2ec4b6;">Fase 1/3</span>
-            <span id="rain-score-17">Acertos: 0/7</span>
-            <span id="rain-lives-17">❤️❤️❤️</span>
+        <div class="ex-question">17. Chuva de Palavras (3 Fases): Toque na tradução certa antes que caia!</div>
+        <div style="font-size:12.5px; font-weight:700; color:#5c677d; margin-bottom:10px;">
+          Observe a palavra em <strong>Espanhol</strong> no visor e toque na cápsula correspondente em <strong>Português</strong>.
+        </div>
+
+        <div class="astro-shell">
+          <div class="astro-hud">
+            <div class="astro-stats-row">
+              <span class="astro-pill">Fase <strong id="astro-fase-17">1</strong>/3</span>
+              <span class="astro-pill teal">Acertos <strong id="astro-prog-17">0</strong>/<span id="astro-meta-17">7</span></span>
+              <span class="astro-pill">⏱️ <strong id="astro-timer-17">00:00</strong></span>
+            </div>
+            <div class="astro-target-card">
+              <div>
+                <span class="astro-target-label">Alvo em Espanhol</span>
+                <div class="astro-target-word" id="astro-target-17">HOLA</div>
+              </div>
+              <button type="button" class="astro-hear-btn" onclick="ouvirAlvoAstro17()" title="Ouvir palavra">🔊</button>
+            </div>
           </div>
-          <div class="rain-target-bar">
-            Toque em: <span id="rain-target-17" style="color:#ffb703; font-size:16px;">Clique em Iniciar</span>
-          </div>
-          <canvas id="rain-canvas-17" class="rain-canvas" width="440" height="330"></canvas>
-          <div class="rain-controls">
-            <button class="rain-btn primary" id="rain-btn-start-17" onclick="iniciarOuPausarChuva17()">▶️ Iniciar Jogo</button>
-            <button class="rain-btn secondary" onclick="reiniciarChuva17()">🔄 Reiniciar</button>
-          </div>
-          <div id="rain-status-17" style="text-align:center; font-size:12px; font-weight:800; color:#cbd5e1; margin-top:8px;">
-            Vença as 3 fases revisando todas as 20 palavras!
+
+          <div class="astro-arena">
+            <canvas id="astro-canvas-17"></canvas>
+
+            <div class="astro-overlay" id="astro-overlay-17">
+              <div style="font-size:38px; margin-bottom:6px;" id="astro-ov-icon-17">🚀</div>
+              <div class="astro-overlay-title" id="astro-ov-title-17">Chuva de Palavras</div>
+              <div class="astro-overlay-sub" id="astro-ov-desc-17">
+                3 fases rápidas revisando todas as 20 palavras estudadas! Fase 1 começa com 2 opções!
+              </div>
+              <div class="astro-summary-row" id="astro-ov-stats-17" style="display:none;">
+                <span class="astro-stat-chip" style="color:#2ec4b6;">✅ Acertos: <span id="astro-ov-hits-17">7</span></span>
+                <span class="astro-stat-chip" style="color:#fca5a5;">❌ Erros: <span id="astro-ov-misses-17">0</span></span>
+                <span class="astro-stat-chip" style="color:#ffffff;">⏱️ <span id="astro-ov-time-17">00:00</span></span>
+              </div>
+              <div class="astro-record-badge" id="astro-ov-record-17">★ NOVO RECORDE NA FASE! ★</div>
+              <button type="button" class="astro-btn-action" id="astro-ov-btn-17" onclick="iniciarOuAvancarAstro17()">
+                🚀 Iniciar Fase 1
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1108,6 +1286,10 @@
         void slideNovo.offsetWidth;
         if (direcao === 'prev') slideNovo.classList.add('from-left');
         slideNovo.classList.add('active');
+      }
+
+      if (secaoAtual === 1) {
+        redimensionarCanvasAstro17();
       }
 
       atualizarInterfaceSecoes();
@@ -1482,7 +1664,7 @@
     }
 
     function limparMotoresAtivos() {
-      if (typeof pausarChuva17 === 'function') { pausarChuva17(); }
+      if (typeof pausarJogoAstro17 === 'function') { pausarJogoAstro17(); }
       pararTodosAudios();
       aguardandoVoz = false;
       sessaoVozAtiva = null;
@@ -1900,280 +2082,403 @@
     }
 
     /* =====================================================================
-       6. MINIJOGO: CHUVA DE PALAVRAS (3 FASES / 20 PALAVRAS - EXERCÍCIO 17)
+       6. CHUVA DE PALAVRAS — ASTEROIDES MODERNIZADO (EXERCÍCIO 17 • 3 FASES / 20 PALAVRAS)
     ===================================================================== */
-    const FASES_CHUVA_17 = [
-      {
-        nome: 'Fase 1/3',
-        velBase: 0.72,
-        intervaloSpawn: 1750,
-        palavras: [
-          { pt: 'Olá', es: 'Hola' },
-          { pt: 'Obrigado', es: 'Gracias' },
-          { pt: 'Até logo', es: 'Hasta luego' },
-          { pt: 'Amanhã', es: 'Mañana' },
-          { pt: 'Bom dia', es: 'Buenos días' },
-          { pt: 'Boa tarde', es: 'Buenas tardes' },
-          { pt: 'Boa noite', es: 'Buenas noches' }
-        ]
-      },
-      {
-        nome: 'Fase 2/3',
-        velBase: 0.90,
-        intervaloSpawn: 1550,
-        palavras: [
-          { pt: 'Sapato', es: 'Zapato' },
-          { pt: 'Colher', es: 'Cuchara' },
-          { pt: 'Faca', es: 'Cuchillo' },
-          { pt: 'Xícara', es: 'Taza' },
-          { pt: 'Taça', es: 'Copa' },
-          { pt: 'Copo', es: 'Vaso' },
-          { pt: 'Garfo', es: 'Tenedor' }
-        ]
-      },
-      {
-        nome: 'Fase 3/3',
-        velBase: 1.08,
-        intervaloSpawn: 1380,
-        palavras: [
-          { pt: 'Bonito (hermoso)', es: 'Hermoso' },
-          { pt: 'Com licença (con permiso)', es: 'Con permiso' },
-          { pt: 'Quanto custa (cuánto cuesta)', es: 'Cuánto cuesta' },
-          { pt: 'Banheiro', es: 'Baño' },
-          { pt: 'A conta', es: 'La cuenta' },
-          { pt: 'Viajar', es: 'Viajar' }
-        ]
-      }
+    const VOCAB_FASES_ASTRO_17 = [
+      [
+        { pt: 'Olá', es: 'Hola' },
+        { pt: 'Obrigado', es: 'Gracias' },
+        { pt: 'Até logo', es: 'Hasta luego' },
+        { pt: 'Amanhã', es: 'Mañana' },
+        { pt: 'Bom dia', es: 'Buenos días' },
+        { pt: 'Boa tarde', es: 'Buenas tardes' },
+        { pt: 'Boa noite', es: 'Buenas noches' }
+      ],
+      [
+        { pt: 'Sapato', es: 'Zapato' },
+        { pt: 'Colher', es: 'Cuchara' },
+        { pt: 'Faca', es: 'Cuchillo' },
+        { pt: 'Xícara', es: 'Taza' },
+        { pt: 'Taça', es: 'Copa' },
+        { pt: 'Copo', es: 'Vaso' },
+        { pt: 'Garfo', es: 'Tenedor' }
+      ],
+      [
+        { pt: 'Bonito', es: 'Hermoso' },
+        { pt: 'Com licença', es: 'Con permiso' },
+        { pt: 'Quanto custa', es: 'Cuánto cuesta' },
+        { pt: 'Banheiro', es: 'Baño' },
+        { pt: 'A conta', es: 'La cuenta' },
+        { pt: 'Viajar', es: 'Viajar' }
+      ]
     ];
 
-    const jogoChuva17 = {
-      rodando: false,
+    const CONFIG_FASES_ASTRO_17 = [
+      { fase: 1, opcoes: 2, velocidade: 1.05, meta: 7 },
+      { fase: 2, opcoes: 3, velocidade: 1.30, meta: 7 },
+      { fase: 3, opcoes: 3, velocidade: 1.55, meta: 6 }
+    ];
+
+    const astro17 = {
+      canvas: null,
+      ctx: null,
+      width: 320,
+      height: 335,
       faseIdx: 0,
-      acertosFase: 0,
-      vidas: 3,
+      acertos: 0,
+      erros: 0,
       alvoAtual: null,
+      asteroides: [],
+      particulas: [],
+      estrelas: [],
       filaAlvosFase: [],
-      gotas: [],
-      ultimoSpawn: 0,
-      animId: null
+      rodando: false,
+      concluido: false,
+      rafId: null,
+      timerInterval: null,
+      inicioFaseMs: 0,
+      recordes: {},
+      flashErroAlpha: 0
     };
 
-    function atualizarHudChuva17() {
-      const faseObj = FASES_CHUVA_17[jogoChuva17.faseIdx];
-      document.getElementById('rain-phase-17').textContent = faseObj.nome;
-      document.getElementById('rain-score-17').textContent = `Acertos: ${jogoChuva17.acertosFase}/${faseObj.palavras.length}`;
-      document.getElementById('rain-lives-17').textContent = '❤️'.repeat(Math.max(0, jogoChuva17.vidas)) || '💔';
-    }
-
-    function prepararFilaAlvosChuva17() {
-      const faseObj = FASES_CHUVA_17[jogoChuva17.faseIdx];
-      jogoChuva17.filaAlvosFase = [...faseObj.palavras].sort(() => Math.random() - 0.5);
-    }
-
-    function escolherNovoAlvoChuva17() {
-      if (jogoChuva17.filaAlvosFase.length === 0) {
-        prepararFilaAlvosChuva17();
-      }
-      jogoChuva17.alvoAtual = jogoChuva17.filaAlvosFase.shift();
-      document.getElementById('rain-target-17').textContent = jogoChuva17.alvoAtual.pt;
-    }
-
-    function gerarGotaChuva17(canvas) {
-      const faseObj = FASES_CHUVA_17[jogoChuva17.faseIdx];
-      const temAlvoNaTela = jogoChuva17.gotas.some(g => g.es === jogoChuva17.alvoAtual.es);
-      let escolhida;
-      if (!temAlvoNaTela) {
-        escolhida = jogoChuva17.alvoAtual;
-      } else {
-        const pool = faseObj.palavras;
-        escolhida = pool[Math.floor(Math.random() * pool.length)];
-      }
-      const largura = Math.max(108, escolhida.es.length * 10 + 28);
-      const x = 14 + Math.random() * (canvas.width - largura - 28);
-      jogoChuva17.gotas.push({
-        es: escolhida.es,
-        pt: escolhida.pt,
-        x,
-        y: -36,
-        w: largura,
-        h: 36,
-        vy: faseObj.velBase + Math.random() * 0.25
-      });
-    }
-
-    function desenharChuva17() {
-      const canvas = document.getElementById('rain-canvas-17');
+    function inicializarJogoAstro17() {
+      const canvas = document.getElementById('astro-canvas-17');
       if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      astro17.canvas = canvas;
+      astro17.ctx = canvas.getContext('2d');
+      redimensionarCanvasAstro17();
 
-      ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-      for (let i = 1; i <= 4; i++) {
-        ctx.beginPath();
-        ctx.moveTo(0, i * 66);
-        ctx.lineTo(canvas.width, i * 66);
-        ctx.stroke();
-      }
+      astro17.estrelas = Array.from({ length: 34 }, () => ({
+        x: Math.random() * astro17.width,
+        y: Math.random() * astro17.height,
+        r: Math.random() * 1.6 + 0.5,
+        speed: Math.random() * 0.25 + 0.08,
+        alpha: Math.random() * 0.6 + 0.3
+      }));
 
-      jogoChuva17.gotas.forEach(g => {
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath();
-        ctx.roundRect(g.x, g.y, g.w, g.h, 12);
-        ctx.fill();
-
-        ctx.strokeStyle = '#ffb703';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.fillStyle = '#0b2545';
-        ctx.font = '800 13.5px Nunito, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        ctx.fillText(g.es, g.x + g.w / 2, g.y + g.h / 2);
-      });
-    }
-
-    function loopChuva17(timestamp) {
-      if (!jogoChuva17.rodando) return;
-      const canvas = document.getElementById('rain-canvas-17');
-      const faseObj = FASES_CHUVA_17[jogoChuva17.faseIdx];
-
-      if (timestamp - jogoChuva17.ultimoSpawn > faseObj.intervaloSpawn) {
-        gerarGotaChuva17(canvas);
-        jogoChuva17.ultimoSpawn = timestamp;
-      }
-
-      for (let i = jogoChuva17.gotas.length - 1; i >= 0; i--) {
-        const g = jogoChuva17.gotas[i];
-        g.y += g.vy;
-        if (g.y > canvas.height) {
-          if (g.es === jogoChuva17.alvoAtual.es) {
-            jogoChuva17.vidas--;
-            atualizarHudChuva17();
-            tocarSomErro();
-            if (jogoChuva17.vidas <= 0) {
-              encerrarChuva17(false);
-              return;
-            }
-          }
-          jogoChuva17.gotas.splice(i, 1);
-        }
-      }
-
-      desenharChuva17();
-      jogoChuva17.animId = requestAnimationFrame(loopChuva17);
-    }
-
-    function pausarChuva17() {
-      jogoChuva17.rodando = false;
-      if (jogoChuva17.animId) {
-        cancelAnimationFrame(jogoChuva17.animId);
-        jogoChuva17.animId = null;
-      }
-      const btn = document.getElementById('rain-btn-start-17');
-      if (btn && btn.textContent.includes('Pausar')) {
-        btn.textContent = '▶️ Continuar';
-      }
-    }
-
-    function iniciarOuPausarChuva17() {
-      const btn = document.getElementById('rain-btn-start-17');
-      if (jogoChuva17.rodando) {
-        pausarChuva17();
-      } else {
-        if (!jogoChuva17.alvoAtual) {
-          prepararFilaAlvosChuva17();
-          escolherNovoAlvoChuva17();
-        }
-        jogoChuva17.rodando = true;
-        btn.textContent = '⏸️ Pausar';
-        jogoChuva17.ultimoSpawn = performance.now();
-        jogoChuva17.animId = requestAnimationFrame(loopChuva17);
-      }
-    }
-
-    function reiniciarChuva17() {
-      pausarChuva17();
-      jogoChuva17.faseIdx = 0;
-      jogoChuva17.acertosFase = 0;
-      jogoChuva17.vidas = 3;
-      jogoChuva17.gotas = [];
-      prepararFilaAlvosChuva17();
-      escolherNovoAlvoChuva17();
-      atualizarHudChuva17();
-      document.getElementById('rain-btn-start-17').textContent = '▶️ Iniciar Jogo';
-      document.getElementById('rain-status-17').textContent = 'Vença as 3 fases revisando todas as 20 palavras!';
-      desenharChuva17();
-    }
-
-    function encerrarChuva17(venceu) {
-      pausarChuva17();
-      const status = document.getElementById('rain-status-17');
-      document.getElementById('rain-btn-start-17').textContent = '▶️ Jogar Novamente';
-      if (venceu) {
-        status.style.color = '#2ec4b6';
-        status.textContent = '🏆 ¡Increíble! Você venceu todas as 3 fases com as 20 palavras!';
-        marcarExercicioConcluido(17, 25);
-      } else {
-        status.style.color = '#ffb703';
-        status.textContent = '💥 Fim das vidas! Toque em Reiniciar para tentar de novo.';
-      }
-    }
-
-    function configurarToqueCanvasChuva17() {
-      const canvas = document.getElementById('rain-canvas-17');
-      if (!canvas) return;
       canvas.addEventListener('pointerdown', (e) => {
-        if (!jogoChuva17.rodando) return;
+        if (!astro17.rodando) return;
         const rect = canvas.getBoundingClientRect();
-        const scaleX = canvas.width / rect.width;
-        const scaleY = canvas.height / rect.height;
-        const clickX = (e.clientX - rect.left) * scaleX;
-        const clickY = (e.clientY - rect.top) * scaleY;
+        const tx = e.clientX - rect.left;
+        const ty = e.clientY - rect.top;
 
-        for (let i = jogoChuva17.gotas.length - 1; i >= 0; i--) {
-          const g = jogoChuva17.gotas[i];
-          if (clickX >= g.x - 6 && clickX <= g.x + g.w + 6 && clickY >= g.y - 6 && clickY <= g.y + g.h + 6) {
-            if (g.es === jogoChuva17.alvoAtual.es) {
-              falarEspanhol(g.es);
-              tocarSomAcerto();
-              jogoChuva17.gotas.splice(i, 1);
-              jogoChuva17.acertosFase++;
-              const faseObj = FASES_CHUVA_17[jogoChuva17.faseIdx];
-              atualizarHudChuva17();
-
-              if (jogoChuva17.acertosFase >= faseObj.palavras.length) {
-                if (jogoChuva17.faseIdx < FASES_CHUVA_17.length - 1) {
-                  jogoChuva17.faseIdx++;
-                  jogoChuva17.acertosFase = 0;
-                  jogoChuva17.gotas = [];
-                  prepararFilaAlvosChuva17();
-                  escolherNovoAlvoChuva17();
-                  atualizarHudChuva17();
-                  document.getElementById('rain-status-17').style.color = '#2ec4b6';
-                  document.getElementById('rain-status-17').textContent = `🚀 Avançou para a ${FASES_CHUVA_17[jogoChuva17.faseIdx].nome}!`;
-                } else {
-                  encerrarChuva17(true);
-                }
-              } else {
-                escolherNovoAlvoChuva17();
-              }
-            } else {
-              jogoChuva17.vidas--;
-              atualizarHudChuva17();
-              tocarSomErro();
-              if (jogoChuva17.vidas <= 0) encerrarChuva17(false);
-            }
+        for (let i = 0; i < astro17.asteroides.length; i++) {
+          const a = astro17.asteroides[i];
+          if (tx >= a.x && tx <= a.x + a.width && ty >= a.y && ty <= a.y + a.height) {
+            processarJogadaAstro17(a.isCorrect, a.x + a.width / 2, a.y + a.height / 2);
             break;
           }
         }
       });
+
+      window.addEventListener('resize', redimensionarCanvasAstro17);
+      desenharFundoAstro17();
+    }
+
+    function redimensionarCanvasAstro17() {
+      if (!astro17.canvas) return;
+      const arena = astro17.canvas.parentElement;
+      if (!arena) return;
+      const w = arena.clientWidth || 320;
+      const h = arena.clientHeight || 335;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      astro17.width = w;
+      astro17.height = h;
+      astro17.canvas.width = w * dpr;
+      astro17.canvas.height = h * dpr;
+      astro17.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (!astro17.rodando) desenharFundoAstro17();
+    }
+
+    function formatarTempoAstro17(ms) {
+      const totalSeg = Math.floor(ms / 1000);
+      const min = String(Math.floor(totalSeg / 60)).padStart(2, '0');
+      const seg = String(totalSeg % 60).padStart(2, '0');
+      return `${min}:${seg}`;
+    }
+
+    function pausarJogoAstro17() {
+      astro17.rodando = false;
+      if (astro17.rafId) {
+        cancelAnimationFrame(astro17.rafId);
+        astro17.rafId = null;
+      }
+      if (astro17.timerInterval) {
+        clearInterval(astro17.timerInterval);
+        astro17.timerInterval = null;
+      }
+    }
+
+    function ouvirAlvoAstro17() {
+      if (astro17.alvoAtual) {
+        falarEspanhol(astro17.alvoAtual.es);
+      }
+    }
+
+    function iniciarOuAvancarAstro17() {
+      redimensionarCanvasAstro17();
+      if (astro17.concluido) {
+        astro17.faseIdx = 0;
+        astro17.concluido = false;
+      }
+
+      const cfg = CONFIG_FASES_ASTRO_17[astro17.faseIdx];
+      const poolFase = VOCAB_FASES_ASTRO_17[astro17.faseIdx];
+      astro17.acertos = 0;
+      astro17.erros = 0;
+      astro17.particulas = [];
+      astro17.flashErroAlpha = 0;
+      astro17.filaAlvosFase = [...poolFase].sort(() => Math.random() - 0.5);
+      astro17.rodando = true;
+      astro17.inicioFaseMs = Date.now();
+
+      document.getElementById('astro-fase-17').textContent = cfg.fase;
+      document.getElementById('astro-meta-17').textContent = cfg.meta;
+      document.getElementById('astro-prog-17').textContent = '0';
+      document.getElementById('astro-timer-17').textContent = '00:00';
+      document.getElementById('astro-overlay-17').classList.add('hidden');
+
+      if (astro17.timerInterval) clearInterval(astro17.timerInterval);
+      astro17.timerInterval = setInterval(() => {
+        if (astro17.rodando) {
+          document.getElementById('astro-timer-17').textContent = formatarTempoAstro17(Date.now() - astro17.inicioFaseMs);
+        }
+      }, 500);
+
+      gerarRodadaAstro17();
+      loopAstro17();
+    }
+
+    function gerarRodadaAstro17() {
+      const cfg = CONFIG_FASES_ASTRO_17[astro17.faseIdx];
+      const poolFase = VOCAB_FASES_ASTRO_17[astro17.faseIdx];
+
+      if (astro17.filaAlvosFase.length === 0) {
+        astro17.filaAlvosFase = [...poolFase].sort(() => Math.random() - 0.5);
+      }
+
+      const escolhido = astro17.filaAlvosFase.shift();
+      astro17.alvoAtual = escolhido;
+
+      document.getElementById('astro-target-17').textContent = escolhido.es.toUpperCase();
+      document.getElementById('astro-prog-17').textContent = astro17.acertos;
+
+      const distratores = [...poolFase]
+        .filter(v => v.es !== escolhido.es)
+        .sort(() => Math.random() - 0.5)
+        .slice(0, cfg.opcoes - 1);
+
+      const opcoes = [escolhido, ...distratores].sort(() => Math.random() - 0.5);
+
+      const margem = 8;
+      const larguraColuna = astro17.width / cfg.opcoes;
+      const pillW = Math.min(132, larguraColuna - margem * 2);
+      const pillH = 44;
+
+      astro17.asteroides = opcoes.map((op, i) => {
+        const x = larguraColuna * i + (larguraColuna - pillW) / 2;
+        return {
+          word: op.pt.toUpperCase(),
+          isCorrect: op.es === escolhido.es,
+          x,
+          y: -pillH - (i * 22 + Math.random() * 26),
+          width: pillW,
+          height: pillH,
+          speed: cfg.velocidade + Math.random() * 0.25
+        };
+      });
+    }
+
+    function criarExplosaoAstro17(cx, cy, cor) {
+      for (let i = 0; i < 16; i++) {
+        const ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.3;
+        const vel = Math.random() * 3.2 + 1.2;
+        astro17.particulas.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(ang) * vel,
+          vy: Math.sin(ang) * vel,
+          life: 1,
+          color: cor
+        });
+      }
+    }
+
+    function processarJogadaAstro17(acertou, cx, cy) {
+      const cfg = CONFIG_FASES_ASTRO_17[astro17.faseIdx];
+
+      if (acertou) {
+        astro17.acertos++;
+        tocarSomAcerto();
+        criarExplosaoAstro17(cx, cy, '#2ec4b6');
+      } else {
+        astro17.erros++;
+        astro17.flashErroAlpha = 0.35;
+        tocarSomErro();
+        criarExplosaoAstro17(cx, cy, '#e63946');
+        if (astro17.alvoAtual) {
+          astro17.filaAlvosFase.push(astro17.alvoAtual);
+        }
+      }
+
+      document.getElementById('astro-prog-17').textContent = astro17.acertos;
+
+      if (astro17.acertos >= cfg.meta) {
+        pausarJogoAstro17();
+        const tempoMs = Date.now() - astro17.inicioFaseMs;
+        const faseNumero = cfg.fase;
+        const novoRecorde = !astro17.recordes[faseNumero] || tempoMs < astro17.recordes[faseNumero];
+        if (novoRecorde) astro17.recordes[faseNumero] = tempoMs;
+
+        const overlay = document.getElementById('astro-overlay-17');
+        const iconEl = document.getElementById('astro-ov-icon-17');
+        const titleEl = document.getElementById('astro-ov-title-17');
+        const descEl = document.getElementById('astro-ov-desc-17');
+        const statsRow = document.getElementById('astro-ov-stats-17');
+        const recEl = document.getElementById('astro-ov-record-17');
+        const btnEl = document.getElementById('astro-ov-btn-17');
+
+        statsRow.style.display = 'flex';
+        document.getElementById('astro-ov-hits-17').textContent = astro17.acertos;
+        document.getElementById('astro-ov-misses-17').textContent = astro17.erros;
+        document.getElementById('astro-ov-time-17').textContent = formatarTempoAstro17(tempoMs);
+        recEl.style.display = novoRecorde ? 'inline-block' : 'none';
+
+        if (astro17.faseIdx < CONFIG_FASES_ASTRO_17.length - 1) {
+          astro17.faseIdx++;
+          const proxFase = CONFIG_FASES_ASTRO_17[astro17.faseIdx];
+          iconEl.textContent = astro17.erros === 0 ? '🌟' : '⚡';
+          titleEl.textContent = astro17.erros === 0 ? `Fase ${faseNumero} Impecável!` : `Fase ${faseNumero} Concluída!`;
+          descEl.textContent = `Prepare-se: a Fase ${proxFase.fase} terá ${proxFase.opcoes} opções descendo mais rápido!`;
+          btnEl.textContent = `🚀 Iniciar Fase ${proxFase.fase}`;
+        } else {
+          astro17.concluido = true;
+          iconEl.textContent = '🏆';
+          titleEl.textContent = 'Desafio Concluído!';
+          descEl.textContent = 'Você venceu todas as 3 fases da Chuva de Palavras!';
+          btnEl.textContent = '🔄 Jogar Novamente';
+          marcarExercicioConcluido(17, 30);
+        }
+
+        overlay.classList.remove('hidden');
+        return;
+      }
+
+      gerarRodadaAstro17();
+    }
+
+    function desenharCapsulaArredondada(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function desenharFundoAstro17() {
+      const ctx = astro17.ctx;
+      if (!ctx) return;
+      ctx.clearRect(0, 0, astro17.width, astro17.height);
+
+      astro17.estrelas.forEach((st) => {
+        if (astro17.rodando) {
+          st.y += st.speed;
+          if (st.y > astro17.height) {
+            st.y = 0;
+            st.x = Math.random() * astro17.width;
+          }
+        }
+        ctx.fillStyle = `rgba(255, 255, 255, ${st.alpha})`;
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function loopAstro17() {
+      if (!astro17.rodando) return;
+      const ctx = astro17.ctx;
+      desenharFundoAstro17();
+
+      let caiuAlvoCorreto = false;
+
+      astro17.asteroides.forEach((ast) => {
+        ast.y += ast.speed;
+
+        ctx.save();
+        const grad = ctx.createLinearGradient(ast.x, ast.y, ast.x, ast.y + ast.height);
+        grad.addColorStop(0, '#1e4e8c');
+        grad.addColorStop(1, '#0f2d54');
+
+        desenharCapsulaArredondada(ctx, ast.x, ast.y, ast.width, ast.height, 14);
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#2ec4b6';
+        ctx.stroke();
+
+        let fontSize = 14;
+        ctx.font = `900 ${fontSize}px Nunito, sans-serif`;
+        while (ctx.measureText(ast.word).width > ast.width - 14 && fontSize > 9) {
+          fontSize--;
+          ctx.font = `900 ${fontSize}px Nunito, sans-serif`;
+        }
+
+        ctx.fillStyle = '#ffffff';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(ast.word, ast.x + ast.width / 2, ast.y + ast.height / 2 + 1);
+        ctx.restore();
+
+        if (ast.y > astro17.height && ast.isCorrect) {
+          caiuAlvoCorreto = true;
+        }
+      });
+
+      for (let i = astro17.particulas.length - 1; i >= 0; i--) {
+        const p = astro17.particulas[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.045;
+        if (p.life <= 0) {
+          astro17.particulas.splice(i, 1);
+          continue;
+        }
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+
+      if (astro17.flashErroAlpha > 0) {
+        ctx.fillStyle = `rgba(230, 57, 70, ${astro17.flashErroAlpha})`;
+        ctx.fillRect(0, 0, astro17.width, astro17.height);
+        astro17.flashErroAlpha = Math.max(0, astro17.flashErroAlpha - 0.03);
+      }
+
+      if (caiuAlvoCorreto) {
+        processarJogadaAstro17(false, astro17.width / 2, astro17.height - 20);
+      }
+
+      if (astro17.rodando) {
+        astro17.rafId = requestAnimationFrame(loopAstro17);
+      }
     }
 
     /* =====================================================================
        CONTROLES DE SAÍDA, VITÓRIA AUTOMÁTICA E SALVAMENTO
     ===================================================================== */
     function confirmExit() {
+      pausarJogoAstro17();
       if (concluidosSet.size < TOTAL_EXERCICIOS) {
         document.getElementById('exit-modal').classList.add('show');
       } else {
@@ -2269,8 +2574,7 @@
       inicializarMonteADuplaAula3();
       renderizarBatePapo(13);
       renderizarBatePapo(14);
-      configurarToqueCanvasChuva17();
-      desenharChuva17();
+      inicializarJogoAstro17();
     })();
   </script>
 </body>
