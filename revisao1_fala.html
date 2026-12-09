@@ -118,13 +118,24 @@
     /* =====================================================================
        [GUIA DE ESTILO 06] EXERCÍCIO 2 — FLASHCARDS VISUAIS FALADOS
     ===================================================================== */
-    .flashcard-box { background: #eef4f8; border: 2px solid #d0e1f9; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+    .flashcard-box { background: #eef4f8; border: 2px solid #d0e1f9; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; transition: all 0.25s; }
     .flashcard-box.hit { background: #e6faf8; border-color: #2ec4b6; }
     .flashcard-box.miss { background: #ffeaea; border-color: #e63946; }
     .flash-img-frame { width: 170px; height: 150px; border-radius: 16px; overflow: hidden; background: #ffffff; border: 2px solid #d0e1f9; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
     .flash-img-frame img { width: 100%; height: 100%; object-fit: cover; }
     .flash-hint-pt { font-size: 15px; font-weight: 900; color: #0b2545; }
     .flash-reveal-es { font-size: 18px; font-weight: 900; color: #134074; min-height: 24px; }
+
+    .prep-speak-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 14px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      transition: background-color 0.25s, color 0.25s;
+    }
 
     /* =====================================================================
        [GUIA DE ESTILO 07] EXERCÍCIO 3 — ESTEIRA HORIZONTAL DE FRASES
@@ -184,12 +195,17 @@
     .status-line { font-size: 13px; font-weight: 800; color: #5c677d; text-align: center; min-height: 20px; margin-top: 8px; }
 
     /* =====================================================================
-       [GUIA DE ESTILO 09] BATE-BOLA DE CONVERSA (EXERCÍCIO 4)
+       [GUIA DE ESTILO 09] EXERCÍCIO 4 — MONTE SUA RESPOSTA (ESTILO EX. 11 AULA 6)
     ===================================================================== */
-    .chat-bubble-es { background: #134074; color: #ffffff; padding: 14px 16px; border-radius: 16px; margin-bottom: 12px; }
-    .chat-bubble-es .es-line { font-size: 16px; font-weight: 900; color: #ffb703; }
-    .chat-bubble-es .pt-line { font-size: 12.5px; font-weight: 700; color: #cbd5e1; margin-top: 4px; }
-    .target-reply-box { background: #eef4f8; border: 2px dashed #94a3b8; border-radius: 14px; padding: 12px; text-align: center; margin-bottom: 10px; }
+    .chat-prompt-box { background: #0a750a; color: #ffffff; padding: 13px 15px; border-radius: 14px; margin-bottom: 12px; }
+    .answer-slots { min-height: 50px; background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 12px; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; transition: all 0.25s; }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .word-chip { background: #eef4f8; border: 1.5px solid #cbd5e1; color: #0b2545; padding: 7px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; transition: all 0.15s; }
+    .word-chip.selected { background: #134074; color: #ffffff; border-color: #134074; }
+    .word-chip.used { opacity: 0.35; pointer-events: none; }
+    .chat-btn-row { display: flex; gap: 8px; }
+    .btn-clear { background: #e2e8f0; color: #0b2545; border: none; padding: 11px 14px; border-radius: 12px; font-weight: 900; font-size: 13.5px; cursor: pointer; }
+    .btn-check { background: #ffb703; color: #0b2545; border: none; padding: 11px 16px; border-radius: 12px; font-weight: 900; font-size: 14px; cursor: pointer; flex: 1; }
   </style>
 </head>
 <body>
@@ -254,13 +270,6 @@
 
     /* =====================================================================
        [GUIA JS 02] CONTEÚDO DOS 5 EXERCÍCIOS COM TODAS AS NOVAS PALAVRAS
-       Palavras cobertas:
-       olá, obrigado, até logo, até amanhã, muito prazer, nome, tchau,
-       até breve, bom dia, boa tarde, boa noite, até mais,
-       bonito (bonito/guapo/hermoso), garfo, colher, faca, sapato, xícara,
-       taça, copo, com licença (disculpa/con permiso), desculpe (perdón/disculpa),
-       banheiro, água, conta (la cuenta), cartão de crédito, pode me ajudar,
-       me chamo, viajar, relógio.
     ===================================================================== */
 
     // EXERCÍCIO 1: Ouça em espanhol e marque a tradução em português (10 itens)
@@ -318,7 +327,6 @@
     ];
 
     // EXERCÍCIO 2: Flashcards Visuais Falados em Sequência (10 objetos/imagens)
-    // Cada item aceita variações naturais em espanhol!
     const DADOS_EX2_IMAGENS = [
       { img: IMG_PATHS.garfo, pt: 'Garfo', es: 'Tenedor', aceitas: ['tenedor', 'el tenedor', 'un tenedor'] },
       { img: IMG_PATHS.colher, pt: 'Colher', es: 'Cuchara', aceitas: ['cuchara', 'la cuchara', 'una cuchara'] },
@@ -332,8 +340,7 @@
       { img: IMG_PATHS.cartao, pt: 'Cartão de crédito', es: 'Tarjeta de crédito', aceitas: ['tarjeta de credito', 'tarjeta', 'la tarjeta'] }
     ];
 
-    // EXERCÍCIO 3: Esteira Horizontal por Blocos Faláveis (sem monossílabos curtos isolados!)
-    // Cada bloco tem 2+ sílabas ou expressão natural para o reconhecimento de voz captar 100%.
+    // EXERCÍCIO 3: Esteira Horizontal por Blocos Faláveis
     const DADOS_EX3_ESTEIRA = [
       {
         tituloFrase: 'Frase 1 de 6: Cumprimento e apresentação',
@@ -395,38 +402,42 @@
       }
     ];
 
-    // EXERCÍCIO 4: Bate-bola de Conversa Falada (5 turnos reais)
-    const DADOS_EX4_CONVERSA = [
+    // EXERCÍCIO 4: Monte sua Resposta (estilo Exercício 11 da Aula 6) com as mesmas 5 frases da Revisão 1
+    const DADOS_EX4_MONTE_RESPOSTA = [
       {
         perguntaEs: '¡Hola! Buenas tardes, ¿cuál es su nombre?',
         perguntaPt: 'Olá! Boa tarde, qual é o seu nome?',
-        respostaAlvoEs: 'Hola me llamo Carlos mucho gusto',
-        dicaPt: 'Fale: "Hola, me llamo Carlos, mucho gusto" (ou diga seu próprio nome!)',
-        aceitaNomeLivre: true
+        dicaMontagemPt: 'Monte em espanhol: Olá, me chamo Carlos, muito prazer',
+        correta: ['Hola,', 'me', 'llamo', 'Carlos,', 'mucho', 'gusto'],
+        banco: ['llamo', 'mucho', 'Hola,', 'tarde', 'Carlos,', 'me', 'gusto']
       },
       {
         perguntaEs: 'Con permiso, ¿dónde está el baño por favor?',
         perguntaPt: 'Com licença, onde fica o banheiro por favor?',
-        respostaAlvoEs: 'Disculpa el baño está allí',
-        dicaPt: 'Fale: "Disculpa, el baño está allí"'
+        dicaMontagemPt: 'Monte em espanhol: Desculpe, o banheiro fica ali',
+        correta: ['Disculpa,', 'el', 'baño', 'está', 'allí'],
+        banco: ['baño', 'allí', 'Disculpa,', 'cuenta', 'el', 'está']
       },
       {
         perguntaEs: '¿Necesita un vaso de agua o una taza de café?',
         perguntaPt: 'Precisa de um copo de água ou uma xícara de café?',
-        respostaAlvoEs: 'Un vaso de agua gracias',
-        dicaPt: 'Fale: "Un vaso de agua, gracias"'
+        dicaMontagemPt: 'Monte em espanhol: Um copo de água, obrigado',
+        correta: ['Un', 'vaso', 'de', 'agua,', 'gracias'],
+        banco: ['agua,', 'gracias', 'Un', 'taza', 'vaso', 'de']
       },
       {
         perguntaEs: '¿Quiere la cuenta? ¿Paga con tarjeta de crédito?',
         perguntaPt: 'Quer a conta? Paga com cartão de crédito?',
-        respostaAlvoEs: 'Sí la cuenta con tarjeta de crédito',
-        dicaPt: 'Fale: "Sí, la cuenta con tarjeta de crédito"'
+        dicaMontagemPt: 'Monte em espanhol: Sim, a conta com cartão de crédito',
+        correta: ['Sí,', 'la', 'cuenta', 'con', 'tarjeta', 'de', 'crédito'],
+        banco: ['cuenta', 'tarjeta', 'Sí,', 'reloj', 'la', 'crédito', 'con', 'de']
       },
       {
         perguntaEs: '¡Buen viaje! Nos vemos. ¡Hasta luego!',
         perguntaPt: 'Boa viagem! Nos vemos. Até logo!',
-        respostaAlvoEs: 'Gracias chao hasta pronto',
-        dicaPt: 'Fale: "Gracias, chao, hasta pronto"'
+        dicaMontagemPt: 'Monte em espanhol: Obrigado, tchau, até breve',
+        correta: ['Gracias,', 'chao,', 'hasta', 'pronto'],
+        banco: ['hasta', 'Gracias,', 'mañana', 'chao,', 'pronto']
       }
     ];
 
@@ -557,12 +568,29 @@
       } catch (e) {}
     }
 
+    function tocarSomErro() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(185, ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(140, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.2);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime);
+        osc.stop(ctx.currentTime + 0.2);
+      } catch (e) {}
+    }
+
     function normalizarTexto(txt) {
       return (txt || '').toLowerCase().trim()
         .replace(/[¿?¡!.,;:]/g, '')
         .replace(/[áéíóú]/g, m => ({ 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u' }[m]))
         .replace(/ñ/g, 'n')
-        // Correções fonéticas comuns do microfone Android (pt/es)
         .replace(/ ola /g, 'hola')
         .replace(/ grasias /g, 'gracias')
         .replace(/ manhana /g, 'manana')
@@ -591,7 +619,6 @@
         if (nf === alvo || nf.includes(alvo)) return true;
         if (alvo.includes(nf) && nf.length >= 4) return true;
 
-        // Comparação palavra a palavra para frases compostas
         const palavrasAlvo = alvo.split(/\s+/).filter(Boolean);
         if (palavrasAlvo.length > 1) {
           const hits = palavrasAlvo.filter(pa =>
@@ -855,7 +882,7 @@
       mostrarItemAudicao();
     }
 
-    // --- SLIDE 1: EXERCÍCIO 2 (FLASHCARDS VISUAIS FALADOS - 10 IMAGENS) ---
+    // --- SLIDE 1: EXERCÍCIO 2 (FLASHCARDS VISUAIS FALADOS COM VISUAL "PREPARE-SE" -> "FALE AGORA") ---
     function renderEx2ImagensFaladas() {
       const filaCards = DADOS_EX2_IMAGENS.map(item => ({ ...item, isRetry: false }));
       let cardIdx = 0;
@@ -877,7 +904,7 @@
               <span class="item-counter">${cardIdx + 1} / ${filaCards.length}${tagRevisao}</span>
             </div>
             <div class="stage-title">🖼️ Veja a imagem e fale em espanhol</div>
-            <div class="stage-subtitle">Aguarde o microfone ficar verde e pronuncie a palavra.</div>
+            <div class="stage-subtitle">Observe o aviso abaixo: quando mudar para <strong>Fale agora</strong>, pronuncie a palavra.</div>
 
             <div class="flashcard-box" id="flash-box">
               <div class="flash-img-frame">
@@ -886,13 +913,18 @@
               <div class="flash-hint-pt">${item.pt}</div>
               <div class="flash-reveal-es" id="flash-es-hint"></div>
               <button class="btn-hear-small" onclick="revelarEOuvirCard('${item.es.replace(/'/g, "\'")}')">💡 Preciso de ajuda / Ouvir</button>
+
+              <div id="flash-mic-badge" class="prep-speak-badge" style="background:#fef3c7; color:#92400e;">
+                ⏳ Prepare-se...
+              </div>
               <button class="mic-btn" id="flash-mic">🎙️</button>
-              <div class="status-line" id="flash-status">⏳ Preparando próximo card...</div>
+              <div class="status-line" id="flash-status">Aguarde o microfone abrir...</div>
             </div>
           </div>
         `;
 
         const micBtn = document.getElementById('flash-mic');
+        const badgeEl = document.getElementById('flash-mic-badge');
         const statusEl = document.getElementById('flash-status');
         const box = document.getElementById('flash-box');
 
@@ -900,8 +932,14 @@
           if (timerGeral) clearTimeout(timerGeral);
           box.classList.remove('miss');
           micBtn.classList.add('listening');
+
+          if (badgeEl) {
+            badgeEl.style.background = '#2ec4b6';
+            badgeEl.style.color = '#ffffff';
+            badgeEl.textContent = '🎙️ FALE AGORA!';
+          }
           statusEl.style.color = '#1b7f75';
-          statusEl.textContent = '🎙️ Ouvindo... Fale em espanhol agora!';
+          statusEl.textContent = `Diga "${item.pt}" em espanhol`;
 
           iniciarEscutaUnificada(item.es, (falado) => {
             micBtn.classList.remove('listening');
@@ -911,6 +949,11 @@
               box.classList.remove('miss');
               box.classList.add('hit');
               document.getElementById('flash-es-hint').textContent = `✅ ${item.es}`;
+              if (badgeEl) {
+                badgeEl.style.background = '#1b7f75';
+                badgeEl.style.color = '#ffffff';
+                badgeEl.textContent = `✅ ${item.es.toUpperCase()}`;
+              }
               statusEl.style.color = '#1b7f75';
               statusEl.textContent = `Muito bem! ("${falado}")`;
               tocarSomAcerto();
@@ -929,14 +972,24 @@
               box.classList.add('miss');
 
               if (tentativasNoAtual < 2 && !item.isRetry) {
-                statusEl.style.color = '#1b7f75';
-                statusEl.textContent = `Ouvi "${falado}". Preparando microfone...`;
+                if (badgeEl) {
+                  badgeEl.style.background = '#fef3c7';
+                  badgeEl.style.color = '#92400e';
+                  badgeEl.textContent = '⏳ Prepare-se...';
+                }
+                statusEl.style.color = '#b45309';
+                statusEl.textContent = `Ouvi "${falado}". Tente novamente...`;
                 timerGeral = setTimeout(() => {
                   ativarMicrofoneCard();
                 }, 2200);
               } else {
                 filaCards.push({ ...item, isRetry: true });
-                statusEl.style.color = '#1b7f75';
+                if (badgeEl) {
+                  badgeEl.style.background = '#ffb703';
+                  badgeEl.style.color = '#0b2545';
+                  badgeEl.textContent = `🟡 ${item.es.toUpperCase()}`;
+                }
+                statusEl.style.color = '#b45309';
                 statusEl.textContent = `⏭️ Ouvi "${falado}". Vamos tentar "${item.es}" no final!`;
                 timerGeral = setTimeout(() => {
                   cardIdx++;
@@ -951,7 +1004,7 @@
         micBtn.onclick = ativarMicrofoneCard;
 
         if (abrirMicAutomatico) {
-          timerGeral = setTimeout(ativarMicrofoneCard, 2200);
+          timerGeral = setTimeout(ativarMicrofoneCard, 1500);
         }
       }
 
@@ -964,7 +1017,7 @@
       falarEspanhol(textoEs);
     }
 
-    // --- SLIDE 2: EXERCÍCIO 3 (ESTEIRA HORIZONTAL POR BLOCOS FALÁVEIS — SEM MONOSSÍLABOS ISOLADOS) ---
+    // --- SLIDE 2: EXERCÍCIO 3 (ESTEIRA HORIZONTAL POR BLOCOS FALÁVEIS) ---
     function renderEx3EsteiraHorizontal() {
       let fraseIdx = 0;
       const mount = document.getElementById('stage-mount');
@@ -1176,165 +1229,137 @@
       iniciarFraseEsteira();
     }
 
-    // --- SLIDE 3: EXERCÍCIO 4 (CONVERSA REAL COM TOLERÂNCIA PARA PALAVRAS CURTAS) ---
+    // --- SLIDE 3: EXERCÍCIO 4 (MONTE SUA RESPOSTA — MODELO DO EXERCÍCIO 11 DA AULA 6 COM AS 5 FRASES) ---
     function renderEx4Conversa() {
       let turnoIdx = 0;
       const mount = document.getElementById('stage-mount');
 
-      function mostrarTurnoConversa() {
-        const turno = DADOS_EX4_CONVERSA[turnoIdx];
-        const palavrasExibicao = turno.respostaAlvoEs.split(/\s+/).filter(Boolean);
-
-        function montarHtmlPalavras(estados = []) {
-          return palavrasExibicao.map((palavra, i) => {
-            const st = estados[i] || 'neutral';
-            let bg = '#f1f5f9';
-            let color = '#0b2545';
-            let border = '#cbd5e1';
-
-            if (st === 'green') {
-              bg = '#dcfce7';
-              color = '#15803d';
-              border = '#22c55e';
-            } else if (st === 'yellow') {
-              bg = '#fef3c7';
-              color = '#b45309';
-              border = '#f59e0b';
-            }
-
-            return `<span style="display:inline-block; background:${bg}; color:${color}; border:1.5px solid ${border}; padding:4px 10px; border-radius:10px; font-size:15px; font-weight:900; margin:3px 2px; transition:all 0.25s;">${palavra}</span>`;
-          }).join('');
-        }
+      function mostrarTurnoMontagem() {
+        const turno = DADOS_EX4_MONTE_RESPOSTA[turnoIdx];
+        let escolhidas = [];
+        let bloqueado = false;
 
         mount.innerHTML = `
           <div class="slide-stage">
             <div class="stage-top-meta">
-              <span class="stage-tag">Exercício 4 de 5 • Conversa Real</span>
-              <span class="item-counter">${turnoIdx + 1} / ${DADOS_EX4_CONVERSA.length}</span>
+              <span class="stage-tag">Exercício 4 de 5 • Monte sua Resposta</span>
+              <span class="item-counter">${turnoIdx + 1} / ${DADOS_EX4_MONTE_RESPOSTA.length}</span>
             </div>
-            <div class="stage-title">💬 Responda em voz alta à pergunta</div>
-            <div class="stage-subtitle">As palavras-chave entendidas ficam <strong style="color:#15803d;">verdes</strong> (palavras curtas de ligação são pontuadas automaticamente junto com o contexto).</div>
+            <div class="stage-title">🧩 Monte sua resposta em espanhol</div>
+            <div class="stage-subtitle">Toque nas palavras abaixo na ordem correta para responder à pergunta.</div>
 
-            <div class="chat-bubble-es">
-              <div class="es-line">🗣️ ${turno.perguntaEs}</div>
-              <div class="pt-line">${turno.perguntaPt}</div>
-              <button class="btn-hear-small" style="margin-top:8px;" onclick="falarEspanhol('${turno.perguntaEs.replace(/'/g, "\'")}')">🔊 Ouvir pergunta novamente</button>
+            <div class="chat-prompt-box">
+              <div style="font-weight:900; color:#ffb703; font-size:15px;">
+                🗣️ ${turno.perguntaEs}
+              </div>
+              <div style="font-size:12px; color:#cbd5e1; margin-top:4px;">
+                ${turno.perguntaPt}
+              </div>
+              <div style="font-size:12px; color:#ffffff; font-weight:800; margin-top:6px;">
+                ${turno.dicaMontagemPt}
+              </div>
+              <button class="btn-hear-small" style="margin-top:8px;" onclick="falarEspanhol('${turno.perguntaEs.replace(/'/g, "\'")}')">
+                🔊 Ouvir pergunta novamente
+              </button>
             </div>
 
-            <div class="target-reply-box" id="chat-reply-box">
-              <div style="font-size:11.5px; font-weight:800; color:#5c677d; margin-bottom:6px;">Sua resposta em espanhol:</div>
-              <div id="chat-words-container" style="line-height:1.8;">${montarHtmlPalavras()}</div>
-              <div style="font-size:11.5px; font-weight:700; color:#64748b; margin-top:6px;">${turno.dicaPt}</div>
-            </div>
+            <div class="answer-slots" id="slots-ex4"></div>
+            <div class="word-bank" id="bank-ex4"></div>
 
-            <button class="mic-btn" id="chat-mic">🎙️</button>
-            <div class="status-line" id="chat-status">Toque no microfone amarelo para responder</div>
-
-            <div id="chat-retry-actions" style="display:none; gap:10px; margin-top:12px;">
-              <button id="btn-chat-retry" style="flex:1; background:#ffb703; color:#0b2545; border:none; padding:11px; border-radius:12px; font-weight:900; font-size:13.5px; cursor:pointer;">🔄 Tentar de novo</button>
-              <button id="btn-chat-next" style="flex:1; background:#e2e8f0; color:#0b2545; border:none; padding:11px; border-radius:12px; font-weight:900; font-size:13.5px; cursor:pointer;">Avançar →</button>
+            <div class="chat-btn-row">
+              <button type="button" class="btn-clear" id="btn-clear-ex4">Limpar</button>
+              <button type="button" class="btn-check" id="btn-check-ex4">Verificar Resposta</button>
             </div>
+            <div class="status-line" id="status-ex4"></div>
           </div>
         `;
 
-        falarEspanhol(turno.perguntaEs);
+        const slotsEl = document.getElementById('slots-ex4');
+        const bankEl = document.getElementById('bank-ex4');
+        const statusEl = document.getElementById('status-ex4');
 
-        const micBtn = document.getElementById('chat-mic');
-        const statusEl = document.getElementById('chat-status');
-        const wordsContainer = document.getElementById('chat-words-container');
-        const retryBox = document.getElementById('chat-retry-actions');
+        function atualizarInterfaceMontagem() {
+          slotsEl.innerHTML = escolhidas.length === 0
+            ? '<span style="font-size:12px; color:#94a3b8; font-weight:700;">Toque nas palavras abaixo para montar...</span>'
+            : escolhidas.map((idxBanco, posSlot) =>
+                `<button type="button" class="word-chip selected" data-pos="${posSlot}">${turno.banco[idxBanco]}</button>`
+              ).join('');
 
-        function irProximoTurno() {
-          turnoIdx++;
-          if (turnoIdx < DADOS_EX4_CONVERSA.length) mostrarTurnoConversa();
-          else concluirEtapaAtual(25);
-        }
-
-        document.getElementById('btn-chat-next').onclick = irProximoTurno;
-
-        function iniciarEscutaConversa() {
-          retryBox.style.display = 'none';
-          wordsContainer.innerHTML = montarHtmlPalavras();
-          micBtn.classList.add('listening');
-          statusEl.style.color = '#1b7f75';
-          statusEl.textContent = '🎙️ Pode falar sua resposta agora!';
-
-          iniciarEscutaUnificada(turno.respostaAlvoEs, (falado) => {
-            micBtn.classList.remove('listening');
-            const normFalado = normalizarTexto(falado);
-            const palavrasFaladas = normFalado.split(/\s+/).filter(Boolean);
-
-            // Conectivos curtos que o microfone costuma suprimir na fala corrida:
-            const conectivosCurtos = new Set(['me', 'el', 'la', 'un', 'de', 'con', 'si', 'y', 'o', 'a']);
-
-            const equivalencias = {
-              'disculpa': ['disculpa', 'disculpe', 'perdon', 'con permiso'],
-              'bano': ['bano', 'banho', 'sanitario'],
-              'alli': ['alli', 'aqui', 'alla', 'ai'],
-              'chao': ['chao', 'chau', 'tchau', 'adios'],
-              'gracias': ['gracias', 'muchas gracias', 'obrigado']
+          slotsEl.querySelectorAll('.word-chip').forEach(btnSlot => {
+            btnSlot.onclick = () => {
+              if (bloqueado) return;
+              const pos = parseInt(btnSlot.dataset.pos, 10);
+              escolhidas.splice(pos, 1);
+              atualizarInterfaceMontagem();
             };
+          });
 
-            let acertosChave = 0;
-            let totalChave = 0;
+          bankEl.innerHTML = turno.banco.map((palavra, idxBanco) => {
+            const usada = escolhidas.includes(idxBanco) ? 'used' : '';
+            return `<button type="button" class="word-chip ${usada}" data-idx="${idxBanco}">${palavra}</button>`;
+          }).join('');
 
-            const estadosPalavras = palavrasExibicao.map((palavraOrig, idx) => {
-              const normP = normalizarTexto(palavraOrig);
-
-              // Se for palavra curta de ligação e o aluno falou uma frase de pelo menos 2 palavras, valida junto com o contexto
-              if (conectivosCurtos.has(normP)) {
-                return palavrasFaladas.length >= 2 ? 'green' : 'yellow';
+          bankEl.querySelectorAll('.word-chip').forEach(btnBank => {
+            btnBank.onclick = () => {
+              if (bloqueado) return;
+              const idxBanco = parseInt(btnBank.dataset.idx, 10);
+              if (!escolhidas.includes(idxBanco)) {
+                escolhidas.push(idxBanco);
+                falarEspanhol(turno.banco[idxBanco].replace(/[,?!¡¿]/g, ''));
+                atualizarInterfaceMontagem();
               }
-
-              totalChave++;
-
-              // Aceita qualquer nome próprio após "me llamo"
-              if (turno.aceitaNomeLivre && idx === 3 && normFalado.includes('llamo') && palavrasFaladas.length >= 3) {
-                acertosChave++;
-                return 'green';
-              }
-
-              const aceitas = equivalencias[normP] || [normP];
-              const bateu = aceitas.some(a =>
-                palavrasFaladas.includes(a) ||
-                (a.length >= 4 && palavrasFaladas.some(pf => pf.includes(a) || a.includes(pf)))
-              );
-
-              if (bateu) {
-                acertosChave++;
-                return 'green';
-              }
-              return 'yellow';
-            });
-
-            wordsContainer.innerHTML = montarHtmlPalavras(estadosPalavras);
-            const taxaAcerto = totalChave > 0 ? (acertosChave / totalChave) : 0;
-
-            if (taxaAcerto >= 0.5) {
-              statusEl.style.color = '#1b7f75';
-              statusEl.textContent = taxaAcerto === 1
-                ? `✅ Perfeito! ("${falado}")`
-                : `✅ Muito bem! Entendi os pontos principais ("${falado}")`;
-              tocarSomAcerto();
-
-              timerGeral = setTimeout(() => {
-                irProximoTurno();
-              }, 1900);
-            } else {
-              statusEl.style.color = '#b45309';
-              statusEl.textContent = falado
-                ? `🟡 Ouvi "${falado}". Tente novamente ou avance!`
-                : '🟡 Não captei bem. Tente novamente ou avance!';
-              retryBox.style.display = 'flex';
-            }
+            };
           });
         }
 
-        micBtn.onclick = iniciarEscutaConversa;
-        document.getElementById('btn-chat-retry').onclick = iniciarEscutaConversa;
+        document.getElementById('btn-clear-ex4').onclick = () => {
+          if (bloqueado) return;
+          escolhidas = [];
+          slotsEl.style.borderColor = '#94a3b8';
+          slotsEl.style.background = '#f8fafc';
+          statusEl.textContent = '';
+          atualizarInterfaceMontagem();
+        };
+
+        document.getElementById('btn-check-ex4').onclick = () => {
+          if (bloqueado) return;
+          const fraseMontada = escolhidas.map(i => turno.banco[i]).join(' ');
+          const normMontada = normalizarTexto(fraseMontada);
+          const normCorreta = normalizarTexto(turno.correta.join(' '));
+
+          if (normMontada === normCorreta) {
+            bloqueado = true;
+            slotsEl.style.borderColor = '#2ec4b6';
+            slotsEl.style.background = '#e6faf8';
+            statusEl.style.color = '#1b7f75';
+            statusEl.textContent = `✅ ¡Excelente! "${fraseMontada}"`;
+            tocarSomAcerto();
+            falarEspanhol(fraseMontada);
+
+            timerGeral = setTimeout(() => {
+              turnoIdx++;
+              if (turnoIdx < DADOS_EX4_MONTE_RESPOSTA.length) {
+                mostrarTurnoMontagem();
+              } else {
+                concluirEtapaAtual(25);
+              }
+            }, 1900);
+          } else {
+            slotsEl.style.borderColor = '#e63946';
+            statusEl.style.color = '#e63946';
+            statusEl.textContent = '❌ Ordem incorreta ou incompleta. Tente novamente!';
+            tocarSomErro();
+            setTimeout(() => {
+              if (!bloqueado) slotsEl.style.borderColor = '#94a3b8';
+            }, 700);
+          }
+        };
+
+        atualizarInterfaceMontagem();
+        timerGeral = setTimeout(() => falarEspanhol(turno.perguntaEs), 350);
       }
 
-      mostrarTurnoConversa();
+      mostrarTurnoMontagem();
     }
 
     // --- SLIDE 4: EXERCÍCIO 5 (RELÂMPAGO FINAL DE EXPRESSÕES - 10 CARDS) ---
@@ -1418,7 +1443,7 @@
         '1. Audição e Escolha',
         '2. Flashcards Visuais Falados',
         '3. Esteira de Blocos',
-        '4. Bate-Bola de Conversa',
+        '4. Monte sua Resposta',
         '5. Pronúncia Relâmpago'
       ];
 
