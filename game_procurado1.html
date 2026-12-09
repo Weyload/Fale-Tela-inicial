@@ -26,7 +26,7 @@
       overflow: hidden;
     }
 
-    /* Container com a proporção da imagem procurado.png (3:4) */
+  /* Container com a proporção da imagem procurado.png (3:4) */
     #poster-container {
       position: relative;
       width: 100vw;
@@ -34,11 +34,10 @@
       aspect-ratio: 3 / 4;
       max-height: 98vh;
       background-color: #d6b682;
-      /* Tenta primeiro na mesma pasta, depois no repositório/pasta fale-tela-inicial, e por fim textura de reserva */
+      /* Tenta primeiro o link exato no GitHub, depois na mesma pasta e por fim o fundo de reserva */
       background-image:
+        url('https://weyload.github.io/Fale-Tela-inicial/procurado.png'),
         url('./procurado.png'),
-        url('https://weyload.github.io/fale-tela-inicial/procurado.png'),
-        url('../fale-tela-inicial/procurado.png'),
         radial-gradient(circle, #e2c592 20%, #b5894c 85%, #5e3c19 100%);
       background-size: 100% 100%;
       background-position: center;
