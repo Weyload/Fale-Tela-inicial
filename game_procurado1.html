@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Procurado - Desafio de Espanhol</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rye&family=Roboto+Slab:wght@600;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #1c130c;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: 'Roboto Slab', serif;
+      overflow: hidden;
+    }
+
+    /* Container com a proporção exata da imagem procurado.png (1080x1440 -> 3:4) */
+    #poster-container {
+      position: relative;
+      width: 100vw;
+      max-width: 480px;
+      aspect-ratio: 3 / 4;
+      max-height: 98vh;
+      background-color: #d6b682;
+      background-image: url('procurado.png'), radial-gradient(circle, #e2c592 20%, #b5894c 85%, #5e3c19 100%);
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.85);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Espaço reservado para o título "PROCURADO" já existente na imagem */
+    #top-spacer {
+      height: 19.5%;
+      width: 100%;
+      flex-shrink: 0;
+    }
+
+    /* Área da Palavra em Português logo abaixo de PROCURADO */
+    #target-header {
+      text-align: center;
+      padding: 4px 18px 8px;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    #round-indicator {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #5c2c12;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+    }
+
+    #pt-word {
+      font-family: 'Rye', serif;
+      font-size: clamp(1.5rem, 5.5vw, 2.15rem);
+      color: #3d1807;
+      text-shadow: 1px 1px 0px rgba(255, 240, 210, 0.7);
+      line-height: 1.15;
+      border-bottom: 2px dashed rgba(61, 24, 7, 0.45);
+      display: inline-block;
+      padding: 0 14px 4px;
+    }
+
+    /* Área restante da tela com margem para surgirem os 3 botões */
+    #arena {
+      position: relative;
+      flex: 1;
+      margin: 10px 24px 12px;
+      border-radius: 10px;
+    }
+
+    /* Estilo dos Alvos / Botões em Espanhol */
+    .word-btn {
+      position: absolute;
+      min-width: 145px;
+      max-width: 82%;
+      padding: 12px 18px 15px;
+      background: linear-gradient(180deg, #5c2b12 0%, #3a1807 100%);
+      color: #fcebd2;
+      border: 2.5px solid #240d02;
+      border-radius: 8px;
+      font-family: 'Roboto Slab', serif;
+      font-size: clamp(1.05rem, 4vw, 1.3rem);
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transform: translate(-50%, -50%) scale(0.8);
+      opacity: 0;
+      animation: popIn 0.22s ease-out forwards;
+      overflow: hidden;
+      z-index: 5;
+    }
+
+    .word-btn:active {
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+
+    .word-btn.hit {
+      background: linear-gradient(180deg, #2e6f32 0%, #1b471e 100%);
+      border-color: #a3e635;
+      color: #ffffff;
+    }
+
+    .word-btn.miss {
+      background: linear-gradient(180deg, #8b1e1e 0%, #520d0d 100%);
+      border-color: #fca5a5;
+      animation: shake 0.35s ease-in-out;
+    }
+
+    /* Barra de duração máxima de 4 segundos na base do botão */
+    .btn-timer-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      width: 100%;
+      background-color: #f59e0b;
+      transform-origin: left;
+      animation: shrinkTimer 4s linear forwards;
+    }
+
+    @keyframes popIn {
+      to {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes shrinkTimer {
+      from { transform: scaleX(1); }
+      to { transform: scaleX(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+      25% { transform: translate(calc(-50% - 6px), -50%) rotate(-3deg); }
+      75% { transform: translate(calc(-50% + 6px), -50%) rotate(3deg); }
+    }
+
+    /* Efeito visual de marca de tiro */
+    .bullet-hole {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      background: radial-gradient(circle, #000 30%, #3b2314 60%, transparent 75%);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Pequeno contador no final da tela */
+    #footer-hud {
+      margin: 0 22px 16px;
+      padding: 8px 14px;
+      background: rgba(46, 20, 7, 0.88);
+      border: 2px solid #240d02;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fcebd2;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+      z-index: 3;
+    }
+
+    .hud-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hud-hits strong {
+      color: #86efac;
+      font-size: 1.05rem;
+    }
+
+    .hud-misses strong {
+      color: #fca5a5;
+      font-size: 1.05rem;
+    }
+
+    #feedback-toast {
+      position: absolute;
+      bottom: 62px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+      z-index: 15;
+      white-space: nowrap;
+    }
+
+    #feedback-toast.show-ok {
+      background: #166534;
+      color: #dcfce7;
+      border: 1.5px solid #86efac;
+      opacity: 1;
+    }
+
+    #feedback-toast.show-err {
+      background: #991b1b;
+      color: #fee2e2;
+      border: 1.5px solid #fca5a5;
+      opacity: 1;
+    }
+
+    /* Telas de Início e Fim de Jogo */
+    .overlay-screen {
+      position: absolute;
+      inset: 0;
+      background: rgba(34, 15, 5, 0.92);
+      color: #fcebd2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      text-align: center;
+      z-index: 20;
+    }
+
+    .overlay-screen h2 {
+      font-family: 'Rye', serif;
+      color: #f59e0b;
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+    }
+
+    .overlay-screen p {
+      font-size: 0.95rem;
+      line-height: 1.45;
+      margin-bottom: 18px;
+      color: #e7d3b5;
+    }
+
+    .action-btn {
+      background: linear-gradient(180deg, #d97706 0%, #92400e 100%);
+      color: #fff;
+      border: 2px solid #fef3c7;
+      padding: 12px 28px;
+      font-family: 'Rye', serif;
+      font-size: 1.15rem;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+
+    .action-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Lista de palavras erradas no painel final */
+    #final-stats {
+      display: flex;
+      gap: 20px;
+      margin-bottom: 14px;
+      font-size: 1.05rem;
+    }
+
+    #missed-list-container {
+      width: 100%;
+      max-height: 44%;
+      overflow-y: auto;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid #78350f;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      text-align: left;
+    }
+
+    #missed-list-container h3 {
+      font-size: 0.9rem;
+      color: #fca5a5;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(252, 165, 165, 0.3);
+      padding-bottom: 4px;
+    }
+
+    #missed-list {
+      list-style: none;
+      font-size: 0.9rem;
+    }
+
+    #missed-list li {
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.12);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    #missed-list li span.es-ans {
+      color: #86efac;
+      font-weight: 800;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="poster-container">
+    <!-- Espaço reservado para o título "PROCURADO" da imagem -->
+    <div id="top-spacer"></div>
+
+    <!-- Palavra em Português -->
+    <div id="target-header">
+      <div id="round-indicator">Alvo 1 de 15</div>
+      <div id="pt-word">Copo</div>
+    </div>
+
+    <!-- Espaço com margem onde os 3 botões surgem 1 a 1 -->
+    <div id="arena"></div>
+
+    <!-- Mensagem rápida de acerto ou erro -->
+    <div id="feedback-toast"></div>
+
+    <!-- Pequeno contador no final da tela -->
+    <div id="footer-hud">
+      <div class="hud-box hud-hits">
+        <span>🎯 Acertos:</span>
+        <strong id="score-hits">0</strong>
+      </div>
+      <div class="hud-box hud-misses">
+        <span>💥 Balas Perdidas:</span>
+        <strong id="score-misses">0</strong>
+      </div>
+    </div>
+
+    <!-- Tela Inicial -->
+    <div id="start-screen" class="overlay-screen">
+      <h2>Duelo de Espanhol</h2>
+      <p>
+        Observe a palavra em português no topo.<br><br>
+        <strong>3 alvos</strong> em espanhol surgirão um a um (1 por segundo) e ficam na tela por apenas <strong>4 segundos</strong>.<br><br>
+        Atire na tradução correta antes que ela desapareça!
+      </p>
+      <button class="action-btn" id="btn-start">Sacar Arma (Jogar)</button>
+    </div>
+
+    <!-- Painel Final -->
+    <div id="end-screen" class="overlay-screen hidden">
+      <h2>Fim do Duelo!</h2>
+      <div id="final-stats">
+        <div>🎯 Acertos: <strong id="final-hits" style="color:#86efac;">0</strong></div>
+        <div>💥 Balas Perdidas: <strong id="final-misses" style="color:#fca5a5;">0</strong></div>
+      </div>
+      <div id="missed-list-container">
+        <h3 id="missed-title">Palavras erradas / perdidas:</h3>
+        <ul id="missed-list"></ul>
+      </div>
+      <button class="action-btn" id="btn-restart">Jogar Novamente</button>
+    </div>
+  </div>
+
+  <script>
+    // As 15 palavras fornecidas com tradução correta e 2 opções incorretas em espanhol
+    const WORD_BANK = [
+      { pt: "Copo", correct: "Vaso", wrong: ["Copa", "Taza"] },
+      { pt: "Guarda-chuva", correct: "Paraguas", wrong: ["Sombrilla", "Abrigo"] },
+      { pt: "Cafeteria", correct: "Cafetería", wrong: ["Panadería", "Comedor"] },
+      { pt: "Xícara", correct: "Taza", wrong: ["Vaso", "Plato"] },
+      { pt: "Taça", correct: "Copa", wrong: ["Taza", "Cuchara"] },
+      { pt: "Talheres", correct: "Cubiertos", wrong: ["Platos", "Servilletas"] },
+      { pt: "Garfo", correct: "Tenedor", wrong: ["Cuchillo", "Cuchara"] },
+      { pt: "Faca", correct: "Cuchillo", wrong: ["Tenedor", "Vaso"] },
+      { pt: "Colher", correct: "Cuchara", wrong: ["Tenedor", "Copa"] },
+      { pt: "Banheiro", correct: "Baño", wrong: ["Cocina", "Pasillo"] },
+      { pt: "Muito prazer", correct: "Mucho gusto", wrong: ["Muchas gracias", "Por favor"] },
+      { pt: "Com licença", correct: "Con permiso", wrong: ["De nada", "Lo siento"] },
+      { pt: "Lindo", correct: "Hermoso", wrong: ["Feo", "Cansado"] },
+      { pt: "Até amanhã", correct: "Hasta mañana", wrong: ["Hasta luego", "Buenas noches"] },
+      { pt: "Bom dia", correct: "Buenos días", wrong: ["Buenas tardes", "Buenas noches"] }
+    ];
+
+    // Posições seguras dentro da arena (em %) para os 3 botões não se sobreporem
+    const SLOT_ZONES = [
+      { xMin: 26, xMax: 44, yMin: 18, yMax: 28 },
+      { xMin: 56, xMax: 74, yMin: 46, yMax: 56 },
+      { xMin: 28, xMax: 68, yMin: 74, yMax: 84 }
+    ];
+
+    let currentIndex = 0;
+    let hits = 0;
+    let misses = 0;
+    let missedWords = [];
+    let roundActive = false;
+    let roundTimeouts = [];
+    let expiredButtonsCount = 0;
+
+    // Sintetizador de Áudio (Web Audio API) - Funciona offline sem arquivos externos
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    // Som de disparo realista
+    function playGunshotSound() {
+      initAudio();
+      const now = audioCtx.currentTime;
+
+      // Ruído branco explosivo (pólvora)
+      const bufferSize = audioCtx.sampleRate * 0.35;
+      const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (audioCtx.sampleRate * 0.06));
+      }
+
+      const whiteNoise = audioCtx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(1800, now);
+      filter.frequency.exponentialRampToValueAtTime(180, now + 0.3);
+
+      const noiseGain = audioCtx.createGain();
+      noiseGain.gain.setValueAtTime(1.0, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.01, now + 0.32);
+
+      whiteNoise.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(audioCtx.destination);
+      whiteNoise.start(now);
+
+      // Impacto grave (punch do disparo)
+      const osc = audioCtx.createOscillator();
+      const oscGain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(160, now);
+      osc.frequency.exponentialRampToValueAtTime(32, now + 0.14);
+
+      oscGain.gain.setValueAtTime(0.9, now);
+      oscGain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+
+      osc.connect(oscGain);
+      oscGain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.16);
+    }
+
+    // Som de bala ricochete
+    function playRicochetSound() {
+      initAudio();
+      const now = audioCtx.currentTime;
+
+      // Pequeno estalo inicial
+      const clickOsc = audioCtx.createOscillator();
+      const clickGain = audioCtx.createGain();
+      clickOsc.type = 'square';
+      clickOsc.frequency.setValueAtTime(900, now);
+      clickOsc.frequency.exponentialRampToValueAtTime(120, now + 0.04);
+      clickGain.gain.setValueAtTime(0.4, now);
+      clickGain.gain.exponentialRampToValueAtTime(0.01, now + 0.045);
+      clickOsc.connect(clickGain);
+      clickGain.connect(audioCtx.destination);
+      clickOsc.start(now);
+      clickOsc.stop(now + 0.05);
+
+      // Assovio metálico descendente característico de ricochete ("piiuuuu")
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(2600, now + 0.03);
+      osc.frequency.exponentialRampToValueAtTime(3100, now + 0.09);
+      osc.frequency.exponentialRampToValueAtTime(520, now + 0.45);
+
+      gain.gain.setValueAtTime(0.01, now + 0.03);
+      gain.gain.linearRampToValueAtTime(0.45, now + 0.07);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now + 0.03);
+      osc.stop(now + 0.47);
+    }
+
+    // Elementos DOM
+    const arena = document.getElementById('arena');
+    const ptWordEl = document.getElementById('pt-word');
+    const roundIndicatorEl = document.getElementById('round-indicator');
+    const scoreHitsEl = document.getElementById('score-hits');
+    const scoreMissesEl = document.getElementById('score-misses');
+    const toastEl = document.getElementById('feedback-toast');
+    const startScreen = document.getElementById('start-screen');
+    const endScreen = document.getElementById('end-screen');
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function clearRoundTimers() {
+      roundTimeouts.forEach(id => clearTimeout(id));
+      roundTimeouts = [];
+    }
+
+    function showToast(text, isSuccess) {
+      toastEl.textContent = text;
+      toastEl.className = isSuccess ? 'show-ok' : 'show-err';
+      setTimeout(() => {
+        toastEl.className = '';
+      }, 950);
+    }
+
+    function spawnBulletHole(x, y) {
+      const hole = document.createElement('div');
+      hole.className = 'bullet-hole';
+      hole.style.left = x + 'px';
+      hole.style.top = y + 'px';
+      arena.appendChild(hole);
+    }
+
+    function startGame() {
+      initAudio();
+      currentIndex = 0;
+      hits = 0;
+      misses = 0;
+      missedWords = [];
+      updateHUD();
+      startScreen.classList.add('hidden');
+      endScreen.classList.add('hidden');
+      loadRound();
+    }
+
+    function updateHUD() {
+      scoreHitsEl.textContent = hits;
+      scoreMissesEl.textContent = misses;
+    }
+
+    function loadRound() {
+      clearRoundTimers();
+      arena.innerHTML = '';
+
+      if (currentIndex >= WORD_BANK.length) {
+        finishGame();
+        return;
+      }
+
+      roundActive = true;
+      expiredButtonsCount = 0;
+
+      const currentItem = WORD_BANK[currentIndex];
+      roundIndicatorEl.textContent = `Alvo ${currentIndex + 1} de ${WORD_BANK.length}`;
+      ptWordEl.textContent = currentItem.pt;
+
+      // Prepara as 3 opções (1 certa + 2 erradas) e embaralha a ordem de aparição
+      const options = shuffleArray([
+        { text: currentItem.correct, isCorrect: true },
+        { text: currentItem.wrong[0], isCorrect: false },
+        { text: currentItem.wrong[1], isCorrect: false }
+      ]);
+
+      // Embaralha também as zonas espaciais
+      const zones = shuffleArray(SLOT_ZONES);
+
+      // Cada botão surge 1 a 1 com intervalo de 1 segundo (0s, 1s, 2s)
+      options.forEach((opt, idx) => {
+        const spawnDelay = idx * 1000;
+
+        const spawnTimer = setTimeout(() => {
+          if (!roundActive) return;
+
+          const btn = document.createElement('button');
+          btn.className = 'word-btn';
+          btn.textContent = opt.text;
+
+          // Posição dentro da zona com leve variação aleatória
+          const zone = zones[idx];
+          const posX = zone.xMin + Math.random() * (zone.xMax - zone.xMin);
+          const posY = zone.yMin + Math.random() * (zone.yMax - zone.yMin);
+          btn.style.left = `${posX}%`;
+          btn.style.top = `${posY}%`;
+
+          // Barra visual de 4 segundos
+          const timerBar = document.createElement('div');
+          timerBar.className = 'btn-timer-bar';
+          btn.appendChild(timerBar);
+
+          btn.addEventListener('click', (e) => handleChoice(e, btn, opt.isCorrect, currentItem));
+          arena.appendChild(btn);
+
+          // Cada botão permanece na tela por no máximo 4 segundos (4000ms)
+          const expireTimer = setTimeout(() => {
+            if (!roundActive || !btn.parentNode) return;
+            btn.remove();
+            expiredButtonsCount++;
+
+            // Se todos os 3 botões sumiram sem o jogador clicar na certa
+            if (expiredButtonsCount >= 3 && roundActive) {
+              handleTimeOut(currentItem);
+            }
+          }, 4000);
+
+          roundTimeouts.push(expireTimer);
+        }, spawnDelay);
+
+        roundTimeouts.push(spawnTimer);
+      });
+    }
+
+    function handleChoice(event, btnElement, isCorrect, currentItem) {
+      if (!roundActive) return;
+      roundActive = false;
+      clearRoundTimers();
+
+      // Marca visual do tiro no local do clique
+      const rect = arena.getBoundingClientRect();
+      spawnBulletHole(event.clientX - rect.left, event.clientY - rect.top);
+
+      if (isCorrect) {
+        playGunshotSound();
+        btnElement.classList.add('hit');
+        hits++;
+        updateHUD();
+        showToast('Acertou! +1 ponto', true);
+      } else {
+        playRicochetSound();
+        btnElement.classList.add('miss');
+        misses++;
+        missedWords.push(currentItem);
+        updateHUD();
+        showToast(`Errou! Era "${currentItem.correct}"`, false);
+      }
+
+      // Os botões somem e recomeça a próxima palavra
+      setTimeout(() => {
+        arena.innerHTML = '';
+        currentIndex++;
+        loadRound();
+      }, 750);
+    }
+
+    function handleTimeOut(currentItem) {
+      roundActive = false;
+      clearRoundTimers();
+      playRicochetSound();
+      misses++;
+      missedWords.push(currentItem);
+      updateHUD();
+      showToast(`Tempo esgotado! Era "${currentItem.correct}"`, false);
+
+      setTimeout(() => {
+        arena.innerHTML = '';
+        currentIndex++;
+        loadRound();
+      }, 850);
+    }
+
+    function finishGame() {
+      document.getElementById('final-hits').textContent = hits;
+      document.getElementById('final-misses').textContent = misses;
+
+      const missedListEl = document.getElementById('missed-list');
+      const missedTitleEl = document.getElementById('missed-title');
+      missedListEl.innerHTML = '';
+
+      if (missedWords.length === 0) {
+        missedTitleEl.textContent = 'Pontaria perfeita! Nenhum erro.';
+        const li = document.createElement('li');
+        li.textContent = 'Você acertou todas as 15 palavras!';
+        missedListEl.appendChild(li);
+      } else {
+        missedTitleEl.textContent = `Palavras que você errou (${missedWords.length}):`;
+        missedWords.forEach(item => {
+          const li = document.createElement('li');
+          li.innerHTML = `<span>${item.pt}</span> <span class="es-ans">→ ${item.correct}</span>`;
+          missedListEl.appendChild(li);
+        });
+      }
+
+      endScreen.classList.remove('hidden');
+    }
+
+    document.getElementById('btn-start').addEventListener('click', startGame);
+    document.getElementById('btn-restart').addEventListener('click', startGame);
+  </script>
+</body>
+</html>
