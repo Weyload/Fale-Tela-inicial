@@ -225,10 +225,49 @@
     }
 
     /* DESTAQUE PARA CARD DE PROVA */
-    .lesson-card.exam-card {
-      border-color: #ffb703;
-      background: linear-gradient(135deg, #ffffff 0%, #fffdf5 100%);
-    }
+      /* DESTAQUE PARA CARD DE PROVA (FICHA OFICIAL) */
+  .lesson-card.exam-card {
+    border: 2.5px solid #e59819;
+    border-left: 7px solid #d97706;
+    background: linear-gradient(180deg, #fffdf7 0%, #fef6e4 100%);
+  }
+
+  .lesson-card.exam-card .card-tag {
+    color: #b45309;
+    letter-spacing: 0.4px;
+  }
+
+  .lesson-card.exam-card .xp-pill {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+  }
+
+  /* Botão com cara de prova (ficha de avaliação) */
+  .lesson-card.exam-card .exam-btn {
+    background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+    color: #1e1205;
+    border: 2px solid #92400e;
+    box-shadow: 0 4px 0 #92400e, 0 6px 14px rgba(217, 119, 6, 0.35);
+    font-weight: 900;
+    letter-spacing: 0.3px;
+  }
+
+  .lesson-card.exam-card .exam-btn:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #92400e;
+  }
+
+  .lesson-card.exam-card.locked .exam-btn {
+    background: #cbd5e1;
+    color: #475569;
+    border: none;
+    box-shadow: none;
+    transform: none;
+  }
+```[span_6](start_span)[span_6](end_span)
+
+
 
     /* CARD TEMÁTICO DO JOGO PROCURADO (VELHO OESTE / PERGAMINHO) */
     .lesson-card.wanted-game-card {
