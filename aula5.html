@@ -314,19 +314,7 @@ display: none;
 .btn-small-hear { background: #d0e1f9; color: #134074; border: none; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 900; cursor: pointer; }
 
 /* =====================================================================
-      EXERCÍCIO 20 — FLASHCARDS VISUAIS FALADOS
-   ===================================================================== */
-.flashcard-box { background: #eef4f8; border: 2px solid #d0e1f9; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; transition: all 0.25s; }
-.flashcard-box.hit { background: #e6faf8; border-color: #2ec4b6; }
-.flashcard-box.miss { background: #ffeaea; border-color: #e63946; }
-.flash-img-frame { width: 170px; height: 150px; border-radius: 16px; overflow: hidden; background: #ffffff; border: 2px solid #d0e1f9; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-.flash-img-frame img { width: 100%; height: 100%; object-fit: cover; }
-.flash-hint-pt { font-size: 15px; font-weight: 900; color: #0b2545; }
-.flash-reveal-es { font-size: 18px; font-weight: 900; color: #134074; min-height: 24px; }
-.flash-meta-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 900; color: #134074; }
-
-/* =====================================================================
-      EXERCÍCIO 21 — DIÁLOGO EM 3 PARTES
+      DIÁLOGO EM 3 PARTES (EXERCÍCIO 14)
    ===================================================================== */
 .dialogue-step-block { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 2px dashed #d0e1f9; }
 .dialogue-step-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
@@ -347,7 +335,7 @@ display: none;
 .builder-feedback { font-size: 13px; font-weight: 800; margin-top: 8px; min-height: 18px; text-align: center; }
 
 /* =====================================================================
-      EXERCÍCIO 22 — CHUVA DE PALAVRAS (ASTEROIDES MODERNIZADO • 3 FASES)
+      CHUVA DE PALAVRAS (ASTEROIDES MODERNIZADO • EXERCÍCIO 15 • 3 FASES)
    ===================================================================== */
 .astro-shell {
 position: relative;
@@ -435,7 +423,7 @@ width: 100%;
 height: 335px;
 touch-action: none;
 }
-#astro-canvas-22 {
+#astro-canvas-15 {
 width: 100%;
 height: 100%;
 display: block;
@@ -529,18 +517,17 @@ transition: transform 0.15s;
 </div>
 
 <!-- =====================================================================
-      [SEÇÃO HTML 01-B] ESTEIRA DE ETAPAS (4 SEÇÕES DA AULA)
+      [SEÇÃO HTML 01-B] ESTEIRA DE ETAPAS (3 SEÇÕES DA AULA • 15 EXERCÍCIOS)
  ===================================================================== -->
 <div class="steps-bar-wrap">
 <div class="steps-bar" id="steps-bar">
 <div class="step-dot active unlocked" id="sec-dot-0" onclick="irParaSecaoSeDesbloqueada(0)"></div>
 <div class="step-dot" id="sec-dot-1" onclick="irParaSecaoSeDesbloqueada(1)"></div>
 <div class="step-dot" id="sec-dot-2" onclick="irParaSecaoSeDesbloqueada(2)"></div>
-<div class="step-dot" id="sec-dot-3" onclick="irParaSecaoSeDesbloqueada(3)"></div>
 </div>
 <div class="steps-meta-row">
-<span id="section-step-label">Seção 1 de 4 • Introdução & Etapa 1</span>
-<span class="steps-meta-badge" id="progress-counter">0 / 22 concluídos</span>
+<span id="section-step-label">Seção 1 de 3 • Introdução & Etapa 1</span>
+<span class="steps-meta-badge" id="progress-counter">0 / 15 concluídos</span>
 </div>
 </div>
 
@@ -898,7 +885,7 @@ stage.innerHTML = `
                        <div class="ex1-recap-words">
                          <strong>${r.es}</strong> <span>— ${r.pt}</span>
                        </div>
-                       <button type="button" class="btn-small-hear" onclick="if(typeof falarEspanhol==='function') falarEspanhol('${r.es.replace(/'/g, "\\'")}')">🔊</button>
+                       <button type="button" class="btn-small-hear" onclick="if(typeof falarEspanhol==='function') falarEspanhol('${r.es.replace(/'/g, "\'")}')">🔊</button>
                      </div>
                    `).join('')}
                  </div>
@@ -1037,7 +1024,7 @@ stage.innerHTML = `
                        <div class="ex2-recap-words">
                          <strong>${r.es}</strong> <span>— ${r.pt}</span>
                        </div>
-                       <button type="button" class="btn-small-hear" onclick="if(typeof falarEspanhol==='function') falarEspanhol('${r.es.replace(/'/g, "\\'")}')">🔊</button>
+                       <button type="button" class="btn-small-hear" onclick="if(typeof falarEspanhol==='function') falarEspanhol('${r.es.replace(/'/g, "\'")}')">🔊</button>
                      </div>
                    `).join('')}
                  </div>
@@ -1597,12 +1584,12 @@ renderizarEtapa5();
 </div>
 
 <!-- =====================================================================
-        COLUNA / SEÇÃO 1: ETAPA 2 • OS SONS E AS IMAGENS (EXERCÍCIOS 6 A 12)
+        COLUNA / SEÇÃO 1: ETAPA 2 • IMAGENS E FRASES (EXERCÍCIOS 6 A 10)
    ===================================================================== -->
 <div class="section-slide" id="section-slide-1">
 <div class="stage-divider">
 <span>ETAPA 2 • IMAGENS E FRASES</span>
-<span class="stage-progress-tag" id="sec-count-1">0 / 7</span>
+<span class="stage-progress-tag" id="sec-count-1">0 / 5</span>
 </div>
 
 <!-- EXERCÍCIO 6 -->
@@ -1816,50 +1803,52 @@ btnStart.addEventListener('click', iniciarRodada8);
 </script>
 </div>
 
-<!-- INÍCIO DO EXERCÍCIO ENCAPSULADO: LEITURA GUIADA (FUTURO -É + MP3) -->
-<div class="ex-card-fg17" id="card-ex-fg17">
+<!-- EXERCÍCIO 9: LEITURA GUIADA (FUTURO -É + MP3) -->
+<div class="ex-card ex-card-fg17" id="card-ex-9">
   <style>
-    #card-ex-fg17 {
+    #card-ex-9 {
       background: #ffffff;
-      border: 2px solid #e5e7eb;
-      border-radius: 16px;
-      padding: 16px;
+      border: 2.5px solid #e1e9f0;
+      border-radius: 20px;
+      padding: 18px;
       margin-bottom: 16px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      color: #1f2937;
-      user-select: none;
-      -webkit-user-select: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+      color: #0b2545;
+      transition: border-color 0.25s;
+    }
+    #card-ex-9.completed {
+      border-color: #2ec4b6;
     }
 
-    #card-ex-fg17 .fg17-question {
-      font-size: 16px;
-      font-weight: 800;
-      color: #111827;
+    #card-ex-9 .fg17-question {
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #0b2545;
       margin-bottom: 6px;
       line-height: 1.35;
     }
 
-    #card-ex-fg17 .fg17-hint {
+    #card-ex-9 .fg17-hint {
       font-size: 12.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: #5c677d;
       margin-bottom: 12px;
       line-height: 1.4;
     }
 
-    #card-ex-fg17 .fg17-reading-box {
+    #card-ex-9 .fg17-reading-box {
       background: #f8fafc;
-      border: 2px solid #e2e8f0;
-      border-radius: 12px;
+      border: 2px solid #d0e1f9;
+      border-radius: 16px;
       padding: 14px;
       font-size: 15.5px;
+      font-weight: 700;
       line-height: 1.75;
       color: #334155;
       position: relative;
     }
 
-    #card-ex-fg17 .fg17-word {
+    #card-ex-9 .fg17-word {
       display: inline-block;
       padding: 1px 3px;
       margin: 0 1px;
@@ -1867,26 +1856,26 @@ btnStart.addEventListener('click', iniciarRodada8);
       transition: background-color 0.2s, color 0.2s, transform 0.1s;
     }
 
-    #card-ex-fg17 .fg17-word.fg17-read {
+    #card-ex-9 .fg17-word.fg17-read {
       color: #0f172a;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    #card-ex-fg17 .fg17-word.fg17-active {
+    #card-ex-9 .fg17-word.fg17-active {
       background-color: #fef08a;
       color: #854d0e;
-      font-weight: 800;
+      font-weight: 900;
       transform: scale(1.05);
     }
 
-    #card-ex-fg17 .fg17-btn-row {
+    #card-ex-9 .fg17-btn-row {
       display: flex;
       gap: 8px;
       margin-top: 12px;
     }
 
-    #card-ex-fg17 .fg17-btn-check {
+    #card-ex-9 .fg17-btn-check {
       flex: 1;
       background: #22c55e;
       color: #ffffff;
@@ -1894,85 +1883,88 @@ btnStart.addEventListener('click', iniciarRodada8);
       border-radius: 12px;
       padding: 11px 14px;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 900;
       cursor: pointer;
       box-shadow: 0 3px 0 #16a34a;
       transition: transform 0.1s;
     }
 
-    #card-ex-fg17 .fg17-btn-check:active {
+    #card-ex-9 .fg17-btn-check:active {
       transform: translateY(2px);
       box-shadow: 0 1px 0 #16a34a;
     }
 
-    #card-ex-fg17 .fg17-btn-clear {
+    #card-ex-9 .fg17-btn-clear {
       background: #f1f5f9;
       color: #475569;
       border: 2px solid #cbd5e1;
       border-radius: 12px;
       padding: 10px 14px;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
-    #card-ex-fg17 .fg17-btn-clear:active {
+    #card-ex-9 .fg17-btn-clear:active {
       background: #e2e8f0;
     }
 
-    #card-ex-fg17 .fg17-vocab-box {
+    #card-ex-9 .fg17-vocab-box {
       margin-top: 18px;
       padding-top: 14px;
       border-top: 2px dashed #e2e8f0;
     }
 
-    #card-ex-fg17 .fg17-vocab-title {
+    #card-ex-9 .fg17-vocab-title {
       font-size: 14.5px;
-      font-weight: 800;
-      color: #1e293b;
+      font-weight: 900;
+      color: #0b2545;
       margin-bottom: 12px;
     }
 
-    #card-ex-fg17 .fg17-vocab-item {
+    #card-ex-9 .fg17-vocab-item {
       margin-bottom: 12px;
     }
 
-    #card-ex-fg17 .fg17-vocab-item label {
+    #card-ex-9 .fg17-vocab-item label {
       display: block;
       font-size: 13.5px;
-      font-weight: 600;
+      font-weight: 700;
       color: #334155;
       margin-bottom: 5px;
     }
 
-    #card-ex-fg17 .fg17-input {
+    #card-ex-9 .fg17-input {
       width: 100%;
       box-sizing: border-box;
       padding: 10px 12px;
       border: 2px solid #cbd5e1;
       border-radius: 10px;
       font-size: 14px;
+      font-weight: 700;
       color: #0f172a;
       outline: none;
       transition: border-color 0.2s;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
-    #card-ex-fg17 .fg17-input:focus {
+    #card-ex-9 .fg17-input:focus {
       border-color: #3b82f6;
     }
 
-    #card-ex-fg17 .fg17-feedback {
+    #card-ex-9 .fg17-feedback {
       font-size: 12.5px;
-      font-weight: 700;
+      font-weight: 800;
       margin-top: 4px;
       min-height: 16px;
     }
 
-    #card-ex-fg17 .fg17-ok {
+    #card-ex-9 .fg17-ok {
       color: #16a34a;
     }
 
-    #card-ex-fg17 .fg17-err {
+    #card-ex-9 .fg17-err {
       color: #dc2626;
     }
 
@@ -1993,7 +1985,7 @@ btnStart.addEventListener('click', iniciarRodada8);
     }
   </style>
 
-  <div class="fg17-question">Leitura Guiada: Futuro em espanhol com o final "-é"</div>
+  <div class="fg17-question">9. Leitura Guiada: Futuro em espanhol com o final "-é"</div>
   <div class="fg17-hint">
     Toque em <strong>Iniciar Leitura</strong> para ouvir e acompanhar cada palavra. Você pode pausar e <strong>segurar o dedo sobre qualquer palavra já lida</strong> para ver o significado!
   </div>
@@ -2037,17 +2029,9 @@ btnStart.addEventListener('click', iniciarRodada8);
 
 <script>
 (function() {
-  // =========================================================================
-  // OPÇÃO MP3: Coloque aqui o URL ou caminho do seu arquivo .mp3
-  // Ex: "https://weyload.github.io/seu-repo/audio/futuro_e.mp3" ou "./futuro_e.mp3"
-  // Se deixar vazio (""), usa automaticamente a síntese de voz do navegador.
-  // =========================================================================
-  const MP3_URL = "";
-
-  // Texto em português com exemplos em espanhol (~70 palavras, leitura em ~30-35s)
+  const MP3_URL = "https://weyload.github.io/Fale-Tela-inicial/aula5_Lei-Gui1.mp3";
   const textoLeitura = "No espanhol, falar do futuro na primeira pessoa é bem simples: basta colocar o é com acento no final do verbo inteiro. Veja exemplos: visitaré significa visitarei, comeré significa comerei, hablaré é falarei e viviré é viverei. Você não precisa cortar o verbo antes de pôr o é. Mas atenção: alguns verbos mudam, como tener, que vira tendré. Assim fica fácil contar seus planos!";
 
-  // Dicionário para toque longo nas palavras já lidas
   const dicionario = {
     "no": "em / no",
     "espanhol": "espanhol",
@@ -2129,7 +2113,6 @@ btnStart.addEventListener('click', iniciarRodada8);
     });
 
     audioPlayer.addEventListener("error", () => {
-      // Se o MP3 falhar ao carregar, recua com segurança para o modo voz/temporizador
       stopMp3Sync();
       audioPlayer = null;
       if (isPlaying) {
@@ -2241,7 +2224,6 @@ btnStart.addEventListener('click', iniciarRodada8);
         currentIndex = idx;
         highlightWord(currentIndex);
       } else {
-        // Caso a duração ainda não esteja disponível no metadata
         if (currentIndex < wordElements.length - 1) {
           currentIndex++;
           highlightWord(currentIndex);
@@ -2340,11 +2322,13 @@ btnStart.addEventListener('click', iniciarRodada8);
     btnStart.textContent = "▶️ Continuar";
   }
 
+  window.pausarLeituraEx9Global = pausarLeitura;
+
   function normalizar(str) {
     return str
       .toLowerCase()
       .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/[̀-ͯ]/g, "")
       .trim();
   }
 
@@ -2357,9 +2341,12 @@ btnStart.addEventListener('click', iniciarRodada8);
     const fb2 = document.getElementById("fg17-fb2");
     const fb3 = document.getElementById("fg17-fb3");
 
+    let okCount = 0;
+
     if (r1 === "e" || r1.includes("letra e") || r1.includes("final e")) {
       fb1.textContent = "✅ Isso mesmo! Coloca-se o 'é' no final do verbo.";
       fb1.className = "fg17-feedback fg17-ok";
+      okCount++;
     } else {
       fb1.textContent = "❌ Dica: olhe no texto qual letra vai com acento no final ('é').";
       fb1.className = "fg17-feedback fg17-err";
@@ -2368,6 +2355,7 @@ btnStart.addEventListener('click', iniciarRodada8);
     if (r2.includes("visitarei") && r2.includes("comerei")) {
       fb2.textContent = "✅ Perfeito! 'Visitaré' = visitarei e 'comeré' = comerei.";
       fb2.className = "fg17-feedback fg17-ok";
+      okCount++;
     } else {
       fb2.textContent = "❌ Tente de novo: 'visitaré' é visitarei e 'comeré' é comerei.";
       fb2.className = "fg17-feedback fg17-err";
@@ -2376,9 +2364,18 @@ btnStart.addEventListener('click', iniciarRodada8);
     if (r3.includes("tendre")) {
       fb3.textContent = "✅ Correto! 'Tener' vira 'tendré' (terei).";
       fb3.className = "fg17-feedback fg17-ok";
+      okCount++;
     } else {
       fb3.textContent = "❌ Dica: veja no texto como 'tener' muda ('tendré').";
       fb3.className = "fg17-feedback fg17-err";
+    }
+
+    if (okCount === 3) {
+      if (typeof marcarExercicioConcluido === "function") {
+        marcarExercicioConcluido(9, 20);
+      }
+    } else if (typeof tocarSomErro === "function") {
+      tocarSomErro();
     }
   }
 
@@ -2399,215 +2396,1602 @@ btnStart.addEventListener('click', iniciarRodada8);
   btnClear.addEventListener("click", limparPerguntas);
 })();
 </script>
-<!-- FIM DO EXERCÍCIO ENCAPSULADO -->
 
-<!-- EXERCÍCIO 9 -->
-<div class="ex-card" id="card-ex-9">
-<div class="ex-question">9. Monte sua resposta:</div>
-<div class="chat-prompt-box">
-<div style="font-weight:900; color:#ffb703; font-size:15px;">🗣️ Faça uma despedida em espanhol: <span style="color: white;"><em>Gracias por venir. Hasta luego.</em></span></div>
-<div style="font-size:12px; color:#cbd5e1; margin-top:3px;">Obrigado(a)! Até amanhã.</div>
-</div>
-<div class="answer-slots" id="slots-ex-9"></div>
-<div class="word-bank" id="bank-ex-9"></div>
-<div class="chat-btn-row">
-<button class="btn-clear" onclick="limparBatePapo(9)">Limpar</button>
-<button class="btn-check" onclick="verificarBatePapo(9)">Verificar Resposta</button>
-</div>
+<!-- EXERCÍCIO 10: TOQUE PARA OUVIR (6 SEQUÊNCIAS) -->
+<style>
+  #card-ex-10.ex24-card {
+    background: #ffffff;
+    color: #0b2545;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    border: 2.5px solid #e1e9f0;
+    transition: border-color 0.25s;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+  }
+
+  #card-ex-10.ex24-card.completed {
+    border-color: #2ec4b6;
+  }
+
+  #card-ex-10 .ex24-top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+
+  #card-ex-10 .ex24-tag {
+    background: #134074;
+    color: #ffb703;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  #card-ex-10 .ex24-counter {
+    font-size: 12px;
+    font-weight: 900;
+    color: #5c677d;
+  }
+
+  #card-ex-10 .ex24-question {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #0b2545;
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+
+  #card-ex-10 .ex24-audio-box {
+    background: #eef4f8;
+    border: 2px solid #d0e1f9;
+    border-radius: 16px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  #card-ex-10 .ex24-btn-audio {
+    background: #134074;
+    color: #ffb703;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 30px;
+    font-size: 14.5px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(19, 64, 116, 0.28);
+    transition: transform 0.15s;
+  }
+
+  #card-ex-10 .ex24-btn-audio:active {
+    transform: scale(0.97);
+  }
+
+  #card-ex-10 .ex24-audio-sub {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5c677d;
+  }
+
+  #card-ex-10 .ex24-options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  #card-ex-10 .ex24-opt-btn {
+    background: #eef4f8;
+    border: 2px solid #d0e1f9;
+    padding: 12px 15px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 14px;
+    color: #0b2545;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s;
+  }
+
+  #card-ex-10 .ex24-opt-btn:hover:not(:disabled) {
+    border-color: #134074;
+  }
+
+  #card-ex-10 .ex24-opt-btn.correct {
+    background: #2ec4b6 !important;
+    border-color: #2ec4b6 !important;
+    color: #ffffff !important;
+  }
+
+  #card-ex-10 .ex24-opt-btn.wrong {
+    background: #e63946 !important;
+    border-color: #e63946 !important;
+    color: #ffffff !important;
+  }
+
+  #card-ex-10 .ex24-feedback-msg {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    min-height: 18px;
+    color: #134074;
+  }
+
+  #card-ex-10 .ex24-done-box {
+    background: #e6faf8;
+    border: 2px solid #2ec4b6;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+  }
+</style>
+
+<div class="ex24-card" id="card-ex-10">
+  <div id="audicao-mount-10"></div>
 </div>
 
-<!-- EXERCÍCIO 10 -->
-<div class="ex-card" id="card-ex-10">
-<div class="ex-question">10. Toque no espaço em branco e digite a palavra que falta em espanhol:</div>
-<div class="fill-sentence-box">
-"Buenas <input type="text" class="fill-input" id="input-ex-10" placeholder="digite..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') verificarDigitacao(10, ['noches'], 'Buenas noches Pablo')"> Pablo."<br>
-<span style="font-size:12.5px; color:#5c677d; font-weight:700;">(Boa <strong>noite</strong>, Pablo)</span>
-</div>
-<button class="btn-check" style="width:100%;" onclick="verificarDigitacao(10, ['noches'], 'Buenas noches Pablo')">Verificar Palavra</button>
-<div id="status-ex-10" style="text-align:center; font-size:13px; font-weight:800; margin-top:8px;"></div>
-</div>
+<script>
+  (() => {
+    const DADOS_EX10_AUDICAO = [
+      {
+        audio: 'Ayer fui a visitar a mi abuela.',
+        pergunta: '10A. Toque para ouvir e entenda: o que foi falado?',
+        dica: 'Frase curta no passado com "fui a visitar"',
+        correta: 'Ontem fui visitar minha avó',
+        feedbackOk: 'Certo! "Fui a visitar" indica que a visita já aconteceu.',
+        opcoes: [
+          'Ontem fui visitar minha avó',
+          'Amanhã vou visitar minha avó',
+          'Nunca visitei minha avó'
+        ]
+      },
+      {
+        audio: 'Mañana visitaré el museo.',
+        pergunta: '10B. Toque para ouvir: qual é o plano para amanhã?',
+        dica: 'Verbo no futuro terminado em "-é"',
+        correta: 'Amanhã visitarei o museu',
+        feedbackOk: 'Isso aí! "Visitaré" expressa uma ação futura na 1ª pessoa.',
+        opcoes: [
+          'Amanhã visitarei o museu',
+          'Ontem visitei o museu',
+          'Já fechei o museu hoje'
+        ]
+      },
+      {
+        audio: 'Esta tarde iré a visitar a Pedro.',
+        pergunta: '10C. Toque para ouvir: o que a pessoa vai fazer esta tarde?',
+        dica: 'Expressão curta com "iré a visitar"',
+        correta: 'Esta tarde irei visitar Pedro',
+        feedbackOk: 'Perfeito! "Iré a visitar" mostra o deslocamento para visitar alguém.',
+        opcoes: [
+          'Esta tarde irei visitar Pedro',
+          'Pedro veio me visitar ontem',
+          'Não vou sair esta tarde'
+        ]
+      },
+      {
+        audio: 'Yo iré temprano al trabajo.',
+        pergunta: '10D. Toque para ouvir: quem vai cedo ao trabalho?',
+        dica: 'Frase curta com "yo iré" (eu irei)',
+        correta: 'Eu irei cedo ao trabalho',
+        feedbackOk: 'Muito bem! "Yo iré" reforça "eu irei" em espanhol.',
+        opcoes: [
+          'Eu irei cedo ao trabalho',
+          'Nós iremos tarde ao trabalho',
+          'Eles já voltaram do trabalho'
+        ]
+      },
+      {
+        audio: 'Nos iremos juntos en el coche.',
+        pergunta: '10E. Toque para ouvir: o que foi dito sobre o grupo?',
+        dica: 'Forma plural curta com "nos iremos" e "coche"',
+        correta: 'Nós iremos juntos de carro',
+        feedbackOk: 'Boa! "Nos iremos" é nós iremos e "coche" significa carro.',
+        opcoes: [
+          'Nós iremos juntos de carro',
+          'Eu fui sozinho de ônibus',
+          'Eles ficaram em casa hoje'
+        ]
+      },
+      {
+        audio: 'En julio viajaré solo; en agosto viajaremos juntos.',
+        pergunta: '10F. Toque para ouvir: qual a diferença entre "viajaré" e "viajaremos"?',
+        dica: 'Compare "viajaré" (eu) com "viajaremos" (nós)',
+        correta: 'Em julho viajo sozinho; em agosto viajamos juntos',
+        feedbackOk: 'Excelente! "Viajaré" é eu viajarei e "viajaremos" é nós viajaremos.',
+        opcoes: [
+          'Em julho viajo sozinho; em agosto viajamos juntos',
+          'Em julho viajamos juntos; em agosto não viajo',
+          'Nenhuma viagem foi combinada'
+        ]
+      }
+    ];
 
-<!-- EXERCÍCIO 11 -->
-<div class="ex-card" id="card-ex-11">
-<div class="ex-question">11. Toque no espaço em branco e digite a palavra que falta em espanhol:</div>
-<div class="fill-sentence-box">
-"Qué lindo día <input type="text" class="fill-input" id="input-ex-11" placeholder="digite..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') verificarDigitacao(11, ['soleado'], 'Qué lindo día soleado hoy')"> hoy."<br>
-<span style="font-size:12.5px; color:#5c677d; font-weight:700;">(Que lindo dia <strong>ensolarado</strong> hoje)</span>
-</div>
-<button class="btn-check" style="width:100%;" onclick="verificarDigitacao(11, ['soleado'], 'Qué lindo día soleado hoy')">Verificar Palavra</button>
-<div id="status-ex-11" style="text-align:center; font-size:13px; font-weight:800; margin-top:8px;"></div>
-</div>
+    let itemIdx10 = 0;
+    let timer10 = null;
+    let audioCtx10 = null;
 
-<!-- EXERCÍCIO 12 -->
-<div class="ex-card" id="card-ex-12">
-<div class="ex-question">12. Combine os pares (Quantidades e Expressões): Toque em português e depois em espanhol:</div>
-<div class="pairs-grid" id="pairs-ex-12"></div>
-<div id="pairs-count-12" style="text-align:center; font-size:12px; font-weight:800; color:#5c677d; margin-top:8px;">0 de 5 pares combinados</div>
-</div>
+    function embaralharOpcoes10(lista) {
+      const copia = lista.slice();
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      if (copia.length > 1 && copia[0] === lista[0]) {
+        const trocarCom = 1 + Math.floor(Math.random() * (copia.length - 1));
+        [copia[0], copia[trocarCom]] = [copia[trocarCom], copia[0]];
+      }
+      return copia;
+    }
+
+    function falar10(texto) {
+      if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+        window.AppInventor.setWebViewString('Falar_' + texto);
+      } else if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        const u = new SpeechSynthesisUtterance(texto);
+        u.lang = 'es-ES';
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function som10(tipo) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx10) audioCtx10 = new Ctx();
+        if (audioCtx10.state === 'suspended') audioCtx10.resume().catch(() => {});
+        const agora = audioCtx10.currentTime;
+
+        if (tipo === 'ok') {
+          [523.25, 783.99].forEach((freq, i) => {
+            const osc = audioCtx10.createOscillator();
+            const gain = audioCtx10.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.2, agora + i * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.0001, agora + i * 0.09 + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx10.destination);
+            osc.start(agora + i * 0.09);
+            osc.stop(agora + i * 0.09 + 0.25);
+          });
+        } else {
+          const osc = audioCtx10.createOscillator();
+          const gain = audioCtx10.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(185, agora);
+          osc.frequency.linearRampToValueAtTime(140, agora + 0.18);
+          gain.gain.setValueAtTime(0.14, agora);
+          gain.gain.exponentialRampToValueAtTime(0.0001, agora + 0.2);
+          osc.connect(gain);
+          gain.connect(audioCtx10.destination);
+          osc.start(agora);
+          osc.stop(agora + 0.2);
+        }
+      } catch (e) {}
+    }
+
+    window.ouvirFraseEx10 = function (idx) {
+      const item = DADOS_EX10_AUDICAO[idx];
+      if (item) falar10(item.audio);
+    };
+
+    function renderEx10(tocarAuto = false) {
+      const mount = document.getElementById('audicao-mount-10');
+      if (!mount) return;
+
+      const item = DADOS_EX10_AUDICAO[itemIdx10];
+      const opcoesEmbaralhadas = embaralharOpcoes10(item.opcoes);
+
+      mount.innerHTML = `
+        <div class="ex24-top-meta">
+          <span class="ex24-tag">🎧 Exercício 10 • Toque para Ouvir</span>
+          <span class="ex24-counter">${itemIdx10 + 1} / ${DADOS_EX10_AUDICAO.length}</span>
+        </div>
+        <div class="ex24-question">${item.pergunta}</div>
+
+        <div class="ex24-audio-box">
+          <button type="button" class="ex24-btn-audio" onclick="ouvirFraseEx10(${itemIdx10})">
+            🔊 Toque para Ouvir
+          </button>
+          <div class="ex24-audio-sub">${item.dica}</div>
+        </div>
+
+        <div class="ex24-options-grid" id="ex10-opts"></div>
+        <div class="ex24-feedback-msg" id="ex10-fb"></div>
+      `;
+
+      const grid = document.getElementById('ex10-opts');
+      const fb = document.getElementById('ex10-fb');
+
+      opcoesEmbaralhadas.forEach((op) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ex24-opt-btn';
+        btn.textContent = op;
+
+        btn.onclick = () => {
+          if (op === item.correta) {
+            btn.classList.add('correct');
+            grid.querySelectorAll('button').forEach(b => b.disabled = true);
+            if (fb) {
+              fb.style.color = '#1b7f75';
+              fb.textContent = '✅ ' + item.feedbackOk;
+            }
+            som10('ok');
+
+            if (timer10) clearTimeout(timer10);
+            timer10 = setTimeout(() => {
+              itemIdx10++;
+              if (itemIdx10 < DADOS_EX10_AUDICAO.length) {
+                renderEx10(true);
+              } else {
+                mount.innerHTML = `
+                  <div class="ex24-done-box">
+                    <div style="font-size:30px;">🎧✅</div>
+                    <div style="font-size:15.5px; font-weight:900; color:#1b7f75; margin-top:4px;">Audição Concluída!</div>
+                    <div style="font-size:13px; font-weight:700; color:#0b2545; margin-top:4px;">Você concluiu todas as 6 sequências de escuta!</div>
+                  </div>
+                `;
+                const cardEl = document.getElementById('card-ex-10');
+                if (cardEl) cardEl.classList.add('completed');
+                if (typeof marcarExercicioConcluido === 'function') {
+                  marcarExercicioConcluido(10, 15);
+                }
+              }
+            }, 1100);
+          } else {
+            btn.classList.add('wrong');
+            btn.disabled = true;
+            if (fb) {
+              fb.style.color = '#e63946';
+              fb.textContent = '❌ Ouça novamente com atenção e tente outra opção.';
+            }
+            som10('err');
+          }
+        };
+
+        grid.appendChild(btn);
+      });
+
+      if (tocarAuto) {
+        if (timer10) clearTimeout(timer10);
+        timer10 = setTimeout(() => falar10(item.audio), 350);
+      }
+    }
+
+    renderEx10(false);
+  })();
+</script>
 </div>
 
 <!-- =====================================================================
-        COLUNA / SEÇÃO 2: ETAPA 3 • EXERCÍCIOS DE FALA E IMAGENS (13 A 18)
+        COLUNA / SEÇÃO 2: ETAPA 3 • HORA DE FALAR, OUVIR E VER (EXERCÍCIOS 11 A 15)
    ===================================================================== -->
 <div class="section-slide" id="section-slide-2">
 <div class="stage-divider">
 <span>ETAPA 3 • HORA DE FALAR, OUVIR E VER</span>
-<span class="stage-progress-tag" id="sec-count-2">0 / 6</span>
+<span class="stage-progress-tag" id="sec-count-2">0 / 5</span>
 </div>
 
-<!-- EXERCÍCIO 13 -->
-<div class="ex-card" id="card-ex-13">
-<div class="ex-question">13. Veja a imagem e diga o nome dela em espanhol:</div>
-<div class="mic-area">
-<div class="img-exercise-frame">
-<img src="https://weyload.github.io/Fale-Tela-inicial/dia_chuva.jpg" alt="Chovendo">
-</div>
-<div style="font-weight:900; margin-bottom:8px;">Português: Chovendo</div>
-<button class="mic-btn" id="mic-ex-13" onclick="executarAperteEFale(13, 'lloviendo', 'lloviendo')">🎙️</button>
-<div class="mic-status" id="status-ex-13">Toque no microfone para falar "lloviendo"</div>
-</div>
+<!-- EXERCÍCIO 11: MONTE SUA RESPOSTA • PARTE 1 (4 PERGUNTAS) -->
+<style>
+  #card-ex-11.msr1-card {
+    background: #ffffff;
+    color: #0b2545;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    border: 2.5px solid #e1e9f0;
+    transition: border-color 0.25s;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+  }
+
+  #card-ex-11.msr1-card.completed {
+    border-color: #2ec4b6;
+  }
+
+  #card-ex-11 .msr1-top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+
+  #card-ex-11 .msr1-tag {
+    background: #134074;
+    color: #ffb703;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  #card-ex-11 .msr1-counter {
+    font-size: 12px;
+    font-weight: 900;
+    color: #5c677d;
+  }
+
+  #card-ex-11 .msr1-question {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #0b2545;
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  #card-ex-11 .msr1-prompt-box {
+    background: #134074;
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  #card-ex-11 .msr1-prompt-title {
+    font-weight: 900;
+    color: #ffb703;
+    font-size: 14.5px;
+  }
+
+  #card-ex-11 .msr1-prompt-sub {
+    font-size: 12.5px;
+    color: #e2e8f0;
+    margin-top: 3px;
+    font-weight: 700;
+  }
+
+  #card-ex-11 .msr1-slots {
+    min-height: 52px;
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  #card-ex-11 .msr1-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  #card-ex-11 .msr1-chip {
+    background: #eef4f8;
+    border: 2px solid #cbd5e1;
+    color: #0b2545;
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.12s, background-color 0.15s, border-color 0.15s;
+  }
+
+  #card-ex-11 .msr1-chip:hover:not(:disabled) {
+    border-color: #134074;
+    transform: translateY(-1px);
+  }
+
+  #card-ex-11 .msr1-chip:disabled {
+    opacity: 0.35;
+    cursor: default;
+    transform: none;
+  }
+
+  #card-ex-11 .msr1-chip.placed {
+    background: #134074;
+    border-color: #134074;
+    color: #ffffff;
+  }
+
+  #card-ex-11 .msr1-btn-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  #card-ex-11 .msr1-btn-clear {
+    background: #f1f5f9;
+    color: #475569;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  #card-ex-11 .msr1-btn-check {
+    flex: 1;
+    background: #22c55e;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #16a34a;
+  }
+
+  #card-ex-11 .msr1-btn-check:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #16a34a;
+  }
+
+  #card-ex-11 .msr1-feedback {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    min-height: 18px;
+  }
+
+  #card-ex-11 .msr1-ok {
+    color: #15803d;
+  }
+
+  #card-ex-11 .msr1-err {
+    color: #dc2626;
+  }
+
+  #card-ex-11 .msr1-done-box {
+    background: #e6faf8;
+    border: 2px solid #2ec4b6;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+  }
+</style>
+
+<div class="msr1-card" id="card-ex-11">
+  <div id="msr1-mount"></div>
 </div>
 
-<!-- EXERCÍCIO 14 -->
+<script>
+  (() => {
+    const DADOS_MSR1 = [
+      {
+        pt: 'Nos vemos el lunes.',
+        dicaPt: 'A gente se vê na segunda-feira.',
+        correta: ['Nos', 'vemos', 'el', 'lunes.'],
+        banco: ['lunes.', 'Nos', 'viernes.', 'vemos', 'el', 'la']
+      },
+      {
+        pt: 'Mi padre llega pronto.',
+        dicaPt: 'Meu pai chega em breve.',
+        correta: ['Mi', 'padre', 'llega', 'pronto.'],
+        banco: ['pronto.', 'Mi', 'abuela', 'padre', 'llega', 'tarde.']
+      },
+      {
+        pt: 'Visito a mi abuela el viernes.',
+        dicaPt: 'Visito minha avó na sexta-feira.',
+        correta: ['Visito', 'a', 'mi', 'abuela', 'el', 'viernes.'],
+        banco: ['viernes.', 'abuela', 'Visito', 'mi', 'el', 'a', 'padre']
+      },
+      {
+        pt: 'Viajamos la próxima semana.',
+        dicaPt: 'Viajamos na semana que vem.',
+        correta: ['Viajamos', 'la', 'próxima', 'semana.'],
+        banco: ['semana.', 'próxima', 'Viajamos', 'la', 'pasada.', 'el']
+      }
+    ];
+
+    let idx1 = 0;
+    let escolhidas1 = [];
+    let timer1 = null;
+
+    function falar1(texto) {
+      if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+        window.AppInventor.setWebViewString('Falar_' + texto);
+      } else if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        const u = new SpeechSynthesisUtterance(texto);
+        u.lang = 'es-ES';
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function render1() {
+      const mount = document.getElementById('msr1-mount');
+      if (!mount) return;
+      escolhidas1 = [];
+
+      const item = DADOS_MSR1[idx1];
+      mount.innerHTML = `
+        <div class="msr1-top-meta">
+          <span class="msr1-tag">🧩 Exercício 11 • Monte sua Resposta (Parte 1)</span>
+          <span class="msr1-counter">${idx1 + 1} / ${DADOS_MSR1.length}</span>
+        </div>
+        <div class="msr1-question">11${String.fromCharCode(65 + idx1)}. Monte sua resposta:</div>
+
+        <div class="msr1-prompt-box">
+          <div class="msr1-prompt-title">🗣️ Escreva em espanhol: <span style="color:#ffffff;"><em>${item.pt}</em></span></div>
+          <div class="msr1-prompt-sub">${item.dicaPt}</div>
+        </div>
+
+        <div class="msr1-slots" id="msr1-slots"></div>
+        <div class="msr1-bank" id="msr1-bank"></div>
+
+        <div class="msr1-btn-row">
+          <button type="button" class="msr1-btn-clear" id="msr1-btn-clear">Limpar</button>
+          <button type="button" class="msr1-btn-check" id="msr1-btn-check">Verificar Resposta</button>
+        </div>
+        <div class="msr1-feedback" id="msr1-fb"></div>
+      `;
+
+      const slotsEl = document.getElementById('msr1-slots');
+      const bankEl = document.getElementById('msr1-bank');
+      const fbEl = document.getElementById('msr1-fb');
+
+      function atualizarTela1() {
+        slotsEl.innerHTML = '';
+        escolhidas1.forEach((entry, sIdx) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'msr1-chip placed';
+          chip.textContent = entry.palavra;
+          chip.onclick = () => {
+            entry.btnBanco.disabled = false;
+            escolhidas1.splice(sIdx, 1);
+            fbEl.textContent = '';
+            atualizarTela1();
+          };
+          slotsEl.appendChild(chip);
+        });
+      }
+
+      item.banco.forEach((palavra) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'msr1-chip';
+        btn.textContent = palavra;
+        btn.onclick = () => {
+          if (btn.disabled) return;
+          btn.disabled = true;
+          escolhidas1.push({ palavra, btnBanco: btn });
+          fbEl.textContent = '';
+          atualizarTela1();
+        };
+        bankEl.appendChild(btn);
+      });
+
+      document.getElementById('msr1-btn-clear').onclick = () => {
+        escolhidas1 = [];
+        fbEl.textContent = '';
+        fbEl.className = 'msr1-feedback';
+        bankEl.querySelectorAll('button').forEach(b => (b.disabled = false));
+        atualizarTela1();
+      };
+
+      document.getElementById('msr1-btn-check').onclick = () => {
+        const tentativa = escolhidas1.map(e => e.palavra);
+        const acertou =
+          tentativa.length === item.correta.length &&
+          tentativa.every((p, i) => p === item.correta[i]);
+
+        if (acertou) {
+          fbEl.textContent = '✅ Muito bem! Resposta correta: ' + item.correta.join(' ');
+          fbEl.className = 'msr1-feedback msr1-ok';
+          falar1(item.correta.join(' '));
+          if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
+
+          if (timer1) clearTimeout(timer1);
+          timer1 = setTimeout(() => {
+            idx1++;
+            if (idx1 < DADOS_MSR1.length) {
+              render1();
+            } else {
+              mount.innerHTML = `
+                <div class="msr1-done-box">
+                  <div style="font-size:28px;">🧩✅</div>
+                  <div style="font-size:15px; font-weight:900; color:#15803d; margin-top:4px;">Exercício 11 Concluído!</div>
+                  <div style="font-size:12.5px; font-weight:700; color:#0b2545; margin-top:4px;">Você montou as 4 frases com dias, família e tempo.</div>
+                </div>
+              `;
+              const card = document.getElementById('card-ex-11');
+              if (card) card.classList.add('completed');
+              if (typeof marcarExercicioConcluido === 'function') {
+                marcarExercicioConcluido(11, 15);
+              }
+            }
+          }, 950);
+        } else {
+          fbEl.textContent = '❌ Confira a ordem das palavras e tente novamente.';
+          fbEl.className = 'msr1-feedback msr1-err';
+          if (typeof tocarSomErro === 'function') tocarSomErro();
+        }
+      };
+
+      atualizarTela1();
+    }
+
+    render1();
+  })();
+</script>
+
+<!-- EXERCÍCIO 12: MONTE SUA RESPOSTA • PARTE 2 (4 PERGUNTAS) -->
+<style>
+  #card-ex-12.msr2-card {
+    background: #ffffff;
+    color: #0b2545;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    border: 2.5px solid #e1e9f0;
+    transition: border-color 0.25s;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+  }
+
+  #card-ex-12.msr2-card.completed {
+    border-color: #2ec4b6;
+  }
+
+  #card-ex-12 .msr2-top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+
+  #card-ex-12 .msr2-tag {
+    background: #134074;
+    color: #ffb703;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  #card-ex-12 .msr2-counter {
+    font-size: 12px;
+    font-weight: 900;
+    color: #5c677d;
+  }
+
+  #card-ex-12 .msr2-question {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #0b2545;
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  #card-ex-12 .msr2-prompt-box {
+    background: #134074;
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+
+  #card-ex-12 .msr2-prompt-title {
+    font-weight: 900;
+    color: #ffb703;
+    font-size: 14.5px;
+  }
+
+  #card-ex-12 .msr2-prompt-sub {
+    font-size: 12.5px;
+    color: #e2e8f0;
+    margin-top: 3px;
+    font-weight: 700;
+  }
+
+  #card-ex-12 .msr2-slots {
+    min-height: 52px;
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  #card-ex-12 .msr2-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  #card-ex-12 .msr2-chip {
+    background: #eef4f8;
+    border: 2px solid #cbd5e1;
+    color: #0b2545;
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.12s, background-color 0.15s, border-color 0.15s;
+  }
+
+  #card-ex-12 .msr2-chip:hover:not(:disabled) {
+    border-color: #134074;
+    transform: translateY(-1px);
+  }
+
+  #card-ex-12 .msr2-chip:disabled {
+    opacity: 0.35;
+    cursor: default;
+    transform: none;
+  }
+
+  #card-ex-12 .msr2-chip.placed {
+    background: #134074;
+    border-color: #134074;
+    color: #ffffff;
+  }
+
+  #card-ex-12 .msr2-btn-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  #card-ex-12 .msr2-btn-clear {
+    background: #f1f5f9;
+    color: #475569;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  #card-ex-12 .msr2-btn-check {
+    flex: 1;
+    background: #22c55e;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #16a34a;
+  }
+
+  #card-ex-12 .msr2-btn-check:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #16a34a;
+  }
+
+  #card-ex-12 .msr2-feedback {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    min-height: 18px;
+  }
+
+  #card-ex-12 .msr2-ok {
+    color: #15803d;
+  }
+
+  #card-ex-12 .msr2-err {
+    color: #dc2626;
+  }
+
+  #card-ex-12 .msr2-done-box {
+    background: #e6faf8;
+    border: 2px solid #2ec4b6;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+  }
+</style>
+
+<div class="msr2-card" id="card-ex-12">
+  <div id="msr2-mount"></div>
+</div>
+
+<script>
+  (() => {
+    const DADOS_MSR2 = [
+      {
+        pt: 'Trabajamos la semana pasada.',
+        dicaPt: 'Trabalhamos na semana passada.',
+        correta: ['Trabajamos', 'la', 'semana', 'pasada.'],
+        banco: ['pasada.', 'semana', 'Trabajamos', 'la', 'próxima.', 'miércoles.']
+      },
+      {
+        pt: 'Hablé con mi madre anteayer.',
+        dicaPt: 'Falei com minha mãe antes de ontem.',
+        correta: ['Hablé', 'con', 'mi', 'madre', 'anteayer.'],
+        banco: ['anteayer.', 'madre', 'Hablé', 'mi', 'con', 'hermano']
+      },
+      {
+        pt: 'Salimos pasado mañana.',
+        dicaPt: 'Saímos depois de amanhã.',
+        correta: ['Salimos', 'pasado', 'mañana.'],
+        banco: ['mañana.', 'pasado', 'Salimos', 'anteayer.', 'pronto.']
+      },
+      {
+        pt: 'Mi abuelo viene el sábado.',
+        dicaPt: 'Meu avô vem no sábado.',
+        correta: ['Mi', 'abuelo', 'viene', 'el', 'sábado.'],
+        banco: ['sábado.', 'viene', 'Mi', 'abuelo', 'el', 'domingo.']
+      }
+    ];
+
+    let idx2 = 0;
+    let escolhidas2 = [];
+    let timer2 = null;
+
+    function falar2(texto) {
+      if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+        window.AppInventor.setWebViewString('Falar_' + texto);
+      } else if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        const u = new SpeechSynthesisUtterance(texto);
+        u.lang = 'es-ES';
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function render2() {
+      const mount = document.getElementById('msr2-mount');
+      if (!mount) return;
+      escolhidas2 = [];
+
+      const item = DADOS_MSR2[idx2];
+      mount.innerHTML = `
+        <div class="msr2-top-meta">
+          <span class="msr2-tag">🧩 Exercício 12 • Monte sua Resposta (Parte 2)</span>
+          <span class="msr2-counter">${idx2 + 1} / ${DADOS_MSR2.length}</span>
+        </div>
+        <div class="msr2-question">12${String.fromCharCode(65 + idx2)}. Monte sua resposta:</div>
+
+        <div class="msr2-prompt-box">
+          <div class="msr2-prompt-title">🗣️ Escreva em espanhol: <span style="color:#ffffff;"><em>${item.pt}</em></span></div>
+          <div class="msr2-prompt-sub">${item.dicaPt}</div>
+        </div>
+
+        <div class="msr2-slots" id="msr2-slots"></div>
+        <div class="msr2-bank" id="msr2-bank"></div>
+
+        <div class="msr2-btn-row">
+          <button type="button" class="msr2-btn-clear" id="msr2-btn-clear">Limpar</button>
+          <button type="button" class="msr2-btn-check" id="msr2-btn-check">Verificar Resposta</button>
+        </div>
+        <div class="msr2-feedback" id="msr2-fb"></div>
+      `;
+
+      const slotsEl = document.getElementById('msr2-slots');
+      const bankEl = document.getElementById('msr2-bank');
+      const fbEl = document.getElementById('msr2-fb');
+
+      function atualizarTela2() {
+        slotsEl.innerHTML = '';
+        escolhidas2.forEach((entry, sIdx) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'msr2-chip placed';
+          chip.textContent = entry.palavra;
+          chip.onclick = () => {
+            entry.btnBanco.disabled = false;
+            escolhidas2.splice(sIdx, 1);
+            fbEl.textContent = '';
+            atualizarTela2();
+          };
+          slotsEl.appendChild(chip);
+        });
+      }
+
+      item.banco.forEach((palavra) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'msr2-chip';
+        btn.textContent = palavra;
+        btn.onclick = () => {
+          if (btn.disabled) return;
+          btn.disabled = true;
+          escolhidas2.push({ palavra, btnBanco: btn });
+          fbEl.textContent = '';
+          atualizarTela2();
+        };
+        bankEl.appendChild(btn);
+      });
+
+      document.getElementById('msr2-btn-clear').onclick = () => {
+        escolhidas2 = [];
+        fbEl.textContent = '';
+        fbEl.className = 'msr2-feedback';
+        bankEl.querySelectorAll('button').forEach(b => (b.disabled = false));
+        atualizarTela2();
+      };
+
+      document.getElementById('msr2-btn-check').onclick = () => {
+        const tentativa = escolhidas2.map(e => e.palavra);
+        const acertou =
+          tentativa.length === item.correta.length &&
+          tentativa.every((p, i) => p === item.correta[i]);
+
+        if (acertou) {
+          fbEl.textContent = '✅ Muito bem! Resposta correta: ' + item.correta.join(' ');
+          fbEl.className = 'msr2-feedback msr2-ok';
+          falar2(item.correta.join(' '));
+          if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
+
+          if (timer2) clearTimeout(timer2);
+          timer2 = setTimeout(() => {
+            idx2++;
+            if (idx2 < DADOS_MSR2.length) {
+              render2();
+            } else {
+              mount.innerHTML = `
+                <div class="msr2-done-box">
+                  <div style="font-size:28px;">🧩✅</div>
+                  <div style="font-size:15px; font-weight:900; color:#15803d; margin-top:4px;">Exercício 12 Concluído!</div>
+                  <div style="font-size:12.5px; font-weight:700; color:#0b2545; margin-top:4px;">Você concluiu todas as frases de revisão!</div>
+                </div>
+              `;
+              const card = document.getElementById('card-ex-12');
+              if (card) card.classList.add('completed');
+              if (typeof marcarExercicioConcluido === 'function') {
+                marcarExercicioConcluido(12, 15);
+              }
+            }
+          }, 950);
+        } else {
+          fbEl.textContent = '❌ Confira a ordem das palavras e tente novamente.';
+          fbEl.className = 'msr2-feedback msr2-err';
+          if (typeof tocarSomErro === 'function') tocarSomErro();
+        }
+      };
+
+      atualizarTela2();
+    }
+
+    render2();
+  })();
+</script>
+
+<!-- EXERCÍCIO 13: DESAFIO DE MEMÓRIA • MONTE SUA RESPOSTA (5 FRASES SEM DICA) -->
+<style>
+  #card-ex-13.msr-des-card {
+    background: #ffffff;
+    color: #0b2545;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    border: 2.5px solid #ffb703;
+    transition: border-color 0.25s;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+  }
+
+  #card-ex-13.msr-des-card.completed {
+    border-color: #2ec4b6;
+  }
+
+  #card-ex-13 .msr-des-top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+
+  #card-ex-13 .msr-des-tag {
+    background: #ffb703;
+    color: #0b2545;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  #card-ex-13 .msr-des-counter {
+    font-size: 12px;
+    font-weight: 900;
+    color: #5c677d;
+  }
+
+  #card-ex-13 .msr-des-question {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #0b2545;
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  #card-ex-13 .msr-des-prompt-box {
+    background: #0b2545;
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border-left: 5px solid #ffb703;
+  }
+
+  #card-ex-13 .msr-des-prompt-label {
+    font-weight: 900;
+    color: #ffb703;
+    font-size: 12.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 4px;
+  }
+
+  #card-ex-13 .msr-des-prompt-text {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #ffffff;
+    line-height: 1.35;
+  }
+
+  #card-ex-13 .msr-des-slots {
+    min-height: 54px;
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 14px;
+    padding: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  #card-ex-13 .msr-des-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  #card-ex-13 .msr-des-chip {
+    background: #eef4f8;
+    border: 2px solid #cbd5e1;
+    color: #0b2545;
+    font-weight: 800;
+    font-size: 13.5px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.12s, background-color 0.15s, border-color 0.15s, opacity 0.15s;
+  }
+
+  #card-ex-13 .msr-des-chip:hover:not(:disabled) {
+    border-color: #134074;
+    transform: translateY(-1px);
+  }
+
+  #card-ex-13 .msr-des-chip:disabled:not(.msr-des-hint-missing) {
+    opacity: 0.35;
+    cursor: default;
+    transform: none;
+  }
+
+  #card-ex-13 .msr-des-chip.placed {
+    background: #134074;
+    border-color: #134074;
+    color: #ffffff;
+  }
+
+  #card-ex-13 .msr-des-chip.msr-des-hint-missing {
+    opacity: 1 !important;
+    background: #fde047 !important;
+    border-color: #eab308 !important;
+    color: #422006 !important;
+    box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
+    animation: msrDesPulseYellow 0.45s ease-in-out 3;
+  }
+
+  #card-ex-13 .msr-des-chip.placed.msr-des-hint-extra {
+    background: #ef4444 !important;
+    border-color: #b91c1c !important;
+    color: #ffffff !important;
+    animation: msrDesShakeExtra 0.32s ease-in-out 3;
+  }
+
+  @keyframes msrDesPulseYellow {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.7);
+    }
+    50% {
+      transform: scale(1.1);
+      box-shadow: 0 0 0 7px rgba(250, 204, 21, 0);
+    }
+  }
+
+  @keyframes msrDesShakeExtra {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px) rotate(-1.5deg); }
+    50% { transform: translateX(5px) rotate(1.5deg); }
+    75% { transform: translateX(-4px) rotate(-1deg); }
+  }
+
+  #card-ex-13 .msr-des-btn-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  #card-ex-13 .msr-des-btn-clear {
+    background: #f1f5f9;
+    color: #475569;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  #card-ex-13 .msr-des-btn-check {
+    flex: 1;
+    background: #22c55e;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #16a34a;
+  }
+
+  #card-ex-13 .msr-des-btn-check:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #16a34a;
+  }
+
+  #card-ex-13 .msr-des-feedback {
+    margin-top: 10px;
+    font-size: 13px;
+    font-weight: 800;
+    min-height: 18px;
+  }
+
+  #card-ex-13 .msr-des-ok {
+    color: #15803d;
+  }
+
+  #card-ex-13 .msr-des-err {
+    color: #dc2626;
+  }
+
+  #card-ex-13 .msr-des-done-box {
+    background: #e6faf8;
+    border: 2px solid #2ec4b6;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+  }
+</style>
+
+<div class="msr-des-card" id="card-ex-13">
+  <div id="msr-des-mount"></div>
+</div>
+
+<script>
+  (() => {
+    const DADOS_DESAFIO = [
+      {
+        frasePt: 'Visitarei minha irmã na quinta-feira.',
+        correta: ['Visitaré', 'a', 'mi', 'hermana', 'el', 'jueves.'],
+        banco: ['Visitaré', 'a', 'mi', 'hermana', 'el', 'jueves.', 'martes.', 'abuela']
+      },
+      {
+        frasePt: 'Nós iremos de carro na semana que vem.',
+        correta: ['Nos', 'iremos', 'en', 'coche', 'la', 'próxima', 'semana.'],
+        banco: ['Nos', 'iremos', 'en', 'coche', 'la', 'próxima', 'semana.', 'pasada.', 'iré']
+      },
+      {
+        frasePt: 'Ontem fui visitar minha tia.',
+        correta: ['Ayer', 'fui', 'a', 'visitar', 'a', 'mi', 'tía.'],
+        banco: ['Ayer', 'fui', 'a', 'visitar', 'a', 'mi', 'tía.', 'madre.', 'iré']
+      },
+      {
+        frasePt: 'Comerei com meus avós depois de amanhã.',
+        correta: ['Comeré', 'con', 'mis', 'abuelos', 'pasado', 'mañana.'],
+        banco: ['Comeré', 'con', 'mis', 'abuelos', 'pasado', 'mañana.', 'anteayer.', 'mi']
+      },
+      {
+        frasePt: 'Em breve falarei com minha mãe no domingo.',
+        correta: ['Pronto', 'hablaré', 'con', 'mi', 'madre', 'el', 'domingo.'],
+        banco: ['Pronto', 'hablaré', 'con', 'mi', 'madre', 'el', 'domingo.', 'lunes.', 'padre']
+      }
+    ];
+
+    let idxDes = 0;
+    let escolhidasDes = [];
+    let timerDes = null;
+    let bankButtonsDes = [];
+
+    function embaralharPalavras(lista) {
+      const copia = lista.slice();
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    function falarDesafio(texto) {
+      if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+        window.AppInventor.setWebViewString('Falar_' + texto);
+      } else if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        const u = new SpeechSynthesisUtterance(texto);
+        u.lang = 'es-ES';
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function limparDicasVisuais(slotsEl) {
+      bankButtonsDes.forEach((b) => {
+        b.classList.remove('msr-des-hint-missing');
+      });
+      if (slotsEl) {
+        slotsEl.querySelectorAll('.msr-des-chip').forEach((s) => {
+          s.classList.remove('msr-des-hint-extra');
+        });
+      }
+    }
+
+    function renderDesafio() {
+      const mount = document.getElementById('msr-des-mount');
+      if (!mount) return;
+      escolhidasDes = [];
+      bankButtonsDes = [];
+
+      const item = DADOS_DESAFIO[idxDes];
+      const bancoEmbaralhado = embaralharPalavras(item.banco);
+
+      mount.innerHTML = `
+        <div class="msr-des-top-meta">
+          <span class="msr-des-tag">🏆 Exercício 13 • Desafio de Memória</span>
+          <span class="msr-des-counter">${idxDes + 1} / ${DADOS_DESAFIO.length}</span>
+        </div>
+        <div class="msr-des-question">13${String.fromCharCode(65 + idxDes)}. Traduza e monte a frase em espanhol:</div>
+
+        <div class="msr-des-prompt-box">
+          <div class="msr-des-prompt-label">🇧🇷 Frase em português</div>
+          <div class="msr-des-prompt-text">${item.frasePt}</div>
+        </div>
+
+        <div class="msr-des-slots" id="msr-des-slots"></div>
+        <div class="msr-des-bank" id="msr-des-bank"></div>
+
+        <div class="msr-des-btn-row">
+          <button type="button" class="msr-des-btn-clear" id="msr-des-btn-clear">Limpar</button>
+          <button type="button" class="msr-des-btn-check" id="msr-des-btn-check">Verificar Resposta</button>
+        </div>
+        <div class="msr-des-feedback" id="msr-des-fb"></div>
+      `;
+
+      const slotsEl = document.getElementById('msr-des-slots');
+      const bankEl = document.getElementById('msr-des-bank');
+      const fbEl = document.getElementById('msr-des-fb');
+
+      function atualizarTelaDesafio() {
+        slotsEl.innerHTML = '';
+        escolhidasDes.forEach((entry, sIdx) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'msr-des-chip placed';
+          chip.textContent = entry.palavra;
+          chip.onclick = () => {
+            entry.btnBanco.disabled = false;
+            escolhidasDes.splice(sIdx, 1);
+            fbEl.textContent = '';
+            limparDicasVisuais(slotsEl);
+            atualizarTelaDesafio();
+          };
+          slotsEl.appendChild(chip);
+        });
+      }
+
+      bancoEmbaralhado.forEach((palavra) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'msr-des-chip';
+        btn.textContent = palavra;
+        btn.onclick = () => {
+          if (btn.disabled) return;
+          btn.disabled = true;
+          limparDicasVisuais(slotsEl);
+          escolhidasDes.push({ palavra, btnBanco: btn });
+          fbEl.textContent = '';
+          atualizarTelaDesafio();
+        };
+        bankEl.appendChild(btn);
+        bankButtonsDes.push(btn);
+      });
+
+      document.getElementById('msr-des-btn-clear').onclick = () => {
+        escolhidasDes = [];
+        fbEl.textContent = '';
+        fbEl.className = 'msr-des-feedback';
+        bankButtonsDes.forEach((b) => {
+          b.disabled = false;
+          b.classList.remove('msr-des-hint-missing');
+        });
+        atualizarTelaDesafio();
+      };
+
+      document.getElementById('msr-des-btn-check').onclick = () => {
+        limparDicasVisuais(slotsEl);
+
+        const tentativa = escolhidasDes.map((e) => e.palavra);
+        const acertou =
+          tentativa.length === item.correta.length &&
+          tentativa.every((p, i) => p === item.correta[i]);
+
+        if (acertou) {
+          fbEl.textContent = '✅ Excelente! ' + item.correta.join(' ');
+          fbEl.className = 'msr-des-feedback msr-des-ok';
+          falarDesafio(item.correta.join(' '));
+          if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
+
+          if (timerDes) clearTimeout(timerDes);
+          timerDes = setTimeout(() => {
+            idxDes++;
+            if (idxDes < DADOS_DESAFIO.length) {
+              renderDesafio();
+            } else {
+              mount.innerHTML = `
+                <div class="msr-des-done-box">
+                  <div style="font-size:30px;">🏆✅</div>
+                  <div style="font-size:15.5px; font-weight:900; color:#15803d; margin-top:4px;">Desafio Concluído!</div>
+                  <div style="font-size:13px; font-weight:700; color:#0b2545; margin-top:4px;">Você montou todas as 5 frases de memória!</div>
+                </div>
+              `;
+              const card = document.getElementById('card-ex-13');
+              if (card) card.classList.add('completed');
+              if (typeof marcarExercicioConcluido === 'function') {
+                marcarExercicioConcluido(13, 20);
+              }
+            }
+          }, 1000);
+          return;
+        }
+
+        const contagemCorreta = {};
+        item.correta.forEach((p) => {
+          contagemCorreta[p] = (contagemCorreta[p] || 0) + 1;
+        });
+
+        const contagemUsada = {};
+        escolhidasDes.forEach((e) => {
+          contagemUsada[e.palavra] = (contagemUsada[e.palavra] || 0) + 1;
+        });
+
+        const contagemAceitaSlot = {};
+        const slotChips = slotsEl.querySelectorAll('.msr-des-chip');
+        escolhidasDes.forEach((entry, i) => {
+          const p = entry.palavra;
+          const maxPermitido = contagemCorreta[p] || 0;
+          contagemAceitaSlot[p] = (contagemAceitaSlot[p] || 0) + 1;
+          const excedeuQuantidade = contagemAceitaSlot[p] > maxPermitido;
+          const foraDaPosicao = item.correta[i] !== p;
+
+          if ((excedeuQuantidade || foraDaPosicao) && slotChips[i]) {
+            void slotChips[i].offsetWidth;
+            slotChips[i].classList.add('msr-des-hint-extra');
+          }
+        });
+
+        const palavrasFaltando = {};
+        Object.keys(contagemCorreta).forEach((p) => {
+          const faltam = contagemCorreta[p] - (contagemUsada[p] || 0);
+          if (faltam > 0) palavrasFaltando[p] = faltam;
+        });
+
+        let teveFaltando = false;
+        bankButtonsDes.forEach((btn) => {
+          const p = btn.textContent;
+          if (!btn.disabled && palavrasFaltando[p] && palavrasFaltando[p] > 0) {
+            palavrasFaltando[p]--;
+            teveFaltando = true;
+            btn.classList.remove('msr-des-hint-missing');
+            void btn.offsetWidth;
+            btn.classList.add('msr-des-hint-missing');
+          }
+        });
+
+        const teveExtra = escolhidasDes.some((entry, i) => {
+          const p = entry.palavra;
+          return !item.correta.includes(p) || item.correta[i] !== p;
+        });
+
+        if (typeof tocarSomErro === 'function') tocarSomErro();
+        fbEl.className = 'msr-des-feedback msr-des-err';
+        if (teveFaltando && teveExtra) {
+          fbEl.textContent = '⚠️ Veja os blocos em amarelo que faltam subir e os em vermelho que sobraram/trocaram de lugar.';
+        } else if (teveFaltando) {
+          fbEl.textContent = '💛 Faltam palavras! Veja os blocos em amarelo pulsando no banco.';
+        } else {
+          fbEl.textContent = '❌ Há palavras sobrando ou fora de ordem nos blocos destacados em vermelho.';
+        }
+      };
+
+      atualizarTelaDesafio();
+    }
+
+    renderDesafio();
+  })();
+</script>
+
+<!-- EXERCÍCIO 14: DIÁLOGO EM FAMÍLIA (3 PARTES • MESCLADO COM VOCABULÁRIO DA AULA 5) -->
 <div class="ex-card" id="card-ex-14">
-<div class="ex-question">14. Veja a imagem e diga em espanhol ("Noite"):</div>
-<div class="mic-area">
-<div class="img-exercise-frame">
-<img src="NoiteEscura.png" alt="Noite escura" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/NoiteEscura.png'">
-</div>
-<div style="font-weight:900; margin-bottom:8px;">Português: Noite (Noche)</div>
-<button class="mic-btn" id="mic-ex-14" onclick="executarAperteEFale(14, 'noche', 'Noche')">🎙️</button>
-<div class="mic-status" id="status-ex-14">Toque no microfone para falar "Noche"</div>
-</div>
+<div class="ex-question">14. Planos em família (3 partes): Complete a conversa entre Carlos e María sobre os dias e visitas:</div>
+<div id="dialogue-container-14"></div>
 </div>
 
-<!-- EXERCÍCIO 15 -->
+<!-- EXERCÍCIO 15 — CHUVA DE PALAVRAS (ASTEROIDES MODERNIZADO • 3 FASES • VOCABULÁRIO MESCLADO) -->
 <div class="ex-card" id="card-ex-15">
-<div class="ex-question">15. Desafio de Memória: Como se diz "Demais" em espanhol?</div>
-<div class="mic-area">
-<div style="font-size:18px; font-weight:900; color:#0b2545; margin-bottom:8px;">Português: Demais</div>
-<button class="mic-btn" id="mic-ex-15" onclick="executarAperteEFale(15, 'demasiado', 'Demasiado')">🎙️</button>
-<div class="mic-status" id="status-ex-15">Fale a tradução em espanhol no microfone</div>
-</div>
-</div>
-
-<!-- EXERCÍCIO 16 -->
-<div class="ex-card" id="card-ex-16">
-<div class="ex-question">16. Desafio de Memória: Como se diz "Sapato" em espanhol?</div>
-<div class="mic-area">
-<div style="font-size:18px; font-weight:900; color:#0b2545; margin-bottom:8px;">Português: Sapato</div>
-<button class="mic-btn" id="mic-ex-16" onclick="executarAperteEFale(16, 'zapato', 'Zapato')">🎙️</button>
-<div class="mic-status" id="status-ex-16">Fale a tradução em espanhol no microfone</div>
-</div>
-</div>
-
-<!-- EXERCÍCIO 17 -->
-<div class="ex-card" id="card-ex-17">
-<div class="ex-question">17. Monte a frase: "Ontem cheguei muito tarde":</div>
-<div class="chat-prompt-box">
-<div style="font-weight:900; color:#ffb703; font-size:15px;">🗣️ ¿Cuándo llegaste a la cafetería?</div>
-<div style="font-size:12px; color:#cbd5e1; margin-top:3px;">Responda em Espanhol: Ontem cheguei muito tarde.</div>
-</div>
-<div class="answer-slots" id="slots-ex-17"></div>
-<div class="word-bank" id="bank-ex-17"></div>
-<div class="chat-btn-row">
-<button class="btn-clear" onclick="limparBatePapo(17)">Limpar</button>
-<button class="btn-check" onclick="verificarBatePapo(17)">Verificar Resposta</button>
-</div>
-</div>
-
-<!-- EXERCÍCIO 18 -->
-<div class="ex-card" id="card-ex-18">
-<div class="ex-question">18. Pronúncia Rápida Final (O que aprendeu Hoje):</div>
-<div class="mic-area" id="cards-fala-box-18">
-<div style="font-size:12px; font-weight:900; color:#134074; margin-bottom:6px;" id="cards-counter-18">6 CARDS • TEMPO E QUANTIDADE</div>
-<div style="font-size:22px; font-weight:900; color:#0b2545; margin-bottom:4px;" id="cards-es-18">Hola • Tarde • Nombre • Mucho • Gusto • Mañana</div>
-<div style="font-size:13px; font-weight:700; color:#5c677d; margin-bottom:10px;" id="cards-pt-18">Pratique todas as palavras principais da aula!</div>
-<button class="btn-check" id="btn-start-cards-18" onclick="iniciarRodadaCardsFala()">🎙️ Iniciar Rodada Final</button>
-<button class="mic-btn" id="mic-ex-18" style="display:none;">🎙️</button>
-<div class="mic-status" id="status-ex-18" style="margin-top:6px;"></div>
-</div>
-</div>
-</div>
-
-<!-- =====================================================================
-        COLUNA / SEÇÃO 3: ETAPA EXTRA • VOCABULÁRIO VISUAL, DIÁLOGO E JOGO (19 A 22)
-   ===================================================================== -->
-<div class="section-slide" id="section-slide-3">
-<div class="stage-divider">
-<span>Etapa Extra • Vocabulário Visual, Diálogo e Desafio</span>
-<span class="stage-progress-tag" id="sec-count-3">0 / 4</span>
-</div>
-
-<!-- EXERCÍCIO 19 -->
-<div class="ex-card" id="card-ex-19">
-<div class="ex-question">19. Vocabulário Visual (8 imagens): Veja cada imagem e fale o nome em espanhol:</div>
-<div id="flashcards-mount-19">
-<div class="flashcard-box">
-<div style="font-size:13px; font-weight:800; color:#5c677d;">
-Mochila • Guarda-chuva • Relógio • Cafeteria • Bolo • Calendário • Dia • Noite
-</div>
-<button class="btn-check" onclick="iniciarEx19ImagensFaladas()">🎙️ Iniciar Flashcards Visuais</button>
-</div>
-</div>
-</div>
-
-<!-- EXERCÍCIO 20 -->
-<div class="ex-card" id="card-ex-20">
-<div class="ex-question">20. Na fila da cafeteria (3 partes): Complete a conversa entre Carlos e María:</div>
-<div id="dialogue-container-20"></div>
-</div>
-
-<!-- EXERCÍCIO 21 -->
-<div class="ex-card" id="card-ex-21">
-<div class="ex-question">21. Toque no espaço em branco e digite a palavra que falta em espanhol:</div>
-<div class="fill-sentence-box">
-"Nos vemos <input type="text" class="fill-input" id="input-ex-21" placeholder="digite..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" onkeydown="if(event.key==='Enter') verificarDigitacao(21, ['mañana', 'manana'], 'Nos vemos mañana')"> en la cafetería."<br>
-<span style="font-size:12.5px; color:#5c677d; font-weight:700;">(Nos vemos <strong>amanhã</strong> na cafeteria)</span>
-</div>
-<button class="btn-check" style="width:100%;" onclick="verificarDigitacao(21, ['mañana', 'manana'], 'Nos vemos mañana')">Verificar Palavra</button>
-<div id="status-ex-21" style="text-align:center; font-size:13px; font-weight:800; margin-top:8px;"></div>
-</div>
-
-<!-- EXERCÍCIO 22 — CHUVA DE PALAVRAS (ASTEROIDES MODERNIZADO • 3 FASES) -->
-<div class="ex-card" id="card-ex-22">
-<div class="ex-question">22. Chuva de Palavras (3 Fases): Toque na tradução certa antes que caia!</div>
+<div class="ex-question">15. Chuva de Palavras (3 Fases): Toque na tradução certa antes que caia!</div>
 <div style="font-size:12.5px; font-weight:700; color:#5c677d; margin-bottom:10px;">
-Observe a palavra em <strong>Espanhol</strong> no visor e toque na cápsula correspondente em <strong>Português</strong>.
+Observe a palavra ou expressão em <strong>Espanhol</strong> no visor e toque na cápsula correspondente em <strong>Português</strong>.
 </div>
 
 <div class="astro-shell">
 <div class="astro-hud">
 <div class="astro-stats-row">
-<span class="astro-pill">Fase <strong id="astro-fase-22">1</strong>/3</span>
-<span class="astro-pill teal">Acertos <strong id="astro-prog-22">0</strong>/<span id="astro-meta-22">8</span></span>
-<span class="astro-pill">⏱️ <strong id="astro-timer-22">00:00</strong></span>
+<span class="astro-pill">Fase <strong id="astro-fase-15">1</strong>/3</span>
+<span class="astro-pill teal">Acertos <strong id="astro-prog-15">0</strong>/<span id="astro-meta-15">8</span></span>
+<span class="astro-pill">⏱️ <strong id="astro-timer-15">00:00</strong></span>
 </div>
 <div class="astro-target-card">
 <div>
 <span class="astro-target-label">Alvo em Espanhol</span>
-<div class="astro-target-word" id="astro-target-22">AHORA</div>
+<div class="astro-target-word" id="astro-target-15">ANTEAYER</div>
 </div>
-<button type="button" class="astro-hear-btn" onclick="ouvirAlvoAstro22()" title="Ouvir palavra">🔊</button>
+<button type="button" class="astro-hear-btn" onclick="ouvirAlvoAstro15()" title="Ouvir palavra">🔊</button>
 </div>
 </div>
 
 <div class="astro-arena">
-<canvas id="astro-canvas-22"></canvas>
+<canvas id="astro-canvas-15"></canvas>
 
-<div class="astro-overlay" id="astro-overlay-22">
-<div style="font-size:38px; margin-bottom:6px;" id="astro-ov-icon-22">🚀</div>
-<div class="astro-overlay-title" id="astro-ov-title-22">Chuva de Palavras</div>
-<div class="astro-overlay-sub" id="astro-ov-desc-22">
-3 fases rápidas com o vocabulário de Tempo e Quantidade. Fase 1 começa com 2 opções!
+<div class="astro-overlay" id="astro-overlay-15">
+<div style="font-size:38px; margin-bottom:6px;" id="astro-ov-icon-15">🚀</div>
+<div class="astro-overlay-title" id="astro-ov-title-15">Chuva de Palavras</div>
+<div class="astro-overlay-sub" id="astro-ov-desc-15">
+3 fases rápidas mesclando Passado, Presente, Futuro, Dias da Semana e Família. Fase 1 começa com 2 opções!
 </div>
-<div class="astro-summary-row" id="astro-ov-stats-22" style="display:none;">
-<span class="astro-stat-chip" style="color:#2ec4b6;">✅ Acertos: <span id="astro-ov-hits-22">8</span></span>
-<span class="astro-stat-chip" style="color:#fca5a5;">❌ Erros: <span id="astro-ov-misses-22">0</span></span>
-<span class="astro-stat-chip" style="color:#ffffff;">⏱️ <span id="astro-ov-time-22">00:00</span></span>
+<div class="astro-summary-row" id="astro-ov-stats-15" style="display:none;">
+<span class="astro-stat-chip" style="color:#2ec4b6;">✅ Acertos: <span id="astro-ov-hits-15">8</span></span>
+<span class="astro-stat-chip" style="color:#fca5a5;">❌ Erros: <span id="astro-ov-misses-15">0</span></span>
+<span class="astro-stat-chip" style="color:#ffffff;">⏱️ <span id="astro-ov-time-15">00:00</span></span>
 </div>
-<div class="astro-record-badge" id="astro-ov-record-22">★ NOVO RECORDE NA FASE! ★</div>
-<button type="button" class="astro-btn-action" id="astro-ov-btn-22" onclick="iniciarOuAvancarAstro22()">
+<div class="astro-record-badge" id="astro-ov-record-15">★ NOVO RECORDE NA FASE! ★</div>
+<button type="button" class="astro-btn-action" id="astro-ov-btn-15" onclick="iniciarOuAvancarAstro15()">
 🚀 Iniciar Fase 1
 </button>
 </div>
@@ -2652,7 +4036,7 @@ Algumas seções foram puladas ou ficaram com exercícios pendentes.
 <div style="font-size: 60px;">🏆</div>
 <div style="font-size: 26px; font-weight: 900; color: #2ec4b6; margin-top: 10px;">¡Excelente Trabalho!</div>
 <p style="font-size: 14px; font-weight: 700; color: #6c757d; margin-top: 8px;">
-Você completou todos os 22 exercícios da Aula e dominou o vocabulário de tempo e quantidade!
+Você completou todos os 15 exercícios da Aula 5 e dominou os períodos Passado, Presente e Futuro!
 </p>
 <div style="margin-top: 15px; background: #eef4f8; padding: 12px; border-radius: 12px; font-weight: 800; color: #ffb703;">
 🌟 +120 XP Ganhos | Progresso Salvo
@@ -2679,31 +4063,26 @@ Você completou todos os 22 exercícios da Aula e dominou o vocabulário de temp
  ===================================================================== -->
 <script>
 const URL_AULAS_BASICAS = 'https://weyload.github.io/Fale-Tela-inicial/aulas_basicas.html';
-const LESSON_ID = 'aula6_basica';
-const TOTAL_EXERCICIOS = 22;
+const LESSON_ID = 'aula5_basica';
+const TOTAL_EXERCICIOS = 15;
 const concluidosSet = new Set();
 
-// Definição das 4 colunas/seções da Aula
-const SECOES_AULA6 = [
+// Definição das 3 colunas/seções da Aula 5 (15 exercícios no total: 5 + 5 + 5)
+const SECOES_AULA5 = [
 {
-titulo: 'Seção 1 de 4 • Introdução & Etapa 1',
+titulo: 'Seção 1 de 3 • Introdução & Etapa 1',
 nomeCurto: 'Etapa 1: Primeiras Palavras (1 a 5)',
 exercicios: ['1', '2', '3', '4', '5']
 },
 {
-titulo: 'Seção 2 de 4 • Etapa 2',
-nomeCurto: 'Etapa 2: Imagens e Frases (6 a 12)',
-exercicios: ['6', '7', '8', '9', '10', '11', '12']
+titulo: 'Seção 2 de 3 • Etapa 2',
+nomeCurto: 'Etapa 2: Imagens e Frases (6 a 10)',
+exercicios: ['6', '7', '8', '9', '10']
 },
 {
-titulo: 'Seção 3 de 4 • Etapa 3',
-nomeCurto: 'Etapa 3: Fala, Ouvir e Ver (13 a 18)',
-exercicios: ['13', '14', '15', '16', '17', '18']
-},
-{
-titulo: 'Seção 4 de 4 • Etapa Extra',
-nomeCurto: 'Etapa Extra: Visual, Diálogo e Desafio (19 a 22)',
-exercicios: ['19', '20', '21', '22']
+titulo: 'Seção 3 de 3 • Etapa 3',
+nomeCurto: 'Etapa 3: Falar, Ouvir e Ver (11 a 15)',
+exercicios: ['11', '12', '13', '14', '15']
 }
 ];
 
@@ -2734,11 +4113,11 @@ return sharedAudioCtx;
 }
 
 function isSecaoConcluida(idx) {
-return SECOES_AULA6[idx].exercicios.every(id => concluidosSet.has(id));
+return SECOES_AULA5[idx].exercicios.every(id => concluidosSet.has(id));
 }
 
 function atualizarInterfaceSecoes() {
-SECOES_AULA6.forEach((sec, idx) => {
+SECOES_AULA5.forEach((sec, idx) => {
 const dot = document.getElementById(`sec-dot-${idx}`);
 const feitasNaSecao = sec.exercicios.filter(id => concluidosSet.has(id)).length;
 const countTag = document.getElementById(`sec-count-${idx}`);
@@ -2757,7 +4136,7 @@ if (idx === secaoAtual) dot.classList.add('active');
 });
 
 const labelEl = document.getElementById('section-step-label');
-if (labelEl) labelEl.textContent = SECOES_AULA6[secaoAtual].titulo;
+if (labelEl) labelEl.textContent = SECOES_AULA5[secaoAtual].titulo;
 
 const btnPrev = document.getElementById('btn-prev-section');
 const btnSkip = document.getElementById('btn-skip-section');
@@ -2766,8 +4145,8 @@ const hintEl = document.getElementById('swipe-hint');
 if (btnPrev) btnPrev.disabled = (secaoAtual === 0);
 
 if (btnSkip) {
-const proximaJaLiberada = (secaoAtual < SECOES_AULA6.length - 1) && secoesDesbloqueadas.has(secaoAtual + 1);
-if (secaoAtual === SECOES_AULA6.length - 1) {
+const proximaJaLiberada = (secaoAtual < SECOES_AULA5.length - 1) && secoesDesbloqueadas.has(secaoAtual + 1);
+if (secaoAtual === SECOES_AULA5.length - 1) {
 btnSkip.className = 'btn-skip-section';
 btnSkip.textContent = isSecaoConcluida(secaoAtual) ? 'Concluir Aula 🏆' : 'Pular / Ver Pendências →';
 } else if (proximaJaLiberada) {
@@ -2787,7 +4166,7 @@ hintEl.textContent = secaoAtual > 0
 }
 
 function trocarParaSecao(novoIdx, direcao = 'next') {
-if (novoIdx < 0 || novoIdx >= SECOES_AULA6.length || novoIdx === secaoAtual) return;
+if (novoIdx < 0 || novoIdx >= SECOES_AULA5.length || novoIdx === secaoAtual) return;
 if (timerAutoAvancoSecao) {
 clearTimeout(timerAutoAvancoSecao);
 timerAutoAvancoSecao = null;
@@ -2808,8 +4187,8 @@ if (direcao === 'prev') slideNovo.classList.add('from-left');
 slideNovo.classList.add('active');
 }
 
-if (secaoAtual === 3) {
-redimensionarCanvasAstro22();
+if (secaoAtual === 2) {
+redimensionarCanvasAstro15();
 }
 
 atualizarInterfaceSecoes();
@@ -2833,7 +4212,7 @@ if (!isSecaoConcluida(secaoAtual)) {
 secoesPuladas.add(secaoAtual);
 }
 
-if (secaoAtual < SECOES_AULA6.length - 1) {
+if (secaoAtual < SECOES_AULA5.length - 1) {
 secoesDesbloqueadas.add(secaoAtual + 1);
 trocarParaSecao(secaoAtual + 1, 'next');
 } else {
@@ -2849,7 +4228,7 @@ abrirModalPendencias();
 function abrirModalPendencias() {
 const listEl = document.getElementById('skipped-sections-list');
 listEl.innerHTML = '';
-SECOES_AULA6.forEach((sec, idx) => {
+SECOES_AULA5.forEach((sec, idx) => {
 if (!isSecaoConcluida(idx)) {
 const faltam = sec.exercicios.filter(id => !concluidosSet.has(id)).length;
 const btn = document.createElement('button');
@@ -2895,7 +4274,7 @@ toqueInicioY = 0;
 if (Math.abs(deltaX) > 85 && Math.abs(deltaX) > Math.abs(deltaY) * 1.6) {
 if (deltaX > 0 && secaoAtual > 0) {
 voltarSecaoAnterior();
-} else if (deltaX < 0 && secaoAtual < SECOES_AULA6.length - 1 && secoesDesbloqueadas.has(secaoAtual + 1)) {
+} else if (deltaX < 0 && secaoAtual < SECOES_AULA5.length - 1 && secoesDesbloqueadas.has(secaoAtual + 1)) {
 trocarParaSecao(secaoAtual + 1, 'next');
 }
 }
@@ -2947,10 +4326,10 @@ localStorage.setItem('faleandgo_xp', String(xpAtual + xpGanho));
 atualizarPlacarTopo();
 tocarSomAcerto();
 
-const idxSecaoDesteEx = SECOES_AULA6.findIndex(sec => sec.exercicios.includes(chave));
+const idxSecaoDesteEx = SECOES_AULA5.findIndex(sec => sec.exercicios.includes(chave));
 if (idxSecaoDesteEx !== -1 && isSecaoConcluida(idxSecaoDesteEx)) {
 secoesPuladas.delete(idxSecaoDesteEx);
-if (idxSecaoDesteEx < SECOES_AULA6.length - 1) {
+if (idxSecaoDesteEx < SECOES_AULA5.length - 1) {
 secoesDesbloqueadas.add(idxSecaoDesteEx + 1);
 atualizarInterfaceSecoes();
 if (idxSecaoDesteEx === secaoAtual) {
@@ -2983,9 +4362,9 @@ window.AppInventor.setWebViewString("PararVoz_" + Date.now());
 
 function limparMotoresAtivos() {
 if (typeof window.pausarLeituraIntroGlobal === 'function') { window.pausarLeituraIntroGlobal(); }
+if (typeof window.pausarLeituraEx9Global === 'function') { window.pausarLeituraEx9Global(); }
 if (typeof window.limparTimerEx8 === 'function') { window.limparTimerEx8(); }
-if (typeof timerFlash19 !== 'undefined' && timerFlash19) { clearTimeout(timerFlash19); timerFlash19 = null; }
-if (typeof pausarJogoAstro22 === 'function') { pausarJogoAstro22(); }
+if (typeof pausarJogoAstro15 === 'function') { pausarJogoAstro15(); }
 pararTodosAudios();
 aguardandoVoz = false;
 sessaoVozAtiva = null;
@@ -3125,505 +4504,77 @@ tocarSomErro();
 }
 
 /* =====================================================================
-      2. APERTE E FALE & TRADUZA A IMAGEM (EXERCÍCIOS 13, 14, 15, 16)
+      2. DIÁLOGO EM FAMÍLIA (EXERCÍCIO 14 • 3 PARTES MESCLADAS)
    ===================================================================== */
-function executarAperteEFale(numEx, palavraAlvo, fallback) {
-const micBtn = document.getElementById(`mic-ex-${numEx}`);
-const statusEl = document.getElementById(`status-ex-${numEx}`);
-
-micBtn.classList.add('listening');
-statusEl.style.color = '#1b7f75';
-statusEl.textContent = '🎙️ Ouvindo... Fale agora em espanhol!';
-
-iniciarEscutaUnificada(fallback, (falado) => {
-micBtn.classList.remove('listening');
-const normFalado = normalizarTexto(falado);
-const normAlvo = normalizarTexto(palavraAlvo);
-
-const equivalencias = {
-'lloviendo': ['lloviendo', 'yoviendo', 'chovendo'],
-'noche': ['noche', 'noite'],
-'demasiado': ['demasiado', 'demais'],
-'zapato': ['zapato', 'sapato']
-};
-const aceitas = equivalencias[normAlvo] || [normAlvo];
-const bateu = aceitas.some(a => normFalado.includes(a) || (a.length >= 4 && a.includes(normFalado) && normFalado.length >= 3));
-
-if (bateu) {
-statusEl.style.color = '#1b7f75';
-statusEl.textContent = `✅ Muito bem! ("${falado}")`;
-marcarExercicioConcluido(numEx, 12);
-} else {
-statusEl.style.color = '#e63946';
-statusEl.textContent = `Ouvi "${falado}". Toque no microfone e tente dizer "${palavraAlvo}"!`;
-tocarSomErro();
-}
-});
-}
-
-/* =====================================================================
-      3. MONTE A DUPLA (EXERCÍCIO 12)
-   ===================================================================== */
-const DADOS_PARES = {
-12: [
-{ pt: 'Muito', es: 'Mucho' },
-{ pt: 'Pouco', es: 'Poco' },
-{ pt: 'Bom dia', es: 'Buenos días' },
-{ pt: 'Meu nome é..', es: 'Me llamo..' },
-{ pt: 'Muito prazer!', es: 'Mucho gusto!' }
-]
-};
-
-function inicializarMonteADupla(numEx) {
-const lista = DADOS_PARES[numEx];
-const container = document.getElementById(`pairs-ex-${numEx}`);
-if (!container || !lista) return;
-const esquerda = [...lista].sort(() => Math.random() - 0.5);
-const direita = [...lista].sort(() => Math.random() - 0.5);
-
-let selPt = null;
-let selEs = null;
-let combinados = 0;
-
-container.innerHTML = `
-       <div class="pair-col" id="col-pt-${numEx}">
-         <div class="pair-col-header">🇧🇷 PORTUGUÊS</div>
-       </div>
-       <div class="pair-col" id="col-es-${numEx}">
-         <div class="pair-col-header">🇪🇸 ESPAÑOL</div>
-       </div>
-     `;
-
-const colPt = document.getElementById(`col-pt-${numEx}`);
-const colEs = document.getElementById(`col-es-${numEx}`);
-
-esquerda.forEach(item => {
-const btn = document.createElement('button');
-btn.className = 'pair-btn';
-btn.textContent = item.pt;
-btn.dataset.val = item.es;
-btn.onclick = () => {
-colPt.querySelectorAll('.pair-btn').forEach(b => b.classList.remove('active'));
-btn.classList.add('active');
-selPt = btn;
-checarPar();
-};
-colPt.appendChild(btn);
-});
-
-direita.forEach(item => {
-const btn = document.createElement('button');
-btn.className = 'pair-btn';
-btn.textContent = item.es;
-btn.dataset.val = item.es;
-btn.onclick = () => {
-colEs.querySelectorAll('.pair-btn').forEach(b => b.classList.remove('active'));
-btn.classList.add('active');
-selEs = btn;
-checarPar();
-};
-colEs.appendChild(btn);
-});
-
-function checarPar() {
-if (!selPt || !selEs) return;
-if (selPt.dataset.val === selEs.dataset.val) {
-const palavraEspanhol = selEs.dataset.val;
-selPt.classList.remove('active');
-selEs.classList.remove('active');
-selPt.classList.add('matched');
-selEs.classList.add('matched');
-combinados++;
-document.getElementById(`pairs-count-${numEx}`).textContent = `${combinados} de ${lista.length} pares combinados`;
-
-tocarSomAcerto();
-setTimeout(() => {
-falarEspanhol(palavraEspanhol.replace(/\.\.+/g, ''));
-}, 180);
-
-if (combinados === lista.length) {
-setTimeout(() => {
-marcarExercicioConcluido(numEx, 15);
-}, 450);
-}
-} else {
-const b1 = selPt, b2 = selEs;
-b1.classList.add('wrong');
-b2.classList.add('wrong');
-tocarSomErro();
-setTimeout(() => {
-b1.classList.remove('wrong', 'active');
-b2.classList.remove('wrong', 'active');
-}, 450);
-}
-selPt = null;
-selEs = null;
-}
-}
-
-/* =====================================================================
-      4. BATE-PAPO COM BOTÕES (EXERCÍCIOS 9 E 17)
-   ===================================================================== */
-const DADOS_BATE_PAPO = {
-9: {
-correta: ['Gracias!', 'Hasta', 'mañana.'],
-banco: ['Hasta', 'demasiado', 'Gracias!', 'favor', 'mañana.']
-},
-17: {
-correta: ['Ayer', 'llegué', 'muy', 'tarde'],
-banco: ['tarde', 'siempre', 'Ayer', 'muy', 'llegué', 'temprano']
-}
-};
-const escolhasBatePapo = { 9: [], 17: [] };
-
-function renderizarBatePapo(numEx) {
-const dados = DADOS_BATE_PAPO[numEx];
-const slotsEl = document.getElementById(`slots-ex-${numEx}`);
-const bankEl = document.getElementById(`bank-ex-${numEx}`);
-if (!dados || !slotsEl || !bankEl) return;
-
-slotsEl.innerHTML = escolhasBatePapo[numEx].length === 0
-? '<span style="font-size:12px; color:#94a3b8; font-weight:700;">Toque nas palavras abaixo para montar...</span>'
-: escolhasBatePapo[numEx].map(idx => `<span class="word-chip selected">${dados.banco[idx]}</span>`).join('');
-
-bankEl.innerHTML = dados.banco.map((palavra, idx) => {
-const usada = escolhasBatePapo[numEx].includes(idx) ? 'used' : '';
-return `<button class="word-chip ${usada}" onclick="selecionarPalavraChat(${numEx}, ${idx})">${palavra}</button>`;
-}).join('');
-}
-
-function selecionarPalavraChat(numEx, idx) {
-if (concluidosSet.has(String(numEx))) return;
-escolhasBatePapo[numEx].push(idx);
-renderizarBatePapo(numEx);
-}
-
-function limparBatePapo(numEx) {
-if (concluidosSet.has(String(numEx))) return;
-escolhasBatePapo[numEx] = [];
-renderizarBatePapo(numEx);
-}
-
-function verificarBatePapo(numEx) {
-if (concluidosSet.has(String(numEx))) return;
-const dados = DADOS_BATE_PAPO[numEx];
-const montada = escolhasBatePapo[numEx].map(i => dados.banco[i]);
-const normMontada = normalizarTexto(montada.join(' '));
-const normCorreta = normalizarTexto(dados.correta.join(' '));
-
-if (normMontada === normCorreta) {
-falarEspanhol(montada.join(' '));
-marcarExercicioConcluido(numEx, 15);
-document.getElementById(`slots-ex-${numEx}`).style.borderColor = '#2ec4b6';
-document.getElementById(`slots-ex-${numEx}`).style.background = '#e6faf8';
-} else {
-const slotsEl = document.getElementById(`slots-ex-${numEx}`);
-slotsEl.style.borderColor = '#e63946';
-tocarSomErro();
-setTimeout(() => { slotsEl.style.borderColor = '#94a3b8'; }, 700);
-}
-}
-
-/* =====================================================================
-      5. COMPLETE A FRASE DIGITANDO (EXERCÍCIOS 10, 11 E 21)
-   ===================================================================== */
-function verificarDigitacao(numEx, respostasAceitas, fraseCompletaEs) {
-const input = document.getElementById(`input-ex-${numEx}`);
-const status = document.getElementById(`status-ex-${numEx}`);
-const digitado = normalizarTexto(input.value);
-
-if (respostasAceitas.some(r => normalizarTexto(r) === digitado)) {
-input.style.borderColor = '#2ec4b6';
-input.disabled = true;
-status.style.color = '#1b7f75';
-status.textContent = `✅ Correto! "${fraseCompletaEs}"`;
-falarEspanhol(fraseCompletaEs);
-marcarExercicioConcluido(numEx, 12);
-} else {
-input.style.borderColor = '#e63946';
-status.style.color = '#e63946';
-status.textContent = 'Ops! Confira a grafia e tente novamente.';
-tocarSomErro();
-}
-}
-
-/* =====================================================================
-      6. CARDS DE FALA — PRONÚNCIA RÁPIDA (EXERCÍCIO 18)
-   ===================================================================== */
-const CARDS_RODADA_18 = [
-{ es: 'Hola', pt: 'Olá' },
-{ es: 'Tarde', pt: 'Tarde' },
-{ es: 'Nombre', pt: 'Nome' },
-{ es: 'Mucho', pt: 'Muito' },
-{ es: 'Gusto', pt: 'Prazer' },
-{ es: 'Mañana', pt: 'Amanhã' }
-];
-
-function iniciarRodadaCardsFala() {
-document.getElementById('btn-start-cards-18').style.display = 'none';
-const micBtn = document.getElementById('mic-ex-18');
-micBtn.style.display = 'flex';
-let idx = 0;
-
-function mostrarCard() {
-if (idx >= CARDS_RODADA_18.length) {
-micBtn.style.display = 'none';
-document.getElementById('cards-es-18').textContent = '🎉 ¡Excelente trabajo!';
-document.getElementById('cards-pt-18').textContent = 'Você completou todos os 6 cards!';
-document.getElementById('status-ex-18').textContent = '';
-marcarExercicioConcluido(18, 20);
-return;
-}
-
-const item = CARDS_RODADA_18[idx];
-const statusEl = document.getElementById('status-ex-18');
-document.getElementById('cards-counter-18').textContent = `CARD ${idx + 1} DE ${CARDS_RODADA_18.length}`;
-document.getElementById('cards-es-18').textContent = item.es.toUpperCase();
-document.getElementById('cards-pt-18').textContent = item.pt;
-statusEl.style.color = '#5c677d';
-statusEl.textContent = '⏳ Preparando microfone...';
-
-function ouvirCard() {
-micBtn.classList.add('listening');
-statusEl.style.color = '#1b7f75';
-statusEl.textContent = `🎙️ Diga "${item.es.toUpperCase()}"`;
-
-iniciarEscutaUnificada(item.es, (falado) => {
-micBtn.classList.remove('listening');
-const nf = normalizarTexto(falado);
-const na = normalizarTexto(item.es);
-if (nf.includes(na) || (na.includes(nf) && nf.length >= 3)) {
-statusEl.style.color = '#1b7f75';
-statusEl.textContent = `✅ Ótimo! ("${falado}")`;
-tocarSomAcerto();
-setTimeout(() => { idx++; mostrarCard(); }, 1300);
-} else {
-statusEl.style.color = '#e63946';
-statusEl.textContent = `Ouvi "${falado}". Toque no mic e tente de novo!`;
-tocarSomErro();
-}
-});
-}
-
-micBtn.onclick = ouvirCard;
-setTimeout(ouvirCard, 2000);
-}
-
-mostrarCard();
-}
-
-/* =====================================================================
-      7. VOCABULÁRIO VISUAL (EXERCÍCIO 19)
-   ===================================================================== */
-const IMG_PATHS_19 = {
-guarda_chuva: 'https://weyload.github.io/Fale-Tela-inicial/guarda_chuva.jpg',
-cafeteria: 'https://weyload.github.io/Aula1/cafeteria.jpg',
-relogio: 'https://weyload.github.io/Fale-Tela-inicial/relogio_pulso.jpg',
-mochila: 'https://weyload.github.io/Aula1/mochila.jpg',
-calendario: 'https://weyload.github.io/Fale-Tela-inicial/calendario.jpg',
-noite: 'https://weyload.github.io/Aula2/NoiteEscura.png',
-bolo: 'https://weyload.github.io/Aula2/bolo.png',
-dia: 'https://weyload.github.io/Fale-Tela-inicial/manhaDia.jpg'
-};
-
-const DADOS_EX19_IMAGENS = [
-{ img: IMG_PATHS_19.mochila, pt: 'Mochila', es: 'Mochila' },
-{ img: IMG_PATHS_19.guarda_chuva, pt: 'Guarda-chuva', es: 'Paraguas' },
-{ img: IMG_PATHS_19.relogio, pt: 'Relógio', es: 'Reloj' },
-{ img: IMG_PATHS_19.cafeteria, pt: 'Cafeteria', es: 'Cafetería' },
-{ img: IMG_PATHS_19.bolo, pt: 'Bolo', es: 'Pastel' },
-{ img: IMG_PATHS_19.noite, pt: 'Noite', es: 'Noche' },
-{ img: IMG_PATHS_19.calendario, pt: 'Calendário', es: 'Calendario' },
-{ img: IMG_PATHS_19.dia, pt: 'Manhã', es: 'Mañana' }
-];
-
-let timerFlash19 = null;
-
-function iniciarEx19ImagensFaladas() {
-const filaCards = DADOS_EX19_IMAGENS.map(item => ({ ...item, isRetry: false }));
-let cardIdx = 0;
-let tentativasNoAtual = 0;
-const mount = document.getElementById('flashcards-mount-19');
-
-function mostrarCardImagem(abrirMicAutomatico = true) {
-if (timerFlash19) clearTimeout(timerFlash19);
-limparMotoresAtivos();
-
-const item = filaCards[cardIdx];
-const tagRevisao = item.isRetry ? ' (Revisão)' : '';
-
-mount.innerHTML = `
-         <div class="flashcard-box" id="flash-box-19">
-           <div class="flash-meta-bar">
-             <span>🖼️ Vocabulário Visual</span>
-             <span>${cardIdx + 1} / ${filaCards.length}${tagRevisao}</span>
-           </div>
-           <div class="flash-img-frame">
-             <img src="${item.img}" alt="${item.pt}" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/${item.img}'">
-           </div>
-           <div class="flash-hint-pt">${item.pt}</div>
-           <div class="flash-reveal-es" id="flash-es-hint-19"></div>
-           <button class="btn-small-hear" onclick="revelarEOuvirCard19('${item.es.replace(/'/g, "\\'")}')">💡 Preciso de ajuda / Ouvir</button>
-           <button class="mic-btn" id="flash-mic-19">🎙️</button>
-           <div class="mic-status" id="flash-status-19">⏳ Preparando próximo card...</div>
-         </div>
-       `;
-
-const micBtn = document.getElementById('flash-mic-19');
-const statusEl = document.getElementById('flash-status-19');
-const box = document.getElementById('flash-box-19');
-
-function ativarMicrofoneCard() {
-if (timerFlash19) clearTimeout(timerFlash19);
-box.classList.remove('miss');
-micBtn.classList.add('listening');
-statusEl.style.color = '#1b7f75';
-statusEl.textContent = '🎙️ Ouvindo... Fale em espanhol agora!';
-
-iniciarEscutaUnificada(item.es, (falado) => {
-micBtn.classList.remove('listening');
-const normFalado = normalizarTexto(falado);
-const normAlvo = normalizarTexto(item.es);
-
-const acertou = normFalado !== '' && (
-normFalado.includes(normAlvo) ||
-(normAlvo.includes(normFalado) && normFalado.length >= 4)
-);
-
-if (acertou) {
-box.classList.remove('miss');
-box.classList.add('hit');
-document.getElementById('flash-es-hint-19').textContent = `✅ ${item.es}`;
-statusEl.style.color = '#1b7f75';
-statusEl.textContent = `Muito bem! ("${falado}")`;
-tocarSomAcerto();
-
-timerFlash19 = setTimeout(() => {
-cardIdx++;
-tentativasNoAtual = 0;
-if (cardIdx < filaCards.length) {
-mostrarCardImagem(true);
-} else {
-mount.innerHTML = `
-                   <div class="flashcard-box hit">
-                     <div style="font-size:32px;">🎉</div>
-                     <div style="font-size:16px; font-weight:900; color:#1b7f75;">Vocabulário Visual Concluído!</div>
-                     <div style="font-size:13px; font-weight:700; color:#0b2545;">Você pronunciou todas as 8 imagens corretamente!</div>
-                   </div>
-                 `;
-marcarExercicioConcluido(19, 25);
-}
-}, 1600);
-} else {
-tentativasNoAtual++;
-box.classList.add('miss');
-tocarSomErro();
-
-if (tentativasNoAtual < 2 && !item.isRetry) {
-statusEl.style.color = '#e63946';
-statusEl.textContent = `Ouvi "${falado}". Preparando microfone...`;
-timerFlash19 = setTimeout(() => {
-ativarMicrofoneCard();
-}, 2200);
-} else {
-filaCards.push({ ...item, isRetry: true });
-statusEl.style.color = '#e63946';
-statusEl.textContent = `⏭️ Ouvi "${falado}". Vamos tentar "${item.es}" no final!`;
-timerFlash19 = setTimeout(() => {
-cardIdx++;
-tentativasNoAtual = 0;
-mostrarCardImagem(true);
-}, 1800);
-}
-}
-});
-}
-
-micBtn.onclick = ativarMicrofoneCard;
-
-if (abrirMicAutomatico) {
-timerFlash19 = setTimeout(ativarMicrofoneCard, 2200);
-}
-}
-
-mostrarCardImagem(true);
-}
-
-function revelarEOuvirCard19(textoEs) {
-const el = document.getElementById('flash-es-hint-19');
-if (el) el.textContent = textoEs;
-falarEspanhol(textoEs);
-}
-
-/* =====================================================================
-      8. DIÁLOGO NA FILA DA CAFETERIA (EXERCÍCIO 20)
-   ===================================================================== */
-const CONFIG_DIALOGO_20 = {
+const CONFIG_DIALOGO_14 = {
 etapas: [
 {
-badge: 'Turno 1 de 3 — Elogio na fila',
-perguntaEs: '👩 María: ¿Sí?',
-perguntaPt: 'Sim? (Carlos: Gosto muito da sua mochila)',
-palavraInicial: 'Me',
+badge: 'Turno 1 de 3 — Combinando a visita',
+perguntaEs: '👩 María: ¿Cuándo fuiste a visitar a tu padre y a tu madre?',
+perguntaPt: 'Quando você foi visitar seu pai e sua mãe? (Carlos: Fui visitar meus pais antes de ontem)',
+palavraInicial: 'Fui',
 palavras: [
-{ id: 'w1', texto: 'gusta', fala: 'gusta' },
-{ id: 'w2', texto: 'mucho', fala: 'mucho' },
-{ id: 'w3', texto: 'tu', fala: 'tu' },
-{ id: 'w4', texto: 'mochila', fala: 'mochila' }
+{ id: 'w1', texto: 'a', fala: 'a' },
+{ id: 'w2', texto: 'visitar', fala: 'visitar' },
+{ id: 'w3', texto: 'a', fala: 'a' },
+{ id: 'w4', texto: 'mis', fala: 'mis' },
+{ id: 'w5', texto: 'padres', fala: 'padres' },
+{ id: 'w6', texto: 'anteayer.', fala: 'anteayer' }
 ],
 validas: [
-'gusta mucho tu mochila',
-'gusta tu mochila'
+'a visitar a mis padres anteayer.'
 ]
 },
 {
-badge: 'Turno 2 de 3 — Gentileza',
-perguntaEs: '👩 María: Oh, muchas gracias. Qué amable de tu parte.',
-perguntaPt: 'Oh, muito obrigada. Que gentileza da sua parte. (Carlos: De nada. É muito legal)',
-palavraInicial: 'De',
+badge: 'Turno 2 de 3 — Planos para a semana',
+perguntaEs: '👩 María: ¡Qué bueno! ¿Y cuándo visitarás a nuestro abuelo?',
+perguntaPt: 'Que bom! E quando você visitará nosso avô? (Carlos: Visitarei nosso avô na segunda-feira)',
+palavraInicial: 'Visitaré',
 palavras: [
-{ id: 'w1', texto: 'nada.', fala: 'nada' },
-{ id: 'w2', texto: 'Es', fala: 'es' },
-{ id: 'w3', texto: 'muy', fala: 'muy' },
-{ id: 'w4', texto: 'chula', fala: 'chula' }
+{ id: 'w1', texto: 'a', fala: 'a' },
+{ id: 'w2', texto: 'nuestro', fala: 'nuestro' },
+{ id: 'w3', texto: 'abuelo', fala: 'abuelo' },
+{ id: 'w4', texto: 'el', fala: 'el' },
+{ id: 'w5', texto: 'lunes.', fala: 'lunes' }
 ],
 validas: [
-'nada.',
-'nada. Es muy chula'
+'a nuestro abuelo el lunes.'
 ]
 },
 {
-badge: 'Turno 3 de 3 — Primeira vez na cafeteria',
-perguntaEs: '👩 María: El café de aquí es muy bueno. ¿Has venido antes?',
-perguntaPt: 'O café daqui é muito bom. Você já veio aqui antes? (Carlos: Não, é a minha primeira vez)',
-palavraInicial: 'No,',
+badge: 'Turno 3 de 3 — Encontro com a avó',
+perguntaEs: '👩 María: ¿Vamos juntos a ver a nuestra abuela?',
+perguntaPt: 'Vamos juntos ver nossa avó? (Carlos: Sim, iremos juntos depois de amanhã)',
+palavraInicial: 'Sí,',
 palavras: [
-{ id: 'w1', texto: 'es', fala: 'es' },
-{ id: 'w2', texto: 'mi', fala: 'mi' },
-{ id: 'w3', texto: 'primera', fala: 'primera' },
-{ id: 'w4', texto: 'vez', fala: 'vez' }
+{ id: 'w1', texto: 'iremos', fala: 'iremos' },
+{ id: 'w2', texto: 'juntos', fala: 'juntos' },
+{ id: 'w3', texto: 'pasado', fala: 'pasado' },
+{ id: 'w4', texto: 'mañana.', fala: 'mañana' }
 ],
-validas: ['es mi primera vez']
+validas: [
+'iremos juntos pasado mañana.'
+]
 }
 ]
 };
 
-const estadoDialogo20 = {
+const estadoDialogo14 = {
 etapasConcluidas: new Set(),
 selecionadas: {}
 };
 
-function iniciarExercicioDialogo20() {
-const container = document.getElementById('dialogue-container-20');
+function iniciarExercicioDialogo14() {
+const container = document.getElementById('dialogue-container-14');
 if (!container) return;
 
 container.innerHTML = '';
-CONFIG_DIALOGO_20.etapas.forEach((etapa, idx) => {
-estadoDialogo20.selecionadas[idx] = [];
+CONFIG_DIALOGO_14.etapas.forEach((etapa, idx) => {
+estadoDialogo14.selecionadas[idx] = [];
 
 const stepDiv = document.createElement('div');
 stepDiv.className = 'dialogue-step-block';
-stepDiv.id = `step-20-${idx}`;
+stepDiv.id = `step-14-${idx}`;
 if (idx > 0) stepDiv.style.display = 'none';
 
 stepDiv.innerHTML = `
@@ -3632,44 +4583,44 @@ stepDiv.innerHTML = `
            <div class="dialogue-prompt-es">${etapa.perguntaEs}</div>
            <div class="dialogue-prompt-pt">${etapa.perguntaPt}</div>
          </div>
-         <div class="sentence-builder-area" id="builder-area-20-${idx}">
+         <div class="sentence-builder-area" id="builder-area-14-${idx}">
            <span class="fixed-word-chip">${etapa.palavraInicial}</span>
          </div>
-         <div class="word-bank-area" id="word-bank-20-${idx}"></div>
+         <div class="word-bank-area" id="word-bank-14-${idx}"></div>
          <div class="builder-actions">
-           <button class="btn-clear-sentence" onclick="limparEtapaDialogo20(${idx})">Limpar</button>
-           <button class="btn-check-sentence" onclick="verificarEtapaDialogo20(${idx})">Verificar Resposta</button>
+           <button class="btn-clear-sentence" onclick="limparEtapaDialogo14(${idx})">Limpar</button>
+           <button class="btn-check-sentence" onclick="verificarEtapaDialogo14(${idx})">Verificar Resposta</button>
          </div>
-         <div class="builder-feedback" id="feedback-20-${idx}"></div>
+         <div class="builder-feedback" id="feedback-14-${idx}"></div>
        `;
 
 container.appendChild(stepDiv);
 
-const bank = document.getElementById(`word-bank-20-${idx}`);
+const bank = document.getElementById(`word-bank-14-${idx}`);
 etapa.palavras.forEach((item) => {
 const btn = document.createElement('button');
 btn.className = 'word-chip';
-btn.id = `chip-20-${idx}-${item.id}`;
+btn.id = `chip-14-${idx}-${item.id}`;
 btn.textContent = item.texto;
-btn.onclick = () => alternarPalavraEtapa20(idx, item);
+btn.onclick = () => alternarPalavraEtapa14(idx, item);
 bank.appendChild(btn);
 });
 });
 }
 
-function alternarPalavraEtapa20(idx, item) {
-if (estadoDialogo20.etapasConcluidas.has(idx)) return;
+function alternarPalavraEtapa14(idx, item) {
+if (estadoDialogo14.etapasConcluidas.has(idx)) return;
 
 falarEspanhol(item.fala);
 
-const area = document.getElementById(`builder-area-20-${idx}`);
-const feedback = document.getElementById(`feedback-20-${idx}`);
+const area = document.getElementById(`builder-area-14-${idx}`);
+const feedback = document.getElementById(`feedback-14-${idx}`);
 area.classList.remove('wrong');
 feedback.textContent = '';
 
-const lista = estadoDialogo20.selecionadas[idx];
+const lista = estadoDialogo14.selecionadas[idx];
 const pos = lista.findIndex(p => p.id === item.id);
-const chipBanco = document.getElementById(`chip-20-${idx}-${item.id}`);
+const chipBanco = document.getElementById(`chip-14-${idx}-${item.id}`);
 
 if (pos === -1) {
 lista.push(item);
@@ -3677,43 +4628,43 @@ chipBanco.style.display = 'none';
 
 const chipResposta = document.createElement('button');
 chipResposta.className = 'word-chip in-answer';
-chipResposta.id = `ans-20-${idx}-${item.id}`;
+chipResposta.id = `ans-14-${idx}-${item.id}`;
 chipResposta.textContent = item.texto;
-chipResposta.onclick = () => alternarPalavraEtapa20(idx, item);
+chipResposta.onclick = () => alternarPalavraEtapa14(idx, item);
 area.appendChild(chipResposta);
 } else {
 lista.splice(pos, 1);
-const chipResposta = document.getElementById(`ans-20-${idx}-${item.id}`);
+const chipResposta = document.getElementById(`ans-14-${idx}-${item.id}`);
 if (chipResposta) chipResposta.remove();
 chipBanco.style.display = 'inline-block';
 }
 }
 
-function limparEtapaDialogo20(idx) {
-if (estadoDialogo20.etapasConcluidas.has(idx)) return;
+function limparEtapaDialogo14(idx) {
+if (estadoDialogo14.etapasConcluidas.has(idx)) return;
 
-const etapa = CONFIG_DIALOGO_20.etapas[idx];
-estadoDialogo20.selecionadas[idx] = [];
+const etapa = CONFIG_DIALOGO_14.etapas[idx];
+estadoDialogo14.selecionadas[idx] = [];
 
-const area = document.getElementById(`builder-area-20-${idx}`);
-const feedback = document.getElementById(`feedback-20-${idx}`);
+const area = document.getElementById(`builder-area-14-${idx}`);
+const feedback = document.getElementById(`feedback-14-${idx}`);
 area.classList.remove('wrong');
 area.innerHTML = `<span class="fixed-word-chip">${etapa.palavraInicial}</span>`;
 feedback.textContent = '';
 
 etapa.palavras.forEach((item) => {
-const chipBanco = document.getElementById(`chip-20-${idx}-${item.id}`);
+const chipBanco = document.getElementById(`chip-14-${idx}-${item.id}`);
 if (chipBanco) chipBanco.style.display = 'inline-block';
 });
 }
 
-function verificarEtapaDialogo20(idx) {
-if (estadoDialogo20.etapasConcluidas.has(idx)) return;
+function verificarEtapaDialogo14(idx) {
+if (estadoDialogo14.etapasConcluidas.has(idx)) return;
 
-const etapa = CONFIG_DIALOGO_20.etapas[idx];
-const area = document.getElementById(`builder-area-20-${idx}`);
-const feedback = document.getElementById(`feedback-20-${idx}`);
-const sequencia = estadoDialogo20.selecionadas[idx].map(p => p.texto).join(' ');
+const etapa = CONFIG_DIALOGO_14.etapas[idx];
+const area = document.getElementById(`builder-area-14-${idx}`);
+const feedback = document.getElementById(`feedback-14-${idx}`);
+const sequencia = estadoDialogo14.selecionadas[idx].map(p => p.texto).join(' ');
 
 if (etapa.validas.includes(sequencia)) {
 const fraseMontada = `${etapa.palavraInicial} ${sequencia}`.replace(/\s+/g, ' ').trim();
@@ -3724,19 +4675,19 @@ area.classList.add('correct');
 feedback.style.color = '#1b7f75';
 feedback.textContent = `✅ ¡Excelente! "${fraseFinal}"`;
 
-document.querySelectorAll(`#step-20-${idx} button`).forEach(b => b.disabled = true);
-estadoDialogo20.etapasConcluidas.add(idx);
+document.querySelectorAll(`#step-14-${idx} button`).forEach(b => b.disabled = true);
+estadoDialogo14.etapasConcluidas.add(idx);
 
 tocarSomAcerto();
 setTimeout(() => falarEspanhol(fraseFinal), 250);
 
-const proximaEtapa = document.getElementById(`step-20-${idx + 1}`);
+const proximaEtapa = document.getElementById(`step-14-${idx + 1}`);
 if (proximaEtapa) {
 proximaEtapa.style.display = 'block';
 }
 
-if (estadoDialogo20.etapasConcluidas.size >= CONFIG_DIALOGO_20.etapas.length) {
-marcarExercicioConcluido(20, 20);
+if (estadoDialogo14.etapasConcluidas.size >= CONFIG_DIALOGO_14.etapas.length) {
+marcarExercicioConcluido(14, 20);
 }
 } else {
 area.classList.add('wrong');
@@ -3747,40 +4698,42 @@ tocarSomErro();
 }
 
 /* =====================================================================
-      9. CHUVA DE PALAVRAS — ASTEROIDES MODERNIZADO (EXERCÍCIO 22 • 3 FASES)
+      3. CHUVA DE PALAVRAS — ASTEROIDES MODERNIZADO (EXERCÍCIO 15 • 3 FASES • VOCABULÁRIO MESCLADO)
    ===================================================================== */
-const VOCAB_ASTRO_22 = [
-{ pt: 'Agora', es: 'Ahora' },
-{ pt: 'Hoje', es: 'Hoy' },
+const VOCAB_ASTRO_15 = [
 { pt: 'Ontem', es: 'Ayer' },
-{ pt: 'Anteontem', es: 'Anteayer' },
-{ pt: 'Tarde', es: 'Tarde' },
+{ pt: 'Amanhã', es: 'Mañana' },
+{ pt: 'Depois de amanhã', es: 'Pasado mañana' },
+{ pt: 'Antes de ontem', es: 'Anteayer' },
+{ pt: 'Em breve', es: 'Pronto' },
+{ pt: 'Semana que vem', es: 'La próxima semana' },
+{ pt: 'Semana passada', es: 'La semana pasada' },
 { pt: 'Cedo', es: 'Temprano' },
-{ pt: 'Sempre', es: 'Siempre' },
-{ pt: 'Nunca', es: 'Nunca' },
-{ pt: 'Ainda', es: 'Todavía' },
-{ pt: 'Relógio', es: 'Reloj' },
-{ pt: 'Enquanto', es: 'Mientras' },
-{ pt: 'Muito', es: 'Mucho' },
-{ pt: 'Pouco', es: 'Poco' },
-{ pt: 'Atraso', es: 'Retraso' },
-{ pt: 'Demais', es: 'Demasiado' },
-{ pt: 'Tudo', es: 'Todo' },
-{ pt: 'Nada', es: 'Nada' },
-{ pt: 'Quanto', es: 'Cuánto' },
-{ pt: 'Suficiente', es: 'Suficiente' },
-{ pt: 'Chovendo', es: 'Lloviendo' },
-{ pt: 'Ensolarado', es: 'Soleado' },
-{ pt: 'Calendário', es: 'Calendario' }
+{ pt: 'Agora', es: 'Ahora' },
+{ pt: 'Todos os dias', es: 'Todos los días' },
+{ pt: 'Mãe', es: 'Madre' },
+{ pt: 'Pai', es: 'Padre' },
+{ pt: 'Avô', es: 'Abuelo' },
+{ pt: 'Avó', es: 'Abuela' },
+{ pt: 'Segunda-feira', es: 'Lunes' },
+{ pt: 'Terça-feira', es: 'Martes' },
+{ pt: 'Quarta-feira', es: 'Miércoles' },
+{ pt: 'Quinta-feira', es: 'Jueves' },
+{ pt: 'Sexta-feira', es: 'Viernes' },
+{ pt: 'Garçom', es: 'Camarero' },
+{ pt: 'Talheres', es: 'Cubiertos' },
+{ pt: 'Visitarei', es: 'Visitaré' },
+{ pt: 'Comerei', es: 'Comeré' },
+{ pt: 'Terei', es: 'Tendré' }
 ];
 
-const CONFIG_FASES_ASTRO_22 = [
+const CONFIG_FASES_ASTRO_15 = [
 { fase: 1, opcoes: 2, velocidade: 1.05, meta: 8 },
 { fase: 2, opcoes: 3, velocidade: 1.30, meta: 8 },
 { fase: 3, opcoes: 3, velocidade: 1.55, meta: 8 }
 ];
 
-const astro22 = {
+const astro15 = {
 canvas: null,
 ctx: null,
 width: 320,
@@ -3802,126 +4755,126 @@ recordes: {},
 flashErroAlpha: 0
 };
 
-function inicializarJogoAstro22() {
-const canvas = document.getElementById('astro-canvas-22');
+function inicializarJogoAstro15() {
+const canvas = document.getElementById('astro-canvas-15');
 if (!canvas) return;
-astro22.canvas = canvas;
-astro22.ctx = canvas.getContext('2d');
-redimensionarCanvasAstro22();
+astro15.canvas = canvas;
+astro15.ctx = canvas.getContext('2d');
+redimensionarCanvasAstro15();
 
-astro22.estrelas = Array.from({ length: 34 }, () => ({
-x: Math.random() * astro22.width,
-y: Math.random() * astro22.height,
+astro15.estrelas = Array.from({ length: 34 }, () => ({
+x: Math.random() * astro15.width,
+y: Math.random() * astro15.height,
 r: Math.random() * 1.6 + 0.5,
 speed: Math.random() * 0.25 + 0.08,
 alpha: Math.random() * 0.6 + 0.3
 }));
 
 canvas.addEventListener('pointerdown', (e) => {
-if (!astro22.rodando) return;
+if (!astro15.rodando) return;
 const rect = canvas.getBoundingClientRect();
 const tx = e.clientX - rect.left;
 const ty = e.clientY - rect.top;
 
-for (let i = 0; i < astro22.asteroides.length; i++) {
-const a = astro22.asteroides[i];
+for (let i = 0; i < astro15.asteroides.length; i++) {
+const a = astro15.asteroides[i];
 if (tx >= a.x && tx <= a.x + a.width && ty >= a.y && ty <= a.y + a.height) {
-processarJogadaAstro22(a.isCorrect, a.x + a.width / 2, a.y + a.height / 2);
+processarJogadaAstro15(a.isCorrect, a.x + a.width / 2, a.y + a.height / 2);
 break;
 }
 }
 });
 
-window.addEventListener('resize', redimensionarCanvasAstro22);
-desenharFundoAstro22();
+window.addEventListener('resize', redimensionarCanvasAstro15);
+desenharFundoAstro15();
 }
 
-function redimensionarCanvasAstro22() {
-if (!astro22.canvas) return;
-const arena = astro22.canvas.parentElement;
+function redimensionarCanvasAstro15() {
+if (!astro15.canvas) return;
+const arena = astro15.canvas.parentElement;
 if (!arena) return;
 const w = arena.clientWidth || 320;
 const h = arena.clientHeight || 335;
 const dpr = Math.min(window.devicePixelRatio || 1, 2);
-astro22.width = w;
-astro22.height = h;
-astro22.canvas.width = w * dpr;
-astro22.canvas.height = h * dpr;
-astro22.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-if (!astro22.rodando) desenharFundoAstro22();
+astro15.width = w;
+astro15.height = h;
+astro15.canvas.width = w * dpr;
+astro15.canvas.height = h * dpr;
+astro15.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+if (!astro15.rodando) desenharFundoAstro15();
 }
 
-function formatarTempoAstro22(ms) {
+function formatarTempoAstro15(ms) {
 const totalSeg = Math.floor(ms / 1000);
 const min = String(Math.floor(totalSeg / 60)).padStart(2, '0');
 const seg = String(totalSeg % 60).padStart(2, '0');
 return `${min}:${seg}`;
 }
 
-function pausarJogoAstro22() {
-astro22.rodando = false;
-if (astro22.rafId) {
-cancelAnimationFrame(astro22.rafId);
-astro22.rafId = null;
+function pausarJogoAstro15() {
+astro15.rodando = false;
+if (astro15.rafId) {
+cancelAnimationFrame(astro15.rafId);
+astro15.rafId = null;
 }
-if (astro22.timerInterval) {
-clearInterval(astro22.timerInterval);
-astro22.timerInterval = null;
-}
-}
-
-function ouvirAlvoAstro22() {
-if (astro22.alvoAtual) {
-falarEspanhol(astro22.alvoAtual.es);
+if (astro15.timerInterval) {
+clearInterval(astro15.timerInterval);
+astro15.timerInterval = null;
 }
 }
 
-function iniciarOuAvancarAstro22() {
-redimensionarCanvasAstro22();
-if (astro22.concluido) {
-astro22.faseIdx = 0;
-astro22.concluido = false;
+function ouvirAlvoAstro15() {
+if (astro15.alvoAtual) {
+falarEspanhol(astro15.alvoAtual.es);
+}
 }
 
-const cfg = CONFIG_FASES_ASTRO_22[astro22.faseIdx];
-astro22.acertos = 0;
-astro22.erros = 0;
-astro22.particulas = [];
-astro22.flashErroAlpha = 0;
-astro22.rodando = true;
-astro22.inicioFaseMs = Date.now();
+function iniciarOuAvancarAstro15() {
+redimensionarCanvasAstro15();
+if (astro15.concluido) {
+astro15.faseIdx = 0;
+astro15.concluido = false;
+}
 
-document.getElementById('astro-fase-22').textContent = cfg.fase;
-document.getElementById('astro-meta-22').textContent = cfg.meta;
-document.getElementById('astro-prog-22').textContent = '0';
-document.getElementById('astro-timer-22').textContent = '00:00';
-document.getElementById('astro-overlay-22').classList.add('hidden');
+const cfg = CONFIG_FASES_ASTRO_15[astro15.faseIdx];
+astro15.acertos = 0;
+astro15.erros = 0;
+astro15.particulas = [];
+astro15.flashErroAlpha = 0;
+astro15.rodando = true;
+astro15.inicioFaseMs = Date.now();
 
-if (astro22.timerInterval) clearInterval(astro22.timerInterval);
-astro22.timerInterval = setInterval(() => {
-if (astro22.rodando) {
-document.getElementById('astro-timer-22').textContent = formatarTempoAstro22(Date.now() - astro22.inicioFaseMs);
+document.getElementById('astro-fase-15').textContent = cfg.fase;
+document.getElementById('astro-meta-15').textContent = cfg.meta;
+document.getElementById('astro-prog-15').textContent = '0';
+document.getElementById('astro-timer-15').textContent = '00:00';
+document.getElementById('astro-overlay-15').classList.add('hidden');
+
+if (astro15.timerInterval) clearInterval(astro15.timerInterval);
+astro15.timerInterval = setInterval(() => {
+if (astro15.rodando) {
+document.getElementById('astro-timer-15').textContent = formatarTempoAstro15(Date.now() - astro15.inicioFaseMs);
 }
 }, 500);
 
-gerarRodadaAstro22();
-loopAstro22();
+gerarRodadaAstro15();
+loopAstro15();
 }
 
-function gerarRodadaAstro22() {
-const cfg = CONFIG_FASES_ASTRO_22[astro22.faseIdx];
-let candidatos = VOCAB_ASTRO_22.filter(v => !astro22.ultimosAlvos.includes(v.es));
-if (candidatos.length === 0) candidatos = VOCAB_ASTRO_22;
+function gerarRodadaAstro15() {
+const cfg = CONFIG_FASES_ASTRO_15[astro15.faseIdx];
+let candidatos = VOCAB_ASTRO_15.filter(v => !astro15.ultimosAlvos.includes(v.es));
+if (candidatos.length === 0) candidatos = VOCAB_ASTRO_15;
 
 const escolhido = candidatos[Math.floor(Math.random() * candidatos.length)];
-astro22.alvoAtual = escolhido;
-astro22.ultimosAlvos.push(escolhido.es);
-if (astro22.ultimosAlvos.length > 7) astro22.ultimosAlvos.shift();
+astro15.alvoAtual = escolhido;
+astro15.ultimosAlvos.push(escolhido.es);
+if (astro15.ultimosAlvos.length > 7) astro15.ultimosAlvos.shift();
 
-document.getElementById('astro-target-22').textContent = escolhido.es.toUpperCase();
-document.getElementById('astro-prog-22').textContent = astro22.acertos;
+document.getElementById('astro-target-15').textContent = escolhido.es.toUpperCase();
+document.getElementById('astro-prog-15').textContent = astro15.acertos;
 
-const distratores = [...VOCAB_ASTRO_22]
+const distratores = [...VOCAB_ASTRO_15]
 .filter(v => v.es !== escolhido.es)
 .sort(() => Math.random() - 0.5)
 .slice(0, cfg.opcoes - 1);
@@ -3929,11 +4882,11 @@ const distratores = [...VOCAB_ASTRO_22]
 const opcoes = [escolhido, ...distratores].sort(() => Math.random() - 0.5);
 
 const margem = 8;
-const larguraColuna = astro22.width / cfg.opcoes;
-const pillW = Math.min(132, larguraColuna - margem * 2);
-const pillH = 44;
+const larguraColuna = astro15.width / cfg.opcoes;
+const pillW = Math.min(138, larguraColuna - margem * 2);
+const pillH = 46;
 
-astro22.asteroides = opcoes.map((op, i) => {
+astro15.asteroides = opcoes.map((op, i) => {
 const x = larguraColuna * i + (larguraColuna - pillW) / 2;
 return {
 word: op.pt.toUpperCase(),
@@ -3947,11 +4900,11 @@ speed: cfg.velocidade + Math.random() * 0.25
 });
 }
 
-function criarExplosaoAstro22(cx, cy, cor) {
+function criarExplosaoAstro15(cx, cy, cor) {
 for (let i = 0; i < 16; i++) {
 const ang = (Math.PI * 2 * i) / 16 + Math.random() * 0.3;
 const vel = Math.random() * 3.2 + 1.2;
-astro22.particulas.push({
+astro15.particulas.push({
 x: cx,
 y: cy,
 vx: Math.cos(ang) * vel,
@@ -3962,64 +4915,64 @@ color: cor
 }
 }
 
-function processarJogadaAstro22(acertou, cx, cy) {
-const cfg = CONFIG_FASES_ASTRO_22[astro22.faseIdx];
+function processarJogadaAstro15(acertou, cx, cy) {
+const cfg = CONFIG_FASES_ASTRO_15[astro15.faseIdx];
 
 if (acertou) {
-astro22.acertos++;
+astro15.acertos++;
 tocarSomAcerto();
-criarExplosaoAstro22(cx, cy, '#2ec4b6');
+criarExplosaoAstro15(cx, cy, '#2ec4b6');
 } else {
-astro22.erros++;
-astro22.flashErroAlpha = 0.35;
+astro15.erros++;
+astro15.flashErroAlpha = 0.35;
 tocarSomErro();
-criarExplosaoAstro22(cx, cy, '#e63946');
+criarExplosaoAstro15(cx, cy, '#e63946');
 }
 
-document.getElementById('astro-prog-22').textContent = astro22.acertos;
+document.getElementById('astro-prog-15').textContent = astro15.acertos;
 
-if (astro22.acertos >= cfg.meta) {
-pausarJogoAstro22();
-const tempoMs = Date.now() - astro22.inicioFaseMs;
+if (astro15.acertos >= cfg.meta) {
+pausarJogoAstro15();
+const tempoMs = Date.now() - astro15.inicioFaseMs;
 const faseNumero = cfg.fase;
-const novoRecorde = !astro22.recordes[faseNumero] || tempoMs < astro22.recordes[faseNumero];
-if (novoRecorde) astro22.recordes[faseNumero] = tempoMs;
+const novoRecorde = !astro15.recordes[faseNumero] || tempoMs < astro15.recordes[faseNumero];
+if (novoRecorde) astro15.recordes[faseNumero] = tempoMs;
 
-const overlay = document.getElementById('astro-overlay-22');
-const iconEl = document.getElementById('astro-ov-icon-22');
-const titleEl = document.getElementById('astro-ov-title-22');
-const descEl = document.getElementById('astro-ov-desc-22');
-const statsRow = document.getElementById('astro-ov-stats-22');
-const recEl = document.getElementById('astro-ov-record-22');
-const btnEl = document.getElementById('astro-ov-btn-22');
+const overlay = document.getElementById('astro-overlay-15');
+const iconEl = document.getElementById('astro-ov-icon-15');
+const titleEl = document.getElementById('astro-ov-title-15');
+const descEl = document.getElementById('astro-ov-desc-15');
+const statsRow = document.getElementById('astro-ov-stats-15');
+const recEl = document.getElementById('astro-ov-record-15');
+const btnEl = document.getElementById('astro-ov-btn-15');
 
 statsRow.style.display = 'flex';
-document.getElementById('astro-ov-hits-22').textContent = astro22.acertos;
-document.getElementById('astro-ov-misses-22').textContent = astro22.erros;
-document.getElementById('astro-ov-time-22').textContent = formatarTempoAstro22(tempoMs);
+document.getElementById('astro-ov-hits-15').textContent = astro15.acertos;
+document.getElementById('astro-ov-misses-15').textContent = astro15.erros;
+document.getElementById('astro-ov-time-15').textContent = formatarTempoAstro15(tempoMs);
 recEl.style.display = novoRecorde ? 'inline-block' : 'none';
 
-if (astro22.faseIdx < CONFIG_FASES_ASTRO_22.length - 1) {
-astro22.faseIdx++;
-const proxFase = CONFIG_FASES_ASTRO_22[astro22.faseIdx];
-iconEl.textContent = astro22.erros === 0 ? '🌟' : '⚡';
-titleEl.textContent = astro22.erros === 0 ? `Fase ${faseNumero} Impecável!` : `Fase ${faseNumero} Concluída!`;
+if (astro15.faseIdx < CONFIG_FASES_ASTRO_15.length - 1) {
+astro15.faseIdx++;
+const proxFase = CONFIG_FASES_ASTRO_15[astro15.faseIdx];
+iconEl.textContent = astro15.erros === 0 ? '🌟' : '⚡';
+titleEl.textContent = astro15.erros === 0 ? `Fase ${faseNumero} Impecável!` : `Fase ${faseNumero} Concluída!`;
 descEl.textContent = `Prepare-se: a Fase ${proxFase.fase} terá ${proxFase.opcoes} opções descendo mais rápido!`;
 btnEl.textContent = `🚀 Iniciar Fase ${proxFase.fase}`;
 } else {
-astro22.concluido = true;
+astro15.concluido = true;
 iconEl.textContent = '🏆';
 titleEl.textContent = 'Desafio Concluído!';
 descEl.textContent = 'Você venceu todas as 3 fases da Chuva de Palavras!';
 btnEl.textContent = '🔄 Jogar Novamente';
-marcarExercicioConcluido(22, 30);
+marcarExercicioConcluido(15, 30);
 }
 
 overlay.classList.remove('hidden');
 return;
 }
 
-gerarRodadaAstro22();
+gerarRodadaAstro15();
 }
 
 function desenharCapsulaArredondada(ctx, x, y, w, h, r) {
@@ -4036,17 +4989,17 @@ ctx.quadraticCurveTo(x, y, x + r, y);
 ctx.closePath();
 }
 
-function desenharFundoAstro22() {
-const ctx = astro22.ctx;
+function desenharFundoAstro15() {
+const ctx = astro15.ctx;
 if (!ctx) return;
-ctx.clearRect(0, 0, astro22.width, astro22.height);
+ctx.clearRect(0, 0, astro15.width, astro15.height);
 
-astro22.estrelas.forEach((st) => {
-if (astro22.rodando) {
+astro15.estrelas.forEach((st) => {
+if (astro15.rodando) {
 st.y += st.speed;
-if (st.y > astro22.height) {
+if (st.y > astro15.height) {
 st.y = 0;
-st.x = Math.random() * astro22.width;
+st.x = Math.random() * astro15.width;
 }
 }
 ctx.fillStyle = `rgba(255, 255, 255, ${st.alpha})`;
@@ -4056,14 +5009,14 @@ ctx.fill();
 });
 }
 
-function loopAstro22() {
-if (!astro22.rodando) return;
-const ctx = astro22.ctx;
-desenharFundoAstro22();
+function loopAstro15() {
+if (!astro15.rodando) return;
+const ctx = astro15.ctx;
+desenharFundoAstro15();
 
 let caiuAlvoCorreto = false;
 
-astro22.asteroides.forEach((ast) => {
+astro15.asteroides.forEach((ast) => {
 ast.y += ast.speed;
 
 ctx.save();
@@ -4079,10 +5032,10 @@ ctx.lineWidth = 2;
 ctx.strokeStyle = '#2ec4b6';
 ctx.stroke();
 
-let fontSize = 14;
+let fontSize = 13.5;
 ctx.font = `900 ${fontSize}px Nunito, sans-serif`;
-while (ctx.measureText(ast.word).width > ast.width - 14 && fontSize > 9) {
-fontSize--;
+while (ctx.measureText(ast.word).width > ast.width - 12 && fontSize > 8.5) {
+fontSize -= 0.5;
 ctx.font = `900 ${fontSize}px Nunito, sans-serif`;
 }
 
@@ -4092,18 +5045,18 @@ ctx.textBaseline = 'middle';
 ctx.fillText(ast.word, ast.x + ast.width / 2, ast.y + ast.height / 2 + 1);
 ctx.restore();
 
-if (ast.y > astro22.height && ast.isCorrect) {
+if (ast.y > astro15.height && ast.isCorrect) {
 caiuAlvoCorreto = true;
 }
 });
 
-for (let i = astro22.particulas.length - 1; i >= 0; i--) {
-const p = astro22.particulas[i];
+for (let i = astro15.particulas.length - 1; i >= 0; i--) {
+const p = astro15.particulas[i];
 p.x += p.vx;
 p.y += p.vy;
 p.life -= 0.045;
 if (p.life <= 0) {
-astro22.particulas.splice(i, 1);
+astro15.particulas.splice(i, 1);
 continue;
 }
 ctx.fillStyle = p.color;
@@ -4114,18 +5067,18 @@ ctx.fill();
 ctx.globalAlpha = 1;
 }
 
-if (astro22.flashErroAlpha > 0) {
-ctx.fillStyle = `rgba(230, 57, 70, ${astro22.flashErroAlpha})`;
-ctx.fillRect(0, 0, astro22.width, astro22.height);
-astro22.flashErroAlpha = Math.max(0, astro22.flashErroAlpha - 0.03);
+if (astro15.flashErroAlpha > 0) {
+ctx.fillStyle = `rgba(230, 57, 70, ${astro15.flashErroAlpha})`;
+ctx.fillRect(0, 0, astro15.width, astro15.height);
+astro15.flashErroAlpha = Math.max(0, astro15.flashErroAlpha - 0.03);
 }
 
 if (caiuAlvoCorreto) {
-processarJogadaAstro22(false, astro22.width / 2, astro22.height - 20);
+processarJogadaAstro15(false, astro15.width / 2, astro15.height - 20);
 }
 
-if (astro22.rodando) {
-astro22.rafId = requestAnimationFrame(loopAstro22);
+if (astro15.rodando) {
+astro15.rafId = requestAnimationFrame(loopAstro15);
 }
 }
 
@@ -4168,8 +5121,8 @@ const concluidas = JSON.parse(localStorage.getItem('faleandgo_completed_lessons'
 if (!concluidas.includes(LESSON_ID)) {
 concluidas.push(LESSON_ID);
 }
-if (!concluidas.includes('aula6')) {
-concluidas.push('aula6');
+if (!concluidas.includes('aula5')) {
+concluidas.push('aula5');
 }
 localStorage.setItem('faleandgo_completed_lessons', JSON.stringify(concluidas));
 
@@ -4217,7 +5170,7 @@ obterAudioContext();
 }, { once: true });
 
 // Inicialização dos componentes dinâmicos + registro na trilha
-(function initAula6() {
+(function initAula5() {
 const visitadas = JSON.parse(localStorage.getItem('faleandgo_visited_lessons') || '[]');
 if (!visitadas.includes(LESSON_ID)) {
 visitadas.push(LESSON_ID);
@@ -4226,11 +5179,8 @@ localStorage.setItem('faleandgo_visited_lessons', JSON.stringify(visitadas));
 
 iniciarBaloesMascote();
 atualizarPlacarTopo();
-inicializarMonteADupla(12);
-renderizarBatePapo(9);
-renderizarBatePapo(17);
-iniciarExercicioDialogo20();
-inicializarJogoAstro22();
+iniciarExercicioDialogo14();
+inicializarJogoAstro15();
 })();
 </script>
 </body>
