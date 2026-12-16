@@ -711,12 +711,46 @@
         <span style="font-size:18px;">🎓</span>
         <span>Aulas</span>
       </div>
-      <div class="nav-item" onclick="window.location.href='aulas_basicas.html'">
+      <div class="nav-item" id="nav-exercicios" onclick="abrirCentralExercicios()" style="color: #ffb703;">
         <span style="font-size:18px;">🎮</span>
         <span>Exercícios</span>
       </div>
     </div>
 
+  </div>
+
+
+  <!-- MODAL CENTRAL DE EXERCÍCIOS -->
+  <div id="exercises-modal" class="modal-overlay">
+    <div class="modal-box" style="max-width: 370px; text-align: left;">
+      <div style="text-align: center; margin-bottom: 12px;">
+        <div style="font-size: 38px; margin-bottom: 4px;">🎮</div>
+        <div class="modal-title" style="margin-bottom: 4px;">Central de Exercícios</div>
+        <div class="modal-desc" style="font-size: 12.5px;">Pratique vocabulário, pronúncia e reflexos no idioma.</div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <button type="button" onclick="irParaTreinoRapido()" style="width: 100%; background: #eef4f8; border: 2px solid #ffb703; border-radius: 14px; padding: 12px 14px; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;">
+          <div>
+            <div style="font-size: 14px; font-weight: 900; color: #0b2545;">⚡ Treino Rápido</div>
+            <div style="font-size: 11.5px; font-weight: 700; color: #5c677d; margin-top: 2px;">Esteira de voz com categorias, blocos de 20 e repescagem</div>
+          </div>
+          <span style="background: #ffb703; color: #0b2545; font-size: 11px; font-weight: 900; padding: 5px 9px; border-radius: 10px; white-space: nowrap;">Jogar</span>
+        </button>
+
+        <div style="background: #f8fafc; border: 1.5px dashed #cbd5e1; border-radius: 14px; padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px; opacity: 0.72;">
+          <div>
+            <div style="font-size: 13px; font-weight: 800; color: #475569;">🧩 Novos Desafios</div>
+            <div style="font-size: 11px; font-weight: 700; color: #64748b; margin-top: 1px;">Em breve na aba de exercícios</div>
+          </div>
+          <span style="background: #e2e8f0; color: #475569; font-size: 10.5px; font-weight: 800; padding: 4px 8px; border-radius: 10px;">Em breve</span>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" onclick="fecharModal('exercises-modal')">Fechar</button>
+      </div>
+    </div>
   </div>
 
   <!-- MODAL DE CENÁRIO BLOQUEADO -->
@@ -1027,6 +1061,17 @@
 
     window.addEventListener('load', atualizarPatentesXP);
     window.addEventListener('pageshow', atualizarPatentesXP);
+
+
+    // 8. CENTRAL DE EXERCÍCIOS (BOTÃO INFERIOR)
+    function abrirCentralExercicios() {
+      const modal = document.getElementById('exercises-modal');
+      if (modal) modal.classList.add('show');
+    }
+
+    function irParaTreinoRapido() {
+      window.location.href = 'treino_rapido.html';
+    }
 
   </script>
 </body>
