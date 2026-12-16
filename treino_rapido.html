@@ -1,672 +1,2565 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Treino de Vocabulário Interativo</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #FFFFFF;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            overflow: hidden;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Treino Rápido • Vocabulário | Fale&Go</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Nunito', sans-serif;
+      user-select: none;
+      -webkit-user-select: none;
+    }
 
-        /* --- TELA DE MENUu --- */
-        #menu-container {
-            width: 90%;
-            max-width: 600px;
-            height: 90vh;
-            margin-top: 5vh;
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: #FFFFFF);
-            display: flex;
-            flex-direction: column;
-            padding: 20px;
-            box-sizing: border-box;
-        }
+    body {
+      background-color: #0b2545;
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
 
-        #menu-container h2 {
-            text-align: center;
-            color: #333;
-            margin-top: 0;
-        }
+    /* --- TOPO FIXO PADRÃO FALE&GO --- */
+    .header {
+      background: #081c33;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
 
-        #block-list {
-            flex-grow: 1;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            padding-right: 10px;
-        }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
 
-        .btn-bloco {
-            padding: 15px;
-            font-size: 1.1rem;
-            background-color: #f8f9fa;
-            color: #333;
-            border: 2px solid #dee2e6;
-            cursor: pointer;
-            text-align: left;
-            font-weight: bold;
-            transition: background-color 0.2s, border-color 0.2s;
-        }
+    .back-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #ffb703;
+      font-size: 20px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s, background 0.2s;
+    }
 
-        .btn-bloco:hover {
-            background-color: #e9ecef;
-            border-color: #ced4da;
-        }
+    .back-btn:active {
+      transform: scale(0.92);
+      background: rgba(255, 255, 255, 0.18);
+    }
 
-        /* --- TELA DE TREINO --- */
-        #treino-area {
-            display: none; 
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            height: 100%;
-        }
+    .header-title {
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffffff;
+    }
 
-        #game-container {
-            width: 95%;
-            max-width: 800px;
-            height: 310px;
-            background-color: white;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 5px solid #ccc;
-            transition: background-color 0.3s, border-color 0.3s;
-        }
+    .xp-badge {
+      background: rgba(255, 183, 3, 0.18);
+      border: 1px solid #ffb703;
+      color: #ffb703;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
 
-        #word-card {
-            font-size: 2.0rem;
-            font-weight: bold;
-            color: #333;
-            position: absolute;
-            white-space: nowrap;
-            will-change: transform;
-        }
+    /* --- CONTAINER PRINCIPAL --- */
+    .container {
+      max-width: 540px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
 
-        /* Novo estilo para a dica de repescagem */
-        #dica-repescagem {
-            position: absolute;
-            bottom: 15px;
-            width: 100%;
-            text-align: center;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #6c757d;
-            display: none; /* Escondido por padrão */
-        }
+    /* --- SELETOR DE MODO (CATEGORIAS VS BLOCOS DE 20) --- */
+    .mode-switch-card {
+      background: #134074;
+      border: 2px solid rgba(46, 196, 182, 0.45);
+      border-radius: 18px;
+      padding: 12px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
 
-        #controls {
-            margin-top: 20px;
-            text-align: center;
-        }
+    .mode-switch-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
 
-        button {
-            padding: 12px 25px;
-            font-size: 1rem;
-            font-weight: bold;
-            color: white;
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            margin: 0 5px;
-            border-radius: 0; /* Botões retangulares */
-        }
+    .mode-label {
+      font-size: 12px;
+      font-weight: 900;
+      color: #2ec4b6;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
 
-        #btn-start { background-color: #007bff; }
-        #btn-start:hover { background-color: #0056b3; }
-        
-        #btn-stop { background-color: #dc3545; }
-        #btn-stop:hover { background-color: #bd2130; }
-        
-        #status {
-            margin-top: 15px;
-            font-size: 1.1rem;
-            color: #555;
-            font-weight: 500;
-            max-width: 80%;
-            text-align: center;
-        }
+    .word-count-pill {
+      background: rgba(255, 183, 3, 0.18);
+      border: 1px solid #ffb703;
+      color: #ffb703;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
 
-        .feedback-verde { background-color: #d4edda !important; border-color: #28a745 !important; }
-        .feedback-laranja { background-color: #fff3cd !important; border-color: #ffc107 !important; }
-        .feedback-vermelho { background-color: #f8d7da !important; border-color: #dc3545 !important; }
-    </style>
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .mode-tab-btn {
+      background: rgba(8, 28, 51, 0.65);
+      color: #cbd5e1;
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-tab-btn.active {
+      background: #ffb703;
+      color: #0b2545;
+      border-color: #ffb703;
+      box-shadow: 0 4px 12px rgba(255, 183, 3, 0.3);
+    }
+
+    /* --- TELA DE MENU --- */
+    #menu-container {
+      background: #ffffff;
+      color: #0b2545;
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      border: 2.5px solid #e1e9f0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .menu-header-box {
+      text-align: center;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #eef4f8;
+    }
+
+    .menu-title {
+      font-size: 18px;
+      font-weight: 900;
+      color: #0b2545;
+    }
+
+    .menu-subtitle {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #5c677d;
+      margin-top: 3px;
+    }
+
+    #block-list {
+      max-height: 430px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+
+    .btn-bloco {
+      background: #f8fafc;
+      color: #0b2545;
+      border: 2px solid #d0e1f9;
+      border-radius: 16px;
+      padding: 13px 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.18s;
+      text-align: left;
+    }
+
+    .btn-bloco:hover {
+      background: #eef4f8;
+      border-color: #134074;
+    }
+
+    .btn-bloco:active {
+      transform: scale(0.98);
+    }
+
+    .btn-bloco.completed-block {
+      background: #e6faf8;
+      border-color: #2ec4b6;
+    }
+
+    .bloco-main-title {
+      font-size: 14.5px;
+      font-weight: 900;
+      color: #0b2545;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .bloco-meta {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #5c677d;
+      margin-top: 2px;
+    }
+
+    .bloco-badge {
+      background: #134074;
+      color: #ffb703;
+      font-size: 11px;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .btn-bloco.completed-block .bloco-badge {
+      background: #2ec4b6;
+      color: #ffffff;
+    }
+
+    /* --- TELA DE TREINO --- */
+    #treino-area {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .treino-top-bar {
+      background: #134074;
+      border: 1.5px solid rgba(46, 196, 182, 0.45);
+      border-radius: 16px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+
+    .treino-cat-pill {
+      color: #ffb703;
+    }
+
+    .treino-counter-pill {
+      background: rgba(255, 255, 255, 0.12);
+      color: #2ec4b6;
+      padding: 3px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+    }
+
+    #game-container {
+      width: 100%;
+      height: 250px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f6fb 100%);
+      border-radius: 22px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 4px solid #d0e1f9;
+      transition: background 0.25s, border-color 0.25s;
+    }
+
+    #word-card {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #0b2545;
+      position: absolute;
+      white-space: nowrap;
+      will-change: transform;
+      background: #ffffff;
+      border: 2.5px solid #134074;
+      padding: 10px 20px;
+      border-radius: 16px;
+      box-shadow: 0 6px 16px rgba(11, 37, 69, 0.14);
+    }
+
+    #dica-repescagem {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(11, 37, 69, 0.92);
+      color: #ffb703;
+      border: 1.5px solid #2ec4b6;
+      border-radius: 12px;
+      padding: 7px 12px;
+      text-align: center;
+      font-size: 0.95rem;
+      font-weight: 900;
+      display: none;
+    }
+
+    .controls-card {
+      background: #ffffff;
+      color: #0b2545;
+      border-radius: 20px;
+      padding: 16px;
+      border: 2px solid #e1e9f0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      text-align: center;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-action {
+      padding: 12px 20px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 900;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s;
+      flex: 1;
+      min-width: 120px;
+    }
+
+    .btn-action:active {
+      transform: scale(0.96);
+    }
+
+    #btn-start {
+      background: #ffb703;
+      color: #0b2545;
+      box-shadow: 0 4px 12px rgba(255, 183, 3, 0.35);
+    }
+
+    #btn-stop {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 2px solid #fca5a5;
+    }
+
+    .btn-hear-hint {
+      background: #eef4f8;
+      color: #134074;
+      border: 2px solid #cbd5e1;
+    }
+
+    #status {
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #334155;
+      min-height: 22px;
+    }
+
+    .feedback-verde {
+      background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%) !important;
+      border-color: #2ec4b6 !important;
+    }
+
+    .feedback-laranja {
+      background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%) !important;
+      border-color: #ffb703 !important;
+    }
+
+    .feedback-vermelho {
+      background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%) !important;
+      border-color: #e63946 !important;
+    }
+  </style>
 </head>
 <body>
 
+  <!-- TOPO FIXO -->
+  <div class="header">
+    <div class="header-left">
+      <button class="back-btn" onclick="voltarParaApp()">←</button>
+      <div class="header-title">⚡ Treino Rápido • Espanhol</div>
+    </div>
+    <div class="xp-badge" id="xp-display">⭐ 0 XP</div>
+  </div>
+
+  <div class="container">
+
+    <!-- SELETOR DE ORGANIZAÇÃO: POR CATEGORIAS OU BLOCOS DE 20 -->
+    <div class="mode-switch-card" id="mode-switch-card">
+      <div class="mode-switch-top">
+        <span class="mode-label">Como deseja treinar?</span>
+        <span class="word-count-pill" id="total-words-badge">246 palavras</span>
+      </div>
+      <div class="mode-tabs">
+        <button type="button" class="mode-tab-btn active" id="tab-categorias" onclick="mudarModo('categorias')">
+          🗂️ Por Categorias
+        </button>
+        <button type="button" class="mode-tab-btn" id="tab-blocos20" onclick="mudarModo('blocos20')">
+          📦 Blocos de 20
+        </button>
+      </div>
+    </div>
+
+    <!-- TELA DE MENU -->
     <div id="menu-container">
-        <h2>Escolha um Bloco</h2>
-        <div id="block-list"></div>
+      <div class="menu-header-box">
+        <div class="menu-title" id="menu-heading">Escolha uma Categoria</div>
+        <div class="menu-subtitle" id="menu-sub">Fale em espanhol antes que a palavra passe. As difíceis voltam na repescagem!</div>
+      </div>
+      <div id="block-list"></div>
     </div>
 
+    <!-- TELA DE TREINO -->
     <div id="treino-area">
-        <div id="game-container">
-            <div id="word-card">Prepare-se...</div>
-            <div id="dica-repescagem"></div> 
-        </div>
+      <div class="treino-top-bar">
+        <span class="treino-cat-pill" id="treino-titulo-bloco">Categoria</span>
+        <span class="treino-counter-pill" id="treino-progresso">0 / 0</span>
+      </div>
 
-        <div id="controls">
-            <button id="btn-start" onclick="iniciarJogo()">Iniciar</button>
-            <button id="btn-stop" onclick="pararJogo()">Parar</button>
-            <div id="status">Clique em Iniciar para começar.</div>
+      <div id="game-container">
+        <div id="word-card">Clique em Iniciar</div>
+        <div id="dica-repescagem"></div>
+      </div>
+
+      <div class="controls-card">
+        <div class="btn-row">
+          <button type="button" class="btn-action" id="btn-start" onclick="iniciarJogo()">▶️ Iniciar</button>
+          <button type="button" class="btn-action btn-hear-hint" id="btn-hear" onclick="ouvirRespostaAtual()" style="display:none;">🔊 Ouvir</button>
+          <button type="button" class="btn-action" id="btn-stop" onclick="pararJogo()">⏹️ Voltar</button>
         </div>
+        <div id="status">Toque em Iniciar para começar o treino de voz.</div>
+      </div>
     </div>
 
-    <script>
-        const bancoPalavrasCompleto = [
-            { pt: "Começar", es: ["comenzar", "empezar"] },
-            { pt: "Bonito", es: ["guapo", "hermoso"] },
-            { pt: "Casa", es: ["casa"] },
-            { pt: "GuardaChuva", es: ["paraguas"] },
-            { pt: "Ciumento", es: ["celoso", "celosa"] },
-            { pt: "Tudo Bem?", es: ["qué tal", "que tal"] },
-            { pt: "Quebrado", es: ["roto"] },
-            { pt: "Janeiro", es: ["enero"] },
-            { pt: "Vermelho", es: ["rojo"] },
-            { pt: "Aniversário", es: ["cumpleaños", "cumple años"] },
-            { pt: "Distraída", es: ["despistada"] },
-            { pt: "Cartão", es: ["tarjeta"] },
-            { pt: "Dinheiro", es: ["billete", "plata", "dinero"] },
-            { pt: "Sobrancelha", es: ["ceja"] },
-            { pt: "Segunda Feira", es: ["lunes"] },
-            { pt: "Longe", es: ["lejos"] },
-            { pt: "Perto", es: ["cerca"] },
-            { pt: "Aproximando", es: ["cercando"] },
-            { pt: "Pipas", es: ["cometas"] },
-            { pt: "Binóculo", es: ["prismático"] },
-            { pt: "Fevereiro", es: ["febrero"] },
-            { pt: "Óculos", es: ["gafas"] },
-            { pt: "Devagar", es: ["despacio"] },
-            { pt: "Bum bum", es: ["trasero", "pompas", "culata"] },
-            { pt: "Dançar", es: ["bailar"] },
-            { pt: "Data", es: ["fecha"] },
-            { pt: "Terça Feira", es: ["martes"] },
-            { pt: "Lembre se", es: ["recuerda"] },
-            { pt: "Criança", es: ["niño", "criatura", "chico", "guri"] },
-            { pt: "Brinquedo", es: ["juguete"] },
-            { pt: "Acreditar", es: ["creer", "confiar"] },
-            { pt: "Esquecer", es: ["olvidar"] },
-            { pt: "Ficar", es: ["quedarse", "permanecer"] },
-            { pt: "Garfo", es: ["tenedor"] },
-            { pt: "Cadeira", es: ["silla", "asiento"] },
-            { pt: "Vassoura", es: ["escoba"] },
-            { pt: "Escritório", es: ["oficina", "despacho"] },
-            { pt: "Fuja", es: ["huye", "escapa"] },
-            { pt: "Ouvir", es: ["oír", "escuchar"] },
-            { pt: "Bochechas", es: ["mejillas", "cachetes"] },
-            { pt: "Março", es: ["marzo"] },
-            { pt: "Maio", es: ["mayo"] },
-            { pt: "Junho", es: ["junio"] },
-            { pt: "Cheio", es: ["lleno"] },
-            { pt: "Peitos", es: ["pechos", "senos"] },
-            { pt: "Joelhos", es: ["rodillas", "rojillas"] },
-            { pt: "Julho", es: ["julio"] },
-            { pt: "Agosto", es: ["agosto"] },
-            { pt: "Escada", es: ["escalera"] },
-            { pt: "Vazio", es: ["vacío"] },
-            { pt: "Mas", es: ["pero", "sino"] },
-            { pt: "Então", es: ["entonces", "luego"] },
-            { pt: "Avô", es: ["abuelo", "abuelos"] },
-            { pt: "Avó", es: ["abuela", "abuelas"] },
-            { pt: "Quinta feira", es: ["jueves"] },
-            { pt: "Sexta feira", es: ["viernes"] },
-            { pt: "Não acha?", es: ["¿no crees?", "¿no te parece?"] },
-            { pt: "Quarto (Cômodo)", es: ["cuarto", "habitación", "dormitorio"] },
-            { pt: "Cômodo", es: ["cómodo"] },
-            { pt: "Galhos", es: ["ramas"] },
-            { pt: "Derrotado", es: ["derrotado", "vencido"] },
-            { pt: "Cansado", es: ["cansado", "agotado"] },
-            { pt: "Pedras", es: ["piedras", "rocas"] },
-            { pt: "Boné", es: ["gorra", "gorro"] },
-            { pt: "Treme", es: ["tiembla", "tiemble"] },
-            { pt: "Tirar", es: ["quitar", "sacar"] },
-            { pt: "Enquanto", es: ["mientras"] },
-            { pt: "Entre", es: ["entre", "mientras"] },
-            { pt: "Fome", es: ["hambre"] },
-            { pt: "Sede", es: ["sed"] },
-            { pt: "Dor", es: ["dolor"] },
-            { pt: "Alegria", es: ["alegría"] },
-            { pt: "Medo", es: ["miedo", "temor"] },
-            { pt: "Saudade", es: ["extrañar", "echar de menos", "añoranza"] },
-            { pt: "Angústia", es: ["angustia"] },
-            { pt: "Pêssego", es: ["durazno", "melocotón"] },
-            { pt: "Mexerica", es: ["mandarina"] },
-            { pt: "Uva", es: ["uva"] },
-            { pt: "Melancia", es: ["sandía"] },
-            { pt: "Abacaxi", es: ["piña", "ananá"] },
-            { pt: "Abacate", es: ["aguacate", "palta"] },
-            { pt: "Casal", es: ["pareja"] },
-            { pt: "Rua", es: ["calle"] },
-            { pt: "Batata", es: ["papa", "papá"] },
-            { pt: "Caneta", es: ["bolígrafo", "pluma", "lapicero"] },
-            { pt: "Estragado", es: ["estropeado", "podrido", "arruinado"] },
-            { pt: "Chave de fenda", es: ["destornillador"] },
-            { pt: "Consertando", es: ["arreglando", "reparando"] },
-            { pt: "Tem", es: ["tiene"] },
-            { pt: "Faz", es: ["hace"] },
-            { pt: "Fazer", es: ["hacer"] },
-            { pt: "Vitrine", es: ["muestrario", "escaparate"] },
-            { pt: "Balcão", es: ["mostrador"] },
-            { pt: "Povoado", es: ["pueblo", "poblado"] },
-            { pt: "Amarelo", es: ["amarillo"] },
-            { pt: "Hambúrguer", es: ["hamburguesa"] },
-            { pt: "Um momento", es: ["un rato"] },
-            { pt: "Levar", es: ["llevar", "marcador"] },
-            { pt: "Chateado", es: ["enojado", "molesto", "aburrido"] },
-            { pt: "Carregam", es: ["cargan", "llevan"] },
-            { pt: "Ficam-se", es: ["quedan", "estar", "quedarse"] },
-            { pt: "Chato", es: ["aburrido", "pesado"] },
-            { pt: "Usar", es: ["usar", "utilizar", "llevar"] },
-            { pt: "Zangado", es: ["enfadado", "rabioso"] },
-            { pt: "Demorar", es: ["tardar", "demorar"] },
-            { pt: "Preciso", es: ["necesito"] },
-            { pt: "Certo", es: ["cierto", "correcto", "verdad"] },
-            { pt: "Pegar", es: ["tomar", "agarrar", "recoger"] },
-            { pt: "Lá", es: ["allá", "allí"] },
-            { pt: "Levando", es: ["llevando"] },
-            { pt: "Adiante", es: ["adelante"] },
-            { pt: "Frequentemente", es: ["a menudo", "frecuentemente"] },
-            { pt: "Preguiçoso", es: ["perezoso", "flojo"] },
-            { pt: "Treino", es: ["entrenamiento", "práctica", "entreno"] },
-            { pt: "No entanto", es: ["sin embargo", "no obstante"] },
-            { pt: "Eu gosto", es: ["mi mola", "me gusta"] },
-            { pt: "Então", es: ["entonces", "así que"] },
-            { pt: "Praça", es: ["plaza"] },
-            { pt: "Espantado", es: ["asombrado", "espantado"] },
-            { pt: "Esqueci", es: ["olvidé", "se me olvidó"] },
-            { pt: "Jantar", es: ["cenar"] },
-            { pt: "Almoço", es: ["almuerzo", "comida"] },
-            { pt: "Café da manhã", es: ["desayuno"] },
-            { pt: "Acordar", es: ["despertar", "despertarse"] },
-            { pt: "Fechado", es: ["cerrado"] },
-            { pt: "On line", es: ["en línea", "conectado"] },
-            { pt: "Pescoço", es: ["cuello"] },
-            { pt: "Eu olhei", es: ["miré", "he mirado"] },
-            { pt: "Demais", es: ["demasiado"] },
-            { pt: "Em excesso", es: ["demasiado", "excesivamente"] },
-            { pt: "Isso mesmo", es: ["así es", "exactamente"] },
-            { pt: "Que faço", es: ["que hago", "qué hago"] },
-            { pt: "Me contou", es: ["me contó", "me dijo", "me ha contado"] },
-            { pt: "Inveja", es: ["envidia"] },
-            { pt: "Concordou", es: ["estuvo de acuerdo", "accedió"] },
-            { pt: "Conseguir", es: ["lograr", "conseguir"] },
-            { pt: "Não conseguiu", es: ["no pudo", "no lo logró"] },
-            { pt: "Nele", es: ["en él"] },
-            { pt: "Neste", es: ["en este"] },
-            { pt: "Claro", es: ["claro", "por supuesto"] },
-            { pt: "Embora", es: ["aunque"] },
-            { pt: "Legal", es: ["chévere", "guay", "bacán"] },
-            { pt: "Feito", es: ["hecho"] },
-            { pt: "Pintado", es: ["pintado", "mosqueado"] },
-            { pt: "Manchado", es: ["manchado", "mosqueado"] },
-            { pt: "Fedor", es: ["hedor", "peste"] },
-            { pt: "Mau hálito", es: ["mal aliento"] },
-            { pt: "Mau cheiro", es: ["mal olor"] },
-            { pt: "Cheiro bom", es: ["buen olor", "aroma"] },
-            { pt: "Fragrância", es: ["fragancia"] },
-            { pt: "Barulho", es: ["ruido"] },
-            { pt: "Vontade", es: ["ganas", "voluntad"] },
-            { pt: "Desejo", es: ["deseo"] },
-            { pt: "Magro", es: ["flaco", "delgado"] },
-            { pt: "Gordo", es: ["gordo"] },
-            { pt: "Belo corpo", es: ["buen cuerpo", "cuerpazo"] },
-            { pt: "Pronto", es: ["listo", "preparado"] },
-            { pt: "Feijão", es: ["frijoles", "porotos", "alubias", "frijol"] },
-            { pt: "Esperto", es: ["listo", "espabilado"] },
-            { pt: "Biscoitos", es: ["galletas"] },
-            { pt: "Desenhar", es: ["dibujar"] },
-            { pt: "Sorveteria", es: ["heladería"] },
-            { pt: "Lanchonete", es: ["cafetería", "snack-bar"] },
-            { pt: "Dor de cabeça", es: ["dolor de cabeza", "jaqueca"] },
-            { pt: "Remédio", es: ["remedio", "medicamento"] },
-            { pt: "Gripe", es: ["gripe", "resfriado"] },
-            { pt: "Febre", es: ["fiebre"] },
-            { pt: "Enjoado", es: ["mareado", "con náuseas"] },
-            { pt: "Falamos", es: ["hablamos"] },
-            { pt: "Melhorar", es: ["mejorar", "recuperarse"] },
-            { pt: "Ferida", es: ["herida", "lesión"] },
-            { pt: "Farmácia", es: ["farmacia", "botica"] },
-            { pt: "Tudo bem!", es: ["vale"] },
-            { pt: "Adesivos", es: ["calcomanías"] },
-            { pt: "Tornou", es: ["hizo"] },
-            { pt: "Ovo", es: ["huevo"] },
-            { pt: "Molho", es: ["salsa"] },
-            { pt: "Verduras", es: ["verduras"] },
-            { pt: "Sinto muito", es: ["lo siento"] },
-            { pt: "Passagem", es: ["pasaje", "boleto", "billete"] },
-            { pt: "Cartão de embarque", es: ["tarjeta de embarque"] },
-            { pt: "Portão de embarque", es: ["puerta de embarque"] },
-            { pt: "Voo", es: ["vuelo"] },
-            { pt: "Bagagem de mão", es: ["equipaje de mano"] },
-            { pt: "Despachar mala", es: ["facturar equipaje", "despachar maleta"] },
-            { pt: "Passaporte", es: ["pasaporte"] },
-            { pt: "Alfândega", es: ["aduana"] },
-            { pt: "Comissário de bordo", es: ["auxiliar de vuelo", "azafata"] },
-            { pt: "Decolagem", es: ["despegue"] },
-            { pt: "Pouso", es: ["aterrizaje"] },
-            { pt: "Assento", es: ["asiento", "plaza"] },
-            { pt: "Rodoviária", es: ["terminal de autobuses", "central de autobuses"] },
-            { pt: "Ônibus", es: ["autobús", "camión", "guagua"] },
-            { pt: "Plataforma", es: ["andén", "plataforma"] },
-            { pt: "Motorista", es: ["conductor", "chofer"] },
-            { pt: "Endereço", es: ["dirección", "señas"] },
-            { pt: "Chave", es: ["llave"] },
-            { pt: "Andar", es: ["piso", "planta"] },
-            { pt: "Elevador", es: ["ascensor", "elevador"] },
-            { pt: "Virar", es: ["girar", "doblar"] },
-            { pt: "Seguir reto", es: ["seguir recto", "seguir derecho"] },
-            { pt: "Nota fiscal", es: ["factura"] },
-            { pt: "Pipoca", es: ["palomitas", "pochoclo", "cabritas"] },
-            { pt: "Trabalho", es: ["trabajo", "laburo"] },
-            { pt: "Camiseta", es: ["camiseta", "remera", "polera"] },
-            { pt: "Amigo", es: ["amigo", "che", "boludo"] },
-            { pt: "Morango", es: ["fresa", "frutilla"] },
-            { pt: "Chinelos", es: ["chanclas", "ojotas"] },
-            { pt: "Jaqueta", es: ["chaqueta", "camper"] },
-            { pt: "Milho", es: ["maíz", "choclo"] },
-            { pt: "muito bom", es: ["muy bueno"] },
-            { pt: "os preços", es: ["los precios"] },
-            { pt: "Filme", es: ["película"] },
-            { pt: "de carro", es: ["en coche"] },
-            { pt: "Eu sei", es: ["yo sé"] },
-            { pt: "Preciso", es: ["necessito", "necesito"] },
-            { pt: "Ruim", es: ["mala", "malo"] },
-            { pt: '"4"', es: ["cuatro", "cuarto"] },
-            { pt: "Viajar", es: ["viajar"] },
-            { pt: "Trabalho", es: ["trabajo", "para el trabajo"] },
-            { pt: "Ontem", es: ["ayer"] },
-            { pt: "Hoje", es: ["hoy"] },
-            { pt: "Amanhã", es: ["mañana"] },
-            { pt: "Agora", es: ["ahora"] },
-            { pt: "Frango", es: ["pollo"] },
-            { pt: "Bife de boi", es: ["filete de res"] },
-            { pt: "Porco", es: ["cerdo"] },
-            { pt: "Dirige", es: ["maneja"] },
-            { pt: "Idoso", es: ["mayores", "viejo", "anciano"] },
-            { pt: "Aposentado", es: ["jubilado"] },
-            { pt: "Desempregado", es: ["desempleados", "desempleado"] },
-            { pt: "Vocês", es: ["ustedes"] },
-            { pt: "Primavera", es: ["primavera"] },
-            { pt: "Verão", es: ["verano"] },
-            { pt: "Outono", es: ["otoño"] },
-            { pt: "Inverno", es: ["invierno"] },
-            { pt: "Casaco", es: ["abrigo"] },
-            { pt: "Colher", es: ["cuchara"] },
-            { pt: "Faca", es: ["cuchillo"] },
-            { pt: "Palitos Japoneses", es: ["palillos", "palillo"] },
-            { pt: "Tigela", es: ["tazón"] },
-            { pt: "Prato", es: ["plato", "platos"] },
-            { pt: "Caneca", es: ["taza", "tazas"] },
-            { pt: "Garrafa", es: ["botella", "botellas"] },
-            { pt: "Batatas Fritas", es: ["patatas fritas", "papas fritas"] },
-            { pt: "Fritar", es: ["freír"] },
-            { pt: "Guardanapo", es: ["servilleta"] },
-            { pt: "Moro", es: ["vivo"] },
-            { pt: "Saída", es: ["Salida"] }
-        ];
+  </div>
 
-        let palavrasDoBlocoAtual = [];
-        let listaRepescagem = [];
-        let emRepescagem = false;
-        let indicePalavraAtual = 0;
-        let palavraAtual = null;
+  <script>
+    const URL_VOLTAR_PADRAO = 'index.html';
+    const STORAGE_KEY_DONE = 'faleandgo_treino_rapido_done';
 
-        const container = document.getElementById('game-container');
-        const card = document.getElementById('word-card');
-        const dicaRepescagem = document.getElementById('dica-repescagem');
-        const menuContainer = document.getElementById('menu-container');
-        const treinoArea = document.getElementById('treino-area');
-        
-        let posicaoX = 0;
-        let idAnimacao = null;
-        const velocidade = 1.5; 
-
-        function renderizarMenu() {
-            const blockList = document.getElementById('block-list');
-            blockList.innerHTML = ''; 
-            
-            for (let i = 0; i < bancoPalavrasCompleto.length; i += 10) {
-                let fim = Math.min(i + 10, bancoPalavrasCompleto.length);
-                let btn = document.createElement('button');
-                btn.className = 'btn-bloco';
-                btn.innerText = `Bloco ${(i/10)+1} (${i+1} a ${fim})`;
-                btn.onclick = () => prepararBloco(i, fim);
-                blockList.appendChild(btn);
-            }
-        }
-
-        const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        let reconhecedor = null;
-        let microfoneAtivo = false;
-
-        if (Recognition) {
-            reconhecedor = new Recognition();
-            reconhecedor.lang = 'es-ES'; 
-            reconhecedor.continuous = false; 
-            reconhecedor.interimResults = false;
-
-            reconhecedor.onresult = (event) => {
-                const textoFalado = event.results[0][0].transcript.trim().toLowerCase();
-                verificarResposta(textoFalado);
-            };
-
-            reconhecedor.onend = () => {
-                microfoneAtivo = false;
-                if (palavraAtual) {
-                    setTimeout(AtivarMicrofone, 300);
+    const DADOS_POR_CATEGORIA = {
+        "Tempo, Dias e Estações": [
+                {
+                        "pt": "Começar",
+                        "es": [
+                                "comenzar",
+                                "empezar"
+                        ]
+                },
+                {
+                        "pt": "Janeiro",
+                        "es": [
+                                "enero"
+                        ]
+                },
+                {
+                        "pt": "Segunda Feira",
+                        "es": [
+                                "lunes"
+                        ]
+                },
+                {
+                        "pt": "Fevereiro",
+                        "es": [
+                                "febrero"
+                        ]
+                },
+                {
+                        "pt": "Data",
+                        "es": [
+                                "fecha"
+                        ]
+                },
+                {
+                        "pt": "Terça Feira",
+                        "es": [
+                                "martes"
+                        ]
+                },
+                {
+                        "pt": "Março",
+                        "es": [
+                                "marzo"
+                        ]
+                },
+                {
+                        "pt": "Maio",
+                        "es": [
+                                "mayo"
+                        ]
+                },
+                {
+                        "pt": "Junho",
+                        "es": [
+                                "junio"
+                        ]
+                },
+                {
+                        "pt": "Julho",
+                        "es": [
+                                "julio"
+                        ]
+                },
+                {
+                        "pt": "Agosto",
+                        "es": [
+                                "agosto"
+                        ]
+                },
+                {
+                        "pt": "Quinta feira",
+                        "es": [
+                                "jueves"
+                        ]
+                },
+                {
+                        "pt": "Sexta feira",
+                        "es": [
+                                "viernes"
+                        ]
+                },
+                {
+                        "pt": "Enquanto",
+                        "es": [
+                                "mientras"
+                        ]
+                },
+                {
+                        "pt": "Um momento",
+                        "es": [
+                                "un rato"
+                        ]
+                },
+                {
+                        "pt": "Demorar",
+                        "es": [
+                                "tardar",
+                                "demorar"
+                        ]
+                },
+                {
+                        "pt": "Frequentemente",
+                        "es": [
+                                "a menudo",
+                                "frecuentemente"
+                        ]
+                },
+                {
+                        "pt": "Ontem",
+                        "es": [
+                                "ayer"
+                        ]
+                },
+                {
+                        "pt": "Hoje",
+                        "es": [
+                                "hoy"
+                        ]
+                },
+                {
+                        "pt": "Amanhã",
+                        "es": [
+                                "mañana"
+                        ]
+                },
+                {
+                        "pt": "Agora",
+                        "es": [
+                                "ahora"
+                        ]
+                },
+                {
+                        "pt": "Primavera",
+                        "es": [
+                                "primavera"
+                        ]
+                },
+                {
+                        "pt": "Verão",
+                        "es": [
+                                "verano"
+                        ]
+                },
+                {
+                        "pt": "Outono",
+                        "es": [
+                                "otoño"
+                        ]
+                },
+                {
+                        "pt": "Inverno",
+                        "es": [
+                                "invierno"
+                        ]
                 }
-            };
-        }
-
-        function AtivarMicrofone() {
-            if (reconhecedor && !microfoneAtivo && palavraAtual) {
-                try { 
-                    reconhecedor.start(); 
-                    microfoneAtivo = true;
-                } catch(e) {}
-            }
-        }
-
-        function DesativarMicrofone() {
-            if (reconhecedor && microfoneAtivo) {
-                try {
-                    reconhecedor.stop();
-                    microfoneAtivo = false;
-                } catch(e) {}
-            }
-        }
-
-        function limparTextoParaComparacao(texto) {
-            return texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\w\s]/gi, '').toLowerCase().trim();
-        }
-
-        function obterDistanciaLevenshtein(a, b) {
-            const matriz = [];
-            for (let i = 0; i <= b.length; i++) matriz[i] = [i];
-            for (let j = 0; j <= a.length; j++) matriz[0][j] = j;
-
-            for (let i = 1; i <= b.length; i++) {
-                for (let j = 1; j <= a.length; j++) {
-                    if (b.charAt(i - 1) === a.charAt(j - 1)) {
-                        matriz[i][j] = matriz[i - 1][j - 1];
-                    } else {
-                        matriz[i][j] = Math.min(
-                            matriz[i - 1][j - 1] + 1, 
-                            matriz[i][j - 1] + 1,     
-                            matriz[i - 1][j] + 1      
-                        );
-                    }
+        ],
+        "Alimentação e Bebidas": [
+                {
+                        "pt": "Fome",
+                        "es": [
+                                "hambre"
+                        ]
+                },
+                {
+                        "pt": "Sede",
+                        "es": [
+                                "sed"
+                        ]
+                },
+                {
+                        "pt": "Pêssego",
+                        "es": [
+                                "durazno",
+                                "melocotón"
+                        ]
+                },
+                {
+                        "pt": "Mexerica",
+                        "es": [
+                                "mandarina"
+                        ]
+                },
+                {
+                        "pt": "Uva",
+                        "es": [
+                                "uva"
+                        ]
+                },
+                {
+                        "pt": "Melancia",
+                        "es": [
+                                "sandía"
+                        ]
+                },
+                {
+                        "pt": "Abacaxi",
+                        "es": [
+                                "piña",
+                                "ananá"
+                        ]
+                },
+                {
+                        "pt": "Abacate",
+                        "es": [
+                                "aguacate",
+                                "palta"
+                        ]
+                },
+                {
+                        "pt": "Batata",
+                        "es": [
+                                "papa",
+                                "papá"
+                        ]
+                },
+                {
+                        "pt": "Hambúrguer",
+                        "es": [
+                                "hamburguesa"
+                        ]
+                },
+                {
+                        "pt": "Jantar",
+                        "es": [
+                                "cenar"
+                        ]
+                },
+                {
+                        "pt": "Almoço",
+                        "es": [
+                                "almuerzo",
+                                "comida"
+                        ]
+                },
+                {
+                        "pt": "Café da manhã",
+                        "es": [
+                                "desayuno"
+                        ]
+                },
+                {
+                        "pt": "Feijão",
+                        "es": [
+                                "frijoles",
+                                "porotos",
+                                "alubias",
+                                "frijol"
+                        ]
+                },
+                {
+                        "pt": "Biscoitos",
+                        "es": [
+                                "galletas"
+                        ]
+                },
+                {
+                        "pt": "Sorveteria",
+                        "es": [
+                                "heladería"
+                        ]
+                },
+                {
+                        "pt": "Lanchonete",
+                        "es": [
+                                "cafetería",
+                                "snack-bar"
+                        ]
+                },
+                {
+                        "pt": "Ovo",
+                        "es": [
+                                "huevo"
+                        ]
+                },
+                {
+                        "pt": "Molho",
+                        "es": [
+                                "salsa"
+                        ]
+                },
+                {
+                        "pt": "Verduras",
+                        "es": [
+                                "verduras"
+                        ]
+                },
+                {
+                        "pt": "Pipoca",
+                        "es": [
+                                "palomitas",
+                                "pochoclo",
+                                "cabritas"
+                        ]
+                },
+                {
+                        "pt": "Morango",
+                        "es": [
+                                "fresa",
+                                "frutilla"
+                        ]
+                },
+                {
+                        "pt": "Milho",
+                        "es": [
+                                "maíz",
+                                "choclo"
+                        ]
+                },
+                {
+                        "pt": "Frango",
+                        "es": [
+                                "pollo"
+                        ]
+                },
+                {
+                        "pt": "Bife de boi",
+                        "es": [
+                                "filete de res"
+                        ]
+                },
+                {
+                        "pt": "Porco",
+                        "es": [
+                                "cerdo"
+                        ]
+                },
+                {
+                        "pt": "Batatas Fritas",
+                        "es": [
+                                "patatas fritas",
+                                "papas fritas"
+                        ]
+                },
+                {
+                        "pt": "Fritar",
+                        "es": [
+                                "freír"
+                        ]
                 }
-            }
-            return matriz[b.length][a.length];
-        }
-
-        function verificarAproximidade(palavraFalada, alternativasCorretas) {
-            const faladaLimpa = limparTextoParaComparacao(palavraFalada);
-            
-            for (let correta of alternativasCorretas) {
-                const corretaLimpa = limparTextoParaComparacao(correta);
-                const distancia = obterDistanciaLevenshtein(faladaLimpa, corretaLimpa);
-                const toleranciaMaxima = corretaLimpa.length <= 4 ? 1 : 2; 
-                if (distancia <= toleranciaMaxima) return true;
-            }
-            return false;
-        }
-
-        function prepararBloco(inicio, fim) {
-            palavrasDoBlocoAtual = bancoPalavrasCompleto.slice(inicio, fim);
-            
-            menuContainer.style.display = 'none';
-            treinoArea.style.display = 'flex';
-            
-            document.getElementById('btn-start').style.display = 'inline-block';
-            document.getElementById('btn-stop').style.display = 'none';
-            container.style.justifyContent = 'center';
-            card.innerText = "Clique em Iniciar";
-            card.style.transform = 'none';
-            dicaRepescagem.style.display = 'none'; // Garante que começa escondida
-            atualizarStatus(`Bloco selecionado. Clique em Iniciar.`);
-        }
-
-        function iniciarJogo() {
-            document.getElementById('btn-start').style.display = 'none';
-            document.getElementById('btn-stop').style.display = 'inline-block';
-            container.style.justifyContent = 'flex-start'; 
-            emRepescagem = false;
-            listaRepescagem = [];
-            indicePalavraAtual = 0;
-            
-            proximaPalavra();
-        }
-
-        function pararJogo(mensagem = "Treino finalizado.") {
-            cancelAnimationFrame(idAnimacao);
-            DesativarMicrofone();
-            
-            palavraAtual = null;
-            limparFeedbackVisual();
-            dicaRepescagem.style.display = 'none';
-            
-            treinoArea.style.display = 'none';
-            menuContainer.style.display = 'flex';
-        }
-
-        function proximaPalavra() {
-            limparFeedbackVisual();
-            cancelAnimationFrame(idAnimacao);
-
-            let listaAlvo = emRepescagem ? listaRepescagem : palavrasDoBlocoAtual;
-
-            if (indicePalavraAtual >= listaAlvo.length) {
-                DesativarMicrofone();
-                dicaRepescagem.style.display = 'none'; // Esconde a dica na transição
-
-                if (!emRepescagem && listaRepescagem.length > 0) {
-                    emRepescagem = true;
-                    indicePalavraAtual = 0;
-                    atualizarStatus("Fim do bloco! Iniciando repescagem das laranjas...");
-                    setTimeout(proximaPalavra, 2500);
-                } else {
-                    atualizarStatus(`Bloco concluído com sucesso!`);
-                    setTimeout(() => pararJogo("Bloco concluído!"), 2000); 
+        ],
+        "Pessoas, Família e Relações": [
+                {
+                        "pt": "Ciumento",
+                        "es": [
+                                "celoso",
+                                "celosa"
+                        ]
+                },
+                {
+                        "pt": "Distraída",
+                        "es": [
+                                "despistada"
+                        ]
+                },
+                {
+                        "pt": "Criança",
+                        "es": [
+                                "niño",
+                                "criatura",
+                                "chico",
+                                "guri"
+                        ]
+                },
+                {
+                        "pt": "Avô",
+                        "es": [
+                                "abuelo",
+                                "abuelos"
+                        ]
+                },
+                {
+                        "pt": "Avó",
+                        "es": [
+                                "abuela",
+                                "abuelas"
+                        ]
+                },
+                {
+                        "pt": "Casal",
+                        "es": [
+                                "pareja"
+                        ]
+                },
+                {
+                        "pt": "Amigo",
+                        "es": [
+                                "amigo",
+                                "che",
+                                "boludo"
+                        ]
+                },
+                {
+                        "pt": "Dirige",
+                        "es": [
+                                "maneja"
+                        ]
+                },
+                {
+                        "pt": "Idoso",
+                        "es": [
+                                "mayores",
+                                "viejo",
+                                "anciano"
+                        ]
+                },
+                {
+                        "pt": "Aposentado",
+                        "es": [
+                                "jubilado"
+                        ]
+                },
+                {
+                        "pt": "Desempregado",
+                        "es": [
+                                "desempleados",
+                                "desempleado"
+                        ]
+                },
+                {
+                        "pt": "Vocês",
+                        "es": [
+                                "ustedes"
+                        ]
                 }
-                return;
-            }
-
-            palavraAtual = listaAlvo[indicePalavraAtual];
-            card.innerText = palavraAtual.pt;
-            
-            // Lógica para mostrar ou esconder a dica dependendo do modo
-            if (emRepescagem) {
-                dicaRepescagem.innerText = palavraAtual.es.join(" / ");
-                dicaRepescagem.style.display = 'block';
-            } else {
-                dicaRepescagem.style.display = 'none';
-            }
-            
-            posicaoX = container.clientWidth;
-            card.style.transform = `translateX(${posicaoX}px)`;
-
-            atualizarStatus(emRepescagem ? "Repescagem! Fale em espanhol:" : "Fale em espanhol:");
-            
-            DesativarMicrofone();
-            setTimeout(AtivarMicrofone, 200);
-            
-            animarEsteira();
-        }
-
-        function animarEsteira() {
-            posicaoX -= velocidade;
-            card.style.transform = `translateX(${posicaoX}px)`;
-
-            if (posicaoX + card.offsetWidth < 0) {
-                processarErro();
-            } else {
-                idAnimacao = requestAnimationFrame(animarEsteira);
-            }
-        }
-
-        function verificarResposta(falado) {
-            if (!palavraAtual) return;
-            
-            if (verificarAproximidade(falado, palavraAtual.es)) {
-                processarAcerto();
-            } else {
-                processarErro();
-            }
-        }
-
-        function processarAcerto() {
-            cancelAnimationFrame(idAnimacao);
-            DesativarMicrofone(); 
-            container.className = "feedback-verde";
-            indicePalavraAtual++;
-            palavraAtual = null; 
-            setTimeout(proximaPalavra, 1200); 
-        }
-
-        function processarErro() {
-            cancelAnimationFrame(idAnimacao);
-            DesativarMicrofone(); 
-            
-            if (!emRepescagem) {
-                container.className = "feedback-laranja";
-                if (!listaRepescagem.includes(palavraAtual)) {
-                    listaRepescagem.push(palavraAtual);
+        ],
+        "Corpo, Saúde e Sentimentos": [
+                {
+                        "pt": "Sobrancelha",
+                        "es": [
+                                "ceja"
+                        ]
+                },
+                {
+                        "pt": "Bum bum",
+                        "es": [
+                                "trasero",
+                                "pompas",
+                                "culata"
+                        ]
+                },
+                {
+                        "pt": "Bochechas",
+                        "es": [
+                                "mejillas",
+                                "cachetes"
+                        ]
+                },
+                {
+                        "pt": "Peitos",
+                        "es": [
+                                "pechos",
+                                "senos"
+                        ]
+                },
+                {
+                        "pt": "Joelhos",
+                        "es": [
+                                "rodillas",
+                                "rojillas"
+                        ]
+                },
+                {
+                        "pt": "Dor",
+                        "es": [
+                                "dolor"
+                        ]
+                },
+                {
+                        "pt": "Alegria",
+                        "es": [
+                                "alegría"
+                        ]
+                },
+                {
+                        "pt": "Medo",
+                        "es": [
+                                "miedo",
+                                "temor"
+                        ]
+                },
+                {
+                        "pt": "Saudade",
+                        "es": [
+                                "extrañar",
+                                "echar de menos",
+                                "añoranza"
+                        ]
+                },
+                {
+                        "pt": "Angústia",
+                        "es": [
+                                "angustia"
+                        ]
+                },
+                {
+                        "pt": "Cansado",
+                        "es": [
+                                "cansado",
+                                "agotado"
+                        ]
+                },
+                {
+                        "pt": "Chateado",
+                        "es": [
+                                "enojado",
+                                "molesto",
+                                "aburrido"
+                        ]
+                },
+                {
+                        "pt": "Chato",
+                        "es": [
+                                "aburrido",
+                                "pesado"
+                        ]
+                },
+                {
+                        "pt": "Zangado",
+                        "es": [
+                                "enfadado",
+                                "rabioso"
+                        ]
+                },
+                {
+                        "pt": "Preguiçoso",
+                        "es": [
+                                "perezoso",
+                                "flojo"
+                        ]
+                },
+                {
+                        "pt": "Espantado",
+                        "es": [
+                                "asombrado",
+                                "espantado"
+                        ]
+                },
+                {
+                        "pt": "Pescoço",
+                        "es": [
+                                "cuello"
+                        ]
+                },
+                {
+                        "pt": "Inveja",
+                        "es": [
+                                "envidia"
+                        ]
+                },
+                {
+                        "pt": "Fedor",
+                        "es": [
+                                "hedor",
+                                "peste"
+                        ]
+                },
+                {
+                        "pt": "Mau hálito",
+                        "es": [
+                                "mal aliento"
+                        ]
+                },
+                {
+                        "pt": "Mau cheiro",
+                        "es": [
+                                "mal olor"
+                        ]
+                },
+                {
+                        "pt": "Cheiro bom",
+                        "es": [
+                                "buen olor",
+                                "aroma"
+                        ]
+                },
+                {
+                        "pt": "Fragrância",
+                        "es": [
+                                "fragancia"
+                        ]
+                },
+                {
+                        "pt": "Barulho",
+                        "es": [
+                                "ruido"
+                        ]
+                },
+                {
+                        "pt": "Vontade",
+                        "es": [
+                                "ganas",
+                                "voluntad"
+                        ]
+                },
+                {
+                        "pt": "Desejo",
+                        "es": [
+                                "deseo"
+                        ]
+                },
+                {
+                        "pt": "Magro",
+                        "es": [
+                                "flaco",
+                                "delgado"
+                        ]
+                },
+                {
+                        "pt": "Gordo",
+                        "es": [
+                                "gordo"
+                        ]
+                },
+                {
+                        "pt": "Belo corpo",
+                        "es": [
+                                "buen cuerpo",
+                                "cuerpazo"
+                        ]
+                },
+                {
+                        "pt": "Esperto",
+                        "es": [
+                                "listo",
+                                "espabilado"
+                        ]
+                },
+                {
+                        "pt": "Dor de cabeça",
+                        "es": [
+                                "dolor de cabeza",
+                                "jaqueca"
+                        ]
+                },
+                {
+                        "pt": "Remédio",
+                        "es": [
+                                "remedio",
+                                "medicamento"
+                        ]
+                },
+                {
+                        "pt": "Gripe",
+                        "es": [
+                                "gripe",
+                                "resfriado"
+                        ]
+                },
+                {
+                        "pt": "Febre",
+                        "es": [
+                                "fiebre"
+                        ]
+                },
+                {
+                        "pt": "Enjoado",
+                        "es": [
+                                "mareado",
+                                "con náuseas"
+                        ]
+                },
+                {
+                        "pt": "Melhorar",
+                        "es": [
+                                "mejorar",
+                                "recuperarse"
+                        ]
+                },
+                {
+                        "pt": "Ferida",
+                        "es": [
+                                "herida",
+                                "lesión"
+                        ]
+                },
+                {
+                        "pt": "Farmácia",
+                        "es": [
+                                "farmacia",
+                                "botica"
+                        ]
                 }
-            } else {
-                container.className = "feedback-vermelho";
-            }
+        ],
+        "Casa, Objetos e Roupas": [
+                {
+                        "pt": "Casa",
+                        "es": [
+                                "casa"
+                        ]
+                },
+                {
+                        "pt": "GuardaChuva",
+                        "es": [
+                                "paraguas"
+                        ]
+                },
+                {
+                        "pt": "Cartão",
+                        "es": [
+                                "tarjeta"
+                        ]
+                },
+                {
+                        "pt": "Dinheiro",
+                        "es": [
+                                "billete",
+                                "plata",
+                                "dinero"
+                        ]
+                },
+                {
+                        "pt": "Pipas",
+                        "es": [
+                                "cometas"
+                        ]
+                },
+                {
+                        "pt": "Binóculo",
+                        "es": [
+                                "prismático"
+                        ]
+                },
+                {
+                        "pt": "Óculos",
+                        "es": [
+                                "gafas"
+                        ]
+                },
+                {
+                        "pt": "Brinquedo",
+                        "es": [
+                                "juguete"
+                        ]
+                },
+                {
+                        "pt": "Garfo",
+                        "es": [
+                                "tenedor"
+                        ]
+                },
+                {
+                        "pt": "Cadeira",
+                        "es": [
+                                "silla",
+                                "asiento"
+                        ]
+                },
+                {
+                        "pt": "Vassoura",
+                        "es": [
+                                "escoba"
+                        ]
+                },
+                {
+                        "pt": "Quarto (Cômodo)",
+                        "es": [
+                                "cuarto",
+                                "habitación",
+                                "dormitorio"
+                        ]
+                },
+                {
+                        "pt": "Cômodo",
+                        "es": [
+                                "cómodo"
+                        ]
+                },
+                {
+                        "pt": "Galhos",
+                        "es": [
+                                "ramas"
+                        ]
+                },
+                {
+                        "pt": "Pedras",
+                        "es": [
+                                "piedras",
+                                "rocas"
+                        ]
+                },
+                {
+                        "pt": "Boné",
+                        "es": [
+                                "gorra",
+                                "gorro"
+                        ]
+                },
+                {
+                        "pt": "Caneta",
+                        "es": [
+                                "bolígrafo",
+                                "pluma",
+                                "lapicero"
+                        ]
+                },
+                {
+                        "pt": "Chave de fenda",
+                        "es": [
+                                "destornillador"
+                        ]
+                },
+                {
+                        "pt": "Chave",
+                        "es": [
+                                "llave"
+                        ]
+                },
+                {
+                        "pt": "Camiseta",
+                        "es": [
+                                "camiseta",
+                                "remera",
+                                "polera"
+                        ]
+                },
+                {
+                        "pt": "Chinelos",
+                        "es": [
+                                "chanclas",
+                                "ojotas"
+                        ]
+                },
+                {
+                        "pt": "Jaqueta",
+                        "es": [
+                                "chaqueta",
+                                "camper"
+                        ]
+                },
+                {
+                        "pt": "Casaco",
+                        "es": [
+                                "abrigo"
+                        ]
+                },
+                {
+                        "pt": "Colher",
+                        "es": [
+                                "cuchara"
+                        ]
+                },
+                {
+                        "pt": "Faca",
+                        "es": [
+                                "cuchillo"
+                        ]
+                },
+                {
+                        "pt": "Palitos Japoneses",
+                        "es": [
+                                "palillos",
+                                "palillo"
+                        ]
+                },
+                {
+                        "pt": "Tigela",
+                        "es": [
+                                "tazón"
+                        ]
+                },
+                {
+                        "pt": "Prato",
+                        "es": [
+                                "plato",
+                                "platos"
+                        ]
+                },
+                {
+                        "pt": "Caneca",
+                        "es": [
+                                "taza",
+                                "tazas"
+                        ]
+                },
+                {
+                        "pt": "Garrafa",
+                        "es": [
+                                "botella",
+                                "botellas"
+                        ]
+                },
+                {
+                        "pt": "Guardanapo",
+                        "es": [
+                                "servilleta"
+                        ]
+                }
+        ],
+        "Viagem, Cidade e Lugares": [
+                {
+                        "pt": "Longe",
+                        "es": [
+                                "lejos"
+                        ]
+                },
+                {
+                        "pt": "Perto",
+                        "es": [
+                                "cerca"
+                        ]
+                },
+                {
+                        "pt": "Aproximando",
+                        "es": [
+                                "cercando"
+                        ]
+                },
+                {
+                        "pt": "Devagar",
+                        "es": [
+                                "despacio"
+                        ]
+                },
+                {
+                        "pt": "Escritório",
+                        "es": [
+                                "oficina",
+                                "despacho"
+                        ]
+                },
+                {
+                        "pt": "Escada",
+                        "es": [
+                                "escalera"
+                        ]
+                },
+                {
+                        "pt": "Rua",
+                        "es": [
+                                "calle"
+                        ]
+                },
+                {
+                        "pt": "Vitrine",
+                        "es": [
+                                "muestrario",
+                                "escaparate"
+                        ]
+                },
+                {
+                        "pt": "Balcão",
+                        "es": [
+                                "mostrador"
+                        ]
+                },
+                {
+                        "pt": "Povoado",
+                        "es": [
+                                "pueblo",
+                                "poblado"
+                        ]
+                },
+                {
+                        "pt": "Lá",
+                        "es": [
+                                "allá",
+                                "allí"
+                        ]
+                },
+                {
+                        "pt": "Adiante",
+                        "es": [
+                                "adelante"
+                        ]
+                },
+                {
+                        "pt": "Praça",
+                        "es": [
+                                "plaza"
+                        ]
+                },
+                {
+                        "pt": "Passagem",
+                        "es": [
+                                "pasaje",
+                                "boleto",
+                                "billete"
+                        ]
+                },
+                {
+                        "pt": "Cartão de embarque",
+                        "es": [
+                                "tarjeta de embarque"
+                        ]
+                },
+                {
+                        "pt": "Portão de embarque",
+                        "es": [
+                                "puerta de embarque"
+                        ]
+                },
+                {
+                        "pt": "Voo",
+                        "es": [
+                                "vuelo"
+                        ]
+                },
+                {
+                        "pt": "Bagagem de mão",
+                        "es": [
+                                "equipaje de mano"
+                        ]
+                },
+                {
+                        "pt": "Despachar mala",
+                        "es": [
+                                "facturar equipaje",
+                                "despachar maleta"
+                        ]
+                },
+                {
+                        "pt": "Passaporte",
+                        "es": [
+                                "pasaporte"
+                        ]
+                },
+                {
+                        "pt": "Alfândega",
+                        "es": [
+                                "aduana"
+                        ]
+                },
+                {
+                        "pt": "Comissário de bordo",
+                        "es": [
+                                "auxiliar de vuelo",
+                                "azafata"
+                        ]
+                },
+                {
+                        "pt": "Decolagem",
+                        "es": [
+                                "despegue"
+                        ]
+                },
+                {
+                        "pt": "Pouso",
+                        "es": [
+                                "aterrizaje"
+                        ]
+                },
+                {
+                        "pt": "Assento",
+                        "es": [
+                                "asiento",
+                                "plaza"
+                        ]
+                },
+                {
+                        "pt": "Rodoviária",
+                        "es": [
+                                "terminal de autobuses",
+                                "central de autobuses"
+                        ]
+                },
+                {
+                        "pt": "Ônibus",
+                        "es": [
+                                "autobús",
+                                "camión",
+                                "guagua"
+                        ]
+                },
+                {
+                        "pt": "Plataforma",
+                        "es": [
+                                "andén",
+                                "plataforma"
+                        ]
+                },
+                {
+                        "pt": "Motorista",
+                        "es": [
+                                "conductor",
+                                "chofer"
+                        ]
+                },
+                {
+                        "pt": "Endereço",
+                        "es": [
+                                "dirección",
+                                "señas"
+                        ]
+                },
+                {
+                        "pt": "Andar",
+                        "es": [
+                                "piso",
+                                "planta"
+                        ]
+                },
+                {
+                        "pt": "Elevador",
+                        "es": [
+                                "ascensor",
+                                "elevador"
+                        ]
+                },
+                {
+                        "pt": "Virar",
+                        "es": [
+                                "girar",
+                                "doblar"
+                        ]
+                },
+                {
+                        "pt": "Seguir reto",
+                        "es": [
+                                "seguir recto",
+                                "seguir derecho"
+                        ]
+                },
+                {
+                        "pt": "Nota fiscal",
+                        "es": [
+                                "factura"
+                        ]
+                },
+                {
+                        "pt": "Saída",
+                        "es": [
+                                "Salida"
+                        ]
+                }
+        ],
+        "Ações, Verbos e Expressões": [
+                {
+                        "pt": "Bonito",
+                        "es": [
+                                "guapo",
+                                "hermoso"
+                        ]
+                },
+                {
+                        "pt": "Tudo Bem?",
+                        "es": [
+                                "qué tal",
+                                "que tal"
+                        ]
+                },
+                {
+                        "pt": "Quebrado",
+                        "es": [
+                                "roto"
+                        ]
+                },
+                {
+                        "pt": "Vermelho",
+                        "es": [
+                                "rojo"
+                        ]
+                },
+                {
+                        "pt": "Aniversário",
+                        "es": [
+                                "cumpleaños",
+                                "cumple años"
+                        ]
+                },
+                {
+                        "pt": "Dançar",
+                        "es": [
+                                "bailar"
+                        ]
+                },
+                {
+                        "pt": "Lembre se",
+                        "es": [
+                                "recuerda"
+                        ]
+                },
+                {
+                        "pt": "Acreditar",
+                        "es": [
+                                "creer",
+                                "confiar"
+                        ]
+                },
+                {
+                        "pt": "Esquecer",
+                        "es": [
+                                "olvidar"
+                        ]
+                },
+                {
+                        "pt": "Ficar",
+                        "es": [
+                                "quedarse",
+                                "permanecer"
+                        ]
+                },
+                {
+                        "pt": "Fuja",
+                        "es": [
+                                "huye",
+                                "escapa"
+                        ]
+                },
+                {
+                        "pt": "Ouvir",
+                        "es": [
+                                "oír",
+                                "escuchar"
+                        ]
+                },
+                {
+                        "pt": "Cheio",
+                        "es": [
+                                "lleno"
+                        ]
+                },
+                {
+                        "pt": "Vazio",
+                        "es": [
+                                "vacío"
+                        ]
+                },
+                {
+                        "pt": "Mas",
+                        "es": [
+                                "pero",
+                                "sino"
+                        ]
+                },
+                {
+                        "pt": "Então",
+                        "es": [
+                                "entonces",
+                                "luego"
+                        ]
+                },
+                {
+                        "pt": "Não acha?",
+                        "es": [
+                                "¿no crees?",
+                                "¿no te parece?"
+                        ]
+                },
+                {
+                        "pt": "Derrotado",
+                        "es": [
+                                "derrotado",
+                                "vencido"
+                        ]
+                },
+                {
+                        "pt": "Treme",
+                        "es": [
+                                "tiembla",
+                                "tiemble"
+                        ]
+                },
+                {
+                        "pt": "Tirar",
+                        "es": [
+                                "quitar",
+                                "sacar"
+                        ]
+                },
+                {
+                        "pt": "Entre",
+                        "es": [
+                                "entre",
+                                "mientras"
+                        ]
+                },
+                {
+                        "pt": "Estragado",
+                        "es": [
+                                "estropeado",
+                                "podrido",
+                                "arruinado"
+                        ]
+                },
+                {
+                        "pt": "Consertando",
+                        "es": [
+                                "arreglando",
+                                "reparando"
+                        ]
+                },
+                {
+                        "pt": "Tem",
+                        "es": [
+                                "tiene"
+                        ]
+                },
+                {
+                        "pt": "Faz",
+                        "es": [
+                                "hace"
+                        ]
+                },
+                {
+                        "pt": "Fazer",
+                        "es": [
+                                "hacer"
+                        ]
+                },
+                {
+                        "pt": "Amarelo",
+                        "es": [
+                                "amarillo"
+                        ]
+                },
+                {
+                        "pt": "Levar",
+                        "es": [
+                                "llevar",
+                                "marcador"
+                        ]
+                },
+                {
+                        "pt": "Carregam",
+                        "es": [
+                                "cargan",
+                                "llevan"
+                        ]
+                },
+                {
+                        "pt": "Ficam-se",
+                        "es": [
+                                "quedan",
+                                "estar",
+                                "quedarse"
+                        ]
+                },
+                {
+                        "pt": "Usar",
+                        "es": [
+                                "usar",
+                                "utilizar",
+                                "llevar"
+                        ]
+                },
+                {
+                        "pt": "Preciso",
+                        "es": [
+                                "necesito"
+                        ]
+                },
+                {
+                        "pt": "Certo",
+                        "es": [
+                                "cierto",
+                                "correcto",
+                                "verdad"
+                        ]
+                },
+                {
+                        "pt": "Pegar",
+                        "es": [
+                                "tomar",
+                                "agarrar",
+                                "recoger"
+                        ]
+                },
+                {
+                        "pt": "Levando",
+                        "es": [
+                                "llevando"
+                        ]
+                },
+                {
+                        "pt": "Treino",
+                        "es": [
+                                "entrenamiento",
+                                "práctica",
+                                "entreno"
+                        ]
+                },
+                {
+                        "pt": "No entanto",
+                        "es": [
+                                "sin embargo",
+                                "no obstante"
+                        ]
+                },
+                {
+                        "pt": "Eu gosto",
+                        "es": [
+                                "mi mola",
+                                "me gusta"
+                        ]
+                },
+                {
+                        "pt": "Esqueci",
+                        "es": [
+                                "olvidé",
+                                "se me olvidó"
+                        ]
+                },
+                {
+                        "pt": "Acordar",
+                        "es": [
+                                "despertar",
+                                "despertarse"
+                        ]
+                },
+                {
+                        "pt": "Fechado",
+                        "es": [
+                                "cerrado"
+                        ]
+                },
+                {
+                        "pt": "On line",
+                        "es": [
+                                "en línea",
+                                "conectado"
+                        ]
+                },
+                {
+                        "pt": "Eu olhei",
+                        "es": [
+                                "miré",
+                                "he mirado"
+                        ]
+                },
+                {
+                        "pt": "Demais",
+                        "es": [
+                                "demasiado"
+                        ]
+                },
+                {
+                        "pt": "Em excesso",
+                        "es": [
+                                "demasiado",
+                                "excesivamente"
+                        ]
+                },
+                {
+                        "pt": "Isso mesmo",
+                        "es": [
+                                "así es",
+                                "exactamente"
+                        ]
+                },
+                {
+                        "pt": "Que faço",
+                        "es": [
+                                "que hago",
+                                "qué hago"
+                        ]
+                },
+                {
+                        "pt": "Me contou",
+                        "es": [
+                                "me contó",
+                                "me dijo",
+                                "me ha contado"
+                        ]
+                },
+                {
+                        "pt": "Concordou",
+                        "es": [
+                                "estuvo de acuerdo",
+                                "accedió"
+                        ]
+                },
+                {
+                        "pt": "Conseguir",
+                        "es": [
+                                "lograr",
+                                "conseguir"
+                        ]
+                },
+                {
+                        "pt": "Não conseguiu",
+                        "es": [
+                                "no pudo",
+                                "no lo logró"
+                        ]
+                },
+                {
+                        "pt": "Nele",
+                        "es": [
+                                "en él"
+                        ]
+                },
+                {
+                        "pt": "Neste",
+                        "es": [
+                                "en este"
+                        ]
+                },
+                {
+                        "pt": "Claro",
+                        "es": [
+                                "claro",
+                                "por supuesto"
+                        ]
+                },
+                {
+                        "pt": "Embora",
+                        "es": [
+                                "aunque"
+                        ]
+                },
+                {
+                        "pt": "Legal",
+                        "es": [
+                                "chévere",
+                                "guay",
+                                "bacán"
+                        ]
+                },
+                {
+                        "pt": "Feito",
+                        "es": [
+                                "hecho"
+                        ]
+                },
+                {
+                        "pt": "Pintado",
+                        "es": [
+                                "pintado",
+                                "mosqueado"
+                        ]
+                },
+                {
+                        "pt": "Manchado",
+                        "es": [
+                                "manchado",
+                                "mosqueado"
+                        ]
+                },
+                {
+                        "pt": "Pronto",
+                        "es": [
+                                "listo",
+                                "preparado"
+                        ]
+                },
+                {
+                        "pt": "Desenhar",
+                        "es": [
+                                "dibujar"
+                        ]
+                },
+                {
+                        "pt": "Falamos",
+                        "es": [
+                                "hablamos"
+                        ]
+                },
+                {
+                        "pt": "Tudo bem!",
+                        "es": [
+                                "vale"
+                        ]
+                },
+                {
+                        "pt": "Adesivos",
+                        "es": [
+                                "calcomanías"
+                        ]
+                },
+                {
+                        "pt": "Tornou",
+                        "es": [
+                                "hizo"
+                        ]
+                },
+                {
+                        "pt": "Sinto muito",
+                        "es": [
+                                "lo siento"
+                        ]
+                },
+                {
+                        "pt": "Trabalho",
+                        "es": [
+                                "trabajo",
+                                "laburo"
+                        ]
+                },
+                {
+                        "pt": "muito bom",
+                        "es": [
+                                "muy bueno"
+                        ]
+                },
+                {
+                        "pt": "os preços",
+                        "es": [
+                                "los precios"
+                        ]
+                },
+                {
+                        "pt": "Filme",
+                        "es": [
+                                "película"
+                        ]
+                },
+                {
+                        "pt": "de carro",
+                        "es": [
+                                "en coche"
+                        ]
+                },
+                {
+                        "pt": "Eu sei",
+                        "es": [
+                                "yo sé"
+                        ]
+                },
+                {
+                        "pt": "Ruim",
+                        "es": [
+                                "mala",
+                                "malo"
+                        ]
+                },
+                {
+                        "pt": "\"4\"",
+                        "es": [
+                                "cuatro",
+                                "cuarto"
+                        ]
+                },
+                {
+                        "pt": "Viajar",
+                        "es": [
+                                "viajar"
+                        ]
+                },
+                {
+                        "pt": "Moro",
+                        "es": [
+                                "vivo"
+                        ]
+                }
+        ]
+};
+    const BANCO_COMPLETO = Object.values(DADOS_POR_CATEGORIA).flat();
 
-            indicePalavraAtual++;
-            palavraAtual = null;
-            setTimeout(proximaPalavra, 1200);
+    let modoAtual = 'categorias';
+    let palavrasDoBlocoAtual = [];
+    let nomeBlocoAtual = '';
+    let idBlocoAtual = '';
+    let listaRepescagem = [];
+    let emRepescagem = false;
+    let indicePalavraAtual = 0;
+    let palavraAtual = null;
+
+    let posicaoX = 0;
+    let idAnimacao = null;
+    const velocidade = 1.45;
+
+    // Ponte de voz blindada (compatível com Kodular/App Inventor + Web Speech API)
+    let sessaoVozCounter = 0;
+    let sessaoVozAtiva = null;
+    let aguardandoVoz = false;
+    let ouvindoCallback = null;
+    let timestampUltimoAceite = 0;
+    let timerVozGeral = null;
+    let sharedAudioCtx = null;
+
+    const container = document.getElementById('game-container');
+    const card = document.getElementById('word-card');
+    const dicaRepescagem = document.getElementById('dica-repescagem');
+    const menuContainer = document.getElementById('menu-container');
+    const treinoArea = document.getElementById('treino-area');
+    const modeSwitchCard = document.getElementById('mode-switch-card');
+
+    function obterAudioContext() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+      if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
+      return sharedAudioCtx;
+    }
+
+    function tocarSomFeedback(tipo) {
+      try {
+        const ctx = obterAudioContext();
+        if (!ctx) return;
+        const agora = ctx.currentTime;
+        if (tipo === 'acerto') {
+          [523.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.2, agora + i * 0.08);
+            gain.gain.exponentialRampToValueAtTime(0.0001, agora + i * 0.08 + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(agora + i * 0.08);
+            osc.stop(agora + i * 0.08 + 0.22);
+          });
+        } else {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(185, agora);
+          osc.frequency.linearRampToValueAtTime(135, agora + 0.18);
+          gain.gain.setValueAtTime(0.14, agora);
+          gain.gain.exponentialRampToValueAtTime(0.0001, agora + 0.2);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(agora);
+          osc.stop(agora + 0.2);
+        }
+      } catch (e) {}
+    }
+
+    function falarEspanhol(texto) {
+      if (!texto) return;
+      if (window.AppInventor) {
+        try { window.AppInventor.setWebViewString("Falar_" + texto); } catch (e) {}
+      } else if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(texto);
+          u.lang = 'es-ES';
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+    }
+
+    function ouvirRespostaAtual() {
+      if (palavraAtual && palavraAtual.es && palavraAtual.es.length > 0) {
+        falarEspanhol(palavraAtual.es[0]);
+      }
+    }
+
+    function iniciarEscutaVoz(fallbackSimulado, callback) {
+      const agora = Date.now();
+      const atraso = Math.max(0, 1100 - (agora - timestampUltimoAceite));
+
+      sessaoVozCounter++;
+      const minhaSessao = sessaoVozCounter;
+      sessaoVozAtiva = minhaSessao;
+      aguardandoVoz = false;
+
+      ouvindoCallback = (textoRecebido) => {
+        if (!aguardandoVoz || sessaoVozAtiva !== minhaSessao) return;
+        const limpo = (textoRecebido || '').trim();
+        if (!limpo) return;
+        aguardandoVoz = false;
+        sessaoVozAtiva = null;
+        timestampUltimoAceite = Date.now();
+        callback(limpo);
+      };
+
+      if (timerVozGeral) clearTimeout(timerVozGeral);
+      timerVozGeral = setTimeout(() => {
+        if (sessaoVozAtiva !== minhaSessao || !palavraAtual) return;
+        aguardandoVoz = true;
+
+        if (window.AppInventor) {
+          try { window.AppInventor.setWebViewString("OuvirVoz_" + Date.now()); } catch (e) {}
+          return;
         }
 
-        function limparFeedbackVisual() {
-            container.className = "";
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+          setTimeout(() => { if (ouvindoCallback && palavraAtual) ouvindoCallback(fallbackSimulado); }, 900);
+          return;
         }
 
-        function atualizarStatus(texto) {
-            document.getElementById('status').innerText = texto;
+        try {
+          const rec = new SpeechRecognition();
+          rec.lang = 'es-ES';
+          rec.continuous = false;
+          rec.interimResults = false;
+          rec.onresult = (ev) => {
+            if (ouvindoCallback) ouvindoCallback(ev.results[0][0].transcript);
+          };
+          rec.onerror = () => { aguardandoVoz = false; };
+          rec.start();
+        } catch (e) {
+          aguardandoVoz = false;
         }
+      }, atraso);
+    }
 
-        window.onload = renderizarMenu;
+    function receberTextoVoz(textoOuvido) {
+      const limpo = (textoOuvido || '').trim();
+      if (limpo && aguardandoVoz && ouvindoCallback) {
+        ouvindoCallback(limpo);
+      }
+    }
 
-    </script>
+    function pararEscutaVoz() {
+      aguardandoVoz = false;
+      sessaoVozAtiva = null;
+      ouvindoCallback = null;
+      if (timerVozGeral) {
+        clearTimeout(timerVozGeral);
+        timerVozGeral = null;
+      }
+    }
+
+    function limparTextoParaComparacao(texto) {
+      return (texto || '')
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^\w\s]/gi, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function obterDistanciaLevenshtein(a, b) {
+      const matriz = [];
+      for (let i = 0; i <= b.length; i++) matriz[i] = [i];
+      for (let j = 0; j <= a.length; j++) matriz[0][j] = j;
+
+      for (let i = 1; i <= b.length; i++) {
+        for (let j = 1; j <= a.length; j++) {
+          if (b.charAt(i - 1) === a.charAt(j - 1)) {
+            matriz[i][j] = matriz[i - 1][j - 1];
+          } else {
+            matriz[i][j] = Math.min(
+              matriz[i - 1][j - 1] + 1,
+              matriz[i][j - 1] + 1,
+              matriz[i - 1][j] + 1
+            );
+          }
+        }
+      }
+      return matriz[b.length][a.length];
+    }
+
+    function verificarAproximidade(palavraFalada, alternativasCorretas) {
+      const faladaLimpa = limparTextoParaComparacao(palavraFalada);
+      if (!faladaLimpa) return false;
+      for (const correta of alternativasCorretas) {
+        const corretaLimpa = limparTextoParaComparacao(correta);
+        if (faladaLimpa.includes(corretaLimpa) || corretaLimpa.includes(faladaLimpa)) return true;
+        const distancia = obterDistanciaLevenshtein(faladaLimpa, corretaLimpa);
+        const toleranciaMaxima = corretaLimpa.length <= 4 ? 1 : 2;
+        if (distancia <= toleranciaMaxima) return true;
+      }
+      return false;
+    }
+
+    function atualizarTopoXP() {
+      const xp = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+      document.getElementById('xp-display').textContent = `⭐ ${xp} XP`;
+      document.getElementById('total-words-badge').textContent = `${BANCO_COMPLETO.length} palavras`;
+    }
+
+    function mudarModo(novoModo) {
+      modoAtual = novoModo;
+      document.getElementById('tab-categorias').classList.toggle('active', novoModo === 'categorias');
+      document.getElementById('tab-blocos20').classList.toggle('active', novoModo === 'blocos20');
+      renderizarMenu();
+    }
+
+    function renderizarMenu() {
+      const blockList = document.getElementById('block-list');
+      const heading = document.getElementById('menu-heading');
+      const sub = document.getElementById('menu-sub');
+      const concluidos = JSON.parse(localStorage.getItem(STORAGE_KEY_DONE) || '[]');
+      blockList.innerHTML = '';
+
+      if (modoAtual === 'categorias') {
+        heading.textContent = 'Escolha uma Categoria';
+        sub.textContent = 'Palavras agrupadas por tema para treinar vocabulário em contexto.';
+
+        Object.entries(DADOS_POR_CATEGORIA).forEach(([nomeCat, lista], idx) => {
+          const idBloco = `cat_${idx}`;
+          const feita = concluidos.includes(idBloco);
+          const btn = document.createElement('button');
+          btn.className = `btn-bloco ${feita ? 'completed-block' : ''}`;
+          btn.innerHTML = `
+            <div>
+              <div class="bloco-main-title">${feita ? '✅' : '🏷️'} ${nomeCat}</div>
+              <div class="bloco-meta">${lista.length} palavras em espanhol</div>
+            </div>
+            <span class="bloco-badge">${feita ? 'Concluído' : 'Treinar'}</span>
+          `;
+          btn.onclick = () => prepararTreino(idBloco, nomeCat, lista);
+          blockList.appendChild(btn);
+        });
+      } else {
+        heading.textContent = 'Blocos de 20 Palavras';
+        sub.textContent = 'Menos abas e ritmo contínuo de 20 palavras por rodada.';
+
+        const tamanho = 20;
+        for (let i = 0; i < BANCO_COMPLETO.length; i += tamanho) {
+          const fim = Math.min(i + tamanho, BANCO_COMPLETO.length);
+          const numeroBloco = Math.floor(i / tamanho) + 1;
+          const idBloco = `bloco20_${numeroBloco}`;
+          const feita = concluidos.includes(idBloco);
+          const sublista = BANCO_COMPLETO.slice(i, fim);
+
+          const btn = document.createElement('button');
+          btn.className = `btn-bloco ${feita ? 'completed-block' : ''}`;
+          btn.innerHTML = `
+            <div>
+              <div class="bloco-main-title">${feita ? '✅' : '📦'} Bloco ${numeroBloco} (${i + 1} a ${fim})</div>
+              <div class="bloco-meta">${sublista.length} palavras • Com repescagem</div>
+            </div>
+            <span class="bloco-badge">${feita ? 'Concluído' : 'Iniciar'}</span>
+          `;
+          btn.onclick = () => prepararTreino(idBloco, `Bloco ${numeroBloco} (${i + 1}–${fim})`, sublista);
+          blockList.appendChild(btn);
+        }
+      }
+    }
+
+    function prepararTreino(idBloco, titulo, lista) {
+      idBlocoAtual = idBloco;
+      nomeBlocoAtual = titulo;
+      palavrasDoBlocoAtual = [...lista];
+
+      menuContainer.style.display = 'none';
+      modeSwitchCard.style.display = 'none';
+      treinoArea.style.display = 'flex';
+
+      document.getElementById('treino-titulo-bloco').textContent = titulo;
+      document.getElementById('treino-progresso').textContent = `0 / ${palavrasDoBlocoAtual.length}`;
+      document.getElementById('btn-start').style.display = 'inline-block';
+      document.getElementById('btn-hear').style.display = 'none';
+      document.getElementById('btn-stop').style.display = 'none';
+
+      card.style.transform = 'none';
+      card.textContent = 'Pronto para começar?';
+      dicaRepescagem.style.display = 'none';
+      container.className = '';
+      atualizarStatus('Toque em "Iniciar" e fale a palavra em espanhol!');
+    }
+
+    function iniciarJogo() {
+      document.getElementById('btn-start').style.display = 'none';
+      document.getElementById('btn-hear').style.display = 'inline-block';
+      document.getElementById('btn-stop').style.display = 'inline-block';
+
+      emRepescagem = false;
+      listaRepescagem = [];
+      indicePalavraAtual = 0;
+      proximaPalavra();
+    }
+
+    function pararJogo() {
+      cancelAnimationFrame(idAnimacao);
+      pararEscutaVoz();
+      palavraAtual = null;
+      container.className = '';
+      dicaRepescagem.style.display = 'none';
+
+      treinoArea.style.display = 'none';
+      menuContainer.style.display = 'flex';
+      modeSwitchCard.style.display = 'block';
+      renderizarMenu();
+    }
+
+    function proximaPalavra() {
+      container.className = '';
+      cancelAnimationFrame(idAnimacao);
+
+      const listaAlvo = emRepescagem ? listaRepescagem : palavrasDoBlocoAtual;
+      document.getElementById('treino-progresso').textContent =
+        `${Math.min(indicePalavraAtual + 1, listaAlvo.length)} / ${listaAlvo.length}${emRepescagem ? ' • Repescagem' : ''}`;
+
+      if (indicePalavraAtual >= listaAlvo.length) {
+        pararEscutaVoz();
+        dicaRepescagem.style.display = 'none';
+
+        if (!emRepescagem && listaRepescagem.length > 0) {
+          emRepescagem = true;
+          indicePalavraAtual = 0;
+          card.style.transform = 'none';
+          card.textContent = '🔁 Repescagem!';
+          atualizarStatus('Vamos revisar as palavras que ficaram pendentes com a dica embaixo!');
+          setTimeout(proximaPalavra, 2200);
+        } else {
+          marcarBlocoConcluido();
+          card.style.transform = 'none';
+          card.textContent = '🎉 Concluído!';
+          atualizarStatus('Parabéns! +15 XP adicionados ao seu perfil.');
+          setTimeout(() => pararJogo(), 1900);
+        }
+        return;
+      }
+
+      palavraAtual = listaAlvo[indicePalavraAtual];
+      card.textContent = palavraAtual.pt;
+
+      if (emRepescagem) {
+        dicaRepescagem.textContent = `Dica: ${palavraAtual.es.join(" / ")}`;
+        dicaRepescagem.style.display = 'block';
+      } else {
+        dicaRepescagem.style.display = 'none';
+      }
+
+      posicaoX = container.clientWidth;
+      card.style.transform = `translateX(${posicaoX}px)`;
+      atualizarStatus(emRepescagem ? '🔁 Repescagem! Fale em espanhol:' : '🎙️ Fale a tradução em espanhol:');
+
+      iniciarEscutaVoz(palavraAtual.es[0], (textoFalado) => {
+        if (!palavraAtual) return;
+        if (verificarAproximidade(textoFalado, palavraAtual.es)) {
+          processarAcerto(textoFalado);
+        } else {
+          processarErro(textoFalado);
+        }
+      });
+
+      animarEsteira();
+    }
+
+    function animarEsteira() {
+      posicaoX -= velocidade;
+      card.style.transform = `translateX(${posicaoX}px)`;
+
+      if (posicaoX + card.offsetWidth < 0) {
+        processarErro('');
+      } else {
+        idAnimacao = requestAnimationFrame(animarEsteira);
+      }
+    }
+
+    function processarAcerto(falado) {
+      cancelAnimationFrame(idAnimacao);
+      pararEscutaVoz();
+      container.className = 'feedback-verde';
+      tocarSomFeedback('acerto');
+      atualizarStatus(`✅ Mandou bem! (${palavraAtual.es[0]})`);
+      indicePalavraAtual++;
+      palavraAtual = null;
+      setTimeout(proximaPalavra, 1150);
+    }
+
+    function processarErro(falado) {
+      cancelAnimationFrame(idAnimacao);
+      pararEscutaVoz();
+      tocarSomFeedback('erro');
+
+      if (!emRepescagem) {
+        container.className = 'feedback-laranja';
+        if (palavraAtual && !listaRepescagem.includes(palavraAtual)) {
+          listaRepescagem.push(palavraAtual);
+        }
+        atualizarStatus(falado ? `Ouvi "${falado}". Vai para a repescagem!` : 'Passou do tempo! Vai para a repescagem.');
+      } else {
+        container.className = 'feedback-vermelho';
+        atualizarStatus(`Resp.: ${palavraAtual ? palavraAtual.es.join(' / ') : ''}`);
+      }
+
+      indicePalavraAtual++;
+      palavraAtual = null;
+      setTimeout(proximaPalavra, 1250);
+    }
+
+    function marcarBlocoConcluido() {
+      if (!idBlocoAtual) return;
+      const concluidos = JSON.parse(localStorage.getItem(STORAGE_KEY_DONE) || '[]');
+      if (!concluidos.includes(idBlocoAtual)) {
+        concluidos.push(idBlocoAtual);
+        localStorage.setItem(STORAGE_KEY_DONE, JSON.stringify(concluidos));
+        const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+        localStorage.setItem('faleandgo_xp', String(xpAtual + 15));
+        atualizarTopoXP();
+      }
+    }
+
+    function atualizarStatus(texto) {
+      document.getElementById('status').textContent = texto;
+    }
+
+    function voltarParaApp() {
+      cancelAnimationFrame(idAnimacao);
+      pararEscutaVoz();
+      if (document.referrer && document.referrer.includes('weyload.github.io') && document.referrer !== window.location.href) {
+        window.location.href = document.referrer;
+      } else {
+        window.location.href = URL_VOLTAR_PADRAO;
+      }
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && treinoArea.style.display === 'flex') {
+        pararJogo();
+      }
+    });
+
+    window.addEventListener('load', () => {
+      atualizarTopoXP();
+      renderizarMenu();
+    });
+  </script>
 </body>
 </html>
