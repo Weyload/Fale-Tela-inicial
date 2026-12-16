@@ -369,6 +369,952 @@
          os seus cards (.ex-card), diálogos (.dialogue-card) e dicas (.tip-box).
     ==================================================================== -->
 
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Aula 6 - Família, Rotina e Objetos | Fale&Go</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+/* --- MASCOTE À DIREITA + BALÃO DE FALA --- */
+.mascot-section-right {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.speech-bubble-right {
+  background: #ffffff;
+  color: #0b2545;
+  padding: 14px 18px;
+  border-radius: 18px;
+  border-top-right-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  min-height: 70px;
+  position: relative;
+  flex: 1;
+}
+
+.capybara-avatar-right {
+  height: 110px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+/* =====================================================================
+      [GUIA DE ESTILO 01] CONFIGURAÇÕES GERAIS E TOPO FIXO
+   ===================================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; user-select: none; -webkit-user-select: none; }
+body { background-color: #0b2545; color: #ffffff; min-height: 100vh; padding-bottom: 36px; overflow-x: hidden; display: flex; flex-direction: column; }
+
+.header { background: #081c33; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); position: sticky; top: 0; z-index: 100; }
+.header-left { display: flex; align-items: center; gap: 10px; }
+.back-btn { background: rgba(255,255,255,0.1); border: none; color: #ffb703; font-size: 20px; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.header-title { font-size: 15px; font-weight: 900; color: #ffffff; }
+.xp-badge { background: rgba(255, 183, 3, 0.18); border: 1px solid #ffb703; color: #ffb703; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 900; }
+
+/* =====================================================================
+      [GUIA DE ESTILO 01-B] BARRA DE ETAPAS (ESTEIRA POR SEÇÃO) + CARROSSEL
+   ===================================================================== */
+.steps-bar-wrap { max-width: 520px; width: 100%; margin: 0 auto; padding: 12px 16px 2px; }
+.steps-bar { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; }
+.step-dot { height: 10px; flex: 1; border-radius: 10px; background: rgba(255,255,255,0.18); transition: all 0.3s ease; cursor: default; }
+.step-dot.unlocked { cursor: pointer; }
+.step-dot.active { background: #ffffff; box-shadow: 0 0 8px rgba(255,255,255,0.65); }
+.step-dot.done { background: #2ec4b6; }
+.step-dot.skipped { background: #ffb703; }
+.steps-meta-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; font-weight: 800; color: #cbd5e1; }
+.steps-meta-badge { background: rgba(46, 196, 182, 0.18); border: 1px solid #2ec4b6; color: #2ec4b6; padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: 900; }
+
+.container { max-width: 520px; width: 100%; margin: 0 auto; padding: 12px 16px 24px; flex: 1; touch-action: pan-y; }
+
+.section-slide {
+  display: none;
+  width: 100%;
+}
+.section-slide.active {
+  display: block;
+  animation: slideInFromRight 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.section-slide.active.from-left {
+  animation: slideInFromLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideInFromRight {
+  0% { opacity: 0; transform: translateX(52px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideInFromLeft {
+  0% { opacity: 0; transform: translateX(-52px); }
+  100% { opacity: 1; transform: translateX(0); }
+}
+
+.section-nav-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 6px;
+}
+.btn-prev-section {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  color: #e2e8f0;
+  padding: 13px 14px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  font-weight: 900;
+  cursor: pointer;
+  flex: 1;
+  transition: all 0.2s;
+}
+.btn-prev-section:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.btn-skip-section {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 183, 3, 0.7);
+  color: #ffb703;
+  padding: 13px 14px;
+  border-radius: 14px;
+  font-size: 13.5px;
+  font-weight: 900;
+  cursor: pointer;
+  flex: 1;
+  transition: all 0.2s;
+}
+.btn-skip-section.next-unlocked {
+  background: rgba(46, 196, 182, 0.18);
+  border-color: #2ec4b6;
+  color: #2ec4b6;
+}
+
+.swipe-hint {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  color: #94a3b8;
+  margin-top: 10px;
+}
+
+/* =====================================================================
+      [GUIA DE ESTILO 02] CABEÇALHO DO PERSONAGEM ESQUERDA
+   ===================================================================== */
+.mascot-section { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+.capybara-avatar { height: 110px; width: auto; display: block; flex-shrink: 0; }
+.speech-bubble { background: #ffffff; color: #0b2545; padding: 14px 18px; border-radius: 18px; border-top-left-radius: 4px; font-size: 14px; font-weight: 700; line-height: 1.4; box-shadow: 0 6px 16px rgba(0,0,0,0.2); min-height: 70px; position: relative; flex: 1; }
+.cursor { display: inline-block; width: 2px; height: 14px; background-color: #0b2545; margin-left: 2px; animation: blink 0.7s infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* =====================================================================
+      [GUIA DE ESTILO 03] BLOCO DEMONSTRATIVO + CURIOSIDADE + DIÁLOGO MP3
+   ===================================================================== */
+.demo-media-card {
+  background: #ffffff;
+  color: #0b2545;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  border: 2px solid #e1e9f0;
+}
+.demo-media-img { width: 100%; height: auto; max-height: 230px; display: block; object-fit: cover; background: #eef4f8; }
+.demo-media-caption {
+  padding: 14px 16px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0b2545;
+  background: #f8fafc;
+  border-top: 1px solid #e1e9f0;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.culture-box {
+  background: rgba(255, 183, 3, 0.13);
+  border: 1.5px solid #ffb703;
+  border-radius: 16px;
+  padding: 13px 15px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #f1f5f9;
+}
+.culture-box strong { color: #ffb703; }
+
+.dialogue-mp3-card {
+  background: #ffffff;
+  color: #0b2545;
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  border: 2.5px solid #2ec4b6;
+}
+.dialogue-mp3-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.dialogue-mp3-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: #0b2545;
+}
+.dialogue-mp3-btn {
+  background: #134074;
+  color: #ffb703;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(19, 64, 116, 0.25);
+}
+.dialogue-line {
+  background: #f8fafc;
+  border: 1.5px solid #e1e9f0;
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.dialogue-line:last-child { margin-bottom: 0; }
+.dialogue-speaker {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #134074;
+  text-transform: uppercase;
+  margin-bottom: 3px;
+}
+.dialogue-es {
+  font-size: 14px;
+  font-weight: 900;
+  color: #0b2545;
+}
+.dialogue-pt {
+  font-size: 12px;
+  font-weight: 700;
+  color: #5c677d;
+  margin-top: 2px;
+}
+
+/* =====================================================================
+      [GUIA DE ESTILO 05] SEPARADORES DE ETAPA E CAIXAS DE DICA
+   ===================================================================== */
+.stage-divider {
+  background: linear-gradient(90deg, #0e325c 0%, #134074 100%);
+  border-left: 5px solid #2ec4b6;
+  padding: 12px 16px;
+  border-radius: 14px;
+  margin: 6px 0 14px;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  color: #ffffff;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.stage-progress-tag {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffb703;
+  padding: 3px 9px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.tip-box {
+  background: rgba(46, 196, 182, 0.14);
+  border: 1.5px solid #2ec4b6;
+  border-radius: 16px;
+  padding: 13px 15px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+.tip-box strong { color: #ffb703; }
+
+/* =====================================================================
+      [GUIA DE ESTILO 06] CARTÕES DE EXERCÍCIO PADRÃO
+   ===================================================================== */
+.ex-card {
+  background: #ffffff;
+  color: #0b2545;
+  border-radius: 20px;
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+  border: 2.5px solid #e1e9f0;
+  transition: border-color 0.25s;
+}
+.ex-card.completed { border-color: #2ec4b6; }
+.ex-question { font-size: 15.5px; font-weight: 900; color: #0b2545; margin-bottom: 14px; line-height: 1.35; }
+.options-list { display: flex; flex-direction: column; gap: 9px; }
+.opt-btn { background: #eef4f8; border: 2px solid #d0e1f9; padding: 13px 15px; border-radius: 14px; font-weight: 800; font-size: 14.5px; color: #0b2545; cursor: pointer; text-align: left; transition: all 0.18s; }
+.opt-btn.correct { background: #2ec4b6 !important; border-color: #2ec4b6 !important; color: #ffffff !important; }
+.opt-btn.wrong { background: #e63946 !important; border-color: #e63946 !important; color: #ffffff !important; }
+
+/* BLOCO ENCAPSULADO: MINI TREINO RÁPIDO (ESTEIRA DE VOZ - 20 PALAVRAS) */
+.tr-mini-card {
+  background: #134074;
+  border: 2px solid rgba(46, 196, 182, 0.45);
+  border-radius: 20px;
+  padding: 16px;
+  margin: 16px 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+}
+.tr-mini-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.tr-mini-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffb703;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.tr-mini-counter {
+  background: rgba(255, 255, 255, 0.12);
+  color: #2ec4b6;
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.tr-mini-sub {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.tr-mini-stage {
+  width: 100%;
+  height: 185px;
+  background: linear-gradient(180deg, #ffffff 0%, #f1f6fb 100%);
+  border-radius: 18px;
+  border: 3.5px solid #d0e1f9;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 2px 8px rgba(11, 37, 69, 0.08);
+  transition: background 0.25s, border-color 0.25s;
+}
+.tr-mini-stage.tr-verde {
+  background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%) !important;
+  border-color: #2ec4b6 !important;
+}
+.tr-mini-stage.tr-laranja {
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%) !important;
+  border-color: #ffb703 !important;
+}
+.tr-mini-stage.tr-vermelho {
+  background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%) !important;
+  border-color: #e63946 !important;
+}
+.tr-mini-word {
+  position: absolute;
+  white-space: nowrap;
+  will-change: transform;
+  background: #ffffff;
+  color: #0b2545;
+  font-size: 1.55rem;
+  font-weight: 900;
+  padding: 8px 18px;
+  border-radius: 14px;
+  border: 2.5px solid #134074;
+  box-shadow: 0 6px 14px rgba(11, 37, 69, 0.14);
+}
+.tr-mini-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  background: rgba(11, 37, 69, 0.92);
+  color: #ffb703;
+  border: 1.5px solid #2ec4b6;
+  border-radius: 10px;
+  padding: 5px 10px;
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 900;
+  display: none;
+}
+.tr-mini-controls {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.tr-mini-btn {
+  flex: 1;
+  min-width: 95px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: none;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+.tr-mini-btn-start {
+  background: #ffb703;
+  color: #0b2545;
+  box-shadow: 0 4px 10px rgba(255, 183, 3, 0.3);
+}
+.tr-mini-btn-hear {
+  background: #eef4f8;
+  color: #0b2545;
+}
+.tr-mini-btn-stop {
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1.5px solid #fca5a5;
+}
+.tr-mini-status {
+  margin-top: 10px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #e2e8f0;
+  text-align: center;
+  min-height: 20px;
+}
+
+/* MODAIS */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+.modal-overlay.show { display: flex; opacity: 1; visibility: visible; }
+.modal-box { background: #ffffff; color: #0b2545; padding: 24px; border-radius: 20px; text-align: center; max-width: 380px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+.modal-title { font-size: 18px; font-weight: 900; margin-bottom: 8px; }
+.modal-desc { font-size: 14px; color: #5c677d; font-weight: 700; line-height: 1.4; }
+.btn-primary { background: #ffb703; color: #0b2545; border: none; padding: 12px; border-radius: 12px; font-weight: 900; flex: 1; cursor: pointer; }
+.btn-secondary { background: #e1e9f0; color: #0b2545; border: none; padding: 12px; border-radius: 12px; font-weight: 900; flex: 1; cursor: pointer; }
+.btn-continue { background: #ffb703; color: #0b2545; border: none; padding: 14px 28px; border-radius: 50px; font-weight: 900; font-size: 16px; margin-top: 20px; cursor: pointer; width: 100%; }
+</style>
+</head>
+<body>
+
+<!-- TOPO FIXO DA AULA -->
+<div class="header">
+  <div class="header-left">
+    <button class="back-btn" onclick="confirmExit()">←</button>
+    <div class="header-title">Aula 6 • Família, Rotina e Objetos</div>
+  </div>
+  <div class="xp-badge" id="xp-display">⭐ 0 XP</div>
+</div>
+
+<!-- ESTEIRA DE ETAPAS -->
+<div class="steps-bar-wrap">
+  <div class="steps-bar" id="steps-bar">
+    <div class="step-dot active unlocked" id="sec-dot-0" onclick="irParaSecaoSeDesbloqueada(0)"></div>
+    <div class="step-dot" id="sec-dot-1" onclick="irParaSecaoSeDesbloqueada(1)"></div>
+    <div class="step-dot" id="sec-dot-2" onclick="irParaSecaoSeDesbloqueada(2)"></div>
+  </div>
+  <div class="steps-meta-row">
+    <span id="section-step-label">Seção 1 de 3 • Introdução & Etapa 1</span>
+    <span class="steps-meta-badge" id="progress-counter">0 / 15 concluídos</span>
+  </div>
+</div>
+
+<div class="container" id="swipe-area">
+
+  <!-- SEÇÃO 0: INTRODUÇÃO + CURIOSIDADE + DIÁLOGO MP3 + ETAPA 1 -->
+  <div class="section-slide active" id="section-slide-0">
+    <div class="mascot-section">
+      <img class="capybara-avatar" src="cap_vareta_livro_ladodireito.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladodireito.png';">
+      <div class="speech-bubble">
+        <span class="typed-text" data-texto="Na Aula 6 vamos falar de família, horários do dia, objetos e expressões de tempo como ainda, já e sempre!"></span><span class="cursor"></span>
+      </div>
+    </div>
+
+    <!-- CURIOSIDADE CULTURAL -->
+    <div class="culture-box">
+      🌎 <strong>Curiosidade cultural:</strong> Em muitos países de língua espanhola, o almoço costuma acontecer perto do <strong>mediodía</strong> (ou um pouco depois, em dias úteis / <em>días hábiles</em>), enquanto encontros de família nos fins de semana ou feriados podem se estender até perto da <strong>medianoche</strong>. Além disso, expressões como <strong>todavía</strong> (ainda), <strong>ya</strong> (já) e <strong>siempre</strong> (sempre) aparecem o tempo todo para situar se algo já aconteceu ou continua valendo!
+    </div>
+
+    <!-- DIÁLOGO COM MP3 (SUBSTITUA O SRC DO ÁUDIO QUANDO SUBIR O MP3 DO ELEVENLABS) -->
+    <div class="dialogue-mp3-card">
+      <div class="dialogue-mp3-header">
+        <div class="dialogue-mp3-title">🎧 Diálogo em Família (MP3)</div>
+        <button type="button" class="dialogue-mp3-btn" id="btnPlayDialogoMP3" onclick="alternarAudioDialogoMP3()">▶️ Ouvir Diálogo</button>
+      </div>
+      <audio id="audioDialogoAula6" preload="none" src="https://weyload.github.io/Fale-Tela-inicial/aula6_dialogo.mp3"></audio>
+
+      <div class="dialogue-line">
+        <div class="dialogue-speaker">🧔 Tío Mateo</div>
+        <div class="dialogue-es">¡Hola! ¿Ya tienes la llave del coche y tu libro? Hoy es día hábil y salimos al mediodía.</div>
+        <div class="dialogue-pt">Olá! Você já tem a chave do carro e seu livro? Hoje é dia útil e saímos ao meio-dia.</div>
+      </div>
+
+      <div class="dialogue-line">
+        <div class="dialogue-speaker">👩 Prima Lucía</div>
+        <div class="dialogue-es">Todavía no, tío. Busco mi bolígrafo, pero siempre dejo todo sobre la mesa. Mi hijo y mi hija ya están listos.</div>
+        <div class="dialogue-pt">Ainda não, tio. Procuro minha caneta, mas sempre deixo tudo sobre a mesa. Meu filho e minha filha já estão prontos.</div>
+      </div>
+
+      <div class="dialogue-line">
+        <div class="dialogue-speaker">🧔 Tío Mateo</div>
+        <div class="dialogue-es">Bien. Tu prima y tu primo llegan entre semana, y nuestro nieto y nuestra nieta vendrán antes de la medianoche.</div>
+        <div class="dialogue-pt">Bem. Sua prima e seu primo chegam durante a semana, e nosso neto e nossa neta virão antes da meia-noite.</div>
+      </div>
+    </div>
+
+    <!-- BLOCO DEMONSTRATIVO DE PALAVRAS DA AULA 6 -->
+    <div class="demo-media-card">
+      <div class="demo-media-caption">
+        <strong>Vocabulário em foco na Aula 6:</strong><br><br>
+        Ainda — <strong>Todavía</strong> | Já — <strong>Ya</strong> | Sempre — <strong>Siempre</strong><br>
+        Chave — <strong>La llave</strong> | Livro — <strong>El libro</strong> | Carro — <strong>El coche / El carro</strong><br>
+        Caneta — <strong>El bolígrafo / La pluma</strong><br>
+        Filho / Filha — <strong>El hijo / La hija</strong><br>
+        Tio / Tia — <strong>El tío / La tía</strong><br>
+        Primo / Prima — <strong>El primo / La prima</strong><br>
+        Neto / Neta — <strong>El nieto / La nieta</strong><br>
+        Dia de semana — <strong>Entre semana / Día de semana</strong><br>
+        Dia útil — <strong>Día hábil / Día laboral</strong><br>
+        Meio-dia — <strong>El mediodía</strong> | Meia-noite — <strong>La medianoche</strong>
+      </div>
+    </div>
+
+    <!-- MINI TREINO RÁPIDO ENCAPSULADO (20 PALAVRAS) -->
+    <div class="tr-mini-card" id="mini-treino-rapido-aula6">
+      <div class="tr-mini-header">
+        <div class="tr-mini-title">⚡ Mini Treino Rápido • 20 Palavras</div>
+        <div class="tr-mini-counter" id="trMiniCounter">0 / 20</div>
+      </div>
+      <div class="tr-mini-sub">
+        Fale a tradução em <strong>espanhol</strong> antes que a palavra saia da tela. Se errar ou passar do tempo, ela volta na repescagem!
+      </div>
+      <div class="tr-mini-stage" id="trMiniStage">
+        <div class="tr-mini-word" id="trMiniWord">Pronto para treinar?</div>
+        <div class="tr-mini-hint" id="trMiniHint"></div>
+      </div>
+      <div class="tr-mini-controls">
+        <button type="button" class="tr-mini-btn tr-mini-btn-start" id="trMiniBtnStart" onclick="TreinoRapidoMini.iniciar()">▶️ Iniciar Treino</button>
+        <button type="button" class="tr-mini-btn tr-mini-btn-hear" id="trMiniBtnHear" onclick="TreinoRapidoMini.ouvir()" style="display:none;">🔊 Ouvir</button>
+        <button type="button" class="tr-mini-btn tr-mini-btn-stop" id="trMiniBtnStop" onclick="TreinoRapidoMini.parar()" style="display:none;">⏹️ Parar</button>
+      </div>
+      <div class="tr-mini-status" id="trMiniStatus">Toque em "Iniciar Treino" para começar.</div>
+    </div>
+
+    <!-- ETAPA 1 (EXERCÍCIOS 1 A 5 SERÃO ADICIONADOS AQUI) -->
+    <div class="stage-divider">
+      <span>ETAPA 1 • VOCABULÁRIO ESSENCIAL</span>
+      <span class="stage-progress-tag" id="sec-count-0">0 / 5</span>
+    </div>
+
+    <div class="tip-box">
+      💡 <strong>Dica de voz no celular:</strong> Palavras curtas como <em>"ya"</em> ou expressões com várias palavras como <em>"entre semana"</em> ou <em>"día hábil"</em> serão trabalhadas em exercícios de escuta, montagem e associação — enquanto os exercícios de microfone priorizam palavras claras como <em>llave, libro, hijo, hija, tío, tía, primo, prima, nieto, nieta, siempre, mediodía e medianoche</em>.
+    </div>
+  </div>
+
+  <!-- SEÇÃO 1: ETAPA 2 (EXERCÍCIOS 6 A 10 SERÃO ADICIONADOS AQUI) -->
+  <div class="section-slide" id="section-slide-1">
+    <div class="stage-divider">
+      <span>ETAPA 2 • FAMÍLIA, HORÁRIOS E OBJETOS</span>
+      <span class="stage-progress-tag" id="sec-count-1">0 / 5</span>
+    </div>
+  </div>
+
+  <!-- SEÇÃO 2: ETAPA 3 (EXERCÍCIOS 11 A 15 SERÃO ADICIONADOS AQUI) -->
+  <div class="section-slide" id="section-slide-2">
+    <div class="stage-divider">
+      <span>ETAPA 3 • HORA DE FALAR, OUVIR E VER</span>
+      <span class="stage-progress-tag" id="sec-count-2">0 / 5</span>
+    </div>
+  </div>
+
+  <!-- CONTROLES DE NAVEGAÇÃO -->
+  <div class="section-nav-controls" id="section-nav-controls">
+    <button type="button" class="btn-prev-section" id="btn-prev-section" onclick="voltarSecaoAnterior()" disabled>← Etapa Anterior</button>
+    <button type="button" class="btn-skip-section" id="btn-skip-section" onclick="pularOuAvancarSecao()">Pular Etapa →</button>
+  </div>
+  <div class="swipe-hint" id="swipe-hint">Complete esta seção para deslizar para a próxima, ou toque em "Pular Etapa"</div>
+</div>
+
+<!-- MODAIS -->
+<div id="victory-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div style="font-size: 60px;">🏆</div>
+    <div style="font-size: 26px; font-weight: 900; color: #2ec4b6; margin-top: 10px;">¡Excelente Trabajo!</div>
+    <p style="font-size: 14px; font-weight: 700; color: #6c757d; margin-top: 8px;">Você completou a Aula 6!</p>
+    <button class="btn-continue" onclick="voltarParaTrilha()">Voltar para a Trilha</button>
+  </div>
+</div>
+
+<div id="exit-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div style="font-size: 40px; margin-bottom: 10px;">⚠️</div>
+    <div class="modal-title">Ainda há exercícios incompletos!</div>
+    <div class="modal-desc">Deseja terminar depois? Seu progresso atual ficará salvo.</div>
+    <div style="display: flex; gap: 10px; width: 100%; margin-top: 15px;">
+      <button class="btn-secondary" onclick="closeExitModal()">Não, continuar</button>
+      <button class="btn-primary" onclick="exitLesson()">Sim, sair</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const URL_AULAS_BASICAS = 'https://weyload.github.io/Fale-Tela-inicial/aulas_basicas.html';
+  const LESSON_ID = 'aula6_basica';
+  const TOTAL_EXERCICIOS = 15;
+  const concluidosSet = new Set();
+
+  const SECOES_AULA6 = [
+    { titulo: 'Seção 1 de 3 • Introdução & Etapa 1', nomeCurto: 'Etapa 1 (1 a 5)', exercicios: ['1','2','3','4','5'] },
+    { titulo: 'Seção 2 de 3 • Etapa 2', nomeCurto: 'Etapa 2 (6 a 10)', exercicios: ['6','7','8','9','10'] },
+    { titulo: 'Seção 3 de 3 • Etapa 3', nomeCurto: 'Etapa 3 (11 a 15)', exercicios: ['11','12','13','14','15'] }
+  ];
+
+  let secaoAtual = 0;
+  const secoesDesbloqueadas = new Set([0]);
+
+  function alternarAudioDialogoMP3() {
+    const audio = document.getElementById('audioDialogoAula6');
+    const btn = document.getElementById('btnPlayDialogoMP3');
+    if (!audio || !btn) return;
+    if (audio.paused) {
+      audio.play().catch(() => {});
+      btn.textContent = '⏸️ Pausar Diálogo';
+    } else {
+      audio.pause();
+      btn.textContent = '▶️ Ouvir Diálogo';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const audio = document.getElementById('audioDialogoAula6');
+    const btn = document.getElementById('btnPlayDialogoMP3');
+    if (audio && btn) {
+      audio.addEventListener('ended', () => { btn.textContent = '▶️ Ouvir Diálogo'; });
+    }
+  });
+
+  function atualizarInterfaceSecoes() {
+    SECOES_AULA6.forEach((sec, idx) => {
+      const dot = document.getElementById(`sec-dot-${idx}`);
+      const feitas = sec.exercicios.filter(id => concluidosSet.has(id)).length;
+      const tag = document.getElementById(`sec-count-${idx}`);
+      if (tag) tag.textContent = `${feitas} / ${sec.exercicios.length}`;
+      if (!dot) return;
+      dot.className = 'step-dot';
+      if (secoesDesbloqueadas.has(idx)) dot.classList.add('unlocked');
+      if (feitas === sec.exercicios.length) dot.classList.add('done');
+      if (idx === secaoAtual) dot.classList.add('active');
+    });
+    const label = document.getElementById('section-step-label');
+    if (label) label.textContent = SECOES_AULA6[secaoAtual].titulo;
+    const prev = document.getElementById('btn-prev-section');
+    if (prev) prev.disabled = (secaoAtual === 0);
+  }
+
+  function trocarParaSecao(novoIdx, dir = 'next') {
+    if (novoIdx < 0 || novoIdx >= SECOES_AULA6.length || novoIdx === secaoAtual) return;
+    const oldSlide = document.getElementById(`section-slide-${secaoAtual}`);
+    if (oldSlide) oldSlide.classList.remove('active', 'from-left');
+    secaoAtual = novoIdx;
+    secoesDesbloqueadas.add(novoIdx);
+    const newSlide = document.getElementById(`section-slide-${secaoAtual}`);
+    if (newSlide) {
+      newSlide.classList.remove('from-left');
+      void newSlide.offsetWidth;
+      if (dir === 'prev') newSlide.classList.add('from-left');
+      newSlide.classList.add('active');
+    }
+    atualizarInterfaceSecoes();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function irParaSecaoSeDesbloqueada(idx) {
+    if (!secoesDesbloqueadas.has(idx) || idx === secaoAtual) return;
+    trocarParaSecao(idx, idx < secaoAtual ? 'prev' : 'next');
+  }
+
+  function voltarSecaoAnterior() {
+    if (secaoAtual > 0) trocarParaSecao(secaoAtual - 1, 'prev');
+  }
+
+  function pularOuAvancarSecao() {
+    if (secaoAtual < SECOES_AULA6.length - 1) {
+      secoesDesbloqueadas.add(secaoAtual + 1);
+      trocarParaSecao(secaoAtual + 1, 'next');
+    }
+  }
+
+  function atualizarPlacarTopo() {
+    const xp = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+    document.getElementById('xp-display').textContent = `⭐ ${xp} XP`;
+    document.getElementById('progress-counter').textContent = `${concluidosSet.size} / ${TOTAL_EXERCICIOS} concluídos`;
+    atualizarInterfaceSecoes();
+  }
+
+  function marcarExercicioConcluido(numEx, xpGanho = 10) {
+    const chave = String(numEx);
+    if (concluidosSet.has(chave)) return;
+    concluidosSet.add(chave);
+    const card = document.getElementById(`card-ex-${chave}`);
+    if (card) card.classList.add('completed');
+    const xp = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+    localStorage.setItem('faleandgo_xp', String(xp + xpGanho));
+    atualizarPlacarTopo();
+  }
+
+  function falarEspanhol(texto) {
+    if (window.AppInventor) {
+      try { window.AppInventor.setWebViewString("Falar_" + texto); } catch (e) {}
+    } else if ('speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(texto);
+        u.lang = 'es-ES';
+        u.rate = 0.92;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+  }
+
+  function confirmExit() {
+    if (concluidosSet.size < TOTAL_EXERCICIOS) {
+      document.getElementById('exit-modal').classList.add('show');
+    } else {
+      voltarParaTrilha();
+    }
+  }
+  function closeExitModal() { document.getElementById('exit-modal').classList.remove('show'); }
+  function exitLesson() { voltarParaTrilha(); }
+  function voltarParaTrilha() { window.location.href = URL_AULAS_BASICAS; }
+
+  // Balões da capivara
+  (function initMascote() {
+    const obs = new IntersectionObserver((entries, o) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          const el = en.target;
+          const txt = el.getAttribute('data-texto') || '';
+          let i = 0;
+          function step() {
+            if (i < txt.length) { el.textContent += txt.charAt(i++); setTimeout(step, 28); }
+          }
+          step();
+          o.unobserve(el);
+        }
+      });
+    }, { threshold: 0.25 });
+    document.querySelectorAll('.typed-text').forEach(el => obs.observe(el));
+    atualizarPlacarTopo();
+  })();
+</script>
+
+<!-- MINI TREINO RÁPIDO ENCAPSULADO (20 PALAVRAS) -->
+<script>
+  const TreinoRapidoMini = (() => {
+    const PALAVRAS = [
+      {"pt": "Olá", "es": ["hola"]},
+      {"pt": "Obrigado", "es": ["gracias"]},
+      {"pt": "Nome", "es": ["nombre"]},
+      {"pt": "Prazer", "es": ["placer", "gusto", "mucho gusto"]},
+      {"pt": "Conhecer", "es": ["conocer"]},
+      {"pt": "Você", "es": ["tú", "tu", "usted"]},
+      {"pt": "Noite", "es": ["noche"]},
+      {"pt": "Dia", "es": ["día", "dia"]},
+      {"pt": "Manhã", "es": ["mañana"]},
+      {"pt": "Delicioso", "es": ["delicioso", "deliciosa", "rico"]},
+      {"pt": "Preciso", "es": ["necesito"]},
+      {"pt": "Garfo", "es": ["tenedor"]},
+      {"pt": "Colher", "es": ["cuchara"]},
+      {"pt": "Copo", "es": ["vaso", "copa"]},
+      {"pt": "Faca", "es": ["cuchillo"]},
+      {"pt": "Gostaria", "es": ["me gustaría", "quisiera"]},
+      {"pt": "Licença", "es": ["permiso", "con permiso", "disculpa"]},
+      {"pt": "Sapato", "es": ["zapato", "zapatos"]},
+      {"pt": "Perdão", "es": ["perdón", "disculpa", "lo siento"]},
+      {"pt": "Banheiro", "es": ["baño", "aseo", "servicio"]}
+    ];
+    const VELOCIDADE = 1.35;
+    let listaRepescagem = [], emRepescagem = false, indiceAtual = 0, palavraAtual = null, posicaoX = 0, idAnimacao = null;
+    let sessaoCounter = 0, sessaoAtiva = null, aguardandoVoz = false, callbackVoz = null, ultimoAceite = 0, timerVoz = null;
+
+    const stage = () => document.getElementById('trMiniStage');
+    const wordEl = () => document.getElementById('trMiniWord');
+    const hintEl = () => document.getElementById('trMiniHint');
+    const statusEl = () => document.getElementById('trMiniStatus');
+    const counterEl = () => document.getElementById('trMiniCounter');
+
+    function limparTexto(txt) {
+      return (txt || '').normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w\s]/gi, '').toLowerCase().trim();
+    }
+
+    function conferirResposta(falado, opcoes) {
+      const f = limparTexto(falado);
+      if (!f) return false;
+      return opcoes.some(op => {
+        const c = limparTexto(op);
+        return f.includes(c) || c.includes(f);
+      });
+    }
+
+    function pararVoz() {
+      aguardandoVoz = false; sessaoAtiva = null; callbackVoz = null;
+      if (timerVoz) { clearTimeout(timerVoz); timerVoz = null; }
+    }
+
+    function iniciarVoz(fallback, cb) {
+      const atraso = Math.max(0, 1050 - (Date.now() - ultimoAceite));
+      sessaoCounter++;
+      const minhaSessao = sessaoCounter;
+      sessaoAtiva = minhaSessao;
+      aguardandoVoz = false;
+      callbackVoz = (txt) => {
+        if (!aguardandoVoz || sessaoAtiva !== minhaSessao) return;
+        const limpo = (txt || '').trim();
+        if (!limpo) return;
+        aguardandoVoz = false; sessaoAtiva = null; ultimoAceite = Date.now();
+        cb(limpo);
+      };
+      if (timerVoz) clearTimeout(timerVoz);
+      timerVoz = setTimeout(() => {
+        if (sessaoAtiva !== minhaSessao || !palavraAtual) return;
+        aguardandoVoz = true;
+        if (window.AppInventor) {
+          try { window.AppInventor.setWebViewString("OuvirVoz_" + Date.now()); } catch (e) {}
+          return;
+        }
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) { setTimeout(() => { if (callbackVoz && palavraAtual) callbackVoz(fallback); }, 900); return; }
+        try {
+          const rec = new SR();
+          rec.lang = 'es-ES';
+          rec.onresult = (ev) => { if (callbackVoz) callbackVoz(ev.results[0][0].transcript); };
+          rec.onerror = () => { aguardandoVoz = false; };
+          rec.start();
+        } catch (e) { aguardandoVoz = false; }
+      }, atraso);
+    }
+
+    function iniciar() {
+      document.getElementById('trMiniBtnStart').style.display = 'none';
+      document.getElementById('trMiniBtnHear').style.display = 'inline-block';
+      document.getElementById('trMiniBtnStop').style.display = 'inline-block';
+      emRepescagem = false; listaRepescagem = []; indiceAtual = 0;
+      proxima();
+    }
+
+    function parar() {
+      cancelAnimationFrame(idAnimacao); pararVoz(); palavraAtual = null;
+      stage().className = 'tr-mini-stage'; hintEl().style.display = 'none';
+      wordEl().style.transform = 'none'; wordEl().textContent = 'Pronto para treinar?';
+      counterEl().textContent = `0 / ${PALAVRAS.length}`;
+      document.getElementById('trMiniBtnStart').style.display = 'inline-block';
+      document.getElementById('trMiniBtnHear').style.display = 'none';
+      document.getElementById('trMiniBtnStop').style.display = 'none';
+      statusEl().textContent = 'Treino pausado.';
+    }
+
+    function proxima() {
+      stage().className = 'tr-mini-stage';
+      cancelAnimationFrame(idAnimacao);
+      const alvo = emRepescagem ? listaRepescagem : PALAVRAS;
+      counterEl().textContent = `${Math.min(indiceAtual + 1, alvo.length)} / ${alvo.length}${emRepescagem ? ' • Repescagem' : ''}`;
+      if (indiceAtual >= alvo.length) {
+        pararVoz(); hintEl().style.display = 'none';
+        if (!emRepescagem && listaRepescagem.length > 0) {
+          emRepescagem = true; indiceAtual = 0;
+          wordEl().style.transform = 'none'; wordEl().textContent = '🔁 Repescagem!';
+          statusEl().textContent = 'Revisando palavras pendentes...';
+          setTimeout(proxima, 1800);
+        } else {
+          wordEl().style.transform = 'none'; wordEl().textContent = '🎉 Treino Concluído!';
+          statusEl().textContent = 'Excelente! Rodada concluída.';
+          document.getElementById('trMiniBtnStart').style.display = 'inline-block';
+          document.getElementById('trMiniBtnStart').textContent = '🔄 Treinar Novamente';
+          document.getElementById('trMiniBtnHear').style.display = 'none';
+          document.getElementById('trMiniBtnStop').style.display = 'none';
+        }
+        return;
+      }
+      palavraAtual = alvo[indiceAtual];
+      wordEl().textContent = palavraAtual.pt;
+      if (emRepescagem) {
+        hintEl().textContent = `Dica: ${palavraAtual.es.join(' / ')}`;
+        hintEl().style.display = 'block';
+      } else {
+        hintEl().style.display = 'none';
+      }
+      posicaoX = stage().clientWidth;
+      wordEl().style.transform = `translateX(${posicaoX}px)`;
+      statusEl().textContent = emRepescagem ? '🔁 Repescagem! Fale em espanhol:' : '🎙️ Fale em espanhol:';
+      iniciarVoz(palavraAtual.es[0], (falado) => {
+        if (!palavraAtual) return;
+        if (conferirResposta(falado, palavraAtual.es)) acerto();
+        else erro(falado);
+      });
+      animar();
+    }
+
+    function animar() {
+      posicaoX -= VELOCIDADE;
+      wordEl().style.transform = `translateX(${posicaoX}px)`;
+      if (posicaoX + wordEl().offsetWidth < 0) erro('');
+      else idAnimacao = requestAnimationFrame(animar);
+    }
+
+    function acerto() {
+      cancelAnimationFrame(idAnimacao); pararVoz();
+      stage().className = 'tr-mini-stage tr-verde';
+      statusEl().textContent = `✅ Isso mesmo! (${palavraAtual.es[0]})`;
+      indiceAtual++; palavraAtual = null;
+      setTimeout(proxima, 1000);
+    }
+
+    function erro(falado) {
+      cancelAnimationFrame(idAnimacao); pararVoz();
+      if (!emRepescagem) {
+        stage().className = 'tr-mini-stage tr-laranja';
+        if (palavraAtual && !listaRepescagem.includes(palavraAtual)) listaRepescagem.push(palavraAtual);
+        statusEl().textContent = falado ? `Ouvi "${falado}". Vai para a repescagem!` : 'Passou! Vai para a repescagem.';
+      } else {
+        stage().className = 'tr-mini-stage tr-vermelho';
+        statusEl().textContent = `Resp.: ${palavraAtual ? palavraAtual.es.join(' / ') : ''}`;
+      }
+      indiceAtual++; palavraAtual = null;
+      setTimeout(proxima, 1100);
+    }
+
+    return { iniciar, parar, ouvir: () => palavraAtual && falarEspanhol(palavraAtual.es[0]), receberTextoVoz: (t) => aguardandoVoz && callbackVoz && callbackVoz(t) };
+  })();
+</script>
+</body>
+</html>
+
     <!-- ETAPA 1 -->
     <div class="stage-divider">
       <span>ETAPA 1 • VOCABULÁRIO E VERBOS ESSENCIAIS</span>
