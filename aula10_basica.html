@@ -820,7 +820,626 @@
       <div class="tip-box">
         💡 <strong>Dica rápida:</strong> Em espanhol, <strong>"Ahora"</strong> significa <em>agora</em> (o H é mudo!) e <strong>"Mañana"</strong> tem um ñ com som de <em>nh</em> no português!
       </div>
+<!-- =========================================================================
+     BLOCO ENCAPSULADO: MINI TREINO RÁPIDO (ESTEIRA DE VOZ - 20 PALAVRAS)
+     Pronto para embutir diretamente dentro da Aula 6 (aula6_basica)
+     ========================================================================= -->
+<style>
+  .tr-mini-card {
+    background: #134074;
+    border: 2px solid rgba(46, 196, 182, 0.45);
+    border-radius: 20px;
+    padding: 16px;
+    margin: 16px 0;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+    color: #ffffff;
+  }
+  .tr-mini-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .tr-mini-title {
+    font-size: 15px;
+    font-weight: 900;
+    color: #ffb703;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tr-mini-counter {
+    background: rgba(255, 255, 255, 0.12);
+    color: #2ec4b6;
+    font-size: 11.5px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+  }
+  .tr-mini-sub {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .tr-mini-stage {
+    width: 100%;
+    height: 185px;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f6fb 100%);
+    border-radius: 18px;
+    border: 3.5px solid #d0e1f9;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 2px 8px rgba(11, 37, 69, 0.08);
+    transition: background 0.25s, border-color 0.25s;
+  }
+  .tr-mini-stage.tr-verde {
+    background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%) !important;
+    border-color: #2ec4b6 !important;
+  }
+  .tr-mini-stage.tr-laranja {
+    background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%) !important;
+    border-color: #ffb703 !important;
+  }
+  .tr-mini-stage.tr-vermelho {
+    background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%) !important;
+    border-color: #e63946 !important;
+  }
+  .tr-mini-word {
+    position: absolute;
+    white-space: nowrap;
+    will-change: transform;
+    background: #ffffff;
+    color: #0b2545;
+    font-size: 1.55rem;
+    font-weight: 900;
+    padding: 8px 18px;
+    border-radius: 14px;
+    border: 2.5px solid #134074;
+    box-shadow: 0 6px 14px rgba(11, 37, 69, 0.14);
+  }
+  .tr-mini-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    right: 10px;
+    background: rgba(11, 37, 69, 0.92);
+    color: #ffb703;
+    border: 1.5px solid #2ec4b6;
+    border-radius: 10px;
+    padding: 5px 10px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 900;
+    display: none;
+  }
+  .tr-mini-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .tr-mini-btn {
+    flex: 1;
+    min-width: 95px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: none;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: transform 0.15s;
+  }
+  .tr-mini-btn:active {
+    transform: scale(0.96);
+  }
+  .tr-mini-btn-start {
+    background: #ffb703;
+    color: #0b2545;
+    box-shadow: 0 4px 10px rgba(255, 183, 3, 0.3);
+  }
+  .tr-mini-btn-hear {
+    background: #eef4f8;
+    color: #0b2545;
+  }
+  .tr-mini-btn-stop {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1.5px solid #fca5a5;
+  }
+  .tr-mini-status {
+    margin-top: 10px;
+    font-size: 12.5px;
+    font-weight: 800;
+    color: #e2e8f0;
+    text-align: center;
+    min-height: 20px;
+  }
+</style>
 
+<div class="tr-mini-card" id="mini-treino-rapido-aula6">
+  <div class="tr-mini-header">
+    <div class="tr-mini-title">⚡ Treino Rápido • 20 Palavras Essenciais</div>
+    <div class="tr-mini-counter" id="trMiniCounter">0 / 20</div>
+  </div>
+  <div class="tr-mini-sub">
+    Fale a tradução em <strong>espanhol</strong> antes que a palavra saia da tela. Se errar ou passar do tempo, ela volta na repescagem!
+  </div>
+
+  <div class="tr-mini-stage" id="trMiniStage">
+    <div class="tr-mini-word" id="trMiniWord">Pronto para treinar?</div>
+    <div class="tr-mini-hint" id="trMiniHint"></div>
+  </div>
+
+  <div class="tr-mini-controls">
+    <button type="button" class="tr-mini-btn tr-mini-btn-start" id="trMiniBtnStart" onclick="TreinoRapidoMini.iniciar()">▶️ Iniciar Treino</button>
+    <button type="button" class="tr-mini-btn tr-mini-btn-hear" id="trMiniBtnHear" onclick="TreinoRapidoMini.ouvir()" style="display:none;">🔊 Ouvir</button>
+    <button type="button" class="tr-mini-btn tr-mini-btn-stop" id="trMiniBtnStop" onclick="TreinoRapidoMini.parar()" style="display:none;">⏹️ Parar</button>
+  </div>
+
+  <div class="tr-mini-status" id="trMiniStatus">Toque em "Iniciar Treino" para começar.</div>
+</div>
+
+<script>
+  const TreinoRapidoMini = (() => {
+    // Banco de 20 palavras (editável facilmente)
+    const PALAVRAS = [
+      {
+            "pt": "Olá",
+            "es": [
+                  "hola"
+            ]
+      },
+      {
+            "pt": "Obrigado",
+            "es": [
+                  "gracias"
+            ]
+      },
+      {
+            "pt": "Nome",
+            "es": [
+                  "nombre"
+            ]
+      },
+      {
+            "pt": "Prazer",
+            "es": [
+                  "placer",
+                  "gusto",
+                  "mucho gusto"
+            ]
+      },
+      {
+            "pt": "Conhecer",
+            "es": [
+                  "conocer"
+            ]
+      },
+      {
+            "pt": "Você",
+            "es": [
+                  "tú",
+                  "tu",
+                  "usted"
+            ]
+      },
+      {
+            "pt": "Noite",
+            "es": [
+                  "noche"
+            ]
+      },
+      {
+            "pt": "Dia",
+            "es": [
+                  "día",
+                  "dia"
+            ]
+      },
+      {
+            "pt": "Manhã",
+            "es": [
+                  "mañana"
+            ]
+      },
+      {
+            "pt": "Delicioso",
+            "es": [
+                  "delicioso",
+                  "deliciosa",
+                  "rico"
+            ]
+      },
+      {
+            "pt": "Preciso",
+            "es": [
+                  "necesito"
+            ]
+      },
+      {
+            "pt": "Garfo",
+            "es": [
+                  "tenedor"
+            ]
+      },
+      {
+            "pt": "Colher",
+            "es": [
+                  "cuchara"
+            ]
+      },
+      {
+            "pt": "Copo",
+            "es": [
+                  "vaso",
+                  "copa"
+            ]
+      },
+      {
+            "pt": "Faca",
+            "es": [
+                  "cuchillo"
+            ]
+      },
+      {
+            "pt": "Gostaria",
+            "es": [
+                  "me gustaría",
+                  "quisiera"
+            ]
+      },
+      {
+            "pt": "Licença",
+            "es": [
+                  "permiso",
+                  "con permiso",
+                  "disculpa"
+            ]
+      },
+      {
+            "pt": "Sapato",
+            "es": [
+                  "zapato",
+                  "zapatos"
+            ]
+      },
+      {
+            "pt": "Perdão",
+            "es": [
+                  "perdón",
+                  "disculpa",
+                  "lo siento"
+            ]
+      },
+      {
+            "pt": "Banheiro",
+            "es": [
+                  "baño",
+                  "aseo",
+                  "servicio"
+            ]
+      }
+];
+
+    const VELOCIDADE = 1.35;
+    let listaRepescagem = [];
+    let emRepescagem = false;
+    let indiceAtual = 0;
+    let palavraAtual = null;
+    let posicaoX = 0;
+    let idAnimacao = null;
+    let concluidoUmaVez = false;
+
+    // Controle isolado de voz e áudio
+    let sessaoCounter = 0;
+    let sessaoAtiva = null;
+    let aguardandoVoz = false;
+    let callbackVoz = null;
+    let ultimoAceite = 0;
+    let timerVoz = null;
+    let audioCtx = null;
+
+    const stage = () => document.getElementById('trMiniStage');
+    const wordEl = () => document.getElementById('trMiniWord');
+    const hintEl = () => document.getElementById('trMiniHint');
+    const statusEl = () => document.getElementById('trMiniStatus');
+    const counterEl = () => document.getElementById('trMiniCounter');
+
+    function tocarSom(tipo) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx) audioCtx = new Ctx();
+        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+        const t = audioCtx.currentTime;
+        if (tipo === 'acerto') {
+          [523.25, 783.99].forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            g.gain.setValueAtTime(0.18, t + i * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.08 + 0.2);
+            osc.connect(g);
+            g.connect(audioCtx.destination);
+            osc.start(t + i * 0.08);
+            osc.stop(t + i * 0.08 + 0.2);
+          });
+        } else {
+          const osc = audioCtx.createOscillator();
+          const g = audioCtx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(185, t);
+          osc.frequency.linearRampToValueAtTime(135, t + 0.18);
+          g.gain.setValueAtTime(0.13, t);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+          osc.connect(g);
+          g.connect(audioCtx.destination);
+          osc.start(t);
+          osc.stop(t + 0.2);
+        }
+      } catch (e) {}
+    }
+
+    function falar(texto) {
+      if (!texto) return;
+      if (window.AppInventor) {
+        try { window.AppInventor.setWebViewString("Falar_" + texto); } catch (e) {}
+      } else if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(texto);
+          u.lang = 'es-ES';
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+    }
+
+    function ouvir() {
+      if (palavraAtual && palavraAtual.es && palavraAtual.es.length > 0) {
+        falar(palavraAtual.es[0]);
+      }
+    }
+
+    function limparTexto(txt) {
+      return (txt || '')
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/[^\w\s]/gi, '')
+        .toLowerCase()
+        .trim();
+    }
+
+    function levenshtein(a, b) {
+      const m = [];
+      for (let i = 0; i <= b.length; i++) m[i] = [i];
+      for (let j = 0; j <= a.length; j++) m[0][j] = j;
+      for (let i = 1; i <= b.length; i++) {
+        for (let j = 1; j <= a.length; j++) {
+          m[i][j] = b.charAt(i - 1) === a.charAt(j - 1)
+            ? m[i - 1][j - 1]
+            : Math.min(m[i - 1][j - 1] + 1, m[i][j - 1] + 1, m[i - 1][j] + 1);
+        }
+      }
+      return m[b.length][a.length];
+    }
+
+    function conferirResposta(falado, opcoes) {
+      const f = limparTexto(falado);
+      if (!f) return false;
+      for (const op of opcoes) {
+        const c = limparTexto(op);
+        if (f.includes(c) || c.includes(f)) return true;
+        const tol = c.length <= 4 ? 1 : 2;
+        if (levenshtein(f, c) <= tol) return true;
+      }
+      return false;
+    }
+
+    function pararVoz() {
+      aguardandoVoz = false;
+      sessaoAtiva = null;
+      callbackVoz = null;
+      if (timerVoz) {
+        clearTimeout(timerVoz);
+        timerVoz = null;
+      }
+    }
+
+    function iniciarVoz(fallback, cb) {
+      const atraso = Math.max(0, 1050 - (Date.now() - ultimoAceite));
+      sessaoCounter++;
+      const minhaSessao = sessaoCounter;
+      sessaoAtiva = minhaSessao;
+      aguardandoVoz = false;
+
+      callbackVoz = (txt) => {
+        if (!aguardandoVoz || sessaoAtiva !== minhaSessao) return;
+        const limpo = (txt || '').trim();
+        if (!limpo) return;
+        aguardandoVoz = false;
+        sessaoAtiva = null;
+        ultimoAceite = Date.now();
+        cb(limpo);
+      };
+
+      if (timerVoz) clearTimeout(timerVoz);
+      timerVoz = setTimeout(() => {
+        if (sessaoAtiva !== minhaSessao || !palavraAtual) return;
+        aguardandoVoz = true;
+
+        if (window.AppInventor) {
+          try { window.AppInventor.setWebViewString("OuvirVoz_" + Date.now()); } catch (e) {}
+          return;
+        }
+
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          setTimeout(() => { if (callbackVoz && palavraAtual) callbackVoz(fallback); }, 900);
+          return;
+        }
+
+        try {
+          const rec = new SR();
+          rec.lang = 'es-ES';
+          rec.continuous = false;
+          rec.interimResults = false;
+          rec.onresult = (ev) => { if (callbackVoz) callbackVoz(ev.results[0][0].transcript); };
+          rec.onerror = () => { aguardandoVoz = false; };
+          rec.start();
+        } catch (e) {
+          aguardandoVoz = false;
+        }
+      }, atraso);
+    }
+
+    function receberTextoVoz(txt) {
+      const limpo = (txt || '').trim();
+      if (limpo && aguardandoVoz && callbackVoz) {
+        callbackVoz(limpo);
+      }
+    }
+
+    function iniciar() {
+      document.getElementById('trMiniBtnStart').style.display = 'none';
+      document.getElementById('trMiniBtnHear').style.display = 'inline-block';
+      document.getElementById('trMiniBtnStop').style.display = 'inline-block';
+      emRepescagem = false;
+      listaRepescagem = [];
+      indiceAtual = 0;
+      proxima();
+    }
+
+    function parar() {
+      cancelAnimationFrame(idAnimacao);
+      pararVoz();
+      palavraAtual = null;
+      stage().className = 'tr-mini-stage';
+      hintEl().style.display = 'none';
+      wordEl().style.transform = 'none';
+      wordEl().textContent = 'Pronto para treinar?';
+      counterEl().textContent = `0 / ${PALAVRAS.length}`;
+      document.getElementById('trMiniBtnStart').style.display = 'inline-block';
+      document.getElementById('trMiniBtnHear').style.display = 'none';
+      document.getElementById('trMiniBtnStop').style.display = 'none';
+      statusEl().textContent = 'Treino pausado. Toque em "Iniciar Treino" quando quiser.';
+    }
+
+    function proxima() {
+      stage().className = 'tr-mini-stage';
+      cancelAnimationFrame(idAnimacao);
+
+      const alvo = emRepescagem ? listaRepescagem : PALAVRAS;
+      counterEl().textContent = `${Math.min(indiceAtual + 1, alvo.length)} / ${alvo.length}${emRepescagem ? ' • Repescagem' : ''}`;
+
+      if (indiceAtual >= alvo.length) {
+        pararVoz();
+        hintEl().style.display = 'none';
+
+        if (!emRepescagem && listaRepescagem.length > 0) {
+          emRepescagem = true;
+          indiceAtual = 0;
+          wordEl().style.transform = 'none';
+          wordEl().textContent = '🔁 Repescagem!';
+          statusEl().textContent = 'Revisando as palavras pendentes com a dica embaixo...';
+          setTimeout(proxima, 2000);
+        } else {
+          wordEl().style.transform = 'none';
+          wordEl().textContent = '🎉 Treino Concluído!';
+          if (!concluidoUmaVez) {
+            concluidoUmaVez = true;
+            const xp = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+            localStorage.setItem('faleandgo_xp', String(xp + 15));
+            statusEl().textContent = 'Excelente! +15 XP conquistados neste mini treino!';
+          } else {
+            statusEl().textContent = 'Excelente! Rodada concluída com sucesso!';
+          }
+          document.getElementById('trMiniBtnStart').style.display = 'inline-block';
+          document.getElementById('trMiniBtnStart').textContent = '🔄 Treinar Novamente';
+          document.getElementById('trMiniBtnHear').style.display = 'none';
+          document.getElementById('trMiniBtnStop').style.display = 'none';
+        }
+        return;
+      }
+
+      palavraAtual = alvo[indiceAtual];
+      wordEl().textContent = palavraAtual.pt;
+
+      if (emRepescagem) {
+        hintEl().textContent = `Dica: ${palavraAtual.es.join(' / ')}`;
+        hintEl().style.display = 'block';
+      } else {
+        hintEl().style.display = 'none';
+      }
+
+      posicaoX = stage().clientWidth;
+      wordEl().style.transform = `translateX(${posicaoX}px)`;
+      statusEl().textContent = emRepescagem ? '🔁 Repescagem! Fale em espanhol:' : '🎙️ Fale em espanhol:';
+
+      iniciarVoz(palavraAtual.es[0], (falado) => {
+        if (!palavraAtual) return;
+        if (conferirResposta(falado, palavraAtual.es)) {
+          acerto();
+        } else {
+          erro(falado);
+        }
+      });
+
+      animar();
+    }
+
+    function animar() {
+      posicaoX -= VELOCIDADE;
+      wordEl().style.transform = `translateX(${posicaoX}px)`;
+      if (posicaoX + wordEl().offsetWidth < 0) {
+        erro('');
+      } else {
+        idAnimacao = requestAnimationFrame(animar);
+      }
+    }
+
+    function acerto() {
+      cancelAnimationFrame(idAnimacao);
+      pararVoz();
+      stage().className = 'tr-mini-stage tr-verde';
+      tocarSom('acerto');
+      statusEl().textContent = `✅ Isso mesmo! (${palavraAtual.es[0]})`;
+      indiceAtual++;
+      palavraAtual = null;
+      setTimeout(proxima, 1100);
+    }
+
+    function erro(falado) {
+      cancelAnimationFrame(idAnimacao);
+      pararVoz();
+      tocarSom('erro');
+      if (!emRepescagem) {
+        stage().className = 'tr-mini-stage tr-laranja';
+        if (palavraAtual && !listaRepescagem.includes(palavraAtual)) {
+          listaRepescagem.push(palavraAtual);
+        }
+        statusEl().textContent = falado ? `Ouvi "${falado}". Vai para a repescagem!` : 'Passou! Vai para a repescagem.';
+      } else {
+        stage().className = 'tr-mini-stage tr-vermelho';
+        statusEl().textContent = `Resp.: ${palavraAtual ? palavraAtual.es.join(' / ') : ''}`;
+      }
+      indiceAtual++;
+      palavraAtual = null;
+      setTimeout(proxima, 1200);
+    }
+
+    return { iniciar, parar, ouvir, receberTextoVoz, estaAtivo: () => aguardandoVoz };
+  })();
+</script>
+      
       <!-- EXERCÍCIO 1 -->
       <div class="ex-card" id="card-ex-1">
         <div class="ex-question">1. O que significa "Olá" em espanhol.</div>
