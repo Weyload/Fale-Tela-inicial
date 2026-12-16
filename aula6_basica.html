@@ -323,18 +323,18 @@
   <div class="word-tooltip" id="word-tooltip"></div>
 
   <!-- =====================================================================
-       [SEÇÃO HTML 01] TOPO FIXO DA AULA 7
+       [SEÇÃO HTML 01] TOPO FIXO DA AULA 6
   ===================================================================== -->
   <div class="header">
     <div class="header-left">
       <button class="back-btn" onclick="confirmExit()">←</button>
-      <div class="header-title">Aula 7 • Querer, Poder e Precisar</div>
+      <div class="header-title">Aula 6 . Tempo passado Presente futuro - Parte 2</div>
     </div>
     <div class="xp-badge" id="xp-display">⭐ 0 XP</div>
   </div>
 
   <!-- =====================================================================
-       [SEÇÃO HTML 01-B] BARRA DE PROGRESSO VISUAL (MODO LIVRE ONECOMPILER)
+       [SEÇÃO HTML 01-B] BARRA DE PROGRESSO VISUAL
   ===================================================================== -->
   <div class="steps-bar-wrap">
     <div class="steps-bar" id="steps-bar">
@@ -362,6 +362,140 @@
         <span class="typed-text" data-texto="Nesta aula vamos continuar a aprender sobre palavras e exressões do passado, presente e futuro"></span><span class="cursor"></span>
       </div>
     </div>
+
+<!-- =========================================================
+     BLOCO ENCAPSULADO: DIÁLOGO EM FAMÍLIA (MP3)
+     ========================================================= -->
+<style>
+  .fg-dialogo-mp3-box {
+    background: #ffffff;
+    color: #0b2545;
+    border-radius: 20px;
+    padding: 16px;
+    margin: 16px 0;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+    border: 2.5px solid #2ec4b6;
+    font-family: 'Nunito', sans-serif;
+  }
+  .fg-dialogo-mp3-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .fg-dialogo-mp3-titulo {
+    font-size: 15px;
+    font-weight: 900;
+    color: #0b2545;
+  }
+  .fg-dialogo-mp3-btn {
+    background: #134074;
+    color: #ffb703;
+    border: none;
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(19, 64, 116, 0.25);
+  }
+  .fg-dialogo-fala {
+    background: #f8fafc;
+    border: 1.5px solid #e1e9f0;
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+  .fg-dialogo-fala:last-child {
+    margin-bottom: 0;
+  }
+  .fg-dialogo-personagem {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #134074;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .fg-dialogo-es {
+    font-size: 14px;
+    font-weight: 900;
+    color: #0b2545;
+    line-height: 1.35;
+  }
+  .fg-dialogo-pt {
+    font-size: 12px;
+    font-weight: 700;
+    color: #5c677d;
+    margin-top: 3px;
+    line-height: 1.35;
+  }
+</style>
+
+<div class="fg-dialogo-mp3-box" id="fgDialogoMP3Box">
+  <div class="fg-dialogo-mp3-topo">
+    <div class="fg-dialogo-mp3-titulo">🎧 Diálogo em Família (MP3)</div>
+    <button type="button" class="fg-dialogo-mp3-btn" id="fgBtnDialogoMP3" onclick="FgDialogoMP3.alternar()">
+      ▶️ Ouvir Diálogo
+    </button>
+  </div>
+
+  <!-- Troque o src pelo link do seu MP3 quando subir -->
+  <audio id="fgAudioDialogoMP3" preload="none" src="https://weyload.github.io/Fale-Tela-inicial/aula6_dialogo.mp3"></audio>
+
+  <div class="fg-dialogo-fala">
+    <div class="fg-dialogo-personagem">🧔 Tío Mateo</div>
+    <div class="fg-dialogo-es">¡Hola! ¿Ya tienes la llave del coche y tu libro? Hoy es día hábil y salimos al mediodía.</div>
+    <div class="fg-dialogo-pt">Olá! Você já tem a chave do carro e seu livro? Hoje é dia útil e saímos ao meio-dia.</div>
+  </div>
+
+  <div class="fg-dialogo-fala">
+    <div class="fg-dialogo-personagem">👩 Prima Lucía</div>
+    <div class="fg-dialogo-es">Todavía no, tío. Busco mi bolígrafo, pero siempre dejo todo sobre la mesa. Mi hijo y mi hija ya están listos.</div>
+    <div class="fg-dialogo-pt">Ainda não, tio. Procuro minha caneta, mas sempre deixo tudo sobre a mesa. Meu filho e minha filha já estão prontos.</div>
+  </div>
+
+  <div class="fg-dialogo-fala">
+    <div class="fg-dialogo-personagem">🧔 Tío Mateo</div>
+    <div class="fg-dialogo-es">Bien. Tu prima y tu primo llegan entre semana, y nuestro nieto y nuestra nieta vendrán antes de la medianoche.</div>
+    <div class="fg-dialogo-pt">Bem. Sua prima e seu primo chegam durante a semana, e nosso neto e nossa neta virão antes da meia-noite.</div>
+  </div>
+</div>
+
+<script>
+  const FgDialogoMP3 = (() => {
+    function getAudio() { return document.getElementById('fgAudioDialogoMP3'); }
+    function getBtn() { return document.getElementById('fgBtnDialogoMP3'); }
+
+    function alternar() {
+      const audio = getAudio();
+      const btn = getBtn();
+      if (!audio || !btn) return;
+
+      if (audio.paused) {
+        audio.play().catch(() => {});
+        btn.textContent = '⏸️ Pausar Diálogo';
+      } else {
+        audio.pause();
+        btn.textContent = '▶️ Ouvir Diálogo';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const audio = getAudio();
+      const btn = getBtn();
+      if (audio && btn) {
+        audio.addEventListener('ended', () => {
+          btn.textContent = '▶️ Ouvir Diálogo';
+        });
+      }
+    });
+
+    return { alternar };
+  })();
+</script>
+
 
     <!-- ===================================================================
          [ZONA DE MONTAGEM DA AULA 7]
