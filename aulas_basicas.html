@@ -224,50 +224,46 @@
       cursor: pointer;
     }
 
-    /* DESTAQUE PARA CARD DE PROVA */
-      /* DESTAQUE PARA CARD DE PROVA (FICHA OFICIAL) */
-  .lesson-card.exam-card {
-    border: 2.5px solid #e59819;
-    border-left: 7px solid #d97706;
-    background: linear-gradient(180deg, #fffdf7 0%, #fef6e4 100%);
-  }
+    /* DESTAQUE PARA CARD DE PROVA (FICHA OFICIAL) */
+    .lesson-card.exam-card {
+      border: 2.5px solid #e59819;
+      border-left: 7px solid #d97706;
+      background: linear-gradient(180deg, #fffdf7 0%, #fef6e4 100%);
+    }
 
-  .lesson-card.exam-card .card-tag {
-    color: #b45309;
-    letter-spacing: 0.4px;
-  }
+    .lesson-card.exam-card .card-tag {
+      color: #b45309;
+      letter-spacing: 0.4px;
+    }
 
-  .lesson-card.exam-card .xp-pill {
-    background: #fef3c7;
-    color: #92400e;
-    border: 1px solid #f59e0b;
-  }
+    .lesson-card.exam-card .xp-pill {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+    }
 
-  /* Botão com cara de prova (ficha de avaliação) */
-  .lesson-card.exam-card .exam-btn {
-    background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-    color: #1e1205;
-    border: 2px solid #92400e;
-    box-shadow: 0 4px 0 #92400e, 0 6px 14px rgba(217, 119, 6, 0.35);
-    font-weight: 900;
-    letter-spacing: 0.3px;
-  }
+    /* Botão com cara de prova (ficha de avaliação) */
+    .lesson-card.exam-card .exam-btn {
+      background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
+      color: #1e1205;
+      border: 2px solid #92400e;
+      box-shadow: 0 4px 0 #92400e, 0 6px 14px rgba(217, 119, 6, 0.35);
+      font-weight: 900;
+      letter-spacing: 0.3px;
+    }
 
-  .lesson-card.exam-card .exam-btn:active {
-    transform: translateY(2px);
-    box-shadow: 0 2px 0 #92400e;
-  }
+    .lesson-card.exam-card .exam-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 #92400e;
+    }
 
-  .lesson-card.exam-card.locked .exam-btn {
-    background: #cbd5e1;
-    color: #475569;
-    border: none;
-    box-shadow: none;
-    transform: none;
-  }
-```[span_6](start_span)[span_6](end_span)
-
-
+    .lesson-card.exam-card.locked .exam-btn {
+      background: #cbd5e1;
+      color: #475569;
+      border: none;
+      box-shadow: none;
+      transform: none;
+    }
 
     /* CARD TEMÁTICO DO JOGO PROCURADO (VELHO OESTE / PERGAMINHO) */
     .lesson-card.wanted-game-card {
@@ -315,9 +311,11 @@
     }
 
     /* AURA NEON VERDE QUANDO A AULA/PROVA FOR CONCLUÍDA */
-    .lesson-card.completed {
-      border: 3px solid #00f59b;
-      box-shadow: 0 0 18px rgba(0, 245, 155, 0.7), 0 0 34px rgba(0, 245, 155, 0.35);
+    .lesson-card.completed,
+    .lesson-card.exam-card.completed,
+    .lesson-card.wanted-game-card.completed {
+      border: 3px solid #00f59b !important;
+      box-shadow: 0 0 18px rgba(0, 245, 155, 0.75), 0 0 34px rgba(0, 245, 155, 0.4) !important;
     }
 
     /* ESTADO TRAVADO / ESMAECIDO */
@@ -580,13 +578,13 @@
       </div>
 
       <!-- REVISÃO ORAL OPCIONAL -->
-      <div class="lesson-card" id="card-revisao1" onclick="window.location.href='revisao1_fala.html'" style="border-color: #2ec4b6; background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);">
+      <div class="lesson-card" id="card-revisao1" data-lesson-id="revisao1_fala" onclick="abrirAula('revisao1_fala', 'revisao1_fala.html')" style="border-color: #2ec4b6; background: linear-gradient(135deg, #ffffff 0%, #f0fdfa 100%);">
         <div class="card-body">
           <div class="card-top-row">
             <div class="card-tag" style="color: #0d9488;">🎙️ Revisão</div>
             <span class="xp-pill" style="background: #ccfbf1; color: #0f766e;">⭐ +125 XP</span>
           </div>
-          <div class="card-title">O que você aprendeu?(Aulas 1 a 3)</div>
+          <div class="card-title">O que você aprendeu?(Aulas 1 a 3) <span class="status-slot"></span></div>
           <div class="card-desc">
            Ouça, veja e escreva as frases para fixar o vocabulário.
           </div>
@@ -597,13 +595,13 @@
       </div>
 
       <!-- JOGO PROCURADO (ENTRE A REVISÃO E A PROVA 1) -->
-      <div class="lesson-card wanted-game-card" id="card-game1" onclick="window.location.href='https://weyload.github.io/Fale-Tela-inicial/game_procurado1.html'">
+      <div class="lesson-card wanted-game-card" id="card-game1" data-lesson-id="game_procurado1" onclick="abrirAula('game_procurado1', 'https://weyload.github.io/Fale-Tela-inicial/game_procurado1.html')">
         <div class="card-body">
           <div class="card-top-row">
             <div class="card-tag">🤠 Desafio Rápido • Mini-Game</div>
             <span class="xp-pill">🎯 Reforço</span>
           </div>
-          <div class="card-title">PROCURADO: Duelo de Palavras</div>
+          <div class="card-title">PROCURADO: Duelo de Palavras <span class="status-slot"></span></div>
           <div class="card-desc">
             Um jogo de tiro ao alvo para reforçar e fixar as palavras já aprendidas antes da prova!
           </div>
@@ -624,7 +622,7 @@
           <div class="card-desc">
             Acerte pelo menos 60% das questões para desbloquear a Etapa 2!
           </div>
-          <button class="start-btn" id="btn-aula4">🔒 Bloqueada (Entre nas Aulas 1 a 3)</button>
+          <button class="start-btn exam-btn" id="btn-aula4">🔒 Bloqueada (Entre nas Aulas 1 a 3)</button>
         </div>
       </div>
 
@@ -716,7 +714,7 @@
       </div>
 
       <!-- AULA 10 -->
-      <div class="lesson-card locked" id="card-aula10" data-lesson-id="aula10_basica.html" onclick="abrirAula('https://weyload.github.io/Fale-Tela-inicial/aula10_basica.html', '')">
+      <div class="lesson-card locked" id="card-aula10" data-lesson-id="aula10_basica" onclick="abrirAula('aula10_basica', 'https://weyload.github.io/Fale-Tela-inicial/aula10_basica.html')">
         <div class="card-body">
           <div class="card-top-row">
             <div class="card-tag">Lição 10 • Situações de Viagem</div>
@@ -737,7 +735,7 @@
             <div class="card-tag" style="color: #0d9488;">🎙️ Revisão Livre • Etapa 2</div>
             <span class="xp-pill" style="background: #ccfbf1; color: #0f766e;">⭐ +150 XP</span>
           </div>
-          <div class="card-title">Destrave a Fala (Aulas 5 a 10)</div>
+          <div class="card-title">Destrave a Fala (Aulas 5 a 10) <span class="status-slot"></span></div>
           <div class="card-desc">
             Treine a pronúncia e revise todas as expressões aprendidas na Etapa 2.
           </div>
@@ -754,7 +752,7 @@
             <div class="card-tag">🤠 Desafio Rápido • Mini-Game 2</div>
             <span class="xp-pill">🎯 Reforço</span>
           </div>
-          <div class="card-title">PROCURADO: Duelo das Aulas 5 a 10</div>
+          <div class="card-title">PROCURADO: Duelo das Aulas 5 a 10 <span class="status-slot"></span></div>
           <div class="card-desc">
             Um jogo de tiro ao alvo para reforçar as palavras já aprendidas na Etapa 2!
           </div>
@@ -775,7 +773,7 @@
           <div class="card-desc">
             Acerte pelo menos 60% para desbloquear Aeroporto, Hotel, Restaurante e todos os cenários!
           </div>
-          <button class="start-btn" id="btn-prova2">🔒 Bloqueada (Entre nas Aulas 5 a 10)</button>
+          <button class="start-btn exam-btn" id="btn-prova2">🔒 Bloqueada (Entre nas Aulas 5 a 10)</button>
         </div>
       </div>
 
@@ -796,7 +794,7 @@
             <div class="card-tag">Lição 12 a 15 • Em Breve</div>
             <span class="xp-pill">🌟 +150 XP</span>
           </div>
-          <div class="card-title">Conversação Avançada e Imprevistos</div>
+          <div class="card-title">Conversação Avançada e Imprevistos <span class="status-slot"></span></div>
           <div class="card-desc">
             Novas lições de aprofundamento que serão liberadas após a Prova 2.
           </div>
@@ -843,8 +841,29 @@
       const visitadas = JSON.parse(localStorage.getItem('faleandgo_visited_lessons') || '[]');
       const concluidas = JSON.parse(localStorage.getItem('faleandgo_completed_lessons') || '[]');
 
-      const fezOuAbriu = (id) => visitadas.includes(id) || concluidas.includes(id);
-      const passouProva = (id) => concluidas.includes(id);
+      // Aceita variações de IDs (ex.: 'aula10_basica' ou 'aula10_basica.html', 'prova1' ou 'aula4_prova1')
+      const aliases = {
+        aula1_primeiras_palavras: ['aula1_primeiras_palavras', 'primeras_palavras', 'aula1_basica'],
+        aula2_amizade: ['aula2_amizade', 'aula2_basica'],
+        aula3_clima: ['aula3_clima', 'aula3_basica'],
+        aula4_prova1: ['aula4_prova1', 'prova1'],
+        aula5_basica: ['aula5_basica', 'aula5'],
+        aula6_basica: ['aula6_basica', 'aula6'],
+        aula7_basica: ['aula7_basica', 'aula7'],
+        aula8_basica: ['aula8_basica', 'aula8'],
+        aula9_basica: ['aula9_basica', 'aula9'],
+        aula10_basica: ['aula10_basica', 'aula10_basica.html', 'aula10'],
+        aula11_prova2: ['aula11_prova2', 'prova2']
+      };
+
+      const matchesId = (lista, id) => {
+        const possiveis = aliases[id] || [id];
+        return possiveis.some((item) => lista.includes(item));
+      };
+
+      const foiVisitada = (id) => matchesId(visitadas, id);
+      const foiConcluida = (id) => matchesId(concluidas, id);
+      const fezOuAbriu = (id) => foiVisitada(id) || foiConcluida(id);
 
       // Regras de desbloqueio Etapa 1
       const etapa1Visitada =
@@ -852,7 +871,7 @@
         fezOuAbriu('aula2_amizade') &&
         fezOuAbriu('aula3_clima');
 
-      const prova1Aprovada = passouProva('aula4_prova1');
+      const prova1Aprovada = foiConcluida('aula4_prova1');
 
       // Regras de desbloqueio Etapa 2 (Aulas 5 a 10)
       const etapa2Visitada =
@@ -863,19 +882,23 @@
         fezOuAbriu('aula9_basica') &&
         fezOuAbriu('aula10_basica');
 
-      const prova2Aprovada = passouProva('aula11_prova2');
+      const prova2Aprovada = foiConcluida('aula11_prova2');
 
       // Configuração Etapa 1
-      configurarCard('aula1_primeiras_palavras', true, '');
-      configurarCard('aula2_amizade', true, '');
-      configurarCard('aula3_clima', true, '');
+      configurarCard('aula1_primeiras_palavras', true, '', null, null, foiVisitada, foiConcluida);
+      configurarCard('aula2_amizade', true, '', null, null, foiVisitada, foiConcluida);
+      configurarCard('aula3_clima', true, '', null, null, foiVisitada, foiConcluida);
+      configurarCard('revisao1_fala', true, '', null, null, foiVisitada, foiConcluida);
+      configurarCard('game_procurado1', true, '', null, null, foiVisitada, foiConcluida);
 
       configurarCard(
         'aula4_prova1',
         etapa1Visitada,
         'Para liberar a <strong>Prova 1</strong>, entre primeiro nas <strong>Aulas 1, 2 e 3</strong> (não precisa acertar tudo, basta abrir cada uma delas).',
         'Iniciar Prova 1 →',
-        '🔒 Bloqueada (Entre nas Aulas 1 a 3)'
+        '🔒 Bloqueada (Entre nas Aulas 1 a 3)',
+        foiVisitada,
+        foiConcluida
       );
 
       // Configuração Etapa 2 (Aulas 5 a 10 + Revisão 2 + Game 2)
@@ -887,7 +910,9 @@
           prova1Aprovada,
           msgBloqueioEtapa2,
           'Iniciar Aula (10 min) →',
-          '🔒 Conclua a Prova 1 (60%)'
+          '🔒 Conclua a Prova 1 (60%)',
+          foiVisitada,
+          foiConcluida
         );
       });
 
@@ -896,7 +921,9 @@
         prova1Aprovada,
         msgBloqueioEtapa2,
         '🎙️ Praticar Fala (Livre) →',
-        '🔒 Conclua a Prova 1 (60%)'
+        '🔒 Conclua a Prova 1 (60%)',
+        foiVisitada,
+        foiConcluida
       );
 
       configurarCard(
@@ -904,7 +931,9 @@
         prova1Aprovada,
         msgBloqueioEtapa2,
         '🎯 Jogar Procurado →',
-        '🔒 Conclua a Prova 1 (60%)'
+        '🔒 Conclua a Prova 1 (60%)',
+        foiVisitada,
+        foiConcluida
       );
 
       configurarCard(
@@ -912,7 +941,9 @@
         prova1Aprovada && etapa2Visitada,
         'Passe na <strong>Prova 1</strong> e entre nas <strong>Aulas 5 a 10</strong> para liberar a <strong>Prova 2</strong>!',
         'Iniciar Prova 2 →',
-        '🔒 Bloqueada (Entre nas Aulas 5 a 10)'
+        '🔒 Bloqueada (Entre nas Aulas 5 a 10)',
+        foiVisitada,
+        foiConcluida
       );
 
       // Configuração Etapa 3 (Bloqueada até concluir Prova 2)
@@ -921,7 +952,9 @@
         prova2Aprovada,
         'Conclua a <strong>Prova 2 (Lição 11)</strong> com pelo menos <strong>60%</strong> de acerto para liberar a Etapa 3!',
         'Em breve →',
-        '🔒 Conclua a Prova 2 (60%)'
+        '🔒 Conclua a Prova 2 (60%)',
+        foiVisitada,
+        foiConcluida
       );
 
       // Atualiza barra de progresso para liberar os cenários (11 etapas: 3 aulas + Prova 1 + 6 aulas + Prova 2)
@@ -954,17 +987,17 @@
       }
     }
 
-    function configurarCard(lessonId, desbloqueado, motivoBloqueio, textoBtnLivre, textoBtnBloqueado) {
+    function configurarCard(lessonId, desbloqueado, motivoBloqueio, textoBtnLivre, textoBtnBloqueado, foiVisitada, foiConcluida) {
       const card = document.querySelector(`.lesson-card[data-lesson-id="${lessonId}"]`);
       if (!card) return;
 
-      const visitadas = JSON.parse(localStorage.getItem('faleandgo_visited_lessons') || '[]');
-      const concluidas = JSON.parse(localStorage.getItem('faleandgo_completed_lessons') || '[]');
+      const concluida = foiConcluida(lessonId);
+      const visitada = foiVisitada(lessonId);
 
       estadoAulas[lessonId] = { desbloqueado, motivoBloqueio };
 
       card.classList.toggle('locked', !desbloqueado);
-      card.classList.toggle('completed', concluidas.includes(lessonId));
+      card.classList.toggle('completed', concluida);
 
       const btn = card.querySelector('.start-btn');
       if (btn && textoBtnLivre && textoBtnBloqueado) {
@@ -973,9 +1006,9 @@
 
       const slot = card.querySelector('.status-slot');
       if (slot) {
-        if (concluidas.includes(lessonId)) {
+        if (concluida) {
           slot.innerHTML = '<span class="status-pill done">✅ Concluída</span>';
-        } else if (visitadas.includes(lessonId)) {
+        } else if (visitada) {
           slot.innerHTML = '<span class="status-pill visited">👀 Visitada</span>';
         } else {
           slot.innerHTML = '';
