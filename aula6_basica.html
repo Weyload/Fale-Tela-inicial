@@ -445,6 +445,364 @@
       <div class="tr-mini-status" id="trMiniStatus">Toque em "Iniciar Treino" para começar.</div>
 
 <!-- =====================================================================
+     BLOCO ENCAPSULADO 1: MONTE SUA RESPOSTA (4 FRASES)
+===================================================================== -->
+<style>
+  #card-ex-msr-1.msr1-card {
+    background: #ffffff;
+    color: #0b2545;
+    border-radius: 18px;
+    padding: 14px 16px;
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    border: 2px solid #e1e9f0;
+    transition: border-color 0.25s;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+  }
+
+  #card-ex-msr-1.msr1-card.completed {
+    border-color: #2ec4b6;
+  }
+
+  #card-ex-msr-1 .msr1-top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+
+  #card-ex-msr-1 .msr1-tag {
+    background: #134074;
+    color: #ffb703;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  #card-ex-msr-1 .msr1-counter {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #5c677d;
+  }
+
+  #card-ex-msr-1 .msr1-question {
+    font-size: 14.5px;
+    font-weight: 900;
+    color: #0b2545;
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+
+  #card-ex-msr-1 .msr1-prompt-box {
+    background: #134074;
+    color: #ffffff;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  #card-ex-msr-1 .msr1-prompt-title {
+    font-weight: 900;
+    color: #ffb703;
+    font-size: 13.5px;
+    line-height: 1.35;
+  }
+
+  #card-ex-msr-1 .msr1-prompt-sub {
+    font-size: 12px;
+    color: #e2e8f0;
+    margin-top: 2px;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  #card-ex-msr-1 .msr1-slots {
+    min-height: 46px;
+    background: #f8fafc;
+    border: 2px dashed #94a3b8;
+    border-radius: 12px;
+    padding: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  #card-ex-msr-1 .msr1-bank {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  #card-ex-msr-1 .msr1-chip {
+    background: #eef4f8;
+    border: 1.5px solid #cbd5e1;
+    color: #0b2545;
+    font-weight: 800;
+    font-size: 13px;
+    padding: 7px 11px;
+    border-radius: 11px;
+    cursor: pointer;
+    line-height: 1.2;
+    transition: transform 0.12s, background-color 0.15s, border-color 0.15s;
+  }
+
+  #card-ex-msr-1 .msr1-chip:hover:not(:disabled) {
+    border-color: #134074;
+    transform: translateY(-1px);
+  }
+
+  #card-ex-msr-1 .msr1-chip:disabled {
+    opacity: 0.35;
+    cursor: default;
+    transform: none;
+  }
+
+  #card-ex-msr-1 .msr1-chip.placed {
+    background: #134074;
+    border-color: #134074;
+    color: #ffffff;
+  }
+
+  #card-ex-msr-1 .msr1-btn-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  #card-ex-msr-1 .msr1-btn-clear {
+    background: #f1f5f9;
+    color: #475569;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  #card-ex-msr-1 .msr1-btn-check {
+    flex: 1;
+    background: #22c55e;
+    color: #ffffff;
+    border: none;
+    border-radius: 11px;
+    padding: 9px 13px;
+    font-size: 13.5px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #16a34a;
+  }
+
+  #card-ex-msr-1 .msr1-btn-check:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #16a34a;
+  }
+
+  #card-ex-msr-1 .msr1-feedback {
+    margin-top: 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    min-height: 16px;
+  }
+
+  #card-ex-msr-1 .msr1-ok {
+    color: #15803d;
+  }
+
+  #card-ex-msr-1 .msr1-err {
+    color: #dc2626;
+  }
+
+  #card-ex-msr-1 .msr1-done-box {
+    background: #e6faf8;
+    border: 2px solid #2ec4b6;
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+</style>
+
+<div class="msr1-card" id="card-ex-msr-1">
+  <div id="msr1-mount"></div>
+</div>
+
+<script>
+  (() => {
+    const DADOS_MSR1 = [
+      {
+        pt: 'No ano passado viajei ao México a trabalho.',
+        dicaPt: 'Passado • El año pasado viajé a México por trabajo.',
+        correta: ['El', 'año', 'pasado', 'viajé', 'a', 'México', 'por', 'trabajo.'],
+        banco: ['trabajo.', 'El', 'viajé', 'año', 'próximo', 'a', 'México', 'pasado', 'por', 'viajaré']
+      },
+      {
+        pt: 'Amanhã estarei na casa dos meus pais.',
+        dicaPt: 'Futuro • Mañana estaré en casa de mis padres.',
+        correta: ['Mañana', 'estaré', 'en', 'casa', 'de', 'mis', 'padres.'],
+        banco: ['padres.', 'Mañana', 'de', 'estaré', 'mis', 'en', 'casa', 'estuve', 'abuelos.']
+      },
+      {
+        pt: 'No próximo ano viajarei ao México a trabalho.',
+        dicaPt: 'Futuro • El próximo año viajaré a México por trabajo.',
+        correta: ['El', 'próximo', 'año', 'viajaré', 'a', 'México', 'por', 'trabajo.'],
+        banco: ['trabajo.', 'El', 'viajaré', 'próximo', 'año', 'a', 'México', 'por', 'pasado', 'viajé']
+      },
+      {
+        pt: 'Hoje fazemos um almoço em família.',
+        dicaPt: 'Presente • Hoy hacemos un almuerzo familiar.',
+        correta: ['Hoy', 'hacemos', 'un', 'almuerzo', 'familiar.'],
+        banco: ['familiar.', 'Hoy', 'almuerzo', 'hacemos', 'un', 'hicimos', 'cena.']
+      }
+    ];
+
+    let idx1 = 0;
+    let escolhidas1 = [];
+    let timer1 = null;
+
+    function falar1(texto) {
+      if (typeof falarEspanhol === 'function') {
+        falarEspanhol(texto);
+        return;
+      }
+      if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+        window.AppInventor.setWebViewString('Falar_' + texto);
+      } else if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        const u = new SpeechSynthesisUtterance(texto);
+        u.lang = 'es-ES';
+        u.rate = 0.95;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function render1() {
+      const mount = document.getElementById('msr1-mount');
+      if (!mount) return;
+      escolhidas1 = [];
+
+      const item = DADOS_MSR1[idx1];
+      mount.innerHTML = `
+        <div class="msr1-top-meta">
+          <span class="msr1-tag">🧩 Monte sua Resposta • Parte 1</span>
+          <span class="msr1-counter">${idx1 + 1} / ${DADOS_MSR1.length}</span>
+        </div>
+        <div class="msr1-question">${9 + idx1}. Monte sua resposta:</div>
+
+        <div class="msr1-prompt-box">
+          <div class="msr1-prompt-title">🗣️ Escreva em espanhol: <span style="color:#ffffff;"><em>${item.pt}</em></span></div>
+          <div class="msr1-prompt-sub">${item.dicaPt}</div>
+        </div>
+
+        <div class="msr1-slots" id="msr1-slots"></div>
+        <div class="msr1-bank" id="msr1-bank"></div>
+
+        <div class="msr1-btn-row">
+          <button type="button" class="msr1-btn-clear" id="msr1-btn-clear">Limpar</button>
+          <button type="button" class="msr1-btn-check" id="msr1-btn-check">Verificar Resposta</button>
+        </div>
+        <div class="msr1-feedback" id="msr1-fb"></div>
+      `;
+
+      const slotsEl = document.getElementById('msr1-slots');
+      const bankEl = document.getElementById('msr1-bank');
+      const fbEl = document.getElementById('msr1-fb');
+
+      function atualizarTela1() {
+        slotsEl.innerHTML = '';
+        escolhidas1.forEach((entry, sIdx) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'msr1-chip placed';
+          chip.textContent = entry.palavra;
+          chip.onclick = () => {
+            entry.btnBanco.disabled = false;
+            escolhidas1.splice(sIdx, 1);
+            fbEl.textContent = '';
+            atualizarTela1();
+          };
+          slotsEl.appendChild(chip);
+        });
+      }
+
+      item.banco.forEach((palavra) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'msr1-chip';
+        btn.textContent = palavra;
+        btn.onclick = () => {
+          if (btn.disabled) return;
+          btn.disabled = true;
+          escolhidas1.push({ palavra, btnBanco: btn });
+          fbEl.textContent = '';
+          atualizarTela1();
+        };
+        bankEl.appendChild(btn);
+      });
+
+      document.getElementById('msr1-btn-clear').onclick = () => {
+        escolhidas1 = [];
+        fbEl.textContent = '';
+        fbEl.className = 'msr1-feedback';
+        bankEl.querySelectorAll('button').forEach(b => (b.disabled = false));
+        atualizarTela1();
+      };
+
+      document.getElementById('msr1-btn-check').onclick = () => {
+        const tentativa = escolhidas1.map(e => e.palavra);
+        const acertou =
+          tentativa.length === item.correta.length &&
+          tentativa.every((p, i) => p === item.correta[i]);
+
+        if (acertou) {
+          fbEl.textContent = '✅ Muito bem! Resposta correta: ' + item.correta.join(' ');
+          fbEl.className = 'msr1-feedback msr1-ok';
+          if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
+          falar1(item.correta.join(' '));
+
+          if (timer1) clearTimeout(timer1);
+          timer1 = setTimeout(() => {
+            idx1++;
+            if (idx1 < DADOS_MSR1.length) {
+              render1();
+            } else {
+              mount.innerHTML = `
+                <div class="msr1-done-box">
+                  <div style="font-size:26px;">🧩✅</div>
+                  <div style="font-size:14.5px; font-weight:900; color:#15803d; margin-top:4px;">Parte 1 Concluída!</div>
+                  <div style="font-size:12px; font-weight:700; color:#0b2545; margin-top:3px;">Você montou as 4 frases sobre passado, presente e futuro.</div>
+                </div>
+              `;
+              const card = document.getElementById('card-ex-msr-1');
+              if (card) card.classList.add('completed');
+              if (typeof marcarExercicioConcluido === 'function') {
+                marcarExercicioConcluido('msr-1', 15);
+              }
+            }
+          }, 950);
+        } else {
+          fbEl.textContent = '❌ Confira a ordem das palavras e tente novamente.';
+          fbEl.className = 'msr1-feedback msr1-err';
+          if (typeof tocarSomErro === 'function') tocarSomErro();
+        }
+      };
+
+      atualizarTela1();
+    }
+
+    render1();
+  })();
+</script>
+</div>
+
+<!-- =====================================================================
      BLOCO ENCAPSULADO: MONTE A DUPLA (10 PALAVRAS DO DIÁLOGO • 2 RODADAS DE 5)
 ===================================================================== -->
 <style>
