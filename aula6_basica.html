@@ -1888,7 +1888,926 @@
   })();
 </script>
 
+<!-- =====================================================================
+     BLOCO ENCAPSULADO: PAINEL AEROPORTO • PASADO X FUTURO
+===================================================================== -->
+<style>
+  #bloco-painel-aeroporto-aula6.pa6-card {
+    --pa6-frame: #2b303a;
+    --pa6-flap-bg: #15181e;
+    --pa6-flap-top: #1f242d;
+    --pa6-flap-text: #f8fafc;
+    --pa6-amber: #ffb703;
+    --pa6-teal: #2ec4b6;
+    --pa6-red: #e63946;
 
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto 16px;
+    background: #102d52;
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.16);
+    border-radius: 20px;
+    padding: 14px 16px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.3);
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+    transition: border-color 0.25s;
+  }
+
+  #bloco-painel-aeroporto-aula6.pa6-card.completed {
+    border-color: #2ec4b6;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-badge {
+    background: rgba(255, 183, 3, 0.16);
+    border: 1.5px solid var(--pa6-amber);
+    color: var(--pa6-amber);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.4px;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-tabs {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-tab {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    border: 1.5px solid transparent;
+    border-radius: 9px;
+    padding: 4px 9px;
+    font-size: 11.5px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-tab.active {
+    background: var(--pa6-teal);
+    color: #062129;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-tab.done-tab {
+    border-color: rgba(46, 196, 182, 0.65);
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-board {
+    background: var(--pa6-frame);
+    border: 3px solid #3f4654;
+    border-radius: 15px;
+    padding: 11px;
+    box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.55);
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'Chakra Petch', 'Nunito', sans-serif;
+    font-size: 11.5px;
+    letter-spacing: 1.4px;
+    color: #cbd5e1;
+    border-bottom: 2px solid #475061;
+    padding-bottom: 7px;
+    margin-bottom: 10px;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-topbar span.highlight {
+    color: var(--pa6-amber);
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-row {
+    background: #1d222b;
+    border: 1.5px solid #363e4d;
+    border-radius: 11px;
+    padding: 9px;
+    margin-bottom: 9px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-row:last-child {
+    margin-bottom: 0;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-row.active-speak {
+    border-color: var(--pa6-amber);
+    box-shadow: 0 0 0 2px rgba(255, 183, 3, 0.25);
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-row.solved {
+    border-color: var(--pa6-teal);
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-tense {
+    display: inline-block;
+    font-family: 'Chakra Petch', 'Nunito', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 1.1px;
+    padding: 2px 7px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-tense.pasado {
+    background: rgba(255, 183, 3, 0.2);
+    color: var(--pa6-amber);
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-tense.futuro {
+    background: rgba(46, 196, 182, 0.2);
+    color: var(--pa6-teal);
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-sentence {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    row-gap: 5px;
+    column-gap: 5px;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-word {
+    display: inline-flex;
+    gap: 1.5px;
+    align-items: center;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-word.verb-placed .pa6-tile {
+    border-color: rgba(46, 196, 182, 0.75);
+    color: #ffe082;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 16px;
+    height: 24px;
+    padding: 0 3px;
+    background: linear-gradient(180deg, var(--pa6-flap-top) 0%, var(--pa6-flap-bg) 100%);
+    color: var(--pa6-flap-text);
+    border: 1px solid #090b0e;
+    border-radius: 4px;
+    font-family: 'Chakra Petch', 'Nunito', sans-serif;
+    font-size: 12.5px;
+    font-weight: 700;
+    position: relative;
+    box-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-tile::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 1px;
+    background: rgba(0, 0, 0, 0.78);
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-tile.flipping {
+    animation: pa6FlapSpin 0.36s ease;
+  }
+
+  @keyframes pa6FlapSpin {
+    0% { transform: rotateX(0deg); color: #ffb703; }
+    45% { transform: rotateX(85deg); color: #ffb703; }
+    100% { transform: rotateX(0deg); }
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 78px;
+    height: 26px;
+    padding: 0 8px;
+    border-radius: 7px;
+    border: 2px dashed var(--pa6-amber);
+    background: rgba(255, 183, 3, 0.12);
+    color: var(--pa6-amber);
+    font-family: 'Chakra Petch', 'Nunito', sans-serif;
+    font-size: 11.5px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-slot.drag-over {
+    transform: scale(1.06);
+    background: rgba(255, 183, 3, 0.28);
+    border-style: solid;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-tray {
+    margin-top: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 13px;
+    padding: 10px;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-tray-label {
+    font-size: 12px;
+    font-weight: 800;
+    color: #cbd5e1;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-chips {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-chip {
+    background: var(--pa6-amber);
+    color: #0b2545;
+    border: none;
+    border-radius: 11px;
+    padding: 9px 16px;
+    font-family: 'Chakra Petch', 'Nunito', sans-serif;
+    font-size: 14.5px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: grab;
+    touch-action: none;
+    box-shadow: 0 4px 12px rgba(255, 183, 3, 0.3);
+    user-select: none;
+    transition: transform 0.15s, background 0.2s;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-chip.used {
+    opacity: 0.28;
+    pointer-events: none;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-chip.shake-error {
+    background: var(--pa6-red);
+    color: #ffffff;
+    animation: pa6ChipShake 0.42s ease;
+  }
+
+  @keyframes pa6ChipShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px) rotate(-2deg); }
+    40% { transform: translateX(8px) rotate(2deg); }
+    60% { transform: translateX(-6px) rotate(-1.5deg); }
+    80% { transform: translateX(6px) rotate(1.5deg); }
+  }
+
+  .pa6-floating-ghost {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(1.08);
+    background: #ffb703;
+    color: #0b2545;
+    border-radius: 11px;
+    padding: 9px 16px;
+    font-family: 'Chakra Petch', 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-speak-panel {
+    margin-top: 12px;
+    background: rgba(46, 196, 182, 0.12);
+    border: 1.5px solid rgba(46, 196, 182, 0.45);
+    border-radius: 13px;
+    padding: 12px;
+    text-align: center;
+    display: none;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-speak-panel.show {
+    display: block;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-speak-prompt {
+    font-size: 13px;
+    font-weight: 800;
+    color: #e2e8f0;
+    margin-bottom: 9px;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-speak-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-btn-mic {
+    background: var(--pa6-teal);
+    color: #062129;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 18px;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(46, 196, 182, 0.35);
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-btn-listen {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 999px;
+    padding: 9px 14px;
+    font-size: 12.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-feedback {
+    margin-top: 10px;
+    min-height: 20px;
+    text-align: center;
+    font-size: 12.5px;
+    font-weight: 900;
+    color: var(--pa6-amber);
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-feedback.ok { color: var(--pa6-teal); }
+  #bloco-painel-aeroporto-aula6 .pa6-feedback.err { color: #ff758f; }
+
+  #bloco-painel-aeroporto-aula6 .pa6-footer {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-btn-secondary {
+    background: rgba(255, 255, 255, 0.1);
+    color: #e2e8f0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    padding: 7px 12px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-btn-next {
+    background: var(--pa6-amber);
+    color: #0b2545;
+    border: none;
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+  }
+</style>
+
+<div class="pa6-card" id="bloco-painel-aeroporto-aula6">
+  <div class="pa6-header">
+    <div class="pa6-badge" id="pa6PhaseBadge">FASE 1 • ARRASTAR PARA O PAINEL</div>
+    <div class="pa6-tabs" id="pa6VerbTabs"></div>
+  </div>
+
+  <div class="pa6-board">
+    <div class="pa6-topbar">
+      <span>TIMETABLE • <span class="highlight" id="pa6BoardVerbTitle">VIAJAR</span></span>
+      <span>PASADO ↔ FUTURO</span>
+    </div>
+
+    <div class="pa6-row" id="pa6RowPasado">
+      <div class="pa6-tense pasado">PASADO</div>
+      <div class="pa6-sentence" id="pa6SentencePasado"></div>
+    </div>
+
+    <div class="pa6-row" id="pa6RowFuturo">
+      <div class="pa6-tense futuro">FUTURO</div>
+      <div class="pa6-sentence" id="pa6SentenceFuturo"></div>
+    </div>
+  </div>
+
+  <div class="pa6-tray" id="pa6DragTray">
+    <div class="pa6-tray-label">Arraste ou toque no verbo e depois no espaço correspondente no painel:</div>
+    <div class="pa6-chips" id="pa6DraggableChips"></div>
+  </div>
+
+  <div class="pa6-speak-panel" id="pa6SpeakPanel">
+    <div class="pa6-speak-prompt" id="pa6SpeakPrompt">Clique para falar o verbo no PASADO:</div>
+    <div class="pa6-speak-actions">
+      <button type="button" class="pa6-btn-mic" id="pa6BtnMic" onclick="PainelTempoAula6.ouvirMicrofone()">🎤 Falar agora</button>
+      <button type="button" class="pa6-btn-listen" id="pa6BtnListen" onclick="PainelTempoAula6.ouvirModelo()">🔊 Ouvir frase</button>
+    </div>
+  </div>
+
+  <div class="pa6-feedback" id="pa6FeedbackMsg"></div>
+
+  <div class="pa6-footer">
+    <button type="button" class="pa6-btn-secondary" onclick="PainelTempoAula6.reiniciarAtual()">🔄 Reiniciar</button>
+    <button type="button" class="pa6-btn-next" id="pa6BtnNextVerb" onclick="PainelTempoAula6.proximoVerbo()">Próximo verbo →</button>
+  </div>
+</div>
+
+<script>
+  const PainelTempoAula6 = (() => {
+    const RODADAS = [
+      {
+        verbo: "VIAJAR",
+        pasado: {
+          antes: "El año pasado",
+          palavra: "viajé",
+          depois: "a México por trabajo.",
+          aceitos: ["viaje", "viajé", "viaje a mexico"]
+        },
+        futuro: {
+          antes: "El próximo año",
+          palavra: "viajaré",
+          depois: "a México por trabajo.",
+          aceitos: ["viajare", "viajaré", "viajare a mexico"]
+        }
+      },
+      {
+        verbo: "COMER",
+        pasado: {
+          antes: "Anoche",
+          palavra: "comí",
+          depois: "en un restaurante italiano con mis amigos.",
+          aceitos: ["comi", "comí"]
+        },
+        futuro: {
+          antes: "Esta noche",
+          palavra: "comeré",
+          depois: "en un restaurante italiano con mis amigos.",
+          aceitos: ["comere", "comeré"]
+        }
+      },
+      {
+        verbo: "COCINAR",
+        pasado: {
+          antes: "El domingo pasado",
+          palavra: "cociné",
+          depois: "una paella para toda la familia.",
+          aceitos: ["cocine", "cociné"]
+        },
+        futuro: {
+          antes: "El próximo domingo",
+          palavra: "cocinaré",
+          depois: "una paella para toda la familia.",
+          aceitos: ["cocinare", "cocinaré"]
+        }
+      }
+    ];
+
+    let idxRodada = 0;
+    let fase = 1;
+    let etapaFala = "pasado";
+    let colocado = { pasado: false, futuro: false };
+    let faladoOk = { pasado: false, futuro: false };
+    let rodadasConcluidas = new Set();
+    let chipSelecionadoPorClique = null;
+    let xpConcedido = false;
+
+    function normalizar(str) {
+      return (str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^\w\s]/g, "")
+        .trim();
+    }
+
+    function somErro() {
+      if (typeof tocarSomErro === "function") {
+        tocarSomErro();
+        return;
+      }
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(210, ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(125, ctx.currentTime + 0.24);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.26);
+      } catch (e) {}
+    }
+
+    function somAcerto() {
+      if (typeof tocarSomAcerto === "function") {
+        tocarSomAcerto();
+      }
+    }
+
+    function dispararVibracaoErro(chipBtn) {
+      somErro();
+      if (navigator.vibrate) {
+        try { navigator.vibrate([80, 50, 80]); } catch (e) {}
+      }
+      if (chipBtn) {
+        chipBtn.classList.remove("shake-error");
+        void chipBtn.offsetWidth;
+        chipBtn.classList.add("shake-error");
+        setTimeout(() => chipBtn.classList.remove("shake-error"), 450);
+      }
+    }
+
+    function criarPalavraFlap(palavra, animar = false, isVerb = false) {
+      const wordSpan = document.createElement("span");
+      wordSpan.className = "pa6-word" + (isVerb ? " verb-placed" : "");
+      [...palavra].forEach((ch, idx) => {
+        const tile = document.createElement("span");
+        tile.className = "pa6-tile" + (animar ? " flipping" : "");
+        if (animar) tile.style.animationDelay = `${Math.min(idx * 22, 420)}ms`;
+        tile.textContent = ch.toUpperCase();
+        wordSpan.appendChild(tile);
+      });
+      return wordSpan;
+    }
+
+    function anexarTrechoEmFlaps(container, texto, animar = false) {
+      const palavras = (texto || "").trim().split(/\s+/).filter(Boolean);
+      palavras.forEach(p => {
+        container.appendChild(criarPalavraFlap(p, animar, false));
+      });
+    }
+
+    function animarFraseInteira(tenseKey) {
+      const container = document.getElementById(tenseKey === "pasado" ? "pa6SentencePasado" : "pa6SentenceFuturo");
+      if (!container) return;
+      const tiles = container.querySelectorAll(".pa6-tile");
+      tiles.forEach((tile, i) => {
+        tile.classList.remove("flipping");
+        void tile.offsetWidth;
+        tile.style.animationDelay = `${Math.min(i * 22, 450)}ms`;
+        tile.classList.add("flipping");
+      });
+    }
+
+    function renderTabs() {
+      const tabsEl = document.getElementById("pa6VerbTabs");
+      if (!tabsEl) return;
+      tabsEl.innerHTML = "";
+      RODADAS.forEach((r, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pa6-tab" +
+          (i === idxRodada ? " active" : "") +
+          (rodadasConcluidas.has(i) ? " done-tab" : "");
+        btn.textContent = (rodadasConcluidas.has(i) ? "✓ " : "") + r.verbo;
+        btn.onclick = () => carregarRodada(i);
+        tabsEl.appendChild(btn);
+      });
+    }
+
+    function renderFrase(tenseKey, animarTudo = false) {
+      const rodada = RODADAS[idxRodada];
+      const dados = rodada[tenseKey];
+      const container = document.getElementById(tenseKey === "pasado" ? "pa6SentencePasado" : "pa6SentenceFuturo");
+      if (!container) return;
+      container.innerHTML = "";
+
+      anexarTrechoEmFlaps(container, dados.antes, animarTudo);
+
+      const deveMostrarPalavra =
+        (fase === 1 && colocado[tenseKey]) ||
+        (fase === 2 && faladoOk[tenseKey]);
+
+      if (deveMostrarPalavra) {
+        container.appendChild(criarPalavraFlap(dados.palavra, true, true));
+      } else {
+        const slot = document.createElement("button");
+        slot.type = "button";
+        slot.className = "pa6-slot";
+        slot.dataset.tense = tenseKey;
+        slot.textContent = "______";
+        if (fase === 1) {
+          slot.onclick = () => tentarEncaixePorClique(tenseKey);
+        }
+        container.appendChild(slot);
+      }
+
+      anexarTrechoEmFlaps(container, dados.depois, animarTudo);
+    }
+
+    function renderChips() {
+      const rodada = RODADAS[idxRodada];
+      const chipsBox = document.getElementById("pa6DraggableChips");
+      if (!chipsBox) return;
+      chipsBox.innerHTML = "";
+
+      const itens = [
+        { key: "pasado", texto: rodada.pasado.palavra },
+        { key: "futuro", texto: rodada.futuro.palavra }
+      ].sort(() => Math.random() - 0.5);
+
+      itens.forEach(item => {
+        const chip = document.createElement("button");
+        chip.type = "button";
+        chip.className = "pa6-chip" + (colocado[item.key] ? " used" : "");
+        chip.textContent = item.texto;
+        chip.dataset.tense = item.key;
+
+        chip.onclick = () => {
+          chipSelecionadoPorClique = item.key;
+          setFeedback(`Selecionado "${item.texto}". Toque no espaço de ${item.key.toUpperCase()} ou arraste!`);
+        };
+
+        ativarArraste(chip, item.key);
+        chipsBox.appendChild(chip);
+      });
+    }
+
+    function tentarEncaixePorClique(tenseAlvo) {
+      if (!chipSelecionadoPorClique) return;
+      const chipBtn = document.querySelector(`#bloco-painel-aeroporto-aula6 .pa6-chip[data-tense="${chipSelecionadoPorClique}"]`);
+      processarSoltura(chipSelecionadoPorClique, tenseAlvo, chipBtn);
+      chipSelecionadoPorClique = null;
+    }
+
+    function ativarArraste(chip, tenseKey) {
+      let ghost = null;
+
+      chip.addEventListener("pointerdown", (e) => {
+        if (chip.classList.contains("used")) return;
+        e.preventDefault();
+        chipSelecionadoPorClique = tenseKey;
+
+        ghost = document.createElement("div");
+        ghost.className = "pa6-floating-ghost";
+        ghost.textContent = chip.textContent;
+        ghost.style.left = `${e.clientX}px`;
+        ghost.style.top = `${e.clientY}px`;
+        document.body.appendChild(ghost);
+
+        const onMove = (ev) => {
+          if (!ghost) return;
+          ghost.style.left = `${ev.clientX}px`;
+          ghost.style.top = `${ev.clientY}px`;
+
+          document.querySelectorAll("#bloco-painel-aeroporto-aula6 .pa6-slot").forEach(slot => {
+            const rect = slot.getBoundingClientRect();
+            const dentro =
+              ev.clientX >= rect.left - 14 &&
+              ev.clientX <= rect.right + 14 &&
+              ev.clientY >= rect.top - 14 &&
+              ev.clientY <= rect.bottom + 14;
+            slot.classList.toggle("drag-over", dentro);
+          });
+        };
+
+        const onUp = (ev) => {
+          document.removeEventListener("pointermove", onMove);
+          document.removeEventListener("pointerup", onUp);
+          if (ghost) {
+            ghost.remove();
+            ghost = null;
+          }
+
+          let alvoEncontrado = null;
+          document.querySelectorAll("#bloco-painel-aeroporto-aula6 .pa6-slot").forEach(slot => {
+            slot.classList.remove("drag-over");
+            const rect = slot.getBoundingClientRect();
+            const dentro =
+              ev.clientX >= rect.left - 14 &&
+              ev.clientX <= rect.right + 14 &&
+              ev.clientY >= rect.top - 14 &&
+              ev.clientY <= rect.bottom + 14;
+            if (dentro) alvoEncontrado = slot.dataset.tense;
+          });
+
+          if (alvoEncontrado) {
+            processarSoltura(tenseKey, alvoEncontrado, chip);
+          }
+        };
+
+        document.addEventListener("pointermove", onMove);
+        document.addEventListener("pointerup", onUp);
+      });
+    }
+
+    function processarSoltura(origemKey, alvoKey, chipBtn) {
+      if (origemKey === alvoKey) {
+        colocado[alvoKey] = true;
+        renderFrase("pasado", false);
+        renderFrase("futuro", false);
+        animarFraseInteira(alvoKey);
+        renderChips();
+        somAcerto();
+        setFeedback(`Certo! "${RODADAS[idxRodada][alvoKey].palavra}" encaixado em ${alvoKey.toUpperCase()}.`, "ok");
+
+        if (colocado.pasado && colocado.futuro) {
+          setTimeout(() => iniciarFaseFala(), 850);
+        }
+      } else {
+        dispararVibracaoErro(chipBtn);
+        setFeedback("Ops! Tente mais uma vez.", "err");
+      }
+    }
+
+    function iniciarFaseFala() {
+      fase = 2;
+      etapaFala = "pasado";
+      faladoOk = { pasado: false, futuro: false };
+
+      document.getElementById("pa6PhaseBadge").textContent = "FASE 2 • PRÁTICA DE FALA";
+      document.getElementById("pa6DragTray").style.display = "none";
+      document.getElementById("pa6SpeakPanel").classList.add("show");
+
+      renderFrase("pasado", false);
+      renderFrase("futuro", false);
+      atualizarDestaqueFala();
+    }
+
+    function marcarBlocoComoConcluido() {
+      rodadasConcluidas.add(idxRodada);
+      renderTabs();
+
+      const card = document.getElementById("bloco-painel-aeroporto-aula6");
+      if (card) card.classList.add("completed");
+
+      if (!xpConcedido) {
+        xpConcedido = true;
+        if (typeof marcarExercicioConcluido === "function") {
+          marcarExercicioConcluido("painel-aeroporto-aula6", 15);
+        } else {
+          const xpAtual = parseInt(localStorage.getItem("faleandgo_xp") || "0", 10);
+          localStorage.setItem("faleandgo_xp", String(xpAtual + 15));
+          if (typeof atualizarPlacarTopo === "function") atualizarPlacarTopo();
+        }
+      }
+    }
+
+    function atualizarDestaqueFala() {
+      const rowP = document.getElementById("pa6RowPasado");
+      const rowF = document.getElementById("pa6RowFuturo");
+      rowP.classList.remove("active-speak", "solved");
+      rowF.classList.remove("active-speak", "solved");
+
+      if (etapaFala === "pasado") {
+        rowP.classList.add("active-speak");
+        document.getElementById("pa6SpeakPrompt").textContent =
+          "1º passo: clique e fale a forma no PASADO da frase de cima.";
+        setFeedback("Fale o verbo no passado para preencher a primeira frase.");
+      } else if (etapaFala === "futuro") {
+        rowP.classList.add("solved");
+        rowF.classList.add("active-speak");
+        document.getElementById("pa6SpeakPrompt").textContent =
+          "2º passo: agora clique e fale a forma no FUTURO da frase de baixo.";
+        setFeedback("Ótimo! Agora fale o verbo no futuro.", "ok");
+      } else {
+        rowP.classList.add("solved");
+        rowF.classList.add("solved");
+        document.getElementById("pa6SpeakPrompt").textContent =
+          "Parabéns! Você completou o passado e o futuro deste verbo.";
+        setFeedback("Verbo concluído com sucesso!", "ok");
+        marcarBlocoComoConcluido();
+      }
+    }
+
+    function validarFala(transcricao) {
+      if (fase !== 2 || etapaFala === "concluido") return;
+      const alvo = RODADAS[idxRodada][etapaFala];
+      const falaNorm = normalizar(transcricao);
+      const acertou = alvo.aceitos.some(op => {
+        const opNorm = normalizar(op);
+        return falaNorm === opNorm || falaNorm.includes(opNorm) || opNorm.includes(falaNorm);
+      });
+
+      if (acertou) {
+        const tempoAtual = etapaFala;
+        faladoOk[tempoAtual] = true;
+        renderFrase("pasado", false);
+        renderFrase("futuro", false);
+        animarFraseInteira(tempoAtual);
+        somAcerto();
+
+        if (tempoAtual === "pasado") {
+          etapaFala = "futuro";
+          atualizarDestaqueFala();
+        } else {
+          etapaFala = "concluido";
+          atualizarDestaqueFala();
+        }
+      } else {
+        dispararVibracaoErro(document.getElementById("pa6BtnMic"));
+        setFeedback(`Ops! Ouvi "${transcricao}". Tente mais uma vez.`, "err");
+      }
+    }
+
+    function ouvirMicrofone() {
+      if (fase !== 2 || etapaFala === "concluido") return;
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        const esperado = RODADAS[idxRodada][etapaFala].palavra;
+        setFeedback(`Simulando fala: "${esperado}"`, "ok");
+        validarFala(esperado);
+        return;
+      }
+
+      const rec = new SR();
+      rec.lang = "es-ES";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      setFeedback("Ouvindo... fale o verbo em espanhol.");
+
+      rec.onresult = (event) => {
+        const txt = event.results[0][0].transcript;
+        validarFala(txt);
+      };
+
+      rec.onerror = () => {
+        dispararVibracaoErro(document.getElementById("pa6BtnMic"));
+        setFeedback("Ops! Não consegui ouvir direito. Tente mais uma vez.", "err");
+      };
+
+      rec.start();
+    }
+
+    function ouvirModelo() {
+      const rodada = RODADAS[idxRodada];
+      const key = etapaFala === "futuro" ? "futuro" : "pasado";
+      const d = rodada[key];
+      const fraseCompleta = `${d.antes} ${d.palavra} ${d.depois}`;
+      if (typeof falarEspanhol === "function") {
+        falarEspanhol(fraseCompleta);
+      } else if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(fraseCompleta);
+        utter.lang = "es-ES";
+        utter.rate = 0.92;
+        window.speechSynthesis.speak(utter);
+      }
+    }
+
+    function setFeedback(msg, tipo = "") {
+      const el = document.getElementById("pa6FeedbackMsg");
+      if (!el) return;
+      el.textContent = msg;
+      el.className = "pa6-feedback" + (tipo ? " " + tipo : "");
+    }
+
+    function carregarRodada(novoIdx) {
+      idxRodada = novoIdx;
+      fase = 1;
+      etapaFala = "pasado";
+      colocado = { pasado: false, futuro: false };
+      faladoOk = { pasado: false, futuro: false };
+      chipSelecionadoPorClique = null;
+
+      document.getElementById("pa6BoardVerbTitle").textContent = RODADAS[idxRodada].verbo;
+      document.getElementById("pa6PhaseBadge").textContent = "FASE 1 • ARRASTAR PARA O PAINEL";
+      document.getElementById("pa6DragTray").style.display = "block";
+      document.getElementById("pa6SpeakPanel").classList.remove("show");
+      document.getElementById("pa6RowPasado").classList.remove("active-speak", "solved");
+      document.getElementById("pa6RowFuturo").classList.remove("active-speak", "solved");
+
+      renderTabs();
+      renderFrase("pasado", true);
+      renderFrase("futuro", true);
+      renderChips();
+      setFeedback("");
+    }
+
+    function reiniciarAtual() {
+      carregarRodada(idxRodada);
+    }
+
+    function proximoVerbo() {
+      carregarRodada((idxRodada + 1) % RODADAS.length);
+    }
+
+    carregarRodada(0);
+
+    return {
+      reiniciarAtual,
+      proximoVerbo,
+      ouvirMicrofone,
+      ouvirModelo
+    };
+  })();
+</script>
 
     </div>
 
