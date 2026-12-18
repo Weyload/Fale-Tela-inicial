@@ -424,27 +424,605 @@
       <span class="stage-progress-tag" id="sec-count-0">Etapa 1</span>
     </div>
 
-    <!-- MINI TREINO RÁPIDO ENCAPSULADO -->
-    <div class="tr-mini-card" id="mini-treino-rapido-aula6">
-      <div class="tr-mini-header">
-        <div class="tr-mini-title">⚡ Treine sua memória • 20 Palavras</div>
-        <div class="tr-mini-counter" id="trMiniCounter">0 / 20</div>
-      </div>
-      <div class="tr-mini-sub">
-        Fale a tradução em <strong>espanhol</strong> antes que a palavra saia da tela. Se errar ou passar do tempo, ela volta na repescagem!
-      </div>
-      <div class="tr-mini-stage" id="trMiniStage">
-        <div class="tr-mini-word" id="trMiniWord">Pronto para Relembrar?</div>
-        <div class="tr-mini-hint" id="trMiniHint"></div>
-      </div>
-      <div class="tr-mini-controls">
-        <button type="button" class="tr-mini-btn tr-mini-btn-start" id="trMiniBtnStart" onclick="TreinoRapidoMini.iniciar()">▶️ Iniciar Treino</button>
-        <button type="button" class="tr-mini-btn tr-mini-btn-hear" id="trMiniBtnHear" onclick="TreinoRapidoMini.ouvir()" style="display:none;">🔊 Ouvir</button>
-        <button type="button" class="tr-mini-btn tr-mini-btn-stop" id="trMiniBtnStop" onclick="TreinoRapidoMini.parar()" style="display:none;">⏹️ Parar</button>
-      </div>
-      <div class="tr-mini-status" id="trMiniStatus">Toque em "Iniciar Treino" para começar.
+    <!-- =====================================================================
+     BLOCO HÍBRIDO ENCAPSULADO: ESTEIRA DE MEMÓRIA (20 PALAVRAS + REPESCAGEM)
+===================================================================== -->
+<style>
+  #bloco-esteira-treino-aula6.trh-card {
+    background: #134074;
+    border: 2px solid rgba(46, 196, 182, 0.5);
+    border-radius: 18px;
+    padding: 14px 16px;
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    color: #ffffff;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-title {
+    font-size: 14.5px;
+    font-weight: 900;
+    color: #ffb703;
+    line-height: 1.25;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-counter {
+    background: rgba(255, 255, 255, 0.14);
+    color: #2ec4b6;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-sub {
+    font-size: 12px;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-pill {
+    width: 16px;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    transition: all 0.2s ease;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-pill.atual {
+    background: #ffb703;
+    transform: scaleY(1.35);
+  }
+
+  #bloco-esteira-treino-aula6 .trh-pill.ok {
+    background: #2ec4b6;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-pill.retry {
+    background: #f97316;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-box {
+    background: #ffffff;
+    color: #0b2545;
+    border-radius: 15px;
+    border: 2.5px solid #d0e1f9;
+    padding: 14px 12px;
+    text-align: center;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-box.state-ok {
+    background: #dcfce7;
+    border-color: #2ec4b6;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-box.state-retry {
+    background: #fef3c7;
+    border-color: #ffb703;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-box.state-err {
+    background: #ffe4e6;
+    border-color: #e63946;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-badge {
+    display: inline-block;
+    background: #eef4f8;
+    color: #134074;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-word {
+    font-size: 22px;
+    font-weight: 900;
+    color: #0b2545;
+    line-height: 1.25;
+    min-height: 28px;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-hint {
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #134074;
+    min-height: 16px;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-timer-bar {
+    width: 100%;
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-timer-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2ec4b6, #ffb703);
+    transition: width 0.1s linear;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-controls {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-btn {
+    flex: 1;
+    min-width: 96px;
+    padding: 9px 12px;
+    border-radius: 11px;
+    border: none;
+    font-size: 12.5px;
+    font-weight: 900;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-btn-start {
+    background: #ffb703;
+    color: #0b2545;
+    box-shadow: 0 3px 0 #d99b00;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-btn-mic {
+    background: #2ec4b6;
+    color: #ffffff;
+    box-shadow: 0 3px 0 #1b998d;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-btn-hear {
+    background: #eef4f8;
+    color: #0b2545;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-btn-stop {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1.5px solid #fca5a5;
+  }
+
+  #bloco-esteira-treino-aula6 .trh-status {
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #e2e8f0;
+    text-align: center;
+    min-height: 18px;
+  }
+</style>
+
+<div class="trh-card" id="bloco-esteira-treino-aula6">
+  <div class="trh-header">
+    <div class="trh-title">⚡ Esteira de Memória • 20 Palavras</div>
+    <div class="trh-counter" id="trhCounter">0 / 20</div>
+  </div>
+
+  <div class="trh-sub">
+    Veja a palavra em português e <strong>fale em espanhol</strong> antes da barra encher. Palavras pendentes voltam na repescagem!
+  </div>
+
+  <div class="trh-pills" id="trhPills"></div>
+
+  <div class="trh-box" id="trhBox">
+    <div class="trh-badge" id="trhBadge">⏸️ PRONTO</div>
+    <div class="trh-word" id="trhWord">Toque para começar</div>
+    <div class="trh-hint" id="trhHint"></div>
+    <div class="trh-timer-bar">
+      <div class="trh-timer-fill" id="trhFill"></div>
+    </div>
+  </div>
+
+  <div class="trh-controls">
+    <button type="button" class="trh-btn trh-btn-start" id="trhBtnStart" onclick="TreinoRapidoMini.iniciar()">▶️ Iniciar Esteira</button>
+    <button type="button" class="trh-btn trh-btn-mic" id="trhBtnMic" onclick="TreinoRapidoMini.ouvirVozAgora()" style="display:none;">🎙️ Falar</button>
+    <button type="button" class="trh-btn trh-btn-hear" id="trhBtnHear" onclick="TreinoRapidoMini.ouvir()" style="display:none;">🔊 Ouvir</button>
+    <button type="button" class="trh-btn trh-btn-stop" id="trhBtnStop" onclick="TreinoRapidoMini.parar()" style="display:none;">⏹️ Parar</button>
+  </div>
+
+  <div class="trh-status" id="trhStatus">Toque em "Iniciar Esteira" para começar.</div>
 </div>
-</div>
+
+<script>
+  const TreinoRapidoMini = (() => {
+    const PALAVRAS = [
+      { pt: 'Olá', es: ['hola'] },
+      { pt: 'Obrigado', es: ['gracias'] },
+      { pt: 'Nome', es: ['nombre'] },
+      { pt: 'Prazer', es: ['placer', 'gusto', 'mucho gusto'] },
+      { pt: 'Conhecer', es: ['conocer'] },
+      { pt: 'Você', es: ['tú', 'tu', 'usted'] },
+      { pt: 'Noite', es: ['noche'] },
+      { pt: 'Dia', es: ['día', 'dia'] },
+      { pt: 'Manhã', es: ['mañana'] },
+      { pt: 'Delicioso', es: ['delicioso', 'deliciosa', 'rico'] },
+      { pt: 'Preciso', es: ['necesito'] },
+      { pt: 'Garfo', es: ['tenedor'] },
+      { pt: 'Colher', es: ['cuchara'] },
+      { pt: 'Copo', es: ['vaso', 'copa'] },
+      { pt: 'Faca', es: ['cuchillo'] },
+      { pt: 'Gostaria', es: ['me gustaría', 'quisiera'] },
+      { pt: 'Licença', es: ['permiso', 'con permiso', 'disculpa'] },
+      { pt: 'Sapato', es: ['zapato', 'zapatos'] },
+      { pt: 'Perdão', es: ['perdón', 'disculpa', 'lo siento'] },
+      { pt: 'Banheiro', es: ['baño', 'aseo', 'servicio'] }
+    ];
+
+    const TEMPO_POR_PALAVRA_MS = 4800;
+
+    let fila = [];
+    let repescagem = [];
+    let emRepescagem = false;
+    let indice = 0;
+    let itemAtual = null;
+    let concluidoUmaVez = false;
+    let ativo = false;
+
+    let timerInterval = null;
+    let stepTimeout = null;
+    let inicioItemMs = 0;
+    let recognitionInst = null;
+    let aguardandoRespostaItem = false;
+    let estadosPills = [];
+
+    const elBox = () => document.getElementById('trhBox');
+    const elBadge = () => document.getElementById('trhBadge');
+    const elWord = () => document.getElementById('trhWord');
+    const elHint = () => document.getElementById('trhHint');
+    const elFill = () => document.getElementById('trhFill');
+    const elStatus = () => document.getElementById('trhStatus');
+    const elCounter = () => document.getElementById('trhCounter');
+    const elPills = () => document.getElementById('trhPills');
+
+    function renderPills(idxAtivo) {
+      const container = elPills();
+      if (!container) return;
+      container.innerHTML = PALAVRAS.map((_, i) => {
+        let cls = 'trh-pill';
+        if (estadosPills[i] === 'ok') cls += ' ok';
+        else if (estadosPills[i] === 'retry') cls += ' retry';
+        if (i === idxAtivo) cls += ' atual';
+        return `<span class="${cls}"></span>`;
+      }).join('');
+    }
+
+    function limparTimers() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+      if (stepTimeout) {
+        clearTimeout(stepTimeout);
+        stepTimeout = null;
+      }
+    }
+
+    function pararReconhecimento() {
+      aguardandoRespostaItem = false;
+      if (recognitionInst) {
+        try {
+          recognitionInst.onresult = null;
+          recognitionInst.onerror = null;
+          recognitionInst.onend = null;
+          recognitionInst.stop();
+        } catch (e) {}
+        recognitionInst = null;
+      }
+    }
+
+    function limparTexto(txt) {
+      return (txt || '')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^\w\s]/gi, ' ')
+        .toLowerCase()
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function conferirResposta(falado, opcoesEs) {
+      const f = limparTexto(falado);
+      if (!f) return false;
+      return opcoesEs.some((op) => {
+        const c = limparTexto(op);
+        return f === c || f.includes(c) || (c.length >= 4 && c.includes(f) && f.length >= 3);
+      });
+    }
+
+    function ouvir() {
+      if (!itemAtual || !itemAtual.es || !itemAtual.es.length) return;
+      const texto = itemAtual.es[0];
+      if (typeof falarEspanhol === 'function') {
+        falarEspanhol(texto);
+      } else if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(texto);
+          u.lang = 'es-ES';
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+    }
+
+    function ouvirVozAgora() {
+      if (!ativo || !itemAtual) return;
+      pararReconhecimento();
+      aguardandoRespostaItem = true;
+
+      if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+        try {
+          window.AppInventor.setWebViewString('OuvirVoz_' + Date.now());
+          if (elStatus()) elStatus().textContent = '🎙️ Ouvindo no app... fale agora em espanhol!';
+          return;
+        } catch (e) {}
+      }
+
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        if (elStatus()) elStatus().textContent = 'Microfone indisponível neste navegador.';
+        return;
+      }
+
+      try {
+        const rec = new SR();
+        recognitionInst = rec;
+        rec.lang = 'es-ES';
+        rec.interimResults = false;
+        rec.maxAlternatives = 3;
+
+        rec.onresult = (ev) => {
+          if (!aguardandoRespostaItem || !itemAtual) return;
+          const resultados = Array.from(ev.results[0] || []).map((r) => r.transcript);
+          const transcrito = resultados.join(' ');
+          if (conferirResposta(transcrito, itemAtual.es)) {
+            resolverAcerto(transcrito);
+          } else {
+            resolverErro(transcrito);
+          }
+        };
+
+        rec.onerror = () => {
+          if (aguardandoRespostaItem && elStatus()) {
+            elStatus().textContent = 'Não ouvi bem. Toque em "🎙️ Falar" para tentar de novo.';
+          }
+        };
+
+        rec.start();
+        if (elStatus()) elStatus().textContent = '🎙️ Ouvindo... fale agora em espanhol!';
+      } catch (e) {
+        if (elStatus()) elStatus().textContent = 'Toque em "🎙️ Falar" para ativar o microfone.';
+      }
+    }
+
+    function resolverAcerto(falado) {
+      if (!aguardandoRespostaItem || !itemAtual) return;
+      aguardandoRespostaItem = false;
+      limparTimers();
+      pararReconhecimento();
+
+      if (typeof itemAtual.originalIdx === 'number') {
+        estadosPills[itemAtual.originalIdx] = 'ok';
+      }
+
+      if (elBox()) elBox().className = 'trh-box state-ok';
+      if (elBadge()) elBadge().textContent = '✅ ACERTOU';
+      if (elFill()) elFill().style.width = '100%';
+      if (elHint()) elHint().textContent = `Espanhol: ${itemAtual.es[0]}`;
+      if (elStatus()) elStatus().textContent = `✅ Ótimo! Ouvi "${falado}".`;
+      if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
+
+      indice++;
+      itemAtual = null;
+      stepTimeout = setTimeout(proximaPalavra, 900);
+    }
+
+    function resolverErro(falado) {
+      if (!aguardandoRespostaItem || !itemAtual) return;
+      aguardandoRespostaItem = false;
+      limparTimers();
+      pararReconhecimento();
+
+      if (typeof tocarSomErro === 'function') tocarSomErro();
+
+      if (!emRepescagem) {
+        if (typeof itemAtual.originalIdx === 'number') {
+          estadosPills[itemAtual.originalIdx] = 'retry';
+        }
+        if (!repescagem.includes(itemAtual)) {
+          repescagem.push(itemAtual);
+        }
+        if (elBox()) elBox().className = 'trh-box state-retry';
+        if (elBadge()) elBadge().textContent = '🔁 REPESCAGEM';
+        if (elHint()) elHint().textContent = `Dica: ${itemAtual.es[0]}`;
+        if (elStatus()) {
+          elStatus().textContent = falado
+            ? `Ouvi "${falado}". Vai para a repescagem!`
+            : 'Tempo esgotado! Vai para a repescagem.';
+        }
+      } else {
+        if (elBox()) elBox().className = 'trh-box state-err';
+        if (elBadge()) elBadge().textContent = '📌 RESPOSTA';
+        if (elHint()) elHint().textContent = `Resposta: ${itemAtual.es.join(' / ')}`;
+        if (elStatus()) {
+          elStatus().textContent = falado
+            ? `Ouvi "${falado}". Confira a tradução acima.`
+            : 'Tempo esgotado na repescagem.';
+        }
+      }
+
+      indice++;
+      itemAtual = null;
+      stepTimeout = setTimeout(proximaPalavra, 1150);
+    }
+
+    function iniciarBarraTempo() {
+      inicioItemMs = Date.now();
+      if (elFill()) elFill().style.width = '0%';
+
+      timerInterval = setInterval(() => {
+        if (!ativo || !aguardandoRespostaItem) return;
+        const decorrido = Date.now() - inicioItemMs;
+        const pct = Math.min(100, (decorrido / TEMPO_POR_PALAVRA_MS) * 100);
+        if (elFill()) elFill().style.width = `${pct}%`;
+
+        if (decorrido >= TEMPO_POR_PALAVRA_MS) {
+          resolverErro('');
+        }
+      }, 90);
+    }
+
+    function proximaPalavra() {
+      if (!ativo) return;
+      limparTimers();
+      pararReconhecimento();
+
+      const listaAtiva = emRepescagem ? repescagem : fila;
+      const totalAtivo = listaAtiva.length;
+
+      if (elCounter()) {
+        elCounter().textContent = `${Math.min(indice + 1, totalAtivo)} / ${totalAtivo}${emRepescagem ? ' • Rep.' : ''}`;
+      }
+
+      if (indice >= totalAtivo) {
+        if (!emRepescagem && repescagem.length > 0) {
+          emRepescagem = true;
+          indice = 0;
+          if (elBox()) elBox().className = 'trh-box state-retry';
+          if (elBadge()) elBadge().textContent = '🔁 REPESCAGEM';
+          if (elWord()) elWord().textContent = `${repescagem.length} palavra(s) para rever`;
+          if (elHint()) elHint().textContent = 'Agora com dica em espanhol!';
+          if (elFill()) elFill().style.width = '0%';
+          if (elStatus()) elStatus().textContent = 'Preparando repescagem...';
+          stepTimeout = setTimeout(proximaPalavra, 1400);
+          return;
+        }
+
+        ativo = false;
+        if (elBox()) elBox().className = 'trh-box state-ok';
+        if (elBadge()) elBadge().textContent = '🎉 CONCLUÍDO';
+        if (elWord()) elWord().textContent = 'Treino Finalizado!';
+        if (elHint()) elHint().textContent = 'Você concluiu as 20 palavras.';
+        if (elFill()) elFill().style.width = '100%';
+        if (elStatus()) elStatus().textContent = 'Excelente! Toque para treinar novamente.';
+        renderPills(-1);
+
+        if (!concluidoUmaVez) {
+          concluidoUmaVez = true;
+          const xp = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+          localStorage.setItem('faleandgo_xp', String(xp + 15));
+          if (typeof atualizarPlacarTopo === 'function') atualizarPlacarTopo();
+        }
+
+        document.getElementById('trhBtnStart').style.display = 'inline-block';
+        document.getElementById('trhBtnStart').textContent = '🔄 Treinar Novamente';
+        document.getElementById('trhBtnMic').style.display = 'none';
+        document.getElementById('trhBtnHear').style.display = 'none';
+        document.getElementById('trhBtnStop').style.display = 'none';
+        return;
+      }
+
+      itemAtual = listaAtiva[indice];
+      aguardandoRespostaItem = true;
+
+      renderPills(itemAtual.originalIdx);
+      if (elBox()) elBox().className = 'trh-box';
+      if (elBadge()) elBadge().textContent = emRepescagem ? '🔁 REPESCAGEM' : `🎙️ PALAVRA ${indice + 1}`;
+      if (elWord()) elWord().textContent = itemAtual.pt;
+      if (elHint()) elHint().textContent = emRepescagem ? `Dica: ${itemAtual.es.join(' / ')}` : '';
+      if (elStatus()) elStatus().textContent = 'Fale em espanhol antes da barra encher!';
+
+      iniciarBarraTempo();
+      ouvirVozAgora();
+    }
+
+    function iniciar() {
+      if (typeof DialogoMP3Aula6 !== 'undefined') {
+        try { DialogoMP3Aula6.parar(); } catch (e) {}
+      }
+      ativo = true;
+      emRepescagem = false;
+      repescagem = [];
+      indice = 0;
+      fila = PALAVRAS.map((p, idx) => ({ ...p, originalIdx: idx }));
+      estadosPills = new Array(PALAVRAS.length).fill('');
+
+      document.getElementById('trhBtnStart').style.display = 'none';
+      document.getElementById('trhBtnMic').style.display = 'inline-block';
+      document.getElementById('trhBtnHear').style.display = 'inline-block';
+      document.getElementById('trhBtnStop').style.display = 'inline-block';
+
+      proximaPalavra();
+    }
+
+    function parar() {
+      ativo = false;
+      itemAtual = null;
+      limparTimers();
+      pararReconhecimento();
+
+      if (elBox()) elBox().className = 'trh-box';
+      if (elBadge()) elBadge().textContent = '⏸️ PAUSADO';
+      if (elWord()) elWord().textContent = 'Toque para começar';
+      if (elHint()) elHint().textContent = '';
+      if (elFill()) elFill().style.width = '0%';
+      if (elCounter()) elCounter().textContent = `0 / ${PALAVRAS.length}`;
+      if (elStatus()) elStatus().textContent = 'Esteira pausada.';
+
+      document.getElementById('trhBtnStart').style.display = 'inline-block';
+      document.getElementById('trhBtnStart').textContent = '▶️ Iniciar Esteira';
+      document.getElementById('trhBtnMic').style.display = 'none';
+      document.getElementById('trhBtnHear').style.display = 'none';
+      document.getElementById('trhBtnStop').style.display = 'none';
+    }
+
+    function receberTextoVoz(texto) {
+      if (!ativo || !aguardandoRespostaItem || !itemAtual) return;
+      const limpo = (texto || '').trim();
+      if (!limpo) return;
+      if (conferirResposta(limpo, itemAtual.es)) {
+        resolverAcerto(limpo);
+      } else {
+        resolverErro(limpo);
+      }
+    }
+
+    renderPills(-1);
+
+    return { iniciar, parar, ouvir, ouvirVozAgora, receberTextoVoz };
+  })();
+</script>
 
 <!-- =====================================================================
      BLOCO ENCAPSULADO ÚNICO: TEMPO VERBAL (6 FRASES COM DESLIZE)
@@ -1366,9 +1944,10 @@
       let player = null;
       let filaAtiva = false;
       let indiceAtual = -1;
+      let parandoInternamente = false;
 
       function limparDestaques() {
-        document.querySelectorAll('#blocoDialogoAula6 .dialogue-line').forEach(el => {
+        document.querySelectorAll('#blocoDialogoAula6 .dialogue-line').forEach((el) => {
           el.classList.remove('falando-agora');
         });
       }
@@ -1377,6 +1956,7 @@
         const btnAll = document.getElementById('btnPlayAllDialogo');
         const btnStop = document.getElementById('btnStopDialogo');
         const tocando = !!(player && !player.paused);
+
         if (btnAll) {
           btnAll.classList.toggle('playing', filaAtiva || tocando);
           btnAll.textContent = (filaAtiva || tocando) ? '⏸️ Tocando...' : '▶️ Ouvir tudo';
@@ -1386,16 +1966,46 @@
         }
       }
 
+      function pararOutrosMotoresSemLoop() {
+        if (typeof audioMp3Atual !== 'undefined' && audioMp3Atual && audioMp3Atual !== player) {
+          try {
+            audioMp3Atual.pause();
+            audioMp3Atual.currentTime = 0;
+          } catch (e) {}
+          audioMp3Atual = null;
+        }
+        if ('speechSynthesis' in window) {
+          try {
+            window.speechSynthesis.pause();
+            window.speechSynthesis.cancel();
+          } catch (e) {}
+        }
+        if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+          try { window.AppInventor.setWebViewString('PararVoz_' + Date.now()); } catch (e) {}
+        }
+      }
+
       function parar() {
         filaAtiva = false;
         indiceAtual = -1;
         limparDestaques();
+
         if (player) {
+          parandoInternamente = true;
           try {
+            player.onended = null;
+            player.onerror = null;
             player.pause();
             player.currentTime = 0;
           } catch (e) {}
+          player = null;
+          parandoInternamente = false;
         }
+
+        if (typeof audioMp3Atual !== 'undefined') {
+          audioMp3Atual = null;
+        }
+
         atualizarBotoes();
       }
 
@@ -1404,38 +2014,66 @@
           parar();
           return;
         }
-        if (typeof pararTodosAudios === 'function') {
-          try { pararTodosAudios(); } catch (e) {}
-        }
+
+        const estaTocandoMesmaFala = !!(player && !player.paused && indiceAtual === idx && !emSequencia);
+        pararOutrosMotoresSemLoop();
         parar();
-        filaAtiva = emSequencia;
+
+        // Se clicou na fala que já estava tocando sozinha, para o áudio
+        if (estaTocandoMesmaFala) {
+          return;
+        }
+
+        filaAtiva = Boolean(emSequencia);
         indiceAtual = idx;
 
+        limparDestaques();
         const row = document.getElementById(`fala-row-${idx}`);
         if (row) row.classList.add('falando-agora');
 
-        player = new Audio(FALAS[idx].arquivo);
+        const audio = new Audio(FALAS[idx].arquivo);
+        player = audio;
+
         if (typeof audioMp3Atual !== 'undefined') {
-          audioMp3Atual = player;
+          audioMp3Atual = audio;
         }
 
-        player.onended = () => {
+        audio.onended = () => {
+          if (parandoInternamente || player !== audio) return;
+          const continuarFila = filaAtiva;
+          const proximoIdx = idx + 1;
           limparDestaques();
-          if (filaAtiva && indiceAtual + 1 < FALAS.length) {
-            reproduzirIndice(indiceAtual + 1, true);
+
+          if (continuarFila && proximoIdx < FALAS.length) {
+            reproduzirIndice(proximoIdx, true);
           } else {
             parar();
           }
         };
 
-        player.onerror = () => {
-          parar();
+        audio.onerror = () => {
+          if (parandoInternamente || player !== audio) return;
+          const continuarFila = filaAtiva;
+          const proximoIdx = idx + 1;
+          limparDestaques();
+
+          if (continuarFila && proximoIdx < FALAS.length) {
+            reproduzirIndice(proximoIdx, true);
+          } else {
+            parar();
+          }
         };
 
-        player.play().catch(() => {
-          parar();
-        });
         atualizarBotoes();
+
+        const promessaPlay = audio.play();
+        if (promessaPlay && typeof promessaPlay.catch === 'function') {
+          promessaPlay.catch(() => {
+            if (!parandoInternamente && player === audio) {
+              parar();
+            }
+          });
+        }
       }
 
       function tocarFala(idx) {
