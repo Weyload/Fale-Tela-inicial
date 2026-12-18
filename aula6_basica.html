@@ -445,6 +445,203 @@
       <div class="tr-mini-status" id="trMiniStatus">Toque em "Iniciar Treino" para começar.</div>
 
 <!-- =====================================================================
+     BLOCO ENCAPSULADO ÚNICO: TEMPO VERBAL (6 FRASES COM DESLIZE)
+===================================================================== -->
+<div class="ex-card tv-card-compact" id="card-tempo-verbal-aula6">
+  <div class="tv-top-bar">
+    <span class="tv-counter" id="tvCounter">1 / 6</span>
+    <span class="tv-status" id="tvStatus"></span>
+  </div>
+
+  <div class="tv-viewport">
+    <div class="tv-slide" id="tvSlide">
+      <div class="ex-question" id="tvQuestion"></div>
+      <div class="options-list" id="tvOptions"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+  #card-tempo-verbal-aula6.tv-card-compact {
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto 16px;
+    padding: 14px 16px;
+    border-radius: 18px;
+    border-width: 2px;
+  }
+  #card-tempo-verbal-aula6 .tv-top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  #card-tempo-verbal-aula6 .tv-counter {
+    background: #eef4f8;
+    color: #134074;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  #card-tempo-verbal-aula6 .tv-status {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #1b7f75;
+    min-height: 15px;
+  }
+  #card-tempo-verbal-aula6 .tv-viewport {
+    overflow: hidden;
+    width: 100%;
+  }
+  #card-tempo-verbal-aula6 .tv-slide {
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+    will-change: transform, opacity;
+  }
+  #card-tempo-verbal-aula6 .tv-slide.sair-esquerda {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  #card-tempo-verbal-aula6 .tv-slide.preparar-direita {
+    transition: none;
+    transform: translateX(110%);
+    opacity: 0;
+  }
+  #card-tempo-verbal-aula6 .ex-question {
+    font-size: 14px;
+    font-weight: 900;
+    color: #0b2545;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+  #card-tempo-verbal-aula6 .ex-question u {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+    color: #134074;
+  }
+  #card-tempo-verbal-aula6 .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  #card-tempo-verbal-aula6 .opt-btn {
+    padding: 9px 13px;
+    font-size: 13.5px;
+    border-radius: 11px;
+    line-height: 1.25;
+  }
+</style>
+
+<script>
+  const TempoVerbalAula6 = (() => {
+    const QUESTOES = [
+      { frase: 'Hoy estoy con mi madre.', correta: 'Presente' },
+      { frase: 'Ayer visité a mi abuela.', correta: 'Passado' },
+      { frase: 'Mañana estaré con mi madre.', correta: 'Futuro' },
+      { frase: 'Antes visitamos a mi hermana.', correta: 'Passado' },
+      { frase: 'Más tarde hablaré con mi abuelo.', correta: 'Futuro' },
+      { frase: 'Después visitaremos a mi hermana.', correta: 'Futuro' }
+    ];
+
+    const OPCOES = ['Passado', 'Presente', 'Futuro'];
+    let indice = 0;
+    let bloqueado = false;
+    let xpConcedido = false;
+
+    function renderizarQuestao(i) {
+      const q = QUESTOES[i];
+      const card = document.getElementById('card-tempo-verbal-aula6');
+      const counter = document.getElementById('tvCounter');
+      const status = document.getElementById('tvStatus');
+      const questionEl = document.getElementById('tvQuestion');
+      const optionsEl = document.getElementById('tvOptions');
+
+      if (!q || !questionEl || !optionsEl) return;
+
+      if (card) card.classList.remove('completed');
+      if (counter) counter.textContent = `${i + 1} / ${QUESTOES.length}`;
+      if (status) status.textContent = '';
+
+      questionEl.innerHTML = `${i + 1}. Na frase: <u>${q.frase}</u> Esta frase está no:`;
+      optionsEl.innerHTML = '';
+
+      OPCOES.forEach((op) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-btn';
+        btn.textContent = op;
+        btn.onclick = () => responder(op === q.correta, btn);
+        optionsEl.appendChild(btn);
+      });
+
+      bloqueado = false;
+    }
+
+    function concluirBloco() {
+      const card = document.getElementById('card-tempo-verbal-aula6');
+      const status = document.getElementById('tvStatus');
+      if (card) card.classList.add('completed');
+      if (status) status.textContent = '✅ Bloco concluído!';
+
+      if (!xpConcedido) {
+        xpConcedido = true;
+        const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+        localStorage.setItem('faleandgo_xp', String(xpAtual + 15));
+        if (typeof atualizarPlacarTopo === 'function') atualizarPlacarTopo();
+      }
+      if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
+    }
+
+    function responder(acertou, btn) {
+      if (bloqueado) return;
+
+      if (!acertou) {
+        btn.classList.add('wrong');
+        btn.disabled = true;
+        if (typeof tocarSomErro === 'function') tocarSomErro();
+        return;
+      }
+
+      bloqueado = true;
+      btn.classList.add('correct');
+      document.querySelectorAll('#tvOptions .opt-btn').forEach((b) => (b.disabled = true));
+      if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
+
+      if (indice + 1 >= QUESTOES.length) {
+        concluirBloco();
+        return;
+      }
+
+      const slide = document.getElementById('tvSlide');
+      setTimeout(() => {
+        if (!slide) {
+          indice++;
+          renderizarQuestao(indice);
+          return;
+        }
+        slide.classList.add('sair-esquerda');
+        setTimeout(() => {
+          indice++;
+          renderizarQuestao(indice);
+          slide.classList.add('preparar-direita');
+          slide.classList.remove('sair-esquerda');
+          void slide.offsetWidth;
+          slide.classList.remove('preparar-direita');
+        }, 320);
+      }, 450);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => renderizarQuestao(0));
+    if (document.readyState !== 'loading') renderizarQuestao(0);
+
+    return { responder: (acertou, btn) => responder(acertou, btn) };
+  })();
+</script>
+</div>
+
+<!-- =====================================================================
      BLOCO ENCAPSULADO 1: MONTE SUA RESPOSTA (4 FRASES)
 ===================================================================== -->
 <style>
