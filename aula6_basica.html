@@ -443,6 +443,301 @@
         <button type="button" class="tr-mini-btn tr-mini-btn-stop" id="trMiniBtnStop" onclick="TreinoRapidoMini.parar()" style="display:none;">⏹️ Parar</button>
       </div>
       <div class="tr-mini-status" id="trMiniStatus">Toque em "Iniciar Treino" para começar.</div>
+
+<!-- =====================================================================
+     BLOCO ENCAPSULADO: MONTE A DUPLA (10 PALAVRAS DO DIÁLOGO • 2 RODADAS DE 5)
+===================================================================== -->
+<style>
+  #card-ex-dupla-aula6.md6-card {
+    background: #ffffff;
+    color: #0b2545;
+    border-radius: 18px;
+    padding: 14px 16px;
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    border: 2px solid #e1e9f0;
+    transition: border-color 0.25s;
+    font-family: 'Nunito', 'Segoe UI', sans-serif;
+  }
+
+  #card-ex-dupla-aula6.md6-card.completed {
+    border-color: #2ec4b6;
+  }
+
+  #card-ex-dupla-aula6 .md6-top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+
+  #card-ex-dupla-aula6 .md6-tag {
+    background: #134074;
+    color: #ffb703;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 3px 9px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  #card-ex-dupla-aula6 .md6-counter {
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #5c677d;
+  }
+
+  #card-ex-dupla-aula6 .md6-question {
+    font-size: 14px;
+    font-weight: 900;
+    color: #0b2545;
+    margin-bottom: 10px;
+    line-height: 1.35;
+  }
+
+  #card-ex-dupla-aula6 .md6-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  #card-ex-dupla-aula6 .md6-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  #card-ex-dupla-aula6 .md6-col-header {
+    text-align: center;
+    font-size: 10.5px;
+    font-weight: 900;
+    background: #eef4f8;
+    color: #5c677d;
+    padding: 4px;
+    border-radius: 8px;
+  }
+
+  #card-ex-dupla-aula6 .md6-btn {
+    background: #eef4f8;
+    border: 1.5px solid #d0e1f9;
+    padding: 9px 8px;
+    border-radius: 11px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #0b2545;
+    cursor: pointer;
+    text-align: center;
+    line-height: 1.2;
+    transition: all 0.15s ease;
+  }
+
+  #card-ex-dupla-aula6 .md6-btn.active {
+    background: #ffb703;
+    border-color: #f59e0b;
+    color: #0b2545;
+  }
+
+  #card-ex-dupla-aula6 .md6-btn.matched {
+    background: #2ec4b6;
+    border-color: #2ec4b6;
+    color: #ffffff;
+    pointer-events: none;
+  }
+
+  #card-ex-dupla-aula6 .md6-btn.wrong {
+    background: #e63946;
+    border-color: #e63946;
+    color: #ffffff;
+  }
+
+  #card-ex-dupla-aula6 .md6-footer {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: #5c677d;
+    margin-top: 8px;
+    min-height: 16px;
+  }
+
+  #card-ex-dupla-aula6 .md6-done-box {
+    background: #e6faf8;
+    border: 2px solid #2ec4b6;
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+</style>
+
+<div class="md6-card" id="card-ex-dupla-aula6">
+  <div id="md6-mount"></div>
+</div>
+
+<script>
+  (() => {
+    const RODADAS = [
+      [
+        { pt: 'Chave', es: 'llave' },
+        { pt: 'Carro', es: 'coche' },
+        { pt: 'Dia útil', es: 'día hábil' },
+        { pt: 'Saímos', es: 'salimos' },
+        { pt: 'Meio-dia', es: 'mediodía' }
+      ],
+      [
+        { pt: 'Caneta', es: 'bolígrafo' },
+        { pt: 'Filho', es: 'hijo' },
+        { pt: 'Prima', es: 'prima' },
+        { pt: 'Neto', es: 'nieto' },
+        { pt: 'Chegam', es: 'llegan' }
+      ]
+    ];
+
+    let rodadaIdx = 0;
+    let xpConcedido = false;
+
+    function embaralhar(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function falarItem(texto) {
+      if (typeof falarEspanhol === 'function') {
+        falarEspanhol(texto);
+      } else if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+        window.AppInventor.setWebViewString('Falar_' + texto);
+      } else if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(texto);
+          u.lang = 'es-ES';
+          u.rate = 0.92;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      }
+    }
+
+    function renderRodada() {
+      const mount = document.getElementById('md6-mount');
+      if (!mount) return;
+
+      const pares = RODADAS[rodadaIdx];
+      const esquerda = embaralhar(pares);
+      const direita = embaralhar(pares);
+
+      let selPt = null;
+      let selEs = null;
+      let combinados = 0;
+
+      mount.innerHTML = `
+        <div class="md6-top-meta">
+          <span class="md6-tag">🔗 Monte a Dupla • Diálogo</span>
+          <span class="md6-counter">Rodada ${rodadaIdx + 1} / ${RODADAS.length}</span>
+        </div>
+        <div class="md6-question">Combine os pares: toque em português e depois na tradução em espanhol:</div>
+        <div class="md6-grid" id="md6-grid">
+          <div class="md6-col" id="md6-col-pt"><div class="md6-col-header">🇧🇷 PORTUGUÊS</div></div>
+          <div class="md6-col" id="md6-col-es"><div class="md6-col-header">🇪🇸 ESPAÑOL</div></div>
+        </div>
+        <div class="md6-footer" id="md6-count">0 de ${pares.length} pares combinados</div>
+      `;
+
+      const colPt = document.getElementById('md6-col-pt');
+      const colEs = document.getElementById('md6-col-es');
+      const countEl = document.getElementById('md6-count');
+
+      function checarPar() {
+        if (!selPt || !selEs) return;
+
+        if (selPt.dataset.val === selEs.dataset.val) {
+          const palavraEs = selEs.dataset.val;
+          selPt.classList.remove('active');
+          selEs.classList.remove('active');
+          selPt.classList.add('matched');
+          selEs.classList.add('matched');
+          combinados++;
+          if (countEl) countEl.textContent = `${combinados} de ${pares.length} pares combinados`;
+          if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
+          setTimeout(() => falarItem(palavraEs), 160);
+
+          if (combinados === pares.length) {
+            setTimeout(() => {
+              if (rodadaIdx + 1 < RODADAS.length) {
+                rodadaIdx++;
+                renderRodada();
+              } else {
+                mount.innerHTML = `
+                  <div class="md6-done-box">
+                    <div style="font-size:26px;">🔗✅</div>
+                    <div style="font-size:14.5px; font-weight:900; color:#15803d; margin-top:4px;">Pares Concluídos!</div>
+                    <div style="font-size:12px; font-weight:700; color:#0b2545; margin-top:3px;">Você combinou as 10 palavras do diálogo.</div>
+                  </div>
+                `;
+                const card = document.getElementById('card-ex-dupla-aula6');
+                if (card) card.classList.add('completed');
+                if (!xpConcedido) {
+                  xpConcedido = true;
+                  const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+                  localStorage.setItem('faleandgo_xp', String(xpAtual + 15));
+                  if (typeof atualizarPlacarTopo === 'function') atualizarPlacarTopo();
+                }
+              }
+            }, 600);
+          }
+        } else {
+          const b1 = selPt;
+          const b2 = selEs;
+          b1.classList.add('wrong');
+          b2.classList.add('wrong');
+          if (typeof tocarSomErro === 'function') tocarSomErro();
+          setTimeout(() => {
+            b1.classList.remove('wrong', 'active');
+            b2.classList.remove('wrong', 'active');
+          }, 420);
+        }
+
+        selPt = null;
+        selEs = null;
+      }
+
+      esquerda.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'md6-btn';
+        btn.textContent = item.pt;
+        btn.dataset.val = item.es;
+        btn.onclick = () => {
+          colPt.querySelectorAll('.md6-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          selPt = btn;
+          checarPar();
+        };
+        colPt.appendChild(btn);
+      });
+
+      direita.forEach((item) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'md6-btn';
+        btn.textContent = item.es;
+        btn.dataset.val = item.es;
+        btn.onclick = () => {
+          colEs.querySelectorAll('.md6-btn').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          selEs = btn;
+          checarPar();
+        };
+        colEs.appendChild(btn);
+      });
+    }
+
+    renderRodada();
+  })();
+</script>
+
+
+
     </div>
 
     <!-- =====================================================================
