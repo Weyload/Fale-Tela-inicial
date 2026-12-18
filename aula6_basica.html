@@ -1443,6 +1443,7 @@
     let idx1 = 0;
     let escolhidas1 = [];
     let timer1 = null;
+    let bloqueado1 = false;
 
     function falar1(texto) {
       if (typeof falarEspanhol === 'function') {
@@ -1464,6 +1465,7 @@
       const mount = document.getElementById('msr1-mount');
       if (!mount) return;
       escolhidas1 = [];
+      bloqueado1 = false;
 
       const item = DADOS_MSR1[idx1];
       mount.innerHTML = `
@@ -1475,7 +1477,7 @@
 
         <div class="msr1-prompt-box">
           <div class="msr1-prompt-title">🗣️ Escreva em espanhol: <span style="color:#ffffff;"><em>${item.pt}</em></span></div>
-          <div class="msr1-prompt-sub">${item.dicaPt}</div>
+          <div class="msr1-prompt-sub" id="msr1-dica" style="display:none;">💡 ${item.dicaPt}</div>
         </div>
 
         <div class="msr1-slots" id="msr1-slots"></div>
@@ -1491,6 +1493,9 @@
       const slotsEl = document.getElementById('msr1-slots');
       const bankEl = document.getElementById('msr1-bank');
       const fbEl = document.getElementById('msr1-fb');
+      const dicaEl = document.getElementById('msr1-dica');
+      const btnCheck = document.getElementById('msr1-btn-check');
+      const btnClear = document.getElementById('msr1-btn-clear');
 
       function atualizarTela1() {
         slotsEl.innerHTML = '';
@@ -1500,6 +1505,7 @@
           chip.className = 'msr1-chip placed';
           chip.textContent = entry.palavra;
           chip.onclick = () => {
+            if (bloqueado1) return;
             entry.btnBanco.disabled = false;
             escolhidas1.splice(sIdx, 1);
             fbEl.textContent = '';
@@ -1515,7 +1521,7 @@
         btn.className = 'msr1-chip';
         btn.textContent = palavra;
         btn.onclick = () => {
-          if (btn.disabled) return;
+          if (bloqueado1 || btn.disabled) return;
           btn.disabled = true;
           escolhidas1.push({ palavra, btnBanco: btn });
           fbEl.textContent = '';
@@ -1524,7 +1530,8 @@
         bankEl.appendChild(btn);
       });
 
-      document.getElementById('msr1-btn-clear').onclick = () => {
+      btnClear.onclick = () => {
+        if (bloqueado1) return;
         escolhidas1 = [];
         fbEl.textContent = '';
         fbEl.className = 'msr1-feedback';
@@ -1532,18 +1539,28 @@
         atualizarTela1();
       };
 
-      document.getElementById('msr1-btn-check').onclick = () => {
+      btnCheck.onclick = () => {
+        if (bloqueado1) return;
         const tentativa = escolhidas1.map(e => e.palavra);
         const acertou =
           tentativa.length === item.correta.length &&
           tentativa.every((p, i) => p === item.correta[i]);
 
+        // Revela a dica somente após a 1ª tentativa (acerto ou erro)
+        if (dicaEl) dicaEl.style.display = 'block';
+
         if (acertou) {
-          fbEl.textContent = '✅ Muito bem! Resposta correta: ' + item.correta.join(' ');
+          bloqueado1 = true;
+          btnCheck.disabled = true;
+          btnClear.disabled = true;
+          bankEl.querySelectorAll('button').forEach(b => (b.disabled = true));
+
+          fbEl.textContent = '✅ Muito bem! Ouça o áudio antes de avançar...';
           fbEl.className = 'msr1-feedback msr1-ok';
           if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
           falar1(item.correta.join(' '));
 
+          // Aguarda 4,5 segundos para ouvir o áudio e visualizar a resposta
           if (timer1) clearTimeout(timer1);
           timer1 = setTimeout(() => {
             idx1++;
@@ -1563,9 +1580,9 @@
                 marcarExercicioConcluido('msr-1', 15);
               }
             }
-          }, 950);
+          }, 4500);
         } else {
-          fbEl.textContent = '❌ Confira a ordem das palavras e tente novamente.';
+          fbEl.textContent = '❌ Confira a dica acima e tente novamente.';
           fbEl.className = 'msr1-feedback msr1-err';
           if (typeof tocarSomErro === 'function') tocarSomErro();
         }
@@ -2339,7 +2356,7 @@
     let sharedAudioCtx = null;
 
     function obterTotalExercicios() {
-      return document.querySelectorAll('.ex-card').length;
+      return document.querySelectorAll('.ex-card, .trh-card, .msr1-card, .md6-card').length;
     }
 
     function obterAudioContext() {
