@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Aula 7 • Querer, Poder e Precisar | Fale&Go</title>
+  <title>Aula 6 • Família, Rotina e Objetos | Fale&Go</title>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 
   <style>
@@ -71,28 +71,91 @@
     }
 
     /* =====================================================================
-       [GUIA DE ESTILO 04] TEXTO FALA (DIÁLOGO INTRODUTÓRIO)
+       [GUIA DE ESTILO 04] DIÁLOGO COM MP3 SEPARADO POR FALA
     ===================================================================== */
-    .dialogue-card { background: #ffffff; color: #0b2545; border-radius: 20px; padding: 18px; margin-bottom: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.18); border: 2px solid #e1e9f0; }
-    .dialogue-header-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 2px solid #3b82f6; padding-bottom: 10px; margin-bottom: 14px; flex-wrap: wrap; }
-    .dialogue-header { font-size: 17px; font-weight: 900; color: #0b2545; margin: 0; }
-    .dialogue-sub { font-size: 12.5px; font-weight: 700; color: #5c677d; display: block; }
+    .dialogue-card {
+      background: #ffffff;
+      color: #0b2545;
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+      border: 2.5px solid #2ec4b6;
+    }
+    .dialogue-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 2px solid #e1e9f0;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+    .dialogue-header { font-size: 16.5px; font-weight: 900; color: #0b2545; margin: 0; }
+    .dialogue-sub { font-size: 12px; font-weight: 700; color: #5c677d; display: block; margin-top: 2px; }
     .dialogue-controls { display: flex; align-items: center; gap: 8px; }
-    .btn-play-all { background: #ffb703; color: #0b2545; border: none; padding: 9px 15px; border-radius: 50px; font-weight: 900; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; box-shadow: 0 4px 10px rgba(255, 183, 3, 0.35); transition: transform 0.15s; }
-    .btn-play-all:active { transform: scale(0.95); }
+    .btn-play-all {
+      background: #ffb703;
+      color: #0b2545;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 50px;
+      font-weight: 900;
+      font-size: 12.5px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 10px rgba(255, 183, 3, 0.35);
+    }
     .btn-play-all.playing { background: #2ec4b6; color: #ffffff; }
-    .btn-stop-audio { background: #fee2e2; color: #b91c1c; border: 2px solid #fca5a5; padding: 8px 12px; border-radius: 50px; font-weight: 900; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: transform 0.15s, opacity 0.2s; }
-    .btn-stop-audio:active { transform: scale(0.94); }
+    .btn-stop-audio {
+      background: #fee2e2;
+      color: #b91c1c;
+      border: 2px solid #fca5a5;
+      padding: 8px 12px;
+      border-radius: 50px;
+      font-weight: 900;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
     .btn-stop-audio:disabled { opacity: 0.4; cursor: default; }
 
-    .dialogue-line { background: #f8fafc; border-radius: 0 12px 12px 0; padding: 12px 14px; margin-bottom: 12px; border-left: 4px solid #2563eb; cursor: pointer; transition: all 0.25s ease; }
+    .dialogue-line {
+      background: #f8fafc;
+      border-radius: 0 14px 14px 0;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border-left: 4px solid #2563eb;
+      border-top: 1px solid #e1e9f0;
+      border-right: 1px solid #e1e9f0;
+      border-bottom: 1px solid #e1e9f0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
     .dialogue-line:last-child { margin-bottom: 0; }
     .dialogue-line.speaker-b { border-left-color: #db2777; }
-    .dialogue-line:active { transform: scale(0.99); }
     .dialogue-line.falando-agora { background-color: #fffbeb; box-shadow: 0 0 0 2px #ffb703; transform: scale(1.01); }
-    .es-text { font-size: 14.5px; font-weight: 800; color: #0b2545; line-height: 1.55; margin-bottom: 4px; }
-    .pt-text { font-size: 13px; font-weight: 700; color: #5c677d; line-height: 1.45; }
-    .hl { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 6px; font-weight: 900; }
+    .dialogue-line-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .dialogue-speaker { font-size: 11.5px; font-weight: 900; color: #134074; text-transform: uppercase; }
+    .btn-fala-mp3 {
+      background: #eef4f8;
+      color: #134074;
+      border: 1.5px solid #cbd5e1;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .dialogue-line.falando-agora .btn-fala-mp3 {
+      background: #ffb703;
+      color: #0b2545;
+      border-color: #f59e0b;
+    }
+    .es-text { font-size: 14.5px; font-weight: 800; color: #0b2545; line-height: 1.5; margin-bottom: 3px; }
+    .pt-text { font-size: 12.5px; font-weight: 700; color: #5c677d; line-height: 1.4; }
 
     /* =====================================================================
        [GUIA DE ESTILO 05] SEPARADORES DE ETAPA E CAIXAS DE DICA
@@ -151,90 +214,94 @@
     }
     .ex-card.completed { border-color: #2ec4b6; }
     .ex-question { font-size: 15.5px; font-weight: 900; color: #0b2545; margin-bottom: 14px; line-height: 1.35; }
-
-    /* Opções de Múltipla Escolha */
     .options-list { display: flex; flex-direction: column; gap: 9px; }
     .opt-btn { background: #eef4f8; border: 2px solid #d0e1f9; padding: 13px 15px; border-radius: 14px; font-weight: 800; font-size: 14.5px; color: #0b2545; cursor: pointer; text-align: left; transition: all 0.18s; }
     .opt-btn.correct { background: #2ec4b6 !important; border-color: #2ec4b6 !important; color: #ffffff !important; }
     .opt-btn.wrong { background: #e63946 !important; border-color: #e63946 !important; color: #ffffff !important; }
-
-    /* Áudio "Ouça e escolha" */
-    .audio-banner { background: #134074; color: #ffffff; border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; margin-bottom: 12px; cursor: pointer; }
-    .audio-icon-circle { width: 42px; height: 42px; border-radius: 50%; background: #ffb703; color: #0b2545; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
-
-    /* Microfone Semáforo */
     .mic-area { background: #eef4f8; border-radius: 16px; padding: 16px; text-align: center; border: 2px solid #d0e1f9; }
-    .mic-btn { width: 58px; height: 58px; border-radius: 50%; background: #ffb703; border: none; color: #0b2545; font-size: 25px; cursor: pointer; box-shadow: 0 5px 14px rgba(255, 183, 3, 0.4); display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; transition: background-color 0.25s; }
-    .mic-btn.listening { animation: pulseGreen 1.1s infinite; background: #2ec4b6; color: #ffffff; }
-    @keyframes pulseGreen {
-      0% { box-shadow: 0 0 0 0 rgba(46, 196, 182, 0.75); }
-      70% { box-shadow: 0 0 0 16px rgba(46, 196, 182, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(46, 196, 182, 0); }
-    }
+    .mic-btn { width: 58px; height: 58px; border-radius: 50%; background: #ffb703; border: none; color: #0b2545; font-size: 25px; cursor: pointer; box-shadow: 0 5px 14px rgba(255, 183, 3, 0.4); display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
+    .mic-btn.listening { background: #2ec4b6; color: #ffffff; }
     .mic-status { font-size: 13px; font-weight: 800; color: #5c677d; }
-
-    /* Traduza a imagem */
-    .img-exercise-frame { width: 160px; height: 145px; margin: 0 auto 10px; border-radius: 16px; overflow: hidden; border: 2px solid #d0e1f9; background: #ffffff; }
-    .img-exercise-frame img { width: 100%; height: 100%; object-fit: cover; }
-
-    /* Bate-papo com botões */
-    .chat-prompt-box { background: #0a750a; color: #ffffff; padding: 12px 14px; border-radius: 14px; margin-bottom: 10px; }
-    .answer-slots { min-height: 46px; background: #f8fafc; border: 2px dashed #94a3b8; border-radius: 12px; padding: 8px; display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; align-items: center; }
-    .word-bank { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
     .word-chip { background: #eef4f8; border: 1.5px solid #cbd5e1; color: #0b2545; padding: 7px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
     .word-chip.selected { background: #134074; color: #ffffff; border-color: #134074; }
     .word-chip.used { opacity: 0.35; pointer-events: none; }
-    .chat-btn-row { display: flex; gap: 8px; }
-    .btn-clear { background: #e2e8f0; color: #0b2545; border: none; padding: 11px 14px; border-radius: 12px; font-weight: 900; font-size: 13.5px; cursor: pointer; }
-    .btn-check { background: #ffb703; color: #0b2545; border: none; padding: 11px 16px; border-radius: 12px; font-weight: 900; font-size: 14px; cursor: pointer; flex: 1; }
-
-    /* Monte a dupla */
-    .pairs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .pair-col { display: flex; flex-direction: column; gap: 8px; }
     .pair-col-header { text-align: center; font-size: 11px; font-weight: 900; background: #eef4f8; color: #5c677d; padding: 5px; border-radius: 8px; }
-    .pair-btn { background: #eef4f8; border: 2px solid #d0e1f9; padding: 11px 8px; border-radius: 12px; font-size: 13.5px; font-weight: 800; color: #0b2545; cursor: pointer; text-align: center; transition: all 0.15s; }
+    .pair-btn { background: #eef4f8; border: 2px solid #d0e1f9; padding: 11px 8px; border-radius: 12px; font-size: 13.5px; font-weight: 800; color: #0b2545; cursor: pointer; text-align: center; }
     .pair-btn.active { background: #ffb703; border-color: #f59e0b; color: #0b2545; }
     .pair-btn.matched { background: #2ec4b6; border-color: #2ec4b6; color: #ffffff; pointer-events: none; }
     .pair-btn.wrong { background: #e63946; border-color: #e63946; color: #ffffff; }
+    .fill-input { display: inline-block; width: 125px; padding: 4px 8px; border-radius: 10px; border: 2px solid #94a3b8; background: #ffffff; font-size: 15px; font-weight: 800; color: #134074; text-align: center; margin: 0 3px; user-select: text; -webkit-user-select: text; }
 
-    /* Esteira Rápida e Cards de Fala */
-    .conveyor-pills { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-bottom: 10px; }
-    .c-pill { padding: 4px 10px; border-radius: 8px; font-size: 12px; font-weight: 800; background: #eef4f8; color: #5c677d; border: 1.5px solid #d0e1f9; }
-    .c-pill.active { background: #134074; color: #ffffff; }
-    .c-pill.green { background: #2ec4b6; color: #ffffff; border-color: #2ec4b6; }
-    .c-pill.yellow { background: #ffb703; color: #0b2545; border-color: #f59e0b; }
-    .conveyor-box { background: #eef4f8; border: 2.5px solid #d0e1f9; border-radius: 16px; padding: 16px; text-align: center; }
-    .conveyor-box.green { background: #dcfce7; border-color: #2ec4b6; }
-    .conveyor-box.yellow { background: #fef3c7; border-color: #ffb703; }
-    .timer-bar { width: 100%; height: 6px; background: rgba(11,37,69,0.12); border-radius: 6px; overflow: hidden; margin-top: 10px; }
-    .timer-fill { height: 100%; width: 100%; background: #134074; transition: width 0.1s linear; }
-
-    /* Leitura Guiada */
-    .reading-box { background: #f8fafc; border: 2px solid #d0e1f9; border-radius: 16px; padding: 15px; font-size: 15.5px; font-weight: 700; line-height: 1.85; color: #0b2545; position: relative; }
-    .read-word { display: inline-block; padding: 1px 4px; border-radius: 6px; transition: background-color 0.15s; cursor: pointer; }
-    .read-word.speaking { background: #ffb703; color: #0b2545; font-weight: 900; transform: scale(1.05); }
-    .read-word.read-done { border-bottom: 1.5px dotted #2ec4b6; }
-    .word-tooltip {
-      position: fixed;
-      background: #0b2545;
-      color: #ffb703;
-      padding: 6px 12px;
-      border-radius: 10px;
-      font-size: 13px;
+    /* =========================================================================
+       BLOCO ENCAPSULADO: MINI TREINO RÁPIDO (ESTEIRA DE VOZ - 20 PALAVRAS)
+    ========================================================================= */
+    .tr-mini-card {
+      background: #134074;
+      border: 2px solid rgba(46, 196, 182, 0.45);
+      border-radius: 20px;
+      padding: 16px;
+      margin: 16px 0;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      color: #ffffff;
+    }
+    .tr-mini-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .tr-mini-title { font-size: 15px; font-weight: 900; color: #ffb703; display: flex; align-items: center; gap: 6px; }
+    .tr-mini-counter { background: rgba(255, 255, 255, 0.12); color: #2ec4b6; font-size: 11.5px; font-weight: 900; padding: 3px 10px; border-radius: 999px; }
+    .tr-mini-sub { font-size: 12.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 12px; line-height: 1.4; }
+    .tr-mini-stage {
+      width: 100%;
+      height: 185px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f6fb 100%);
+      border-radius: 18px;
+      border: 3.5px solid #d0e1f9;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 2px 8px rgba(11, 37, 69, 0.08);
+      transition: background 0.25s, border-color 0.25s;
+    }
+    .tr-mini-stage.tr-verde { background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%) !important; border-color: #2ec4b6 !important; }
+    .tr-mini-stage.tr-laranja { background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%) !important; border-color: #ffb703 !important; }
+    .tr-mini-stage.tr-vermelho { background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%) !important; border-color: #e63946 !important; }
+    .tr-mini-word {
+      position: absolute;
+      white-space: nowrap;
+      will-change: transform;
+      background: #ffffff;
+      color: #0b2545;
+      font-size: 1.55rem;
       font-weight: 900;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.35);
+      padding: 8px 18px;
+      border-radius: 14px;
+      border: 2.5px solid #134074;
+      box-shadow: 0 6px 14px rgba(11, 37, 69, 0.14);
+    }
+    .tr-mini-hint {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      right: 10px;
+      background: rgba(11, 37, 69, 0.92);
+      color: #ffb703;
       border: 1.5px solid #2ec4b6;
-      z-index: 999;
-      pointer-events: none;
+      border-radius: 10px;
+      padding: 5px 10px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 900;
       display: none;
     }
+    .tr-mini-controls { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .tr-mini-btn { flex: 1; min-width: 95px; padding: 10px 14px; border-radius: 12px; border: none; font-size: 13px; font-weight: 900; cursor: pointer; }
+    .tr-mini-btn-start { background: #ffb703; color: #0b2545; box-shadow: 0 4px 10px rgba(255, 183, 3, 0.3); }
+    .tr-mini-btn-hear { background: #eef4f8; color: #0b2545; }
+    .tr-mini-btn-stop { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
+    .tr-mini-status { margin-top: 10px; font-size: 12.5px; font-weight: 800; color: #e2e8f0; text-align: center; min-height: 20px; }
 
-    /* Complete a frase digitando */
-    .fill-sentence-box { background: #eef4f8; border-radius: 14px; padding: 14px; font-size: 16px; font-weight: 800; color: #0b2545; text-align: center; margin-bottom: 12px; line-height: 2; }
-    .fill-input { display: inline-block; width: 125px; padding: 4px 8px; border-radius: 10px; border: 2px solid #94a3b8; background: #ffffff; font-size: 15px; font-weight: 800; color: #134074; text-align: center; margin: 0 3px; vertical-align: baseline; user-select: text; -webkit-user-select: text; }
-    .fill-input:focus { outline: none; border-color: #134074; box-shadow: 0 0 0 3px rgba(19, 64, 116, 0.15); }
-
-    /* Modais */
+    /* MODAIS */
     .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
     .modal-overlay.show { display: flex; opacity: 1; visibility: visible; }
     .modal-box { background: #ffffff; color: #0b2545; padding: 24px; border-radius: 20px; text-align: center; max-width: 380px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
@@ -244,949 +311,163 @@
     .btn-primary { background: #ffb703; color: #0b2545; border: none; padding: 12px; border-radius: 12px; font-weight: 900; flex: 1; cursor: pointer; }
     .btn-secondary { background: #e1e9f0; color: #0b2545; border: none; padding: 12px; border-radius: 12px; font-weight: 900; flex: 1; cursor: pointer; }
     .btn-continue { background: #ffb703; color: #0b2545; border: none; padding: 14px 28px; border-radius: 50px; font-weight: 900; font-size: 16px; margin-top: 20px; cursor: pointer; width: 100%; }
-    .btn-small-hear { background: #d0e1f9; color: #134074; border: none; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 900; cursor: pointer; }
-
-    /* Flashcards Visuais */
-    .flashcard-box { background: #eef4f8; border: 2px solid #d0e1f9; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; transition: all 0.25s; }
-    .flashcard-box.hit { background: #e6faf8; border-color: #2ec4b6; }
-    .flashcard-box.miss { background: #ffeaea; border-color: #e63946; }
-    .flash-img-frame { width: 170px; height: 150px; border-radius: 16px; overflow: hidden; background: #ffffff; border: 2px solid #d0e1f9; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-    .flash-img-frame img { width: 100%; height: 100%; object-fit: cover; }
-    .flash-hint-pt { font-size: 15px; font-weight: 900; color: #0b2545; }
-    .flash-reveal-es { font-size: 18px; font-weight: 900; color: #134074; min-height: 24px; }
-    .flash-meta-bar { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 900; color: #134074; }
-
-    /* Diálogo Interativo em Partes */
-    .dialogue-step-block { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 2px dashed #d0e1f9; }
-    .dialogue-step-block:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-    .dialogue-step-badge { display: inline-block; background: #fef3c7; color: #92400e; font-size: 11.5px; font-weight: 900; padding: 4px 10px; border-radius: 8px; margin-bottom: 8px; }
-    .dialogue-prompt { background: #134074; color: #ffffff; padding: 12px 16px; border-radius: 14px; margin-bottom: 12px; }
-    .dialogue-prompt-es { font-size: 15px; font-weight: 900; color: #ffb703; }
-    .dialogue-prompt-pt { font-size: 12px; font-weight: 700; color: #b8cde0; margin-top: 3px; }
-    .sentence-builder-area { min-height: 54px; background: #eef4f8; border: 2px dashed #b8cde0; border-radius: 14px; padding: 8px 10px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; transition: all 0.2s; }
-    .sentence-builder-area.correct { background: #e6faf8; border: 2px solid #2ec4b6; }
-    .sentence-builder-area.wrong { background: #ffeaea; border: 2px solid #e63946; }
-    .fixed-word-chip { background: #0b2545; color: #ffb703; padding: 7px 12px; border-radius: 10px; font-weight: 900; font-size: 14px; }
-    .word-bank-area { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
-    .word-chip.in-answer { background: #2ec4b6; border-color: #2ec4b6; color: #ffffff; }
-    .word-chip:disabled { cursor: default; opacity: 0.9; }
-    .builder-actions { display: flex; gap: 8px; }
-    .btn-check-sentence { background: #ffb703; color: #0b2545; border: none; padding: 10px 16px; border-radius: 12px; font-weight: 900; font-size: 14px; flex: 1; cursor: pointer; }
-    .btn-clear-sentence { background: #e1e9f0; color: #0b2545; border: none; padding: 10px 14px; border-radius: 12px; font-weight: 800; font-size: 13px; cursor: pointer; }
-    .builder-feedback { font-size: 13px; font-weight: 800; margin-top: 8px; min-height: 18px; text-align: center; }
-
-    /* Chuva de Palavras (Asteroides) */
-    .astro-shell {
-      position: relative;
-      border-radius: 18px;
-      overflow: hidden;
-      background: radial-gradient(circle at 50% 20%, #133b6e 0%, #07172e 65%, #040d1a 100%);
-      border: 2.5px solid #1d4ed8;
-      box-shadow: inset 0 0 28px rgba(46, 196, 182, 0.18), 0 8px 20px rgba(11, 37, 69, 0.25);
-    }
-    .astro-hud {
-      background: rgba(8, 28, 51, 0.92);
-      backdrop-filter: blur(6px);
-      padding: 10px 12px 12px;
-      border-bottom: 2px solid rgba(46, 196, 182, 0.45);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      position: relative;
-      z-index: 3;
-    }
-    .astro-stats-row { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .astro-pill { background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16); color: #e2e8f0; padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 900; }
-    .astro-pill strong { color: #ffb703; }
-    .astro-pill.teal strong { color: #2ec4b6; }
-    .astro-target-card { width: 100%; background: linear-gradient(135deg, rgba(19, 64, 116, 0.95) 0%, rgba(11, 37, 69, 0.98) 100%); border: 1.5px solid #2ec4b6; border-radius: 14px; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28); }
-    .astro-target-label { font-size: 10.5px; font-weight: 900; letter-spacing: 0.6px; color: #2ec4b6; text-transform: uppercase; display: block; }
-    .astro-target-word { font-size: 21px; font-weight: 900; color: #ffffff; letter-spacing: 0.4px; text-shadow: 0 2px 8px rgba(46, 196, 182, 0.45); }
-    .astro-hear-btn { background: rgba(255, 183, 3, 0.18); border: 1.5px solid #ffb703; color: #ffb703; width: 36px; height: 36px; border-radius: 50%; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .astro-arena { position: relative; width: 100%; height: 335px; touch-action: none; }
-    #astro-canvas-final { width: 100%; height: 100%; display: block; }
-    .astro-overlay { position: absolute; inset: 0; background: rgba(6, 19, 38, 0.92); backdrop-filter: blur(5px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 18px; z-index: 5; color: #ffffff; }
-    .astro-overlay.hidden { display: none; }
-    .astro-overlay-title { font-size: 21px; font-weight: 900; color: #ffb703; margin-bottom: 6px; }
-    .astro-overlay-sub { font-size: 13px; font-weight: 700; color: #cbd5e1; line-height: 1.45; margin-bottom: 12px; max-width: 290px; }
-    .astro-summary-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 14px; }
-    .astro-stat-chip { background: rgba(255, 255, 255, 0.09); border: 1px solid rgba(255, 255, 255, 0.16); padding: 6px 12px; border-radius: 12px; font-size: 12.5px; font-weight: 900; }
-    .astro-record-badge { background: rgba(255, 183, 3, 0.2); border: 1px solid #ffb703; color: #ffb703; padding: 4px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 900; margin-bottom: 12px; display: none; }
-    .astro-btn-action { background: linear-gradient(135deg, #ffb703 0%, #fb8500 100%); color: #0b2545; border: none; padding: 12px 24px; border-radius: 14px; font-size: 14.5px; font-weight: 900; cursor: pointer; box-shadow: 0 5px 15px rgba(255, 183, 3, 0.35); transition: transform 0.15s; }
-    .astro-btn-action:active { transform: scale(0.96); }
   </style>
 </head>
 <body>
 
-  <!-- Balão flutuante de tradução para leitura guiada -->
-  <div class="word-tooltip" id="word-tooltip"></div>
-
-  <!-- =====================================================================
-       [SEÇÃO HTML 01] TOPO FIXO DA AULA 6
-  ===================================================================== -->
+  <!-- TOPO FIXO DA AULA -->
   <div class="header">
     <div class="header-left">
       <button class="back-btn" onclick="confirmExit()">←</button>
-      <div class="header-title">Aula 6 . Tempo passado Presente futuro - Parte 2</div>
+      <div class="header-title">Aula 6 • Família e Períodos - Continuação</div>
     </div>
     <div class="xp-badge" id="xp-display">⭐ 0 XP</div>
   </div>
 
-  <!-- =====================================================================
-       [SEÇÃO HTML 01-B] BARRA DE PROGRESSO VISUAL
-  ===================================================================== -->
+  <!-- BARRA DE ETAPAS E CONTADOR -->
   <div class="steps-bar-wrap">
     <div class="steps-bar" id="steps-bar">
-      <div class="step-dot active" id="sec-dot-0"></div>
-      <div class="step-dot" id="sec-dot-1"></div>
-      <div class="step-dot" id="sec-dot-2"></div>
-      <div class="step-dot" id="sec-dot-3"></div>
+      <div class="step-dot active" id="dot-0"></div>
+      <div class="step-dot" id="dot-1"></div>
+      <div class="step-dot" id="dot-2"></div>
     </div>
     <div class="steps-meta-row">
-      <span id="section-step-label">Modo Edição Visual • Todas as Etapas Visíveis</span>
+      <span id="section-step-label">Introdução • Diálogo & Vocabulário</span>
       <span class="steps-meta-badge" id="progress-counter">0 concluídos</span>
     </div>
   </div>
 
-  <!-- =====================================================================
-       ÁREA PRINCIPAL DE CONTEÚDO (SEM ABAS LATERAIS — ROLAGEM ÚNICA LIMPA)
-       Cole aqui os blocos de introdução, dicas, diálogos e exercícios!
-  ===================================================================== -->
-  <div class="container" id="lesson-workspace">
+  <div class="container">
 
-    <!-- INTRODUÇÃO DO PERSONAGEM (ESQUERDA) -->
+    <!-- MASCOTE INICIAL -->
     <div class="mascot-section">
-      <img class="capybara-avatar" src="https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladodireito.png" alt="Capivara">
+      <img class="capybara-avatar" src="cap_vareta_livro_ladodireito.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladodireito.png';">
       <div class="speech-bubble">
-        <span class="typed-text" data-texto="Nesta aula vamos continuar a aprender sobre palavras e exressões do passado, presente e futuro"></span><span class="cursor"></span>
+        <span class="typed-text" data-texto="Nesta aula vamos continuar a aprender sobre passado e futuro e nomes de membros da familia."></span><span class="cursor"></span>
       </div>
     </div>
 
-<!-- =========================================================
-     BLOCO ENCAPSULADO: DIÁLOGO EM FAMÍLIA (MP3)
-     ========================================================= -->
-<style>
-  .fg-dialogo-mp3-box {
-    background: #ffffff;
-    color: #0b2545;
-    border-radius: 20px;
-    padding: 16px;
-    margin: 16px 0;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-    border: 2.5px solid #2ec4b6;
-    font-family: 'Nunito', sans-serif;
-  }
-  .fg-dialogo-mp3-topo {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-  }
-  .fg-dialogo-mp3-titulo {
-    font-size: 15px;
-    font-weight: 900;
-    color: #0b2545;
-  }
-  .fg-dialogo-mp3-btn {
-    background: #134074;
-    color: #ffb703;
-    border: none;
-    padding: 9px 14px;
-    border-radius: 999px;
-    font-size: 12.5px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 3px 10px rgba(19, 64, 116, 0.25);
-  }
-  .fg-dialogo-fala {
-    background: #f8fafc;
-    border: 1.5px solid #e1e9f0;
-    border-radius: 14px;
-    padding: 10px 12px;
-    margin-bottom: 8px;
-  }
-  .fg-dialogo-fala:last-child {
-    margin-bottom: 0;
-  }
-  .fg-dialogo-personagem {
-    font-size: 11.5px;
-    font-weight: 900;
-    color: #134074;
-    text-transform: uppercase;
-    margin-bottom: 3px;
-  }
-  .fg-dialogo-es {
-    font-size: 14px;
-    font-weight: 900;
-    color: #0b2545;
-    line-height: 1.35;
-  }
-  .fg-dialogo-pt {
-    font-size: 12px;
-    font-weight: 700;
-    color: #5c677d;
-    margin-top: 3px;
-    line-height: 1.35;
-  }
-</style>
 
-<div class="fg-dialogo-mp3-box" id="fgDialogoMP3Box">
-  <div class="fg-dialogo-mp3-topo">
-    <div class="fg-dialogo-mp3-titulo">🎧 Diálogo em Família (MP3)</div>
-    <button type="button" class="fg-dialogo-mp3-btn" id="fgBtnDialogoMP3" onclick="FgDialogoMP3.alternar()">
-      ▶️ Ouvir Diálogo
-    </button>
-  </div>
-
-  <!-- Troque o src pelo link do seu MP3 quando subir -->
-  <audio id="fgAudioDialogoMP3" preload="none" src="https://weyload.github.io/Fale-Tela-inicial/aula6_dialogo.mp3"></audio>
-
-  <div class="fg-dialogo-fala">
-    <div class="fg-dialogo-personagem">🧔 Tío Mateo</div>
-    <div class="fg-dialogo-es">¡Hola! ¿Ya tienes la llave del coche y tu libro? Hoy es día hábil y salimos al mediodía.</div>
-    <div class="fg-dialogo-pt">Olá! Você já tem a chave do carro e seu livro? Hoje é dia útil e saímos ao meio-dia.</div>
-  </div>
-
-  <div class="fg-dialogo-fala">
-    <div class="fg-dialogo-personagem">👩 Prima Lucía</div>
-    <div class="fg-dialogo-es">Todavía no, tío. Busco mi bolígrafo, pero siempre dejo todo sobre la mesa. Mi hijo y mi hija ya están listos.</div>
-    <div class="fg-dialogo-pt">Ainda não, tio. Procuro minha caneta, mas sempre deixo tudo sobre a mesa. Meu filho e minha filha já estão prontos.</div>
-  </div>
-
-  <div class="fg-dialogo-fala">
-    <div class="fg-dialogo-personagem">🧔 Tío Mateo</div>
-    <div class="fg-dialogo-es">Bien. Tu prima y tu primo llegan entre semana, y nuestro nieto y nuestra nieta vendrán antes de la medianoche.</div>
-    <div class="fg-dialogo-pt">Bem. Sua prima e seu primo chegam durante a semana, e nosso neto e nossa neta virão antes da meia-noite.</div>
-  </div>
-</div>
-
-<script>
-  const FgDialogoMP3 = (() => {
-    function getAudio() { return document.getElementById('fgAudioDialogoMP3'); }
-    function getBtn() { return document.getElementById('fgBtnDialogoMP3'); }
-
-    function alternar() {
-      const audio = getAudio();
-      const btn = getBtn();
-      if (!audio || !btn) return;
-
-      if (audio.paused) {
-        audio.play().catch(() => {});
-        btn.textContent = '⏸️ Pausar Diálogo';
-      } else {
-        audio.pause();
-        btn.textContent = '▶️ Ouvir Diálogo';
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', () => {
-      const audio = getAudio();
-      const btn = getBtn();
-      if (audio && btn) {
-        audio.addEventListener('ended', () => {
-          btn.textContent = '▶️ Ouvir Diálogo';
-        });
-      }
-    });
-
-    return { alternar };
-  })();
-</script>
-
-
-    <!-- ===================================================================
-         [ZONA DE MONTAGEM DA AULA 7]
-         Abaixo está a estrutura limpa dividida por etapas para você colar
-         os seus cards (.ex-card), diálogos (.dialogue-card) e dicas (.tip-box).
-    ==================================================================== -->
-
-    <!-- ETAPA 1 -->
-    <div class="stage-divider">
-      <span>ETAPA 1 • VOCABULÁRIO E VERBOS ESSENCIAIS</span>
-      <span class="stage-progress-tag" id="sec-count-0">Etapa 1</span>
+    <!-- BLOCO DEMONSTRATIVO DE VOCABULÁRIO DA AULA 6 -->
+    <div class="demo-media-card">
+      <img class="demo-media-img" src="aula6_basicaBanner.gif" alt="Vocabulário Aula 6" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/aula6_basicaBanner.gif';">
+      <div class="demo-media-caption">
+        <strong>Palavras e expressões em foco na Aula 6</strong><br><br>
+        Ainda — <strong>Todavía</strong><br>
+        Já — <strong>Ya</strong><br>
+        Sempre — <strong>Siempre</strong><br>
+        Chave — <strong>Llave</strong><br>
+        Livro — <strong>Libro</strong><br>
+        Carro — <strong>Coche / Carro</strong><br>
+        Caneta — <strong>Bolígrafo / Pluma</strong><br>
+        Filho / Filha — <strong>Hijo / Hija</strong><br>
+        Tio / Tia — <strong>Tío / Tía</strong><br>
+        Primo / Prima — <strong>Primo / Prima</strong><br>
+        Neto / Neta — <strong>Nieto / Nieta</strong><br>
+        Dia de semana — <strong>Entre semana</strong><br>
+        Dia útil — <strong>Día hábil / Día laboral</strong><br>
+        Meio-dia — <strong>Mediodía</strong><br>
+        Meia-noite — <strong>Medianoche</strong>
+      </div>
     </div>
 
-<!-- =====================================================================
-         COLUNA / SEÇÃO 0: INTRODUÇÃO + ETAPA 1 (EXERCÍCIOS 1 A 7)
-    ===================================================================== -->
-
-      <!-- BLOCO DEMONSTRATIVO -->
-      <div class="demo-media-card">
-        <img class="demo-media-img" src="aula6_basicaBanner.gif" alt="Primeiros Passos" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/aula6_basicaBanner.gif';">
-        <div class="demo-media-caption">
-          <strong>Seu primeiro kit de sobrevivência em espanhol</strong><br><br>
-            Ainda — <strong>Todavia</strong><br>
-            Já — <strong>Ya</strong><br>
-            Sempre — <strong>Siempre</strong><br>
-            Chave — <strong>Llave</strong><br>
-            Livro — <strong>Libro</strong><br>
-            Carro — <strong>Coche</strong><br>
-            Caneta — <strong>Polígrafo</strong><br>
-            Filho / Filha — <strong>Hijo / Hija</strong><br>
-            Tio — <strong>Tío</strong><br>
-            Primo / Prima — <strong>Primo / Prima</strong><br>
-            Neto / Neta — <strong>Nieto / Nieta</strong><br>
-            Dia de semana — <strong>Entre semana</strong><br>
-            Dia Útil — <strong>Día laboral / Día hábil</strong><br>
-            Meio Dia — <strong>Mediodía</strong>
-            Meio Noite — <strong>Medianoche</strong>
+    <!-- DIÁLOGO COM MP3 SEPARADO POR FALA (aula6_fala1.mp3, aula6_fala2.mp3, aula6_fala3.mp3) -->
+    <div class="dialogue-card" id="blocoDialogoAula6">
+      <div class="dialogue-header-bar">
+        <div>
+          <div class="dialogue-header">🎧 Diálogo em Família (MP3 por fala)</div>
+          <span class="dialogue-sub">Toque em uma fala para ouvir seu MP3 ou use "Ouvir tudo"</span>
+        </div>
+        <div class="dialogue-controls">
+          <button type="button" class="btn-play-all" id="btnPlayAllDialogo" onclick="DialogoMP3Aula6.tocarTudo()">▶️ Ouvir tudo</button>
+          <button type="button" class="btn-stop-audio" id="btnStopDialogo" onclick="DialogoMP3Aula6.parar()" disabled>⏹️</button>
         </div>
       </div>
 
-    <div class="tip-box">
-      💡 <strong>Dica rápida:</strong> Em espanhol, o verbo <strong>precisar</strong> do português quase sempre se diz <strong>necesitar</strong> (<em>Necesito ayuda</em> = Preciso de ajuda).
+      <div class="dialogue-line speaker-a" id="fala-row-0" onclick="DialogoMP3Aula6.tocarFala(0)">
+        <div class="dialogue-line-top">
+          <span class="dialogue-speaker">🧔 Tío Mateo</span>
+          <button type="button" class="btn-fala-mp3" onclick="event.stopPropagation(); DialogoMP3Aula6.tocarFala(0)">🔊 Fala 1</button>
+        </div>
+        <div class="es-text">¡Hola! ¿Ya tienes la llave del coche y tu libro? Hoy es día hábil y salimos al mediodía.</div>
+        <div class="pt-text">Olá! Você já tem a chave do carro e seu livro? Hoje é dia útil e saímos ao meio-dia.</div>
+      </div>
+
+      <div class="dialogue-line speaker-b" id="fala-row-1" onclick="DialogoMP3Aula6.tocarFala(1)">
+        <div class="dialogue-line-top">
+          <span class="dialogue-speaker">👩 Prima Lucía</span>
+          <button type="button" class="btn-fala-mp3" onclick="event.stopPropagation(); DialogoMP3Aula6.tocarFala(1)">🔊 Fala 2</button>
+        </div>
+        <div class="es-text">Todavía no, tío. Busco mi bolígrafo, pero siempre dejo todo sobre la mesa. Mi hijo y mi hija ya están listos.</div>
+        <div class="pt-text">Ainda não, tio. Procuro minha caneta, mas sempre deixo tudo sobre a mesa. Meu filho e minha filha já estão prontos.</div>
+      </div>
+
+      <div class="dialogue-line speaker-a" id="fala-row-2" onclick="DialogoMP3Aula6.tocarFala(2)">
+        <div class="dialogue-line-top">
+          <span class="dialogue-speaker">🧔 Tío Mateo</span>
+          <button type="button" class="btn-fala-mp3" onclick="event.stopPropagation(); DialogoMP3Aula6.tocarFala(2)">🔊 Fala 3</button>
+        </div>
+        <div class="es-text">Bien. Tu prima y tu primo llegan entre semana, y nuestro nieto y nuestra nieta vendrán antes de la medianoche.</div>
+        <div class="pt-text">Bem. Sua prima e seu primo chegam durante a semana, e nosso neto e nossa neta virão antes da meia-noite.</div>
+      </div>
     </div>
 
-    <!-- COLE AQUI OS EXERCÍCIOS DA ETAPA 1 -->
+    <div class="tip-box">
+      💡 <strong>Dica de voz no celular:</strong> Palavras curtas como <em>"ya"</em> ou expressões com mais de uma palavra como <em>"entre semana"</em> ou <em>"día hábil"</em> funcionam melhor em exercícios de escuta, montagem ou pares — deixe o microfone para palavras claras como <em>llave, libro, hijo, hija, tío, tía, primo, prima, nieto, nieta, siempre, mediodía e medianoche</em>.
+    </div>
 
-<!-- =========================================================================
-     BLOCO ENCAPSULADO: MINI TREINO RÁPIDO (ESTEIRA DE VOZ - 20 PALAVRAS)
-     ========================================================================= -->
-<style>
-  .tr-mini-card {
-    background: #134074;
-    border: 2px solid rgba(46, 196, 182, 0.45);
-    border-radius: 20px;
-    padding: 16px;
-    margin: 16px 0;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-    color: #ffffff;
-  }
-  .tr-mini-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 10px;
-    flex-wrap: wrap;
-  }
-  .tr-mini-title {
-    font-size: 15px;
-    font-weight: 900;
-    color: #ffb703;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .tr-mini-counter {
-    background: rgba(255, 255, 255, 0.12);
-    color: #2ec4b6;
-    font-size: 11.5px;
-    font-weight: 900;
-    padding: 3px 10px;
-    border-radius: 999px;
-  }
-  .tr-mini-sub {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #cbd5e1;
-    margin-bottom: 12px;
-    line-height: 1.4;
-  }
-  .tr-mini-stage {
-    width: 100%;
-    height: 185px;
-    background: linear-gradient(180deg, #ffffff 0%, #f1f6fb 100%);
-    border-radius: 18px;
-    border: 3.5px solid #d0e1f9;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: inset 0 2px 8px rgba(11, 37, 69, 0.08);
-    transition: background 0.25s, border-color 0.25s;
-  }
-  .tr-mini-stage.tr-verde {
-    background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%) !important;
-    border-color: #2ec4b6 !important;
-  }
-  .tr-mini-stage.tr-laranja {
-    background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%) !important;
-    border-color: #ffb703 !important;
-  }
-  .tr-mini-stage.tr-vermelho {
-    background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%) !important;
-    border-color: #e63946 !important;
-  }
-  .tr-mini-word {
-    position: absolute;
-    white-space: nowrap;
-    will-change: transform;
-    background: #ffffff;
-    color: #0b2545;
-    font-size: 1.55rem;
-    font-weight: 900;
-    padding: 8px 18px;
-    border-radius: 14px;
-    border: 2.5px solid #134074;
-    box-shadow: 0 6px 14px rgba(11, 37, 69, 0.14);
-  }
-  .tr-mini-hint {
-    position: absolute;
-    bottom: 10px;
-    left: 10px;
-    right: 10px;
-    background: rgba(11, 37, 69, 0.92);
-    color: #ffb703;
-    border: 1.5px solid #2ec4b6;
-    border-radius: 10px;
-    padding: 5px 10px;
-    text-align: center;
-    font-size: 12.5px;
-    font-weight: 900;
-    display: none;
-  }
-  .tr-mini-controls {
-    display: flex;
-    gap: 8px;
-    margin-top: 12px;
-    flex-wrap: wrap;
-  }
-  .tr-mini-btn {
-    flex: 1;
-    min-width: 95px;
-    padding: 10px 14px;
-    border-radius: 12px;
-    border: none;
-    font-size: 13px;
-    font-weight: 900;
-    cursor: pointer;
-    transition: transform 0.15s;
-  }
-  .tr-mini-btn:active {
-    transform: scale(0.96);
-  }
-  .tr-mini-btn-start {
-    background: #ffb703;
-    color: #0b2545;
-    box-shadow: 0 4px 10px rgba(255, 183, 3, 0.3);
-  }
-  .tr-mini-btn-hear {
-    background: #eef4f8;
-    color: #0b2545;
-  }
-  .tr-mini-btn-stop {
-    background: #fee2e2;
-    color: #b91c1c;
-    border: 1.5px solid #fca5a5;
-  }
-  .tr-mini-status {
-    margin-top: 10px;
-    font-size: 12.5px;
-    font-weight: 800;
-    color: #e2e8f0;
-    text-align: center;
-    min-height: 20px;
-  }
-</style>
-
-<div class="tr-mini-card" id="mini-treino-rapido-aula6">
-  <div class="tr-mini-header">
-    <div class="tr-mini-title">⚡ Treine sua memória. 20 Palavras estudadas.</div>
-    <div class="tr-mini-counter" id="trMiniCounter">0 / 20</div>
-  </div>
-  <div class="tr-mini-sub">
-    Fale a tradução em <strong>"Espanhol"</strong> antes que a palavra saia da tela. Se errar ou passar do tempo, ela volta na repescagem!
-  </div>
-
-  <div class="tr-mini-stage" id="trMiniStage">
-    <div class="tr-mini-word" id="trMiniWord">Pronto para Relembrar?</div>
-    <div class="tr-mini-hint" id="trMiniHint"></div>
-  </div>
-
-  <div class="tr-mini-controls">
-    <button type="button" class="tr-mini-btn tr-mini-btn-start" id="trMiniBtnStart" onclick="TreinoRapidoMini.iniciar()">▶️ Iniciar Treino</button>
-    <button type="button" class="tr-mini-btn tr-mini-btn-hear" id="trMiniBtnHear" onclick="TreinoRapidoMini.ouvir()" style="display:none;">🔊 Ouvir</button>
-    <button type="button" class="tr-mini-btn tr-mini-btn-stop" id="trMiniBtnStop" onclick="TreinoRapidoMini.parar()" style="display:none;">⏹️ Parar</button>
-  </div>
-
-  <div class="tr-mini-status" id="trMiniStatus">Toque em "Iniciar Treino" para começar.</div>
-</div>
-
-<script>
-  const TreinoRapidoMini = (() => {
-    // Banco de 20 palavras (editável facilmente)
-    const PALAVRAS = [
-      {
-            "pt": "Olá",
-            "es": [
-                  "hola"
-            ]
-      },
-      {
-            "pt": "Obrigado",
-            "es": [
-                  "gracias"
-            ]
-      },
-      {
-            "pt": "Nome",
-            "es": [
-                  "nombre"
-            ]
-      },
-      {
-            "pt": "Prazer",
-            "es": [
-                  "placer",
-                  "gusto",
-                  "mucho gusto"
-            ]
-      },
-      {
-            "pt": "Conhecer",
-            "es": [
-                  "conocer"
-            ]
-      },
-      {
-            "pt": "Você",
-            "es": [
-                  "tú",
-                  "tu",
-                  "usted"
-            ]
-      },
-      {
-            "pt": "Noite",
-            "es": [
-                  "noche"
-            ]
-      },
-      {
-            "pt": "Dia",
-            "es": [
-                  "día",
-                  "dia"
-            ]
-      },
-      {
-            "pt": "Manhã",
-            "es": [
-                  "mañana"
-            ]
-      },
-      {
-            "pt": "Delicioso",
-            "es": [
-                  "delicioso",
-                  "deliciosa",
-                  "rico"
-            ]
-      },
-      {
-            "pt": "Preciso",
-            "es": [
-                  "necesito"
-            ]
-      },
-      {
-            "pt": "Garfo",
-            "es": [
-                  "tenedor"
-            ]
-      },
-      {
-            "pt": "Colher",
-            "es": [
-                  "cuchara"
-            ]
-      },
-      {
-            "pt": "Copo",
-            "es": [
-                  "vaso",
-                  "copa"
-            ]
-      },
-      {
-            "pt": "Faca",
-            "es": [
-                  "cuchillo"
-            ]
-      },
-      {
-            "pt": "Gostaria",
-            "es": [
-                  "me gustaría",
-                  "quisiera"
-            ]
-      },
-      {
-            "pt": "Licença",
-            "es": [
-                  "permiso",
-                  "con permiso",
-                  "disculpa"
-            ]
-      },
-      {
-            "pt": "Sapato",
-            "es": [
-                  "zapato",
-                  "zapatos"
-            ]
-      },
-      {
-            "pt": "Perdão",
-            "es": [
-                  "perdón",
-                  "disculpa",
-                  "lo siento"
-            ]
-      },
-      {
-            "pt": "Banheiro",
-            "es": [
-                  "baño",
-                  "aseo",
-                  "servicio"
-            ]
-      }
-];
-
-    const VELOCIDADE = 1.35;
-    let listaRepescagem = [];
-    let emRepescagem = false;
-    let indiceAtual = 0;
-    let palavraAtual = null;
-    let posicaoX = 0;
-    let idAnimacao = null;
-    let concluidoUmaVez = false;
-
-    // Controle isolado de voz e áudio
-    let sessaoCounter = 0;
-    let sessaoAtiva = null;
-    let aguardandoVoz = false;
-    let callbackVoz = null;
-    let ultimoAceite = 0;
-    let timerVoz = null;
-    let audioCtx = null;
-
-    const stage = () => document.getElementById('trMiniStage');
-    const wordEl = () => document.getElementById('trMiniWord');
-    const hintEl = () => document.getElementById('trMiniHint');
-    const statusEl = () => document.getElementById('trMiniStatus');
-    const counterEl = () => document.getElementById('trMiniCounter');
-
-    function tocarSom(tipo) {
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx();
-        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-        const t = audioCtx.currentTime;
-        if (tipo === 'acerto') {
-          [523.25, 783.99].forEach((freq, i) => {
-            const osc = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.value = freq;
-            g.gain.setValueAtTime(0.18, t + i * 0.08);
-            g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.08 + 0.2);
-            osc.connect(g);
-            g.connect(audioCtx.destination);
-            osc.start(t + i * 0.08);
-            osc.stop(t + i * 0.08 + 0.2);
-          });
-        } else {
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = 'sawtooth';
-          osc.frequency.setValueAtTime(185, t);
-          osc.frequency.linearRampToValueAtTime(135, t + 0.18);
-          g.gain.setValueAtTime(0.13, t);
-          g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
-          osc.connect(g);
-          g.connect(audioCtx.destination);
-          osc.start(t);
-          osc.stop(t + 0.2);
-        }
-      } catch (e) {}
-    }
-
-    function falar(texto) {
-      if (!texto) return;
-      if (window.AppInventor) {
-        try { window.AppInventor.setWebViewString("Falar_" + texto); } catch (e) {}
-      } else if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(texto);
-          u.lang = 'es-ES';
-          u.rate = 0.92;
-          window.speechSynthesis.speak(u);
-        } catch (e) {}
-      }
-    }
-
-    function ouvir() {
-      if (palavraAtual && palavraAtual.es && palavraAtual.es.length > 0) {
-        falar(palavraAtual.es[0]);
-      }
-    }
-
-    function limparTexto(txt) {
-      return (txt || '')
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^\w\s]/gi, '')
-        .toLowerCase()
-        .trim();
-    }
-
-    function levenshtein(a, b) {
-      const m = [];
-      for (let i = 0; i <= b.length; i++) m[i] = [i];
-      for (let j = 0; j <= a.length; j++) m[0][j] = j;
-      for (let i = 1; i <= b.length; i++) {
-        for (let j = 1; j <= a.length; j++) {
-          m[i][j] = b.charAt(i - 1) === a.charAt(j - 1)
-            ? m[i - 1][j - 1]
-            : Math.min(m[i - 1][j - 1] + 1, m[i][j - 1] + 1, m[i - 1][j] + 1);
-        }
-      }
-      return m[b.length][a.length];
-    }
-
-    function conferirResposta(falado, opcoes) {
-      const f = limparTexto(falado);
-      if (!f) return false;
-      for (const op of opcoes) {
-        const c = limparTexto(op);
-        if (f.includes(c) || c.includes(f)) return true;
-        const tol = c.length <= 4 ? 1 : 2;
-        if (levenshtein(f, c) <= tol) return true;
-      }
-      return false;
-    }
-
-    function pararVoz() {
-      aguardandoVoz = false;
-      sessaoAtiva = null;
-      callbackVoz = null;
-      if (timerVoz) {
-        clearTimeout(timerVoz);
-        timerVoz = null;
-      }
-    }
-
-    function iniciarVoz(fallback, cb) {
-      const atraso = Math.max(0, 1050 - (Date.now() - ultimoAceite));
-      sessaoCounter++;
-      const minhaSessao = sessaoCounter;
-      sessaoAtiva = minhaSessao;
-      aguardandoVoz = false;
-
-      callbackVoz = (txt) => {
-        if (!aguardandoVoz || sessaoAtiva !== minhaSessao) return;
-        const limpo = (txt || '').trim();
-        if (!limpo) return;
-        aguardandoVoz = false;
-        sessaoAtiva = null;
-        ultimoAceite = Date.now();
-        cb(limpo);
-      };
-
-      if (timerVoz) clearTimeout(timerVoz);
-      timerVoz = setTimeout(() => {
-        if (sessaoAtiva !== minhaSessao || !palavraAtual) return;
-        aguardandoVoz = true;
-
-        if (window.AppInventor) {
-          try { window.AppInventor.setWebViewString("OuvirVoz_" + Date.now()); } catch (e) {}
-          return;
-        }
-
-        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SR) {
-          setTimeout(() => { if (callbackVoz && palavraAtual) callbackVoz(fallback); }, 900);
-          return;
-        }
-
-        try {
-          const rec = new SR();
-          rec.lang = 'es-ES';
-          rec.continuous = false;
-          rec.interimResults = false;
-          rec.onresult = (ev) => { if (callbackVoz) callbackVoz(ev.results[0][0].transcript); };
-          rec.onerror = () => { aguardandoVoz = false; };
-          rec.start();
-        } catch (e) {
-          aguardandoVoz = false;
-        }
-      }, atraso);
-    }
-
-    function receberTextoVoz(txt) {
-      const limpo = (txt || '').trim();
-      if (limpo && aguardandoVoz && callbackVoz) {
-        callbackVoz(limpo);
-      }
-    }
-
-    function iniciar() {
-      document.getElementById('trMiniBtnStart').style.display = 'none';
-      document.getElementById('trMiniBtnHear').style.display = 'inline-block';
-      document.getElementById('trMiniBtnStop').style.display = 'inline-block';
-      emRepescagem = false;
-      listaRepescagem = [];
-      indiceAtual = 0;
-      proxima();
-    }
-
-    function parar() {
-      cancelAnimationFrame(idAnimacao);
-      pararVoz();
-      palavraAtual = null;
-      stage().className = 'tr-mini-stage';
-      hintEl().style.display = 'none';
-      wordEl().style.transform = 'none';
-      wordEl().textContent = 'Pronto para treinar?';
-      counterEl().textContent = `0 / ${PALAVRAS.length}`;
-      document.getElementById('trMiniBtnStart').style.display = 'inline-block';
-      document.getElementById('trMiniBtnHear').style.display = 'none';
-      document.getElementById('trMiniBtnStop').style.display = 'none';
-      statusEl().textContent = 'Treino pausado. Toque em "Iniciar Treino" quando quiser.';
-    }
-
-    function proxima() {
-      stage().className = 'tr-mini-stage';
-      cancelAnimationFrame(idAnimacao);
-
-      const alvo = emRepescagem ? listaRepescagem : PALAVRAS;
-      counterEl().textContent = `${Math.min(indiceAtual + 1, alvo.length)} / ${alvo.length}${emRepescagem ? ' • Repescagem' : ''}`;
-
-      if (indiceAtual >= alvo.length) {
-        pararVoz();
-        hintEl().style.display = 'none';
-
-        if (!emRepescagem && listaRepescagem.length > 0) {
-          emRepescagem = true;
-          indiceAtual = 0;
-          wordEl().style.transform = 'none';
-          wordEl().textContent = '🔁 Repescagem!';
-          statusEl().textContent = 'Revisando as palavras pendentes com a dica embaixo...';
-          setTimeout(proxima, 2000);
-        } else {
-          wordEl().style.transform = 'none';
-          wordEl().textContent = '🎉 Treino Concluído!';
-          if (!concluidoUmaVez) {
-            concluidoUmaVez = true;
-            const xp = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
-            localStorage.setItem('faleandgo_xp', String(xp + 15));
-            statusEl().textContent = 'Excelente! +15 XP conquistados neste mini treino!';
-          } else {
-            statusEl().textContent = 'Excelente! Rodada concluída com sucesso!';
-          }
-          document.getElementById('trMiniBtnStart').style.display = 'inline-block';
-          document.getElementById('trMiniBtnStart').textContent = '🔄 Treinar Novamente';
-          document.getElementById('trMiniBtnHear').style.display = 'none';
-          document.getElementById('trMiniBtnStop').style.display = 'none';
-        }
-        return;
-      }
-
-      palavraAtual = alvo[indiceAtual];
-      wordEl().textContent = palavraAtual.pt;
-
-      if (emRepescagem) {
-        hintEl().textContent = `Dica: ${palavraAtual.es.join(' / ')}`;
-        hintEl().style.display = 'block';
-      } else {
-        hintEl().style.display = 'none';
-      }
-
-      posicaoX = stage().clientWidth;
-      wordEl().style.transform = `translateX(${posicaoX}px)`;
-      statusEl().textContent = emRepescagem ? '🔁 Repescagem! Fale em espanhol:' : '🎙️ Fale em espanhol:';
-
-      iniciarVoz(palavraAtual.es[0], (falado) => {
-        if (!palavraAtual) return;
-        if (conferirResposta(falado, palavraAtual.es)) {
-          acerto();
-        } else {
-          erro(falado);
-        }
-      });
-
-      animar();
-    }
-
-    function animar() {
-      posicaoX -= VELOCIDADE;
-      wordEl().style.transform = `translateX(${posicaoX}px)`;
-      if (posicaoX + wordEl().offsetWidth < 0) {
-        erro('');
-      } else {
-        idAnimacao = requestAnimationFrame(animar);
-      }
-    }
-
-    function acerto() {
-      cancelAnimationFrame(idAnimacao);
-      pararVoz();
-      stage().className = 'tr-mini-stage tr-verde';
-      tocarSom('acerto');
-      statusEl().textContent = `✅ Isso mesmo! (${palavraAtual.es[0]})`;
-      indiceAtual++;
-      palavraAtual = null;
-      setTimeout(proxima, 1100);
-    }
-
-    function erro(falado) {
-      cancelAnimationFrame(idAnimacao);
-      pararVoz();
-      tocarSom('erro');
-      if (!emRepescagem) {
-        stage().className = 'tr-mini-stage tr-laranja';
-        if (palavraAtual && !listaRepescagem.includes(palavraAtual)) {
-          listaRepescagem.push(palavraAtual);
-        }
-        statusEl().textContent = falado ? `Ouvi "${falado}". Vai para a repescagem!` : 'Passou! Vai para a repescagem.';
-      } else {
-        stage().className = 'tr-mini-stage tr-vermelho';
-        statusEl().textContent = `Resp.: ${palavraAtual ? palavraAtual.es.join(' / ') : ''}`;
-      }
-      indiceAtual++;
-      palavraAtual = null;
-      setTimeout(proxima, 1200);
-    }
-
-    return { iniciar, parar, ouvir, receberTextoVoz, estaAtivo: () => aguardandoVoz };
-  })();
-</script>
-
-
-    <!-- ETAPA 2 -->
+    <!-- =====================================================================
+         ETAPA 1 • COLE AQUI OS EXERCÍCIOS DA ETAPA 1
+    ===================================================================== -->
     <div class="stage-divider">
-      <span>ETAPA 2 • PEDINDO AJUDA E FAZENDO ESCOLHAS</span>
+      <span>ETAPA 1 • VOCABULÁRIO ESSENCIAL</span>
+      <span class="stage-progress-tag" id="sec-count-0">Etapa 1</span>
+    </div>
+
+    <!-- MINI TREINO RÁPIDO ENCAPSULADO -->
+    <div class="tr-mini-card" id="mini-treino-rapido-aula6">
+      <div class="tr-mini-header">
+        <div class="tr-mini-title">⚡ Treine sua memória • 20 Palavras</div>
+        <div class="tr-mini-counter" id="trMiniCounter">0 / 20</div>
+      </div>
+      <div class="tr-mini-sub">
+        Fale a tradução em <strong>espanhol</strong> antes que a palavra saia da tela. Se errar ou passar do tempo, ela volta na repescagem!
+      </div>
+      <div class="tr-mini-stage" id="trMiniStage">
+        <div class="tr-mini-word" id="trMiniWord">Pronto para Relembrar?</div>
+        <div class="tr-mini-hint" id="trMiniHint"></div>
+      </div>
+      <div class="tr-mini-controls">
+        <button type="button" class="tr-mini-btn tr-mini-btn-start" id="trMiniBtnStart" onclick="TreinoRapidoMini.iniciar()">▶️ Iniciar Treino</button>
+        <button type="button" class="tr-mini-btn tr-mini-btn-hear" id="trMiniBtnHear" onclick="TreinoRapidoMini.ouvir()" style="display:none;">🔊 Ouvir</button>
+        <button type="button" class="tr-mini-btn tr-mini-btn-stop" id="trMiniBtnStop" onclick="TreinoRapidoMini.parar()" style="display:none;">⏹️ Parar</button>
+      </div>
+      <div class="tr-mini-status" id="trMiniStatus">Toque em "Iniciar Treino" para começar.</div>
+    </div>
+
+    <!-- =====================================================================
+         ETAPA 2 • COLE AQUI OS EXERCÍCIOS DA ETAPA 2
+    ===================================================================== -->
+    <div class="stage-divider">
+      <span>ETAPA 2 • FAMÍLIA, HORÁRIOS E OBJETOS</span>
       <span class="stage-progress-tag" id="sec-count-1">Etapa 2</span>
     </div>
 
-    <!-- COLE AQUI OS EXERCÍCIOS DA ETAPA 2 -->
+    <!-- MASCOTE À DIREITA -->
+    <div class="mascot-section-right">
+      <div class="speech-bubble-right">
+        <span class="typed-text" data-texto="Repare como mediodía e medianoche ajudam a situar a rotina durante o dia e à noite!"></span><span class="cursor"></span>
+      </div>
+      <img class="capybara-avatar-right" src="cap_vareta_livro_ladoesquerdo.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladoesquerdo.png';">
+    </div>
 
-
-    <!-- ETAPA 3 -->
+    <!-- =====================================================================
+         ETAPA 3 • COLE AQUI OS EXERCÍCIOS DA ETAPA 3
+    ===================================================================== -->
     <div class="stage-divider">
-      <span>ETAPA 3 • PRÁTICA DE FALA, LEITURA E ESCUTA</span>
+      <span>ETAPA 3 • PRÁTICA DE FALA, ESCUTA E MONTAGEM</span>
       <span class="stage-progress-tag" id="sec-count-2">Etapa 3</span>
     </div>
-
-    <!-- COLE AQUI OS EXERCÍCIOS DA ETAPA 3 -->
-
-
-    <!-- ETAPA EXTRA -->
-    <div class="stage-divider">
-      <span>ETAPA EXTRA • DIÁLOGO E DESAFIO FINAL</span>
-      <span class="stage-progress-tag" id="sec-count-3">Extra</span>
-    </div>
-
-    <!-- COLE AQUI OS EXERCÍCIOS DA ETAPA EXTRA -->
 
   </div>
 
@@ -1194,9 +475,9 @@
   <div id="victory-modal" class="modal-overlay">
     <div class="modal-box">
       <div style="font-size: 60px;">🏆</div>
-      <div style="font-size: 26px; font-weight: 900; color: #2ec4b6; margin-top: 10px;">¡Excelente Trabalho!</div>
+      <div style="font-size: 26px; font-weight: 900; color: #2ec4b6; margin-top: 10px;">¡Excelente Trabajo!</div>
       <p style="font-size: 14px; font-weight: 700; color: #6c757d; margin-top: 8px;">
-        Você completou todos os exercícios da Aula 7 e dominou Querer, Poder e Precisar!
+        Você completou os exercícios da Aula 6!
       </p>
       <div style="margin-top: 15px; background: #eef4f8; padding: 12px; border-radius: 12px; font-weight: 800; color: #ffb703;">
         🌟 +120 XP Ganhos | Progresso Salvo
@@ -1219,16 +500,346 @@
   </div>
 
   <!-- =====================================================================
-       LÓGICA JAVASCRIPT PRONTA (MOTORES DE ÁUDIO, VOZ, PARES, CHAT, DIGITAÇÃO)
+       DIÁLOGO MP3 SEPARADO POR FALA (aula6_fala1.mp3, aula6_fala2.mp3, aula6_fala3.mp3)
+  ===================================================================== -->
+  <script>
+    const DialogoMP3Aula6 = (() => {
+      const BASE_URL = 'https://weyload.github.io/Fale-Tela-inicial/';
+      const FALAS = [
+        { id: 0, arquivo: BASE_URL + 'aula6_fala1.mp3' },
+        { id: 1, arquivo: BASE_URL + 'aula6_fala2.mp3' },
+        { id: 2, arquivo: BASE_URL + 'aula6_fala3.mp3' }
+      ];
+
+      let player = null;
+      let filaAtiva = false;
+      let indiceAtual = -1;
+
+      function limparDestaques() {
+        document.querySelectorAll('#blocoDialogoAula6 .dialogue-line').forEach(el => {
+          el.classList.remove('falando-agora');
+        });
+      }
+
+      function atualizarBotoes() {
+        const btnAll = document.getElementById('btnPlayAllDialogo');
+        const btnStop = document.getElementById('btnStopDialogo');
+        const tocando = !!(player && !player.paused);
+        if (btnAll) {
+          btnAll.classList.toggle('playing', filaAtiva || tocando);
+          btnAll.textContent = (filaAtiva || tocando) ? '⏸️ Tocando...' : '▶️ Ouvir tudo';
+        }
+        if (btnStop) {
+          btnStop.disabled = !(filaAtiva || tocando);
+        }
+      }
+
+      function parar() {
+        filaAtiva = false;
+        indiceAtual = -1;
+        limparDestaques();
+        if (player) {
+          try {
+            player.pause();
+            player.currentTime = 0;
+          } catch (e) {}
+        }
+        atualizarBotoes();
+      }
+
+      function reproduzirIndice(idx, emSequencia) {
+        if (idx < 0 || idx >= FALAS.length) {
+          parar();
+          return;
+        }
+        if (typeof pararTodosAudios === 'function') {
+          try { pararTodosAudios(); } catch (e) {}
+        }
+        parar();
+        filaAtiva = emSequencia;
+        indiceAtual = idx;
+
+        const row = document.getElementById(`fala-row-${idx}`);
+        if (row) row.classList.add('falando-agora');
+
+        player = new Audio(FALAS[idx].arquivo);
+        if (typeof audioMp3Atual !== 'undefined') {
+          audioMp3Atual = player;
+        }
+
+        player.onended = () => {
+          limparDestaques();
+          if (filaAtiva && indiceAtual + 1 < FALAS.length) {
+            reproduzirIndice(indiceAtual + 1, true);
+          } else {
+            parar();
+          }
+        };
+
+        player.onerror = () => {
+          parar();
+        };
+
+        player.play().catch(() => {
+          parar();
+        });
+        atualizarBotoes();
+      }
+
+      function tocarFala(idx) {
+        reproduzirIndice(idx, false);
+      }
+
+      function tocarTudo() {
+        if (filaAtiva || (player && !player.paused)) {
+          parar();
+          return;
+        }
+        reproduzirIndice(0, true);
+      }
+
+      return { tocarFala, tocarTudo, parar };
+    })();
+  </script>
+
+  <!-- =====================================================================
+       MINI TREINO RÁPIDO ENCAPSULADO (20 PALAVRAS)
+  ===================================================================== -->
+  <script>
+    const TreinoRapidoMini = (() => {
+      const PALAVRAS = [
+        {"pt": "Olá", "es": ["hola"]},
+        {"pt": "Obrigado", "es": ["gracias"]},
+        {"pt": "Nome", "es": ["nombre"]},
+        {"pt": "Prazer", "es": ["placer", "gusto", "mucho gusto"]},
+        {"pt": "Conhecer", "es": ["conocer"]},
+        {"pt": "Você", "es": ["tú", "tu", "usted"]},
+        {"pt": "Noite", "es": ["noche"]},
+        {"pt": "Dia", "es": ["día", "dia"]},
+        {"pt": "Manhã", "es": ["mañana"]},
+        {"pt": "Delicioso", "es": ["delicioso", "deliciosa", "rico"]},
+        {"pt": "Preciso", "es": ["necesito"]},
+        {"pt": "Garfo", "es": ["tenedor"]},
+        {"pt": "Colher", "es": ["cuchara"]},
+        {"pt": "Copo", "es": ["vaso", "copa"]},
+        {"pt": "Faca", "es": ["cuchillo"]},
+        {"pt": "Gostaria", "es": ["me gustaría", "quisiera"]},
+        {"pt": "Licença", "es": ["permiso", "con permiso", "disculpa"]},
+        {"pt": "Sapato", "es": ["zapato", "zapatos"]},
+        {"pt": "Perdão", "es": ["perdón", "disculpa", "lo siento"]},
+        {"pt": "Banheiro", "es": ["baño", "aseo", "servicio"]}
+      ];
+
+      const VELOCIDADE = 1.35;
+      let listaRepescagem = [], emRepescagem = false, indiceAtual = 0, palavraAtual = null, posicaoX = 0, idAnimacao = null, concluidoUmaVez = false;
+      let sessaoCounter = 0, sessaoAtiva = null, aguardandoVoz = false, callbackVoz = null, ultimoAceite = 0, timerVoz = null, audioCtx = null;
+
+      const stage = () => document.getElementById('trMiniStage');
+      const wordEl = () => document.getElementById('trMiniWord');
+      const hintEl = () => document.getElementById('trMiniHint');
+      const statusEl = () => document.getElementById('trMiniStatus');
+      const counterEl = () => document.getElementById('trMiniCounter');
+
+      function tocarSom(tipo) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          const t = audioCtx.currentTime;
+          if (tipo === 'acerto') {
+            [523.25, 783.99].forEach((freq, i) => {
+              const osc = audioCtx.createOscillator();
+              const g = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.value = freq;
+              g.gain.setValueAtTime(0.18, t + i * 0.08);
+              g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.08 + 0.2);
+              osc.connect(g);
+              g.connect(audioCtx.destination);
+              osc.start(t + i * 0.08);
+              osc.stop(t + i * 0.08 + 0.2);
+            });
+          } else {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(185, t);
+            osc.frequency.linearRampToValueAtTime(135, t + 0.18);
+            g.gain.setValueAtTime(0.13, t);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+            osc.connect(g);
+            g.connect(audioCtx.destination);
+            osc.start(t);
+            osc.stop(t + 0.2);
+          }
+        } catch (e) {}
+      }
+
+      function ouvir() {
+        if (palavraAtual && palavraAtual.es && palavraAtual.es.length > 0 && typeof falarEspanhol === 'function') {
+          falarEspanhol(palavraAtual.es[0]);
+        }
+      }
+
+      function limparTexto(txt) {
+        return (txt || '').normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w\s]/gi, '').toLowerCase().trim();
+      }
+
+      function conferirResposta(falado, opcoes) {
+        const f = limparTexto(falado);
+        if (!f) return false;
+        return opcoes.some(op => {
+          const c = limparTexto(op);
+          return f.includes(c) || c.includes(f);
+        });
+      }
+
+      function pararVoz() {
+        aguardandoVoz = false; sessaoAtiva = null; callbackVoz = null;
+        if (timerVoz) { clearTimeout(timerVoz); timerVoz = null; }
+      }
+
+      function iniciarVoz(fallback, cb) {
+        const atraso = Math.max(0, 1050 - (Date.now() - ultimoAceite));
+        sessaoCounter++;
+        const minhaSessao = sessaoCounter;
+        sessaoAtiva = minhaSessao;
+        aguardandoVoz = false;
+        callbackVoz = (txt) => {
+          if (!aguardandoVoz || sessaoAtiva !== minhaSessao) return;
+          const limpo = (txt || '').trim();
+          if (!limpo) return;
+          aguardandoVoz = false; sessaoAtiva = null; ultimoAceite = Date.now();
+          cb(limpo);
+        };
+        if (timerVoz) clearTimeout(timerVoz);
+        timerVoz = setTimeout(() => {
+          if (sessaoAtiva !== minhaSessao || !palavraAtual) return;
+          aguardandoVoz = true;
+          if (window.AppInventor) {
+            try { window.AppInventor.setWebViewString("OuvirVoz_" + Date.now()); } catch (e) {}
+            return;
+          }
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) { setTimeout(() => { if (callbackVoz && palavraAtual) callbackVoz(fallback); }, 900); return; }
+          try {
+            const rec = new SR();
+            rec.lang = 'es-ES';
+            rec.onresult = (ev) => { if (callbackVoz) callbackVoz(ev.results[0][0].transcript); };
+            rec.onerror = () => { aguardandoVoz = false; };
+            rec.start();
+          } catch (e) { aguardandoVoz = false; }
+        }, atraso);
+      }
+
+      function iniciar() {
+        if (typeof DialogoMP3Aula6 !== 'undefined') DialogoMP3Aula6.parar();
+        document.getElementById('trMiniBtnStart').style.display = 'none';
+        document.getElementById('trMiniBtnHear').style.display = 'inline-block';
+        document.getElementById('trMiniBtnStop').style.display = 'inline-block';
+        emRepescagem = false; listaRepescagem = []; indiceAtual = 0;
+        proxima();
+      }
+
+      function parar() {
+        cancelAnimationFrame(idAnimacao); pararVoz(); palavraAtual = null;
+        stage().className = 'tr-mini-stage'; hintEl().style.display = 'none';
+        wordEl().style.transform = 'none'; wordEl().textContent = 'Pronto para Relembrar?';
+        counterEl().textContent = `0 / ${PALAVRAS.length}`;
+        document.getElementById('trMiniBtnStart').style.display = 'inline-block';
+        document.getElementById('trMiniBtnHear').style.display = 'none';
+        document.getElementById('trMiniBtnStop').style.display = 'none';
+        statusEl().textContent = 'Treino pausado.';
+      }
+
+      function proxima() {
+        stage().className = 'tr-mini-stage';
+        cancelAnimationFrame(idAnimacao);
+        const alvo = emRepescagem ? listaRepescagem : PALAVRAS;
+        counterEl().textContent = `${Math.min(indiceAtual + 1, alvo.length)} / ${alvo.length}${emRepescagem ? ' • Repescagem' : ''}`;
+        if (indiceAtual >= alvo.length) {
+          pararVoz(); hintEl().style.display = 'none';
+          if (!emRepescagem && listaRepescagem.length > 0) {
+            emRepescagem = true; indiceAtual = 0;
+            wordEl().style.transform = 'none'; wordEl().textContent = '🔁 Repescagem!';
+            statusEl().textContent = 'Revisando palavras pendentes...';
+            setTimeout(proxima, 1800);
+          } else {
+            wordEl().style.transform = 'none'; wordEl().textContent = '🎉 Treino Concluído!';
+            if (!concluidoUmaVez) {
+              concluidoUmaVez = true;
+              const xp = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+              localStorage.setItem('faleandgo_xp', String(xp + 15));
+              if (typeof atualizarPlacarTopo === 'function') atualizarPlacarTopo();
+            }
+            statusEl().textContent = 'Excelente! Rodada concluída.';
+            document.getElementById('trMiniBtnStart').style.display = 'inline-block';
+            document.getElementById('trMiniBtnStart').textContent = '🔄 Treinar Novamente';
+            document.getElementById('trMiniBtnHear').style.display = 'none';
+            document.getElementById('trMiniBtnStop').style.display = 'none';
+          }
+          return;
+        }
+        palavraAtual = alvo[indiceAtual];
+        wordEl().textContent = palavraAtual.pt;
+        hintEl().style.display = emRepescagem ? 'block' : 'none';
+        if (emRepescagem) hintEl().textContent = `Dica: ${palavraAtual.es.join(' / ')}`;
+        posicaoX = stage().clientWidth;
+        wordEl().style.transform = `translateX(${posicaoX}px)`;
+        statusEl().textContent = emRepescagem ? '🔁 Repescagem! Fale em espanhol:' : '🎙️ Fale em espanhol:';
+        iniciarVoz(palavraAtual.es[0], (falado) => {
+          if (!palavraAtual) return;
+          if (conferirResposta(falado, palavraAtual.es)) acerto();
+          else erro(falado);
+        });
+        animar();
+      }
+
+      function animar() {
+        posicaoX -= VELOCIDADE;
+        wordEl().style.transform = `translateX(${posicaoX}px)`;
+        if (posicaoX + wordEl().offsetWidth < 0) erro('');
+        else idAnimacao = requestAnimationFrame(animar);
+      }
+
+      function acerto() {
+        cancelAnimationFrame(idAnimacao); pararVoz();
+        stage().className = 'tr-mini-stage tr-verde';
+        tocarSom('acerto');
+        statusEl().textContent = `✅ Isso mesmo! (${palavraAtual.es[0]})`;
+        indiceAtual++; palavraAtual = null;
+        setTimeout(proxima, 1000);
+      }
+
+      function erro(falado) {
+        cancelAnimationFrame(idAnimacao); pararVoz();
+        tocarSom('erro');
+        if (!emRepescagem) {
+          stage().className = 'tr-mini-stage tr-laranja';
+          if (palavraAtual && !listaRepescagem.includes(palavraAtual)) listaRepescagem.push(palavraAtual);
+          statusEl().textContent = falado ? `Ouvi "${falado}". Vai para a repescagem!` : 'Passou! Vai para a repescagem.';
+        } else {
+          stage().className = 'tr-mini-stage tr-vermelho';
+          statusEl().textContent = `Resp.: ${palavraAtual ? palavraAtual.es.join(' / ') : ''}`;
+        }
+        indiceAtual++; palavraAtual = null;
+        setTimeout(proxima, 1100);
+      }
+
+      return { iniciar, parar, ouvir, receberTextoVoz: (t) => aguardandoVoz && callbackVoz && callbackVoz(t) };
+    })();
+  </script>
+
+  <!-- =====================================================================
+       LÓGICA JAVASCRIPT CENTRAL (ÁUDIO, VOZ, EXERCÍCIOS E CONTROLE DA AULA)
   ===================================================================== -->
   <script>
     const URL_AULAS_BASICAS = 'https://weyload.github.io/Fale-Tela-inicial/aulas_basicas.html';
-    const LESSON_ID = 'aula7_basica';
+    const LESSON_ID = 'aula6_basica';
     const concluidosSet = new Set();
 
-    // Variáveis globais de áudio e microfone blindado
     let audioMp3Atual = null;
-    let utterLeituraAtual = null;
     let sessaoVozCounter = 0;
     let sessaoVozAtiva = null;
     let aguardandoVoz = false;
@@ -1244,12 +855,8 @@
     function obterAudioContext() {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioContextClass) return null;
-      if (!sharedAudioCtx) {
-        sharedAudioCtx = new AudioContextClass();
-      }
-      if (sharedAudioCtx.state === 'suspended') {
-        sharedAudioCtx.resume().catch(() => {});
-      }
+      if (!sharedAudioCtx) sharedAudioCtx = new AudioContextClass();
+      if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
       return sharedAudioCtx;
     }
 
@@ -1260,7 +867,6 @@
             const elemento = entrada.target;
             const texto = elemento.getAttribute('data-texto') || '';
             let index = 0;
-
             function digitar() {
               if (index < texto.length) {
                 elemento.textContent += texto.charAt(index);
@@ -1268,13 +874,11 @@
                 setTimeout(digitar, 28);
               }
             }
-
             digitar();
             obs.unobserve(elemento);
           }
         });
       }, { threshold: 0.2 });
-
       document.querySelectorAll('.typed-text').forEach((el) => observador.observe(el));
     }
 
@@ -1301,10 +905,10 @@
       checkCompletion();
     }
 
-    /* =====================================================================
-       MOTORES DE ÁUDIO (TTS + SOM DE ACERTO E VITÓRIA)
-    ===================================================================== */
     function pararTodosAudios() {
+      if (typeof DialogoMP3Aula6 !== 'undefined') {
+        try { DialogoMP3Aula6.parar(); } catch (e) {}
+      }
       if (audioMp3Atual) {
         try { audioMp3Atual.pause(); audioMp3Atual.currentTime = 0; } catch (e) {}
         audioMp3Atual = null;
@@ -1315,11 +919,8 @@
           window.speechSynthesis.cancel();
         } catch (e) {}
       }
-      utterLeituraAtual = null;
       if (window.AppInventor) {
-        try {
-          window.AppInventor.setWebViewString("PararVoz_" + Date.now());
-        } catch (e) {}
+        try { window.AppInventor.setWebViewString("PararVoz_" + Date.now()); } catch (e) {}
       }
     }
 
@@ -1390,13 +991,9 @@
         .replace(/\s+/g, ' ');
     }
 
-    /* =====================================================================
-       MICROFONE UNIFICADO BLINDADO
-    ===================================================================== */
     function iniciarEscutaUnificada(fallbackSimulado, callback) {
       const agora = Date.now();
       const atrasoSeguranca = Math.max(0, 1200 - (agora - timestampUltimoAceite));
-
       sessaoVozCounter++;
       const minhaSessao = sessaoVozCounter;
       sessaoVozAtiva = minhaSessao;
@@ -1406,7 +1003,6 @@
         if (!aguardandoVoz || sessaoVozAtiva !== minhaSessao) return;
         const limpo = (textoRecebido || '').trim();
         if (!limpo) return;
-
         aguardandoVoz = false;
         sessaoVozAtiva = null;
         timestampUltimoAceite = Date.now();
@@ -1417,23 +1013,18 @@
       timerVozGeral = setTimeout(() => {
         if (sessaoVozAtiva !== minhaSessao) return;
         aguardandoVoz = true;
-
         if (window.AppInventor) {
           window.AppInventor.setWebViewString("OuvirVoz_" + Date.now());
           return;
         }
-
-        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SpeechRecognition) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
           setTimeout(() => { if (ouvindoCallback) ouvindoCallback(fallbackSimulado); }, 700);
           return;
         }
-
-        const rec = new SpeechRecognition();
+        const rec = new SR();
         rec.lang = 'es-ES';
-        rec.onresult = (ev) => {
-          if (ouvindoCallback) ouvindoCallback(ev.results[0][0].transcript);
-        };
+        rec.onresult = (ev) => { if (ouvindoCallback) ouvindoCallback(ev.results[0][0].transcript); };
         rec.onerror = () => { aguardandoVoz = false; };
         rec.start();
       }, atrasoSeguranca);
@@ -1446,10 +1037,6 @@
       }
     }
 
-    /* =====================================================================
-       MOTORES DE EXERCÍCIOS REUTILIZÁVEIS (PRONTS PARA OS BLOCOS COLADOS)
-    ===================================================================== */
-    // 1. Múltipla Escolha
     function verificarMultiplaEscolha(numEx, btn, acertou) {
       const card = document.getElementById(`card-ex-${numEx}`);
       if (acertou) {
@@ -1463,7 +1050,6 @@
       }
     }
 
-    // 2. Aperte e Fale / Traduza a Imagem
     function executarAperteEFale(numEx, palavraAlvo, fallback) {
       const micBtn = document.getElementById(`mic-ex-${numEx}`);
       const statusEl = document.getElementById(`status-ex-${numEx}`);
@@ -1491,7 +1077,6 @@
       });
     }
 
-    // 3. Complete a frase digitando
     function verificarDigitacao(numEx, respostasAceitas, fraseCompletaEs) {
       const input = document.getElementById(`input-ex-${numEx}`);
       const status = document.getElementById(`status-ex-${numEx}`);
@@ -1508,12 +1093,11 @@
       } else {
         input.style.borderColor = '#e63946';
         status.style.color = '#e63946';
-        status.textContent = 'Ops! Confira a grafia e tente novamente.';
+        status.textContent = 'Ops! Tente novamente.';
         tocarSomErro();
       }
     }
 
-    // 4. Monte a Dupla (DADOS_PARES preenchido conforme os exercícios forem colados)
     const DADOS_PARES = {};
     function inicializarMonteADupla(numEx) {
       const lista = DADOS_PARES[numEx];
@@ -1527,12 +1111,8 @@
       let combinados = 0;
 
       container.innerHTML = `
-        <div class="pair-col" id="col-pt-${numEx}">
-          <div class="pair-col-header">🇧🇷 PORTUGUÊS</div>
-        </div>
-        <div class="pair-col" id="col-es-${numEx}">
-          <div class="pair-col-header">🇪🇸 ESPAÑOL</div>
-        </div>
+        <div class="pair-col" id="col-pt-${numEx}"><div class="pair-col-header">🇧🇷 PORTUGUÊS</div></div>
+        <div class="pair-col" id="col-es-${numEx}"><div class="pair-col-header">🇪🇸 ESPAÑOL</div></div>
       `;
 
       const colPt = document.getElementById(`col-pt-${numEx}`);
@@ -1575,12 +1155,8 @@
           selPt.classList.add('matched');
           selEs.classList.add('matched');
           combinados++;
-          const countEl = document.getElementById(`pairs-count-${numEx}`);
-          if (countEl) countEl.textContent = `${combinados} de ${lista.length} pares combinados`;
-
           tocarSomAcerto();
           setTimeout(() => falarEspanhol(palavraEspanhol.replace(/\.\.+/g, '')), 180);
-
           if (combinados === lista.length) {
             setTimeout(() => marcarExercicioConcluido(numEx, 15), 450);
           }
@@ -1599,7 +1175,6 @@
       }
     }
 
-    // 5. Bate-papo com botões (DADOS_BATE_PAPO preenchido conforme os exercícios forem colados)
     const DADOS_BATE_PAPO = {};
     const escolhasBatePapo = {};
 
@@ -1638,30 +1213,14 @@
       const dados = DADOS_BATE_PAPO[numEx];
       if (!dados) return;
       const montada = (escolhasBatePapo[numEx] || []).map(i => dados.banco[i]);
-      const normMontada = normalizarTexto(montada.join(' '));
-      const normCorreta = normalizarTexto(dados.correta.join(' '));
-
-      if (normMontada === normCorreta) {
+      if (normalizarTexto(montada.join(' ')) === normalizarTexto(dados.correta.join(' '))) {
         falarEspanhol(montada.join(' '));
         marcarExercicioConcluido(numEx, 15);
-        const slotsEl = document.getElementById(`slots-ex-${numEx}`);
-        if (slotsEl) {
-          slotsEl.style.borderColor = '#2ec4b6';
-          slotsEl.style.background = '#e6faf8';
-        }
       } else {
-        const slotsEl = document.getElementById(`slots-ex-${numEx}`);
-        if (slotsEl) {
-          slotsEl.style.borderColor = '#e63946';
-          setTimeout(() => { slotsEl.style.borderColor = '#94a3b8'; }, 700);
-        }
         tocarSomErro();
       }
     }
 
-    /* =====================================================================
-       CONTROLES DE SAÍDA, VITÓRIA E SALVAMENTO
-    ===================================================================== */
     function confirmExit() {
       const total = obterTotalExercicios();
       if (total > 0 && concluidosSet.size < total) {
@@ -1671,14 +1230,8 @@
       }
     }
 
-    function closeExitModal() {
-      document.getElementById('exit-modal').classList.remove('show');
-    }
-
-    function exitLesson() {
-      limparMotoresAtivos();
-      voltarParaTrilha();
-    }
+    function closeExitModal() { document.getElementById('exit-modal').classList.remove('show'); }
+    function exitLesson() { limparMotoresAtivos(); voltarParaTrilha(); }
 
     function checkCompletion() {
       const total = obterTotalExercicios();
@@ -1697,9 +1250,8 @@
     function marcarAulaConcluida() {
       const concluidas = JSON.parse(localStorage.getItem('faleandgo_completed_lessons') || '[]');
       if (!concluidas.includes(LESSON_ID)) concluidas.push(LESSON_ID);
-      if (!concluidas.includes('aula7')) concluidas.push('aula7');
+      if (!concluidas.includes('aula6')) concluidas.push('aula6');
       localStorage.setItem('faleandgo_completed_lessons', JSON.stringify(concluidas));
-
       let streak = parseInt(localStorage.getItem('faleandgo_streak') || '1', 10);
       localStorage.setItem('faleandgo_streak', String(streak + 1));
     }
@@ -1709,8 +1261,7 @@
         const ctx = obterAudioContext();
         if (!ctx) return;
         const agora = ctx.currentTime;
-        const notes = [261.63, 329.63, 392.00, 523.25, 659.25];
-        notes.forEach((freq, index) => {
+        [261.63, 329.63, 392.00, 523.25, 659.25].forEach((freq, index) => {
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = 'triangle';
@@ -1734,20 +1285,16 @@
       }
     }
 
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) limparMotoresAtivos();
-    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) limparMotoresAtivos(); });
     window.addEventListener('pagehide', limparMotoresAtivos);
     document.addEventListener('pointerdown', () => obterAudioContext(), { once: true });
 
-    // Inicialização limpa da Aula 7
-    (function initAula7() {
+    (function initAula6() {
       const visitadas = JSON.parse(localStorage.getItem('faleandgo_visited_lessons') || '[]');
       if (!visitadas.includes(LESSON_ID)) {
         visitadas.push(LESSON_ID);
         localStorage.setItem('faleandgo_visited_lessons', JSON.stringify(visitadas));
       }
-
       iniciarBaloesMascote();
       atualizarPlacarTopo();
     })();
