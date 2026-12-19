@@ -350,7 +350,7 @@
 
     <!-- BLOCO DEMONSTRATIVO DE VOCABULÁRIO DA AULA 6 -->
     <div class="demo-media-card">
-      <img class="demo-media-img" src="aula6_basicaBanner.gif" alt="Vocabulário Aula 6" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/aula6_basicaBanner.gif';">
+      <img class="demo-media-img" src="aula6_banner.gif" alt="Vocabulário Aula 6" onerror="this.src='https://weyload.github.io/Fale-Tela-inicial/aula6_banner.gif';">
       <div class="demo-media-caption">
         <strong>Palavras e expressões em foco na Aula 6</strong><br><br>
         Ainda — <strong>Todavía</strong><br>
@@ -2329,15 +2329,15 @@
       {
         verbo: "VIAJAR",
         pasado: {
-          antes: "El año pasado",
+          antes: "El-año-pasado",
           palavra: "viajé",
-          depois: "a México por trabajo.",
+          depois: "a México -por -trabalho.",
           aceitos: ["viaje", "viajé", "viaje a mexico"]
         },
         futuro: {
-          antes: "El próximo año",
+          antes: "El -próximo -año",
           palavra: "viajaré",
-          depois: "a México por trabajo.",
+          depois: "a México -por -trabalho.",
           aceitos: ["viajare", "viajaré", "viajare a mexico"]
         }
       },
@@ -2346,28 +2346,28 @@
         pasado: {
           antes: "Anoche",
           palavra: "comí",
-          depois: "en un restaurante italiano con mis amigos.",
+          depois: "en -un -restaurante -italiano -con -mis -amigos.",
           aceitos: ["comi", "comí"]
         },
         futuro: {
-          antes: "Esta noche",
+          antes: "Esta -noche",
           palavra: "comeré",
-          depois: "en un restaurante italiano con mis amigos.",
+          depois: "en -un -restaurante -italiano -con -mis -amigos.",
           aceitos: ["comere", "comeré"]
         }
       },
       {
         verbo: "COCINAR",
         pasado: {
-          antes: "El domingo pasado",
+          antes: "El -domingo -pasado",
           palavra: "cociné",
-          depois: "una paella para toda la familia.",
+          depois: "una -paella -para -toda -la -familia.",
           aceitos: ["cocine", "cociné"]
         },
         futuro: {
-          antes: "El próximo domingo",
+          antes: "El -próximo -domingo",
           palavra: "cocinaré",
-          depois: "una paella para toda la familia.",
+          depois: "una -paella -para -toda -la -familia.",
           aceitos: ["cocinare", "cocinaré"]
         }
       }
@@ -2382,6 +2382,9 @@
     let chipSelecionadoPorClique = null;
     let xpConcedido = false;
 
+    let recInst = null;
+    let aguardandoVozApp = false;
+
     function normalizar(str) {
       return (str || "")
         .normalize("NFD")
@@ -2389,6 +2392,30 @@
         .toLowerCase()
         .replace(/[^\w\s]/g, "")
         .trim();
+    }
+
+    function liberarSaidaDeAudio() {
+      if (typeof pararTodosAudios === "function") {
+        try { pararTodosAudios(); } catch (e) {}
+      } else if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.pause();
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+    }
+
+    function pararReconhecimento() {
+      aguardandoVozApp = false;
+      if (recInst) {
+        try {
+          recInst.onresult = null;
+          recInst.onerror = null;
+          recInst.onend = null;
+          recInst.abort();
+        } catch (e) {}
+        recInst = null;
+      }
     }
 
     function somErro() {
@@ -2688,6 +2715,8 @@
 
     function validarFala(transcricao) {
       if (fase !== 2 || etapaFala === "concluido") return;
+      pararReconhecimento();
+
       const alvo = RODADAS[idxRodada][etapaFala];
       const falaNorm = normalizar(transcricao);
       const acertou = alvo.aceitos.some(op => {
@@ -2712,12 +2741,24 @@
         }
       } else {
         dispararVibracaoErro(document.getElementById("pa6BtnMic"));
-        setFeedback(`Ops! Ouvi "${transcricao}". Tente mais uma vez.`, "err");
+        setFeedback(`Ouvi "${transcricao}". Fale o verbo no ${etapaFala.toUpperCase()} e tente de novo.`, "err");
       }
     }
 
     function ouvirMicrofone() {
       if (fase !== 2 || etapaFala === "concluido") return;
+      pararReconhecimento();
+      liberarSaidaDeAudio();
+
+      if (window.AppInventor && typeof window.AppInventor.setWebViewString === "function") {
+        try {
+          aguardandoVozApp = true;
+          setFeedback("🎙️ Ouvindo no app... fale o verbo em espanhol.");
+          window.AppInventor.setWebViewString("OuvirVoz_" + Date.now());
+          return;
+        } catch (e) {}
+      }
+
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
         const esperado = RODADAS[idxRodada][etapaFala].palavra;
@@ -2726,26 +2767,52 @@
         return;
       }
 
-      const rec = new SR();
-      rec.lang = "es-ES";
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-      setFeedback("Ouvindo... fale o verbo em espanhol.");
+      try {
+        const rec = new SR();
+        recInst = rec;
+        rec.lang = "es-ES";
+        rec.interimResults = false;
+        rec.maxAlternatives = 3;
+        setFeedback("🎙️ Ouvindo... fale o verbo em espanhol.");
 
-      rec.onresult = (event) => {
-        const txt = event.results[0][0].transcript;
-        validarFala(txt);
-      };
+        rec.onresult = (event) => {
+          const alts = Array.from(event.results[0] || []).map(a => a.transcript);
+          const textoCombinado = alts.join(" ");
+          validarFala(textoCombinado);
+        };
 
-      rec.onerror = () => {
-        dispararVibracaoErro(document.getElementById("pa6BtnMic"));
-        setFeedback("Ops! Não consegui ouvir direito. Tente mais uma vez.", "err");
-      };
+        rec.onerror = (event) => {
+          pararReconhecimento();
+          const erroCod = (event && event.error) || "";
+          if (erroCod === "not-allowed" || erroCod === "service-not-allowed") {
+            setFeedback("Permissão de microfone bloqueada. Autorize o microfone no navegador/app.", "err");
+          } else if (erroCod === "no-speech") {
+            setFeedback("Não detectei fala. Toque no botão e fale o verbo em espanhol.", "err");
+          } else {
+            setFeedback("Microfone não abriu agora. Toque em 'Falar agora' para tentar novamente.", "err");
+          }
+        };
 
-      rec.start();
+        rec.onend = () => {
+          recInst = null;
+        };
+
+        rec.start();
+      } catch (e) {
+        pararReconhecimento();
+        setFeedback("Não foi possível iniciar o microfone agora. Tente tocar novamente.", "err");
+      }
+    }
+
+    function receberTextoVoz(texto) {
+      if (!aguardandoVozApp || fase !== 2 || etapaFala === "concluido") return;
+      const limpo = (texto || "").trim();
+      if (!limpo) return;
+      validarFala(limpo);
     }
 
     function ouvirModelo() {
+      pararReconhecimento();
       const rodada = RODADAS[idxRodada];
       const key = etapaFala === "futuro" ? "futuro" : "pasado";
       const d = rodada[key];
@@ -2769,6 +2836,7 @@
     }
 
     function carregarRodada(novoIdx) {
+      pararReconhecimento();
       idxRodada = novoIdx;
       fase = 1;
       etapaFala = "pasado";
@@ -2804,7 +2872,8 @@
       reiniciarAtual,
       proximoVerbo,
       ouvirMicrofone,
-      ouvirModelo
+      ouvirModelo,
+      receberTextoVoz
     };
   })();
 </script>
