@@ -2822,13 +2822,305 @@ renderRodada();
 <span class="stage-progress-tag" id="sec-count-1">Etapa 2</span>
 </div>
 
+<!-- EXERCÍCIO 8 (ENCAPSULADO: VOCABULÁRIO VISUAL • 8 IMAGENS) -->
+<div class="ex-card" id="card-ex-8">
+<style>
+#card-ex-8.ex-card {
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto 16px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  border-width: 2px;
+}
+#card-ex-8 .ex-question {
+  font-size: 14px;
+  font-weight: 900;
+  color: #0b2545;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+#card-ex-8 .ex8-box {
+  background: #eef4f8;
+  border: 2px solid #d0e1f9;
+  border-radius: 16px;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  text-align: center;
+  transition: all 0.25s;
+}
+#card-ex-8 .ex8-box.hit {
+  background: #e6faf8;
+  border-color: #2ec4b6;
+}
+#card-ex-8 .ex8-box.miss {
+  background: #ffeaea;
+  border-color: #e63946;
+}
+#card-ex-8 .ex8-img-frame {
+  width: 156px;
+  height: 126px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 2px solid #d0e1f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+#card-ex-8 .ex8-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#card-ex-8 .ex8-hint-pt {
+  font-size: 14.5px;
+  font-weight: 900;
+  color: #0b2545;
+  line-height: 1.25;
+}
+#card-ex-8 .ex8-reveal-es {
+  font-size: 16.5px;
+  font-weight: 900;
+  color: #134074;
+  min-height: 22px;
+  line-height: 1.25;
+}
+#card-ex-8 .ex8-meta-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 900;
+  color: #134074;
+}
+#card-ex-8 .btn-check {
+  background: #ffb703;
+  color: #0b2545;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 12px;
+  font-weight: 900;
+  font-size: 13px;
+  cursor: pointer;
+  box-shadow: 0 3px 0 #d99b00;
+}
+#card-ex-8 .btn-small-hear {
+  background: #ffffff;
+  color: #134074;
+  border: 1.5px solid #cbd5e1;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+#card-ex-8 .mic-btn {
+  width: 50px;
+  height: 50px;
+  font-size: 21px;
+  margin: 2px auto;
+}
+#card-ex-8 .mic-status {
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.3;
+  min-height: 18px;
+}
+</style>
+
+<div class="ex-question">8. Vocabulário Visual (8 imagens): Veja cada imagem e fale o nome em espanhol:</div>
+
+<div id="ex8-mount">
+<div class="ex8-box">
+<div style="font-size:12px; font-weight:800; color:#5c677d; line-height:1.4;">
+Chaves • Livro • Carro • Caneta • Cartão de crédito • Talheres • Ônibus • Garçom
+</div>
+<button type="button" class="btn-check" id="ex8-btn-start">🎙️ Iniciar Flashcards Visuais</button>
+</div>
+</div>
+
+<script>
+(function () {
+const BASE_IMG_8 = 'https://weyload.github.io/Fale-Tela-inicial/';
+
+const ITENS_EX8 = [
+{ img: 'chaves.jpg', pt: 'Chaves', es: 'Llaves' },
+{ img: 'livro.jpg', pt: 'Livro', es: 'Libro' },
+{ img: 'carro.jpg', pt: 'Carro', es: 'Coche' },
+{ img: 'caneta.jpg', pt: 'Caneta', es: 'Bolígrafo' },
+{ img: 'cartao_credito.jpg', pt: 'Cartão de crédito', es: 'Tarjeta de crédito' },
+{ img: 'Talheres.jpg', pt: 'Talheres', es: 'Cubiertos' },
+{ img: 'onibus.jpg', pt: 'Ônibus', es: 'Autobús' },
+{ img: 'garçom.jpg', pt: 'Garçom', es: 'Camarero' }
+];
+
+let timer8 = null;
+
+function resolverSrc8(nomeArquivo) {
+return `${BASE_IMG_8}${encodeURIComponent(nomeArquivo)}`;
+}
+
+function iniciarRodada8() {
+const fila = ITENS_EX8.map(item => ({ ...item, isRetry: false }));
+let idx = 0;
+let tentativas = 0;
+const mount = document.getElementById('ex8-mount');
+if (!mount) return;
+
+function mostrarCard(abrirMicAuto = true) {
+if (timer8) {
+clearTimeout(timer8);
+timer8 = null;
+}
+
+const item = fila[idx];
+const tagRevisao = item.isRetry ? ' (Revisão)' : '';
+const srcPrincipal = resolverSrc8(item.img);
+
+mount.innerHTML = `
+                 <div class="ex8-box" id="ex8-box-atual">
+                   <div class="ex8-meta-bar">
+                     <span>🖼️ Vocabulário Visual</span>
+                     <span>${idx + 1} / ${fila.length}${tagRevisao}</span>
+                   </div>
+                   <div class="ex8-img-frame">
+                     <img src="${srcPrincipal}" alt="${item.pt}" onerror="this.onerror=null; this.src='${BASE_IMG_8}${item.img}';">
+                   </div>
+                   <div class="ex8-hint-pt">${item.pt}</div>
+                   <div class="ex8-reveal-es" id="ex8-es-dica"></div>
+                   <button type="button" class="btn-small-hear" id="ex8-btn-dica">💡 Preciso de ajuda / Ouvir</button>
+                   <button type="button" class="mic-btn" id="ex8-mic-btn">🎙️</button>
+                   <div class="mic-status" id="ex8-status">⏳ Preparando microfone...</div>
+                 </div>
+               `;
+
+const btnDica = document.getElementById('ex8-btn-dica');
+const micBtn = document.getElementById('ex8-mic-btn');
+const statusEl = document.getElementById('ex8-status');
+const boxEl = document.getElementById('ex8-box-atual');
+const dicaEl = document.getElementById('ex8-es-dica');
+
+if (btnDica) {
+btnDica.onclick = () => {
+if (dicaEl) dicaEl.textContent = item.es;
+if (typeof falarEspanhol === 'function') falarEspanhol(item.es);
+};
+}
+
+function escutarCard() {
+if (timer8) {
+clearTimeout(timer8);
+timer8 = null;
+}
+if (!micBtn || !statusEl || !boxEl) return;
+
+boxEl.classList.remove('miss');
+micBtn.classList.add('listening');
+statusEl.style.color = '#1b7f75';
+statusEl.textContent = '🎙️ Ouvindo... Fale em espanhol agora!';
+
+if (typeof iniciarEscutaUnificada !== 'function') return;
+
+iniciarEscutaUnificada(item.es, (falado) => {
+micBtn.classList.remove('listening');
+const normFalado = typeof normalizarTexto === 'function' ? normalizarTexto(falado) : falado.toLowerCase();
+const normAlvo = typeof normalizarTexto === 'function' ? normalizarTexto(item.es) : item.es.toLowerCase();
+const palavrasAlvo = normAlvo.split(' ').filter(p => p.length >= 3);
+
+const acertou = normFalado !== '' && (
+normFalado.includes(normAlvo) ||
+palavrasAlvo.some(p => normFalado.includes(p)) ||
+(normAlvo.includes(normFalado) && normFalado.length >= 4)
+);
+
+if (acertou) {
+boxEl.classList.remove('miss');
+boxEl.classList.add('hit');
+if (dicaEl) dicaEl.textContent = `✅ ${item.es}`;
+statusEl.style.color = '#1b7f75';
+statusEl.textContent = `Muito bem! ("${falado}")`;
+if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
+
+timer8 = setTimeout(() => {
+idx++;
+tentativas = 0;
+if (idx < fila.length) {
+mostrarCard(true);
+} else {
+mount.innerHTML = `
+                           <div class="ex8-box hit">
+                             <div style="font-size:28px;">🎉</div>
+                             <div style="font-size:15px; font-weight:900; color:#1b7f75;">Vocabulário Visual Concluído!</div>
+                             <div style="font-size:12.5px; font-weight:700; color:#0b2545;">Você pronunciou todas as 8 imagens corretamente!</div>
+                           </div>
+                         `;
+if (typeof marcarExercicioConcluido === 'function') {
+marcarExercicioConcluido(8, 25);
+}
+}
+}, 1500);
+} else {
+tentativas++;
+boxEl.classList.add('miss');
+if (typeof tocarSomErro === 'function') tocarSomErro();
+
+if (tentativas < 2 && !item.isRetry) {
+statusEl.style.color = '#e63946';
+statusEl.textContent = `Ouvi "${falado}". Tentando novamente...`;
+timer8 = setTimeout(() => escutarCard(), 2000);
+} else {
+fila.push({ ...item, isRetry: true });
+statusEl.style.color = '#e63946';
+statusEl.textContent = `⏭️ Ouvi "${falado}". Vamos revisar "${item.es}" no final!`;
+timer8 = setTimeout(() => {
+idx++;
+tentativas = 0;
+mostrarCard(true);
+}, 1700);
+}
+}
+});
+}
+
+if (micBtn) micBtn.onclick = escutarCard;
+if (abrirMicAuto) {
+timer8 = setTimeout(escutarCard, 2000);
+}
+}
+
+mostrarCard(true);
+}
+
+window.limparTimerEx8 = () => {
+if (timer8) {
+clearTimeout(timer8);
+timer8 = null;
+}
+};
+
+const btnStart = document.getElementById('ex8-btn-start');
+if (btnStart) {
+btnStart.addEventListener('click', iniciarRodada8);
+}
+})();
+</script>
+</div>
+</div>
+
 <!-- MASCOTE À DIREITA -->
 <div class="mascot-section-right">
 <div class="speech-bubble-right">
 <span class="typed-text" data-texto="Repare como mediodía e medianoche ajudam a situar a rotina durante o dia e à noite!"></span><span class="cursor"></span>
 </div>
-<img class="capybara-avatar-right" src="cap_vareta_livro_ladoesquerdo.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladoesquerdo.png';">
+<img class="capybara-avatar-right" src="BtCapivarA_Escutar-SemFundo.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/BtCapivarA_Escutar-SemFundo.png';">
 </div>
+
 
 <!-- =====================================================================
         ETAPA 3 • COLE AQUI OS EXERCÍCIOS DA ETAPA 3
