@@ -1,356 +1,356 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Aula 6 • Família, Rotina e Objetos | Fale&Go</title>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Aula 6 • Família, Rotina e Objetos | Fale&Go</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
 
-  <style>
-    /* =====================================================================
-       [GUIA DE ESTILO 01] CONFIGURAÇÕES GERAIS E TOPO FIXO
-    ===================================================================== */
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; user-select: none; -webkit-user-select: none; }
-    body { background-color: #0b2545; color: #ffffff; min-height: 100vh; padding-bottom: 40px; overflow-x: hidden; display: flex; flex-direction: column; }
+<style>
+/* =====================================================================
+      [GUIA DE ESTILO 01] CONFIGURAÇÕES GERAIS E TOPO FIXO
+   ===================================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; user-select: none; -webkit-user-select: none; }
+body { background-color: #0b2545; color: #ffffff; min-height: 100vh; padding-bottom: 40px; overflow-x: hidden; display: flex; flex-direction: column; }
 
-    .header { background: #081c33; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); position: sticky; top: 0; z-index: 100; }
-    .header-left { display: flex; align-items: center; gap: 10px; }
-    .back-btn { background: rgba(255,255,255,0.1); border: none; color: #ffb703; font-size: 20px; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-    .header-title { font-size: 16px; font-weight: 900; color: #ffffff; }
-    .xp-badge { background: rgba(255, 183, 3, 0.18); border: 1px solid #ffb703; color: #ffb703; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 900; }
+.header { background: #081c33; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); position: sticky; top: 0; z-index: 100; }
+.header-left { display: flex; align-items: center; gap: 10px; }
+.back-btn { background: rgba(255,255,255,0.1); border: none; color: #ffb703; font-size: 20px; width: 36px; height: 36px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.header-title { font-size: 16px; font-weight: 900; color: #ffffff; }
+.xp-badge { background: rgba(255, 183, 3, 0.18); border: 1px solid #ffb703; color: #ffb703; padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 900; }
 
-    /* =====================================================================
-       [GUIA DE ESTILO 01-B] BARRA DE ETAPAS E CONTADOR
-    ===================================================================== */
-    .steps-bar-wrap { max-width: 520px; width: 100%; margin: 0 auto; padding: 12px 16px 2px; }
-    .steps-bar { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; }
-    .step-dot { height: 10px; flex: 1; border-radius: 10px; background: rgba(255,255,255,0.18); transition: all 0.3s ease; }
-    .step-dot.active { background: #ffffff; box-shadow: 0 0 8px rgba(255,255,255,0.65); }
-    .step-dot.done { background: #2ec4b6; }
-    .steps-meta-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; font-weight: 800; color: #cbd5e1; }
-    .steps-meta-badge { background: rgba(46, 196, 182, 0.18); border: 1px solid #2ec4b6; color: #2ec4b6; padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: 900; }
+/* =====================================================================
+      [GUIA DE ESTILO 01-B] BARRA DE ETAPAS E CONTADOR
+   ===================================================================== */
+.steps-bar-wrap { max-width: 520px; width: 100%; margin: 0 auto; padding: 12px 16px 2px; }
+.steps-bar { display: flex; justify-content: center; align-items: center; gap: 8px; width: 100%; }
+.step-dot { height: 10px; flex: 1; border-radius: 10px; background: rgba(255,255,255,0.18); transition: all 0.3s ease; }
+.step-dot.active { background: #ffffff; box-shadow: 0 0 8px rgba(255,255,255,0.65); }
+.step-dot.done { background: #2ec4b6; }
+.steps-meta-row { display: flex; justify-content: space-between; align-items: center; margin-top: 8px; font-size: 12px; font-weight: 800; color: #cbd5e1; }
+.steps-meta-badge { background: rgba(46, 196, 182, 0.18); border: 1px solid #2ec4b6; color: #2ec4b6; padding: 2px 9px; border-radius: 10px; font-size: 11px; font-weight: 900; }
 
-    .container { max-width: 520px; width: 100%; margin: 0 auto; padding: 12px 16px 24px; flex: 1; }
+.container { max-width: 520px; width: 100%; margin: 0 auto; padding: 12px 16px 24px; flex: 1; }
 
-    /* =====================================================================
-       [GUIA DE ESTILO 02] MASCOTES (ESQUERDA E DIREITA)
-    ===================================================================== */
-    .mascot-section { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
-    .capybara-avatar { height: 110px; width: auto; display: block; flex-shrink: 0; }
-    .speech-bubble { background: #ffffff; color: #0b2545; padding: 14px 18px; border-radius: 18px; border-top-left-radius: 4px; font-size: 14px; font-weight: 700; line-height: 1.4; box-shadow: 0 6px 16px rgba(0,0,0,0.2); min-height: 70px; position: relative; flex: 1; }
+/* =====================================================================
+      [GUIA DE ESTILO 02] MASCOTES (ESQUERDA E DIREITA)
+   ===================================================================== */
+.mascot-section { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 18px; }
+.capybara-avatar { height: 110px; width: auto; display: block; flex-shrink: 0; }
+.speech-bubble { background: #ffffff; color: #0b2545; padding: 14px 18px; border-radius: 18px; border-top-left-radius: 4px; font-size: 14px; font-weight: 700; line-height: 1.4; box-shadow: 0 6px 16px rgba(0,0,0,0.2); min-height: 70px; position: relative; flex: 1; }
 
-    .mascot-section-right { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
-    .speech-bubble-right { background: #ffffff; color: #0b2545; padding: 14px 18px; border-radius: 18px; border-top-right-radius: 4px; font-size: 14px; font-weight: 700; line-height: 1.4; box-shadow: 0 6px 16px rgba(0,0,0,0.2); min-height: 70px; position: relative; flex: 1; }
-    .capybara-avatar-right { height: 110px; width: auto; display: block; flex-shrink: 0; }
+.mascot-section-right { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 20px; }
+.speech-bubble-right { background: #ffffff; color: #0b2545; padding: 14px 18px; border-radius: 18px; border-top-right-radius: 4px; font-size: 14px; font-weight: 700; line-height: 1.4; box-shadow: 0 6px 16px rgba(0,0,0,0.2); min-height: 70px; position: relative; flex: 1; }
+.capybara-avatar-right { height: 110px; width: auto; display: block; flex-shrink: 0; }
 
-    .cursor { display: inline-block; width: 2px; height: 14px; background-color: #0b2545; margin-left: 2px; animation: blink 0.7s infinite; }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.cursor { display: inline-block; width: 2px; height: 14px; background-color: #0b2545; margin-left: 2px; animation: blink 0.7s infinite; }
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
-    /* =====================================================================
-       [GUIA DE ESTILO 03] BLOCO DEMONSTRATIVO (FOTO + LEGENDA EDITÁVEL)
-    ===================================================================== */
-    .demo-media-card {
-      background: #ffffff;
-      color: #0b2545;
-      border-radius: 20px;
-      overflow: hidden;
-      margin-bottom: 20px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
-      border: 2px solid #e1e9f0;
-    }
-    .demo-media-img { width: 100%; height: auto; max-height: 230px; display: block; object-fit: cover; background: #eef4f8; }
-    .demo-media-caption {
-      padding: 14px 16px;
-      font-size: 13.5px;
-      font-weight: 700;
-      color: #0b2545;
-      background: #f8fafc;
-      border-top: 1px solid #e1e9f0;
-      line-height: 1.65;
-      text-align: center;
-    }
+/* =====================================================================
+      [GUIA DE ESTILO 03] BLOCO DEMONSTRATIVO (FOTO + LEGENDA EDITÁVEL)
+   ===================================================================== */
+.demo-media-card {
+background: #ffffff;
+color: #0b2545;
+border-radius: 20px;
+overflow: hidden;
+margin-bottom: 20px;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+border: 2px solid #e1e9f0;
+}
+.demo-media-img { width: 100%; height: auto; max-height: 230px; display: block; object-fit: cover; background: #eef4f8; }
+.demo-media-caption {
+padding: 14px 16px;
+font-size: 13.5px;
+font-weight: 700;
+color: #0b2545;
+background: #f8fafc;
+border-top: 1px solid #e1e9f0;
+line-height: 1.65;
+text-align: center;
+}
 
-    /* =====================================================================
-       [GUIA DE ESTILO 04] DIÁLOGO COM MP3 SEPARADO POR FALA
-    ===================================================================== */
-    .dialogue-card {
-      background: #ffffff;
-      color: #0b2545;
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 20px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.18);
-      border: 2.5px solid #2ec4b6;
-    }
-    .dialogue-header-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 2px solid #e1e9f0;
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    .dialogue-header { font-size: 16.5px; font-weight: 900; color: #0b2545; margin: 0; }
-    .dialogue-sub { font-size: 12px; font-weight: 700; color: #5c677d; display: block; margin-top: 2px; }
-    .dialogue-controls { display: flex; align-items: center; gap: 8px; }
-    .btn-play-all {
-      background: #ffb703;
-      color: #0b2545;
-      border: none;
-      padding: 9px 14px;
-      border-radius: 50px;
-      font-weight: 900;
-      font-size: 12.5px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 4px 10px rgba(255, 183, 3, 0.35);
-    }
-    .btn-play-all.playing { background: #2ec4b6; color: #ffffff; }
-    .btn-stop-audio {
-      background: #fee2e2;
-      color: #b91c1c;
-      border: 2px solid #fca5a5;
-      padding: 8px 12px;
-      border-radius: 50px;
-      font-weight: 900;
-      font-size: 12.5px;
-      cursor: pointer;
-    }
-    .btn-stop-audio:disabled { opacity: 0.4; cursor: default; }
+/* =====================================================================
+      [GUIA DE ESTILO 04] DIÁLOGO COM MP3 SEPARADO POR FALA
+   ===================================================================== */
+.dialogue-card {
+background: #ffffff;
+color: #0b2545;
+border-radius: 20px;
+padding: 18px;
+margin-bottom: 20px;
+box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+border: 2.5px solid #2ec4b6;
+}
+.dialogue-header-bar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 10px;
+border-bottom: 2px solid #e1e9f0;
+padding-bottom: 10px;
+margin-bottom: 14px;
+flex-wrap: wrap;
+}
+.dialogue-header { font-size: 16.5px; font-weight: 900; color: #0b2545; margin: 0; }
+.dialogue-sub { font-size: 12px; font-weight: 700; color: #5c677d; display: block; margin-top: 2px; }
+.dialogue-controls { display: flex; align-items: center; gap: 8px; }
+.btn-play-all {
+background: #ffb703;
+color: #0b2545;
+border: none;
+padding: 9px 14px;
+border-radius: 50px;
+font-weight: 900;
+font-size: 12.5px;
+cursor: pointer;
+display: flex;
+align-items: center;
+gap: 6px;
+box-shadow: 0 4px 10px rgba(255, 183, 3, 0.35);
+}
+.btn-play-all.playing { background: #2ec4b6; color: #ffffff; }
+.btn-stop-audio {
+background: #fee2e2;
+color: #b91c1c;
+border: 2px solid #fca5a5;
+padding: 8px 12px;
+border-radius: 50px;
+font-weight: 900;
+font-size: 12.5px;
+cursor: pointer;
+}
+.btn-stop-audio:disabled { opacity: 0.4; cursor: default; }
 
-    .dialogue-line {
-      background: #f8fafc;
-      border-radius: 0 14px 14px 0;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      border-left: 4px solid #2563eb;
-      border-top: 1px solid #e1e9f0;
-      border-right: 1px solid #e1e9f0;
-      border-bottom: 1px solid #e1e9f0;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .dialogue-line:last-child { margin-bottom: 0; }
-    .dialogue-line.speaker-b { border-left-color: #db2777; }
-    .dialogue-line.falando-agora { background-color: #fffbeb; box-shadow: 0 0 0 2px #ffb703; transform: scale(1.01); }
-    .dialogue-line-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
-    .dialogue-speaker { font-size: 11.5px; font-weight: 900; color: #134074; text-transform: uppercase; }
-    .btn-fala-mp3 {
-      background: #eef4f8;
-      color: #134074;
-      border: 1.5px solid #cbd5e1;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-    .dialogue-line.falando-agora .btn-fala-mp3 {
-      background: #ffb703;
-      color: #0b2545;
-      border-color: #f59e0b;
-    }
-    .es-text { font-size: 14.5px; font-weight: 800; color: #0b2545; line-height: 1.5; margin-bottom: 3px; }
-    .pt-text { font-size: 12.5px; font-weight: 700; color: #5c677d; line-height: 1.4; }
+.dialogue-line {
+background: #f8fafc;
+border-radius: 0 14px 14px 0;
+padding: 12px 14px;
+margin-bottom: 10px;
+border-left: 4px solid #2563eb;
+border-top: 1px solid #e1e9f0;
+border-right: 1px solid #e1e9f0;
+border-bottom: 1px solid #e1e9f0;
+cursor: pointer;
+transition: all 0.2s ease;
+}
+.dialogue-line:last-child { margin-bottom: 0; }
+.dialogue-line.speaker-b { border-left-color: #db2777; }
+.dialogue-line.falando-agora { background-color: #fffbeb; box-shadow: 0 0 0 2px #ffb703; transform: scale(1.01); }
+.dialogue-line-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.dialogue-speaker { font-size: 11.5px; font-weight: 900; color: #134074; text-transform: uppercase; }
+.btn-fala-mp3 {
+background: #eef4f8;
+color: #134074;
+border: 1.5px solid #cbd5e1;
+padding: 4px 10px;
+border-radius: 999px;
+font-size: 11.5px;
+font-weight: 900;
+cursor: pointer;
+}
+.dialogue-line.falando-agora .btn-fala-mp3 {
+background: #ffb703;
+color: #0b2545;
+border-color: #f59e0b;
+}
+.es-text { font-size: 14.5px; font-weight: 800; color: #0b2545; line-height: 1.5; margin-bottom: 3px; }
+.pt-text { font-size: 12.5px; font-weight: 700; color: #5c677d; line-height: 1.4; }
 
-    /* =====================================================================
-       [GUIA DE ESTILO 05] SEPARADORES DE ETAPA E CAIXAS DE DICA
-    ===================================================================== */
-    .stage-divider {
-      background: linear-gradient(90deg, #0e325c 0%, #134074 100%);
-      border-left: 5px solid #2ec4b6;
-      padding: 12px 16px;
-      border-radius: 14px;
-      margin: 22px 0 14px;
-      font-size: 13px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      color: #ffffff;
-      text-transform: uppercase;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .stage-progress-tag {
-      background: rgba(255, 255, 255, 0.14);
-      color: #ffb703;
-      padding: 3px 9px;
-      border-radius: 10px;
-      font-size: 11px;
-      font-weight: 900;
-      white-space: nowrap;
-    }
+/* =====================================================================
+      [GUIA DE ESTILO 05] SEPARADORES DE ETAPA E CAIXAS DE DICA
+   ===================================================================== */
+.stage-divider {
+background: linear-gradient(90deg, #0e325c 0%, #134074 100%);
+border-left: 5px solid #2ec4b6;
+padding: 12px 16px;
+border-radius: 14px;
+margin: 22px 0 14px;
+font-size: 13px;
+font-weight: 900;
+letter-spacing: 0.5px;
+color: #ffffff;
+text-transform: uppercase;
+box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+display: flex;
+justify-content: space-between;
+align-items: center;
+gap: 8px;
+}
+.stage-progress-tag {
+background: rgba(255, 255, 255, 0.14);
+color: #ffb703;
+padding: 3px 9px;
+border-radius: 10px;
+font-size: 11px;
+font-weight: 900;
+white-space: nowrap;
+}
 
-    .tip-box {
-      background: rgba(46, 196, 182, 0.14);
-      border: 1.5px solid #2ec4b6;
-      border-radius: 16px;
-      padding: 13px 15px;
-      margin-bottom: 16px;
-      font-size: 13px;
-      line-height: 1.45;
-      color: #e2e8f0;
-    }
-    .tip-box strong { color: #ffb703; }
+.tip-box {
+background: rgba(46, 196, 182, 0.14);
+border: 1.5px solid #2ec4b6;
+border-radius: 16px;
+padding: 13px 15px;
+margin-bottom: 16px;
+font-size: 13px;
+line-height: 1.45;
+color: #e2e8f0;
+}
+.tip-box strong { color: #ffb703; }
 
-    /* =====================================================================
-       [GUIA DE ESTILO 06] CARTÕES DE EXERCÍCIO PADRÃO
-    ===================================================================== */
-    .ex-card {
-      background: #ffffff;
-      color: #0b2545;
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 18px rgba(0,0,0,0.16);
-      border: 2.5px solid #e1e9f0;
-      transition: border-color 0.25s;
-    }
-    .ex-card.completed { border-color: #2ec4b6; }
-    .ex-question { font-size: 15.5px; font-weight: 900; color: #0b2545; margin-bottom: 14px; line-height: 1.35; }
-    .options-list { display: flex; flex-direction: column; gap: 9px; }
-    .opt-btn { background: #eef4f8; border: 2px solid #d0e1f9; padding: 13px 15px; border-radius: 14px; font-weight: 800; font-size: 14.5px; color: #0b2545; cursor: pointer; text-align: left; transition: all 0.18s; }
-    .opt-btn.correct { background: #2ec4b6 !important; border-color: #2ec4b6 !important; color: #ffffff !important; }
-    .opt-btn.wrong { background: #e63946 !important; border-color: #e63946 !important; color: #ffffff !important; }
-    .mic-area { background: #eef4f8; border-radius: 16px; padding: 16px; text-align: center; border: 2px solid #d0e1f9; }
-    .mic-btn { width: 58px; height: 58px; border-radius: 50%; background: #ffb703; border: none; color: #0b2545; font-size: 25px; cursor: pointer; box-shadow: 0 5px 14px rgba(255, 183, 3, 0.4); display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
-    .mic-btn.listening { background: #2ec4b6; color: #ffffff; }
-    .mic-status { font-size: 13px; font-weight: 800; color: #5c677d; }
-    .word-chip { background: #eef4f8; border: 1.5px solid #cbd5e1; color: #0b2545; padding: 7px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
-    .word-chip.selected { background: #134074; color: #ffffff; border-color: #134074; }
-    .word-chip.used { opacity: 0.35; pointer-events: none; }
-    .pair-col { display: flex; flex-direction: column; gap: 8px; }
-    .pair-col-header { text-align: center; font-size: 11px; font-weight: 900; background: #eef4f8; color: #5c677d; padding: 5px; border-radius: 8px; }
-    .pair-btn { background: #eef4f8; border: 2px solid #d0e1f9; padding: 11px 8px; border-radius: 12px; font-size: 13.5px; font-weight: 800; color: #0b2545; cursor: pointer; text-align: center; }
-    .pair-btn.active { background: #ffb703; border-color: #f59e0b; color: #0b2545; }
-    .pair-btn.matched { background: #2ec4b6; border-color: #2ec4b6; color: #ffffff; pointer-events: none; }
-    .pair-btn.wrong { background: #e63946; border-color: #e63946; color: #ffffff; }
-    .fill-input { display: inline-block; width: 125px; padding: 4px 8px; border-radius: 10px; border: 2px solid #94a3b8; background: #ffffff; font-size: 15px; font-weight: 800; color: #134074; text-align: center; margin: 0 3px; user-select: text; -webkit-user-select: text; }
+/* =====================================================================
+      [GUIA DE ESTILO 06] CARTÕES DE EXERCÍCIO PADRÃO
+   ===================================================================== */
+.ex-card {
+background: #ffffff;
+color: #0b2545;
+border-radius: 20px;
+padding: 18px;
+margin-bottom: 16px;
+box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+border: 2.5px solid #e1e9f0;
+transition: border-color 0.25s;
+}
+.ex-card.completed { border-color: #2ec4b6; }
+.ex-question { font-size: 15.5px; font-weight: 900; color: #0b2545; margin-bottom: 14px; line-height: 1.35; }
+.options-list { display: flex; flex-direction: column; gap: 9px; }
+.opt-btn { background: #eef4f8; border: 2px solid #d0e1f9; padding: 13px 15px; border-radius: 14px; font-weight: 800; font-size: 14.5px; color: #0b2545; cursor: pointer; text-align: left; transition: all 0.18s; }
+.opt-btn.correct { background: #2ec4b6 !important; border-color: #2ec4b6 !important; color: #ffffff !important; }
+.opt-btn.wrong { background: #e63946 !important; border-color: #e63946 !important; color: #ffffff !important; }
+.mic-area { background: #eef4f8; border-radius: 16px; padding: 16px; text-align: center; border: 2px solid #d0e1f9; }
+.mic-btn { width: 58px; height: 58px; border-radius: 50%; background: #ffb703; border: none; color: #0b2545; font-size: 25px; cursor: pointer; box-shadow: 0 5px 14px rgba(255, 183, 3, 0.4); display: flex; align-items: center; justify-content: center; margin: 0 auto 8px; }
+.mic-btn.listening { background: #2ec4b6; color: #ffffff; }
+.mic-status { font-size: 13px; font-weight: 800; color: #5c677d; }
+.word-chip { background: #eef4f8; border: 1.5px solid #cbd5e1; color: #0b2545; padding: 7px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 800; cursor: pointer; }
+.word-chip.selected { background: #134074; color: #ffffff; border-color: #134074; }
+.word-chip.used { opacity: 0.35; pointer-events: none; }
+.pair-col { display: flex; flex-direction: column; gap: 8px; }
+.pair-col-header { text-align: center; font-size: 11px; font-weight: 900; background: #eef4f8; color: #5c677d; padding: 5px; border-radius: 8px; }
+.pair-btn { background: #eef4f8; border: 2px solid #d0e1f9; padding: 11px 8px; border-radius: 12px; font-size: 13.5px; font-weight: 800; color: #0b2545; cursor: pointer; text-align: center; }
+.pair-btn.active { background: #ffb703; border-color: #f59e0b; color: #0b2545; }
+.pair-btn.matched { background: #2ec4b6; border-color: #2ec4b6; color: #ffffff; pointer-events: none; }
+.pair-btn.wrong { background: #e63946; border-color: #e63946; color: #ffffff; }
+.fill-input { display: inline-block; width: 125px; padding: 4px 8px; border-radius: 10px; border: 2px solid #94a3b8; background: #ffffff; font-size: 15px; font-weight: 800; color: #134074; text-align: center; margin: 0 3px; user-select: text; -webkit-user-select: text; }
 
-    /* =========================================================================
-       BLOCO ENCAPSULADO: MINI TREINO RÁPIDO (ESTEIRA DE VOZ - 20 PALAVRAS)
-    ========================================================================= */
-    .tr-mini-card {
-      background: #134074;
-      border: 2px solid rgba(46, 196, 182, 0.45);
-      border-radius: 20px;
-      padding: 16px;
-      margin: 16px 0;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
-      color: #ffffff;
-    }
-    .tr-mini-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
-    .tr-mini-title { font-size: 15px; font-weight: 900; color: #ffb703; display: flex; align-items: center; gap: 6px; }
-    .tr-mini-counter { background: rgba(255, 255, 255, 0.12); color: #2ec4b6; font-size: 11.5px; font-weight: 900; padding: 3px 10px; border-radius: 999px; }
-    .tr-mini-sub { font-size: 12.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 12px; line-height: 1.4; }
-    .tr-mini-stage {
-      width: 100%;
-      height: 185px;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f6fb 100%);
-      border-radius: 18px;
-      border: 3.5px solid #d0e1f9;
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: inset 0 2px 8px rgba(11, 37, 69, 0.08);
-      transition: background 0.25s, border-color 0.25s;
-    }
-    .tr-mini-stage.tr-verde { background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%) !important; border-color: #2ec4b6 !important; }
-    .tr-mini-stage.tr-laranja { background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%) !important; border-color: #ffb703 !important; }
-    .tr-mini-stage.tr-vermelho { background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%) !important; border-color: #e63946 !important; }
-    .tr-mini-word {
-      position: absolute;
-      white-space: nowrap;
-      will-change: transform;
-      background: #ffffff;
-      color: #0b2545;
-      font-size: 1.55rem;
-      font-weight: 900;
-      padding: 8px 18px;
-      border-radius: 14px;
-      border: 2.5px solid #134074;
-      box-shadow: 0 6px 14px rgba(11, 37, 69, 0.14);
-    }
-    .tr-mini-hint {
-      position: absolute;
-      bottom: 10px;
-      left: 10px;
-      right: 10px;
-      background: rgba(11, 37, 69, 0.92);
-      color: #ffb703;
-      border: 1.5px solid #2ec4b6;
-      border-radius: 10px;
-      padding: 5px 10px;
-      text-align: center;
-      font-size: 12.5px;
-      font-weight: 900;
-      display: none;
-    }
-    .tr-mini-controls { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
-    .tr-mini-btn { flex: 1; min-width: 95px; padding: 10px 14px; border-radius: 12px; border: none; font-size: 13px; font-weight: 900; cursor: pointer; }
-    .tr-mini-btn-start { background: #ffb703; color: #0b2545; box-shadow: 0 4px 10px rgba(255, 183, 3, 0.3); }
-    .tr-mini-btn-hear { background: #eef4f8; color: #0b2545; }
-    .tr-mini-btn-stop { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
-    .tr-mini-status { margin-top: 10px; font-size: 12.5px; font-weight: 800; color: #e2e8f0; text-align: center; min-height: 20px; }
+/* =========================================================================
+      BLOCO ENCAPSULADO: MINI TREINO RÁPIDO (ESTEIRA DE VOZ - 20 PALAVRAS)
+   ========================================================================= */
+.tr-mini-card {
+background: #134074;
+border: 2px solid rgba(46, 196, 182, 0.45);
+border-radius: 20px;
+padding: 16px;
+margin: 16px 0;
+box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+color: #ffffff;
+}
+.tr-mini-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+.tr-mini-title { font-size: 15px; font-weight: 900; color: #ffb703; display: flex; align-items: center; gap: 6px; }
+.tr-mini-counter { background: rgba(255, 255, 255, 0.12); color: #2ec4b6; font-size: 11.5px; font-weight: 900; padding: 3px 10px; border-radius: 999px; }
+.tr-mini-sub { font-size: 12.5px; font-weight: 700; color: #cbd5e1; margin-bottom: 12px; line-height: 1.4; }
+.tr-mini-stage {
+width: 100%;
+height: 185px;
+background: linear-gradient(180deg, #ffffff 0%, #f1f6fb 100%);
+border-radius: 18px;
+border: 3.5px solid #d0e1f9;
+position: relative;
+overflow: hidden;
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: inset 0 2px 8px rgba(11, 37, 69, 0.08);
+transition: background 0.25s, border-color 0.25s;
+}
+.tr-mini-stage.tr-verde { background: linear-gradient(180deg, #dcfce7 0%, #bbf7d0 100%) !important; border-color: #2ec4b6 !important; }
+.tr-mini-stage.tr-laranja { background: linear-gradient(180deg, #fef3c7 0%, #fde68a 100%) !important; border-color: #ffb703 !important; }
+.tr-mini-stage.tr-vermelho { background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%) !important; border-color: #e63946 !important; }
+.tr-mini-word {
+position: absolute;
+white-space: nowrap;
+will-change: transform;
+background: #ffffff;
+color: #0b2545;
+font-size: 1.55rem;
+font-weight: 900;
+padding: 8px 18px;
+border-radius: 14px;
+border: 2.5px solid #134074;
+box-shadow: 0 6px 14px rgba(11, 37, 69, 0.14);
+}
+.tr-mini-hint {
+position: absolute;
+bottom: 10px;
+left: 10px;
+right: 10px;
+background: rgba(11, 37, 69, 0.92);
+color: #ffb703;
+border: 1.5px solid #2ec4b6;
+border-radius: 10px;
+padding: 5px 10px;
+text-align: center;
+font-size: 12.5px;
+font-weight: 900;
+display: none;
+}
+.tr-mini-controls { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.tr-mini-btn { flex: 1; min-width: 95px; padding: 10px 14px; border-radius: 12px; border: none; font-size: 13px; font-weight: 900; cursor: pointer; }
+.tr-mini-btn-start { background: #ffb703; color: #0b2545; box-shadow: 0 4px 10px rgba(255, 183, 3, 0.3); }
+.tr-mini-btn-hear { background: #eef4f8; color: #0b2545; }
+.tr-mini-btn-stop { background: #fee2e2; color: #b91c1c; border: 1.5px solid #fca5a5; }
+.tr-mini-status { margin-top: 10px; font-size: 12.5px; font-weight: 800; color: #e2e8f0; text-align: center; min-height: 20px; }
 
-    /* MODAIS */
-    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
-    .modal-overlay.show { display: flex; opacity: 1; visibility: visible; }
-    .modal-box { background: #ffffff; color: #0b2545; padding: 24px; border-radius: 20px; text-align: center; max-width: 380px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
-    .modal-title { font-size: 18px; font-weight: 900; margin-bottom: 8px; }
-    .modal-desc { font-size: 14px; color: #5c677d; font-weight: 700; line-height: 1.4; }
-    #victory-modal .modal-box { max-width: 340px; }
-    .btn-primary { background: #ffb703; color: #0b2545; border: none; padding: 12px; border-radius: 12px; font-weight: 900; flex: 1; cursor: pointer; }
-    .btn-secondary { background: #e1e9f0; color: #0b2545; border: none; padding: 12px; border-radius: 12px; font-weight: 900; flex: 1; cursor: pointer; }
-    .btn-continue { background: #ffb703; color: #0b2545; border: none; padding: 14px 28px; border-radius: 50px; font-weight: 900; font-size: 16px; margin-top: 20px; cursor: pointer; width: 100%; }
-  </style>
+/* MODAIS */
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 20px; opacity: 0; visibility: hidden; transition: all 0.3s ease; }
+.modal-overlay.show { display: flex; opacity: 1; visibility: visible; }
+.modal-box { background: #ffffff; color: #0b2545; padding: 24px; border-radius: 20px; text-align: center; max-width: 380px; width: 100%; box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+.modal-title { font-size: 18px; font-weight: 900; margin-bottom: 8px; }
+.modal-desc { font-size: 14px; color: #5c677d; font-weight: 700; line-height: 1.4; }
+#victory-modal .modal-box { max-width: 340px; }
+.btn-primary { background: #ffb703; color: #0b2545; border: none; padding: 12px; border-radius: 12px; font-weight: 900; flex: 1; cursor: pointer; }
+.btn-secondary { background: #e1e9f0; color: #0b2545; border: none; padding: 12px; border-radius: 12px; font-weight: 900; flex: 1; cursor: pointer; }
+.btn-continue { background: #ffb703; color: #0b2545; border: none; padding: 14px 28px; border-radius: 50px; font-weight: 900; font-size: 16px; margin-top: 20px; cursor: pointer; width: 100%; }
+</style>
 </head>
 <body>
 
-  <!-- TOPO FIXO DA AULA -->
-  <div class="header">
-    <div class="header-left">
-      <button class="back-btn" onclick="confirmExit()">←</button>
-      <div class="header-title">Aula 6 • Família e Períodos - Continuação</div>
-    </div>
-    <div class="xp-badge" id="xp-display">⭐ 0 XP</div>
-  </div>
+<!-- TOPO FIXO DA AULA -->
+<div class="header">
+<div class="header-left">
+<button class="back-btn" onclick="confirmExit()">←</button>
+<div class="header-title">Aula 6 • Família e Períodos - Continuação</div>
+</div>
+<div class="xp-badge" id="xp-display">⭐ 0 XP</div>
+</div>
 
-  <!-- BARRA DE ETAPAS E CONTADOR -->
-  <div class="steps-bar-wrap">
-    <div class="steps-bar" id="steps-bar">
-      <div class="step-dot active" id="dot-0"></div>
-      <div class="step-dot" id="dot-1"></div>
-      <div class="step-dot" id="dot-2"></div>
-    </div>
-    <div class="steps-meta-row">
-      <span id="section-step-label">Introdução • Diálogo & Vocabulário</span>
-      <span class="steps-meta-badge" id="progress-counter">0 concluídos</span>
-    </div>
-  </div>
+<!-- BARRA DE ETAPAS E CONTADOR -->
+<div class="steps-bar-wrap">
+<div class="steps-bar" id="steps-bar">
+<div class="step-dot active" id="dot-0"></div>
+<div class="step-dot" id="dot-1"></div>
+<div class="step-dot" id="dot-2"></div>
+</div>
+<div class="steps-meta-row">
+<span id="section-step-label">Introdução • Diálogo & Vocabulário</span>
+<span class="steps-meta-badge" id="progress-counter">0 concluídos</span>
+</div>
+</div>
 
-  <div class="container">
+<div class="container">
 
-    <!-- MASCOTE INICIAL -->
-    <div class="mascot-section">
-      <img class="capybara-avatar" src="cap_vareta_livro_ladodireito.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladodireito.png';">
-      <div class="speech-bubble">
-        <span class="typed-text" data-texto="Nesta aula vamos continuar a aprender sobre passado e futuro e nomes de membros da familia."></span><span class="cursor"></span>
-      </div>
-    </div>
+<!-- MASCOTE INICIAL -->
+<div class="mascot-section">
+<img class="capybara-avatar" src="cap_vareta_livro_ladodireito.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladodireito.png';">
+<div class="speech-bubble">
+<span class="typed-text" data-texto="Nesta aula vamos continuar a aprender sobre passado e futuro e nomes de membros da familia."></span><span class="cursor"></span>
+</div>
+</div>
 
 
-    <!-- BLOCO DEMONSTRATIVO DE VOCABULÁRIO DA AULA 6 -->
+<!-- BLOCO DEMONSTRATIVO DE VOCABULÁRIO DA AULA 6 -->
     <div class="demo-media-card">
-      <img class="demo-media-img" src="aula6_basicaBanner.gif" alt="Vocabulário Aula 6" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/aula6_basicaBanner.gif';">
+      <img class="demo-media-img" src="aula6_banner.jpg" alt="Vocabulário Aula 6" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/aula6_banner.jpg';">
       <div class="demo-media-caption">
         <strong>Palavras e expressões em foco na Aula 6</strong><br><br>
         Ainda — <strong>Todavía</strong><br>
@@ -368,1524 +368,1527 @@
         Dia útil — <strong>Día hábil / Día laboral</strong><br>
         Meio-dia — <strong>Mediodía</strong><br>
         Meia-noite — <strong>Medianoche</strong>
-      </div>
-    </div>
+</div>
+</div>
 
-    <!-- DIÁLOGO COM MP3 SEPARADO POR FALA (aula6_fala1.mp3, aula6_fala2.mp3, aula6_fala3.mp3) -->
-    <div class="dialogue-card" id="blocoDialogoAula6">
-      <div class="dialogue-header-bar">
-        <div>
-          <div class="dialogue-header">🎧 Diálogo em Família (MP3 por fala)</div>
-          <span class="dialogue-sub">Toque em uma fala para ouvir seu MP3 ou use "Ouvir tudo"</span>
-        </div>
-        <div class="dialogue-controls">
-          <button type="button" class="btn-play-all" id="btnPlayAllDialogo" onclick="DialogoMP3Aula6.tocarTudo()">▶️ Ouvir tudo</button>
-          <button type="button" class="btn-stop-audio" id="btnStopDialogo" onclick="DialogoMP3Aula6.parar()" disabled>⏹️</button>
-        </div>
-      </div>
+<!-- DIÁLOGO COM MP3 SEPARADO POR FALA (aula6_fala1.mp3, aula6_fala2.mp3, aula6_fala3.mp3) -->
+<div class="dialogue-card" id="blocoDialogoAula6">
+<div class="dialogue-header-bar">
+<div>
+<div class="dialogue-header">🎧 Diálogo em Família (MP3 por fala)</div>
+<span class="dialogue-sub">Toque em uma fala para ouvir seu MP3 ou use "Ouvir tudo"</span>
+</div>
+<div class="dialogue-controls">
+<button type="button" class="btn-play-all" id="btnPlayAllDialogo" onclick="DialogoMP3Aula6.tocarTudo()">▶️ Ouvir tudo</button>
+<button type="button" class="btn-stop-audio" id="btnStopDialogo" onclick="DialogoMP3Aula6.parar()" disabled>⏹️</button>
+</div>
+</div>
 
-      <div class="dialogue-line speaker-a" id="fala-row-0" onclick="DialogoMP3Aula6.tocarFala(0)">
-        <div class="dialogue-line-top">
-          <span class="dialogue-speaker">🧔 Tío Mateo</span>
-          <button type="button" class="btn-fala-mp3" onclick="event.stopPropagation(); DialogoMP3Aula6.tocarFala(0)">🔊 Fala 1</button>
-        </div>
-        <div class="es-text">¡Hola! ¿Ya tienes la llave del coche y tu libro? Hoy es día hábil y salimos al mediodía.</div>
-        <div class="pt-text">Olá! Você já tem a chave do carro e seu livro? Hoje é dia útil e saímos ao meio-dia.</div>
-      </div>
+<div class="dialogue-line speaker-a" id="fala-row-0" onclick="DialogoMP3Aula6.tocarFala(0)">
+<div class="dialogue-line-top">
+<span class="dialogue-speaker">🧔 Tío Mateo</span>
+<button type="button" class="btn-fala-mp3" onclick="event.stopPropagation(); DialogoMP3Aula6.tocarFala(0)">🔊 Fala 1</button>
+</div>
+<div class="es-text">¡Hola! ¿Ya tienes la llave del coche y tu libro? Hoy es día hábil y salimos al mediodía.</div>
+<div class="pt-text">Olá! Você já tem a chave do carro e seu livro? Hoje é dia útil e saímos ao meio-dia.</div>
+</div>
 
-      <div class="dialogue-line speaker-b" id="fala-row-1" onclick="DialogoMP3Aula6.tocarFala(1)">
-        <div class="dialogue-line-top">
-          <span class="dialogue-speaker">👩 Prima Lucía</span>
-          <button type="button" class="btn-fala-mp3" onclick="event.stopPropagation(); DialogoMP3Aula6.tocarFala(1)">🔊 Fala 2</button>
-        </div>
-        <div class="es-text">Todavía no, tío. Busco mi bolígrafo, pero siempre dejo todo sobre la mesa. Mi hijo y mi hija ya están listos.</div>
-        <div class="pt-text">Ainda não, tio. Procuro minha caneta, mas sempre deixo tudo sobre a mesa. Meu filho e minha filha já estão prontos.</div>
-      </div>
+<div class="dialogue-line speaker-b" id="fala-row-1" onclick="DialogoMP3Aula6.tocarFala(1)">
+<div class="dialogue-line-top">
+<span class="dialogue-speaker">👩 Prima Lucía</span>
+<button type="button" class="btn-fala-mp3" onclick="event.stopPropagation(); DialogoMP3Aula6.tocarFala(1)">🔊 Fala 2</button>
+</div>
+<div class="es-text">Todavía no, tío. Busco mi bolígrafo, pero siempre dejo todo sobre la mesa. Mi hijo y mi hija ya están listos.</div>
+<div class="pt-text">Ainda não, tio. Procuro minha caneta, mas sempre deixo tudo sobre a mesa. Meu filho e minha filha já estão prontos.</div>
+</div>
 
-      <div class="dialogue-line speaker-a" id="fala-row-2" onclick="DialogoMP3Aula6.tocarFala(2)">
-        <div class="dialogue-line-top">
-          <span class="dialogue-speaker">🧔 Tío Mateo</span>
-          <button type="button" class="btn-fala-mp3" onclick="event.stopPropagation(); DialogoMP3Aula6.tocarFala(2)">🔊 Fala 3</button>
-        </div>
-        <div class="es-text">Bien. Tu prima y tu primo llegan entre semana, y nuestro nieto y nuestra nieta vendrán antes de la medianoche.</div>
-        <div class="pt-text">Bem. Sua prima e seu primo chegam durante a semana, e nosso neto e nossa neta virão antes da meia-noite.</div>
-      </div>
-    </div>
+<div class="dialogue-line speaker-a" id="fala-row-2" onclick="DialogoMP3Aula6.tocarFala(2)">
+<div class="dialogue-line-top">
+<span class="dialogue-speaker">🧔 Tío Mateo</span>
+<button type="button" class="btn-fala-mp3" onclick="event.stopPropagation(); DialogoMP3Aula6.tocarFala(2)">🔊 Fala 3</button>
+</div>
+<div class="es-text">Bien. Tu prima y tu primo llegan entre semana, y nuestro nieto y nuestra nieta vendrán antes de la medianoche.</div>
+<div class="pt-text">Bem. Sua prima e seu primo chegam durante a semana, e nosso neto e nossa neta virão antes da meia-noite.</div>
+</div>
+</div>
 
-    <div class="tip-box">
-      💡 <strong>Dica de verbo do passado e futuro:</strong> Muitas vezes o que muda no verbo de passado para futuro são apenas as letras no final do verbo. Por exemplo:A palavra <strong>Visitar</strong> no presente pode mudar para <strong>visité</strong> quando for no passado, "Mi Hermano me Visité Ayer", ou pode mudar para <strong>visitaré</strong>, no futuro, "Mi Hermano me visitaré Domingo". Guarde isso!
-    </div>
+<!-- =====================================================================
+        DICA DE VERBO DO PASSADO E FUTURO
+   ===================================================================== -->
+<div class="tip-box">
+💡 <strong>Dica de verbo do passado e futuro:</strong> Muitas vezes o que muda no verbo de passado para futuro são apenas as letras no final do verbo. Por exemplo:A palavra <strong>Visitar</strong> no presente pode mudar para <strong>visité</strong> quando for no passado, "Mi Hermano me Visité Ayer", ou pode mudar para <strong>visitaré</strong>, no futuro, "Mi Hermano me visitaré Domingo". Guarde isso!
+</div>
 
-    <!-- =====================================================================
-         ETAPA 1 • COLE AQUI OS EXERCÍCIOS DA ETAPA 1
-    ===================================================================== -->
-    <div class="stage-divider">
-      <span>ETAPA 1 • VOCABULÁRIO ESSENCIAL</span>
-      <span class="stage-progress-tag" id="sec-count-0">Etapa 1</span>
-    </div>
+<!-- =====================================================================
+        ETAPA 1 • COLE AQUI OS EXERCÍCIOS DA ETAPA 1
+   ===================================================================== -->
+<div class="stage-divider">
+<span>ETAPA 1 • VOCABULÁRIO ESSENCIAL</span>
+<span class="stage-progress-tag" id="sec-count-0">Etapa 1</span>
+</div>
 
-    <!-- =====================================================================
-     BLOCO HÍBRIDO ENCAPSULADO: ESTEIRA DE MEMÓRIA (20 PALAVRAS + REPESCAGEM)
+<!-- =====================================================================
+    BLOCO HÍBRIDO ENCAPSULADO: ESTEIRA DE MEMÓRIA (20 PALAVRAS + REPESCAGEM)
 ===================================================================== -->
 <style>
-  #bloco-esteira-treino-aula6.trh-card {
-    background: #134074;
-    border: 2px solid rgba(46, 196, 182, 0.5);
-    border-radius: 18px;
-    padding: 14px 16px;
-    max-width: 480px;
-    width: 100%;
-    margin: 0 auto 16px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
-    color: #ffffff;
-    font-family: 'Nunito', 'Segoe UI', sans-serif;
-  }
+#bloco-esteira-treino-aula6.trh-card {
+background: #134074;
+border: 2px solid rgba(46, 196, 182, 0.5);
+border-radius: 18px;
+padding: 14px 16px;
+max-width: 480px;
+width: 100%;
+margin: 0 auto 16px;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+color: #ffffff;
+font-family: 'Nunito', 'Segoe UI', sans-serif;
+}
 
-  #bloco-esteira-treino-aula6 .trh-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
+#bloco-esteira-treino-aula6 .trh-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+margin-bottom: 6px;
+}
 
-  #bloco-esteira-treino-aula6 .trh-title {
-    font-size: 14.5px;
-    font-weight: 900;
-    color: #ffb703;
-    line-height: 1.25;
-  }
+#bloco-esteira-treino-aula6 .trh-title {
+font-size: 14.5px;
+font-weight: 900;
+color: #ffb703;
+line-height: 1.25;
+}
 
-  #bloco-esteira-treino-aula6 .trh-counter {
-    background: rgba(255, 255, 255, 0.14);
-    color: #2ec4b6;
-    font-size: 11px;
-    font-weight: 900;
-    padding: 3px 9px;
-    border-radius: 999px;
-    white-space: nowrap;
-  }
+#bloco-esteira-treino-aula6 .trh-counter {
+background: rgba(255, 255, 255, 0.14);
+color: #2ec4b6;
+font-size: 11px;
+font-weight: 900;
+padding: 3px 9px;
+border-radius: 999px;
+white-space: nowrap;
+}
 
-  #bloco-esteira-treino-aula6 .trh-sub {
-    font-size: 12px;
-    font-weight: 700;
-    color: #e2e8f0;
-    margin-bottom: 10px;
-    line-height: 1.35;
-  }
+#bloco-esteira-treino-aula6 .trh-sub {
+font-size: 12px;
+font-weight: 700;
+color: #e2e8f0;
+margin-bottom: 10px;
+line-height: 1.35;
+}
 
-  #bloco-esteira-treino-aula6 .trh-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px;
-    margin-bottom: 10px;
-  }
+#bloco-esteira-treino-aula6 .trh-pills {
+display: flex;
+flex-wrap: wrap;
+gap: 4px;
+margin-bottom: 10px;
+}
 
-  #bloco-esteira-treino-aula6 .trh-pill {
-    width: 16px;
-    height: 7px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.2);
-    transition: all 0.2s ease;
-  }
+#bloco-esteira-treino-aula6 .trh-pill {
+width: 16px;
+height: 7px;
+border-radius: 999px;
+background: rgba(255, 255, 255, 0.2);
+transition: all 0.2s ease;
+}
 
-  #bloco-esteira-treino-aula6 .trh-pill.atual {
-    background: #ffb703;
-    transform: scaleY(1.35);
-  }
+#bloco-esteira-treino-aula6 .trh-pill.atual {
+background: #ffb703;
+transform: scaleY(1.35);
+}
 
-  #bloco-esteira-treino-aula6 .trh-pill.ok {
-    background: #2ec4b6;
-  }
+#bloco-esteira-treino-aula6 .trh-pill.ok {
+background: #2ec4b6;
+}
 
-  #bloco-esteira-treino-aula6 .trh-pill.retry {
-    background: #f97316;
-  }
+#bloco-esteira-treino-aula6 .trh-pill.retry {
+background: #f97316;
+}
 
-  #bloco-esteira-treino-aula6 .trh-box {
-    background: #ffffff;
-    color: #0b2545;
-    border-radius: 15px;
-    border: 2.5px solid #d0e1f9;
-    padding: 14px 12px;
-    text-align: center;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-  }
+#bloco-esteira-treino-aula6 .trh-box {
+background: #ffffff;
+color: #0b2545;
+border-radius: 15px;
+border: 2.5px solid #d0e1f9;
+padding: 14px 12px;
+text-align: center;
+transition: background-color 0.2s ease, border-color 0.2s ease;
+}
 
-  #bloco-esteira-treino-aula6 .trh-box.state-ok {
-    background: #dcfce7;
-    border-color: #2ec4b6;
-  }
+#bloco-esteira-treino-aula6 .trh-box.state-ok {
+background: #dcfce7;
+border-color: #2ec4b6;
+}
 
-  #bloco-esteira-treino-aula6 .trh-box.state-retry {
-    background: #fef3c7;
-    border-color: #ffb703;
-  }
+#bloco-esteira-treino-aula6 .trh-box.state-retry {
+background: #fef3c7;
+border-color: #ffb703;
+}
 
-  #bloco-esteira-treino-aula6 .trh-box.state-err {
-    background: #ffe4e6;
-    border-color: #e63946;
-  }
+#bloco-esteira-treino-aula6 .trh-box.state-err {
+background: #ffe4e6;
+border-color: #e63946;
+}
 
-  #bloco-esteira-treino-aula6 .trh-badge {
-    display: inline-block;
-    background: #eef4f8;
-    color: #134074;
-    font-size: 10.5px;
-    font-weight: 900;
-    padding: 3px 10px;
-    border-radius: 999px;
-    margin-bottom: 6px;
-    text-transform: uppercase;
-  }
+#bloco-esteira-treino-aula6 .trh-badge {
+display: inline-block;
+background: #eef4f8;
+color: #134074;
+font-size: 10.5px;
+font-weight: 900;
+padding: 3px 10px;
+border-radius: 999px;
+margin-bottom: 6px;
+text-transform: uppercase;
+}
 
-  #bloco-esteira-treino-aula6 .trh-word {
-    font-size: 22px;
-    font-weight: 900;
-    color: #0b2545;
-    line-height: 1.25;
-    min-height: 28px;
-  }
+#bloco-esteira-treino-aula6 .trh-word {
+font-size: 22px;
+font-weight: 900;
+color: #0b2545;
+line-height: 1.25;
+min-height: 28px;
+}
 
-  #bloco-esteira-treino-aula6 .trh-hint {
-    margin-top: 4px;
-    font-size: 12px;
-    font-weight: 800;
-    color: #134074;
-    min-height: 16px;
-  }
+#bloco-esteira-treino-aula6 .trh-hint {
+margin-top: 4px;
+font-size: 12px;
+font-weight: 800;
+color: #134074;
+min-height: 16px;
+}
 
-  #bloco-esteira-treino-aula6 .trh-timer-bar {
-    width: 100%;
-    height: 7px;
-    background: #e2e8f0;
-    border-radius: 999px;
-    overflow: hidden;
-    margin-top: 10px;
-  }
+#bloco-esteira-treino-aula6 .trh-timer-bar {
+width: 100%;
+height: 7px;
+background: #e2e8f0;
+border-radius: 999px;
+overflow: hidden;
+margin-top: 10px;
+}
 
-  #bloco-esteira-treino-aula6 .trh-timer-fill {
-    height: 100%;
-    width: 0%;
-    background: linear-gradient(90deg, #2ec4b6, #ffb703);
-    transition: width 0.1s linear;
-  }
+#bloco-esteira-treino-aula6 .trh-timer-fill {
+height: 100%;
+width: 0%;
+background: linear-gradient(90deg, #2ec4b6, #ffb703);
+transition: width 0.1s linear;
+}
 
-  #bloco-esteira-treino-aula6 .trh-controls {
-    display: flex;
-    gap: 8px;
-    margin-top: 10px;
-    flex-wrap: wrap;
-  }
+#bloco-esteira-treino-aula6 .trh-controls {
+display: flex;
+gap: 8px;
+margin-top: 10px;
+flex-wrap: wrap;
+}
 
-  #bloco-esteira-treino-aula6 .trh-btn {
-    flex: 1;
-    min-width: 96px;
-    padding: 9px 12px;
-    border-radius: 11px;
-    border: none;
-    font-size: 12.5px;
-    font-weight: 900;
-    cursor: pointer;
-    line-height: 1.2;
-  }
+#bloco-esteira-treino-aula6 .trh-btn {
+flex: 1;
+min-width: 96px;
+padding: 9px 12px;
+border-radius: 11px;
+border: none;
+font-size: 12.5px;
+font-weight: 900;
+cursor: pointer;
+line-height: 1.2;
+}
 
-  #bloco-esteira-treino-aula6 .trh-btn-start {
-    background: #ffb703;
-    color: #0b2545;
-    box-shadow: 0 3px 0 #d99b00;
-  }
+#bloco-esteira-treino-aula6 .trh-btn-start {
+background: #ffb703;
+color: #0b2545;
+box-shadow: 0 3px 0 #d99b00;
+}
 
-  #bloco-esteira-treino-aula6 .trh-btn-mic {
-    background: #2ec4b6;
-    color: #ffffff;
-    box-shadow: 0 3px 0 #1b998d;
-  }
+#bloco-esteira-treino-aula6 .trh-btn-mic {
+background: #2ec4b6;
+color: #ffffff;
+box-shadow: 0 3px 0 #1b998d;
+}
 
-  #bloco-esteira-treino-aula6 .trh-btn-hear {
-    background: #eef4f8;
-    color: #0b2545;
-  }
+#bloco-esteira-treino-aula6 .trh-btn-hear {
+background: #eef4f8;
+color: #0b2545;
+}
 
-  #bloco-esteira-treino-aula6 .trh-btn-stop {
-    background: #fee2e2;
-    color: #b91c1c;
-    border: 1.5px solid #fca5a5;
-  }
+#bloco-esteira-treino-aula6 .trh-btn-stop {
+background: #fee2e2;
+color: #b91c1c;
+border: 1.5px solid #fca5a5;
+}
 
-  #bloco-esteira-treino-aula6 .trh-status {
-    margin-top: 8px;
-    font-size: 12px;
-    font-weight: 800;
-    color: #e2e8f0;
-    text-align: center;
-    min-height: 18px;
-  }
+#bloco-esteira-treino-aula6 .trh-status {
+margin-top: 8px;
+font-size: 12px;
+font-weight: 800;
+color: #e2e8f0;
+text-align: center;
+min-height: 18px;
+}
 </style>
 
 <div class="trh-card" id="bloco-esteira-treino-aula6">
-  <div class="trh-header">
-    <div class="trh-title">⚡ Esteira de Memória • 20 Palavras</div>
-    <div class="trh-counter" id="trhCounter">0 / 20</div>
-  </div>
+<div class="trh-header">
+<div class="trh-title">⚡ Esteira de Memória • 20 Palavras</div>
+<div class="trh-counter" id="trhCounter">0 / 20</div>
+</div>
 
-  <div class="trh-sub">
-    Veja a palavra em português e <strong>fale em espanhol</strong> antes da barra encher. Palavras pendentes voltam na repescagem!
-  </div>
+<div class="trh-sub">
+Veja a palavra em português e <strong>fale em espanhol</strong> antes da barra encher. Palavras pendentes voltam na repescagem!
+</div>
 
-  <div class="trh-pills" id="trhPills"></div>
+<div class="trh-pills" id="trhPills"></div>
 
-  <div class="trh-box" id="trhBox">
-    <div class="trh-badge" id="trhBadge">⏸️ PRONTO</div>
-    <div class="trh-word" id="trhWord">Toque para começar</div>
-    <div class="trh-hint" id="trhHint"></div>
-    <div class="trh-timer-bar">
-      <div class="trh-timer-fill" id="trhFill"></div>
-    </div>
-  </div>
+<div class="trh-box" id="trhBox">
+<div class="trh-badge" id="trhBadge">⏸️ PRONTO</div>
+<div class="trh-word" id="trhWord">Toque para começar</div>
+<div class="trh-hint" id="trhHint"></div>
+<div class="trh-timer-bar">
+<div class="trh-timer-fill" id="trhFill"></div>
+</div>
+</div>
 
-  <div class="trh-controls">
-    <button type="button" class="trh-btn trh-btn-start" id="trhBtnStart" onclick="TreinoRapidoMini.iniciar()">▶️ Iniciar Esteira</button>
-    <button type="button" class="trh-btn trh-btn-mic" id="trhBtnMic" onclick="TreinoRapidoMini.ouvirVozAgora()" style="display:none;">🎙️ Falar</button>
-    <button type="button" class="trh-btn trh-btn-hear" id="trhBtnHear" onclick="TreinoRapidoMini.ouvir()" style="display:none;">🔊 Ouvir</button>
-    <button type="button" class="trh-btn trh-btn-stop" id="trhBtnStop" onclick="TreinoRapidoMini.parar()" style="display:none;">⏹️ Parar</button>
-  </div>
+<div class="trh-controls">
+<button type="button" class="trh-btn trh-btn-start" id="trhBtnStart" onclick="TreinoRapidoMini.iniciar()">▶️ Iniciar Esteira</button>
+<button type="button" class="trh-btn trh-btn-mic" id="trhBtnMic" onclick="TreinoRapidoMini.ouvirVozAgora()" style="display:none;">🎙️ Falar</button>
+<button type="button" class="trh-btn trh-btn-hear" id="trhBtnHear" onclick="TreinoRapidoMini.ouvir()" style="display:none;">🔊 Ouvir</button>
+<button type="button" class="trh-btn trh-btn-stop" id="trhBtnStop" onclick="TreinoRapidoMini.parar()" style="display:none;">⏹️ Parar</button>
+</div>
 
-  <div class="trh-status" id="trhStatus">Toque em "Iniciar Esteira" para começar.</div>
+<div class="trh-status" id="trhStatus">Toque em "Iniciar Esteira" para começar.</div>
 </div>
 
 <script>
-  const TreinoRapidoMini = (() => {
-    const PALAVRAS = [
-      { pt: 'Olá', es: ['hola'] },
-      { pt: 'Obrigado', es: ['gracias'] },
-      { pt: 'Nome', es: ['nombre'] },
-      { pt: 'Prazer', es: ['placer', 'gusto', 'mucho gusto'] },
-      { pt: 'Conhecer', es: ['conocer'] },
-      { pt: 'Você', es: ['tú', 'tu', 'usted'] },
-      { pt: 'Noite', es: ['noche'] },
-      { pt: 'Dia', es: ['día', 'dia'] },
-      { pt: 'Manhã', es: ['mañana'] },
-      { pt: 'Delicioso', es: ['delicioso', 'deliciosa', 'rico'] },
-      { pt: 'Preciso', es: ['necesito'] },
-      { pt: 'Garfo', es: ['tenedor'] },
-      { pt: 'Colher', es: ['cuchara'] },
-      { pt: 'Copo', es: ['vaso', 'copa'] },
-      { pt: 'Faca', es: ['cuchillo'] },
-      { pt: 'Gostaria', es: ['me gustaría', 'quisiera'] },
-      { pt: 'Licença', es: ['permiso', 'con permiso', 'disculpa'] },
-      { pt: 'Sapato', es: ['zapato', 'zapatos'] },
-      { pt: 'Perdão', es: ['perdón', 'disculpa', 'lo siento'] },
-      { pt: 'Banheiro', es: ['baño', 'aseo', 'servicio'] }
-    ];
+const TreinoRapidoMini = (() => {
+const PALAVRAS = [
+{ pt: 'Olá', es: ['hola'] },
+{ pt: 'Obrigado', es: ['gracias'] },
+{ pt: 'Nome', es: ['nombre'] },
+{ pt: 'Prazer', es: ['placer', 'gusto', 'mucho gusto'] },
+{ pt: 'Conhecer', es: ['conocer'] },
+{ pt: 'Você', es: ['tú', 'tu', 'usted'] },
+{ pt: 'Noite', es: ['noche'] },
+{ pt: 'Dia', es: ['día', 'dia'] },
+{ pt: 'Manhã', es: ['mañana'] },
+{ pt: 'Delicioso', es: ['delicioso', 'deliciosa', 'rico'] },
+{ pt: 'Preciso', es: ['necesito'] },
+{ pt: 'Garfo', es: ['tenedor'] },
+{ pt: 'Colher', es: ['cuchara'] },
+{ pt: 'Copo', es: ['vaso', 'copa'] },
+{ pt: 'Faca', es: ['cuchillo'] },
+{ pt: 'Gostaria', es: ['me gustaría', 'quisiera'] },
+{ pt: 'Licença', es: ['permiso', 'con permiso', 'disculpa'] },
+{ pt: 'Sapato', es: ['zapato', 'zapatos'] },
+{ pt: 'Perdão', es: ['perdón', 'disculpa', 'lo siento'] },
+{ pt: 'Banheiro', es: ['baño', 'aseo', 'servicio'] }
+];
 
-    const TEMPO_POR_PALAVRA_MS = 4800;
+const TEMPO_POR_PALAVRA_MS = 4800;
 
-    let fila = [];
-    let repescagem = [];
-    let emRepescagem = false;
-    let indice = 0;
-    let itemAtual = null;
-    let concluidoUmaVez = false;
-    let ativo = false;
+let fila = [];
+let repescagem = [];
+let emRepescagem = false;
+let indice = 0;
+let itemAtual = null;
+let concluidoUmaVez = false;
+let ativo = false;
 
-    let timerInterval = null;
-    let stepTimeout = null;
-    let inicioItemMs = 0;
-    let recognitionInst = null;
-    let aguardandoRespostaItem = false;
-    let estadosPills = [];
+let timerInterval = null;
+let stepTimeout = null;
+let inicioItemMs = 0;
+let recognitionInst = null;
+let aguardandoRespostaItem = false;
+let estadosPills = [];
 
-    const elBox = () => document.getElementById('trhBox');
-    const elBadge = () => document.getElementById('trhBadge');
-    const elWord = () => document.getElementById('trhWord');
-    const elHint = () => document.getElementById('trhHint');
-    const elFill = () => document.getElementById('trhFill');
-    const elStatus = () => document.getElementById('trhStatus');
-    const elCounter = () => document.getElementById('trhCounter');
-    const elPills = () => document.getElementById('trhPills');
+const elBox = () => document.getElementById('trhBox');
+const elBadge = () => document.getElementById('trhBadge');
+const elWord = () => document.getElementById('trhWord');
+const elHint = () => document.getElementById('trhHint');
+const elFill = () => document.getElementById('trhFill');
+const elStatus = () => document.getElementById('trhStatus');
+const elCounter = () => document.getElementById('trhCounter');
+const elPills = () => document.getElementById('trhPills');
 
-    function renderPills(idxAtivo) {
-      const container = elPills();
-      if (!container) return;
-      container.innerHTML = PALAVRAS.map((_, i) => {
-        let cls = 'trh-pill';
-        if (estadosPills[i] === 'ok') cls += ' ok';
-        else if (estadosPills[i] === 'retry') cls += ' retry';
-        if (i === idxAtivo) cls += ' atual';
-        return `<span class="${cls}"></span>`;
-      }).join('');
-    }
+function renderPills(idxAtivo) {
+const container = elPills();
+if (!container) return;
+container.innerHTML = PALAVRAS.map((_, i) => {
+let cls = 'trh-pill';
+if (estadosPills[i] === 'ok') cls += ' ok';
+else if (estadosPills[i] === 'retry') cls += ' retry';
+if (i === idxAtivo) cls += ' atual';
+return `<span class="${cls}"></span>`;
+}).join('');
+}
 
-    function limparTimers() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-      if (stepTimeout) {
-        clearTimeout(stepTimeout);
-        stepTimeout = null;
-      }
-    }
+function limparTimers() {
+if (timerInterval) {
+clearInterval(timerInterval);
+timerInterval = null;
+}
+if (stepTimeout) {
+clearTimeout(stepTimeout);
+stepTimeout = null;
+}
+}
 
-    function pararReconhecimento() {
-      aguardandoRespostaItem = false;
-      if (recognitionInst) {
-        try {
-          recognitionInst.onresult = null;
-          recognitionInst.onerror = null;
-          recognitionInst.onend = null;
-          recognitionInst.stop();
-        } catch (e) {}
-        recognitionInst = null;
-      }
-    }
+function pararReconhecimento() {
+aguardandoRespostaItem = false;
+if (recognitionInst) {
+try {
+recognitionInst.onresult = null;
+recognitionInst.onerror = null;
+recognitionInst.onend = null;
+recognitionInst.stop();
+} catch (e) {}
+recognitionInst = null;
+}
+}
 
-    function limparTexto(txt) {
-      return (txt || '')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^\w\s]/gi, ' ')
-        .toLowerCase()
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
+function limparTexto(txt) {
+return (txt || '')
+.normalize('NFD')
+.replace(/[\u0300-\u036f]/g, '')
+.replace(/[^\w\s]/gi, ' ')
+.toLowerCase()
+.replace(/\s+/g, ' ')
+.trim();
+}
 
-    function conferirResposta(falado, opcoesEs) {
-      const f = limparTexto(falado);
-      if (!f) return false;
-      return opcoesEs.some((op) => {
-        const c = limparTexto(op);
-        return f === c || f.includes(c) || (c.length >= 4 && c.includes(f) && f.length >= 3);
-      });
-    }
+function conferirResposta(falado, opcoesEs) {
+const f = limparTexto(falado);
+if (!f) return false;
+return opcoesEs.some((op) => {
+const c = limparTexto(op);
+return f === c || f.includes(c) || (c.length >= 4 && c.includes(f) && f.length >= 3);
+});
+}
 
-    function ouvir() {
-      if (!itemAtual || !itemAtual.es || !itemAtual.es.length) return;
-      const texto = itemAtual.es[0];
-      if (typeof falarEspanhol === 'function') {
-        falarEspanhol(texto);
-      } else if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(texto);
-          u.lang = 'es-ES';
-          u.rate = 0.92;
-          window.speechSynthesis.speak(u);
-        } catch (e) {}
-      }
-    }
+function ouvir() {
+if (!itemAtual || !itemAtual.es || !itemAtual.es.length) return;
+const texto = itemAtual.es[0];
+if (typeof falarEspanhol === 'function') {
+falarEspanhol(texto);
+} else if ('speechSynthesis' in window) {
+try {
+window.speechSynthesis.cancel();
+const u = new SpeechSynthesisUtterance(texto);
+u.lang = 'es-ES';
+u.rate = 0.92;
+window.speechSynthesis.speak(u);
+} catch (e) {}
+}
+}
 
-    function ouvirVozAgora() {
-      if (!ativo || !itemAtual) return;
-      pararReconhecimento();
-      aguardandoRespostaItem = true;
+function ouvirVozAgora() {
+if (!ativo || !itemAtual) return;
+pararReconhecimento();
+aguardandoRespostaItem = true;
 
-      if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
-        try {
-          window.AppInventor.setWebViewString('OuvirVoz_' + Date.now());
-          if (elStatus()) elStatus().textContent = '🎙️ Ouvindo no app... fale agora em espanhol!';
-          return;
-        } catch (e) {}
-      }
+if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+try {
+window.AppInventor.setWebViewString('OuvirVoz_' + Date.now());
+if (elStatus()) elStatus().textContent = '🎙️ Ouvindo no app... fale agora em espanhol!';
+return;
+} catch (e) {}
+}
 
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        if (elStatus()) elStatus().textContent = 'Microfone indisponível neste navegador.';
-        return;
-      }
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SR) {
+if (elStatus()) elStatus().textContent = 'Microfone indisponível neste navegador.';
+return;
+}
 
-      try {
-        const rec = new SR();
-        recognitionInst = rec;
-        rec.lang = 'es-ES';
-        rec.interimResults = false;
-        rec.maxAlternatives = 3;
+try {
+const rec = new SR();
+recognitionInst = rec;
+rec.lang = 'es-ES';
+rec.interimResults = false;
+rec.maxAlternatives = 3;
 
-        rec.onresult = (ev) => {
-          if (!aguardandoRespostaItem || !itemAtual) return;
-          const resultados = Array.from(ev.results[0] || []).map((r) => r.transcript);
-          const transcrito = resultados.join(' ');
-          if (conferirResposta(transcrito, itemAtual.es)) {
-            resolverAcerto(transcrito);
-          } else {
-            resolverErro(transcrito);
-          }
-        };
+rec.onresult = (ev) => {
+if (!aguardandoRespostaItem || !itemAtual) return;
+const resultados = Array.from(ev.results[0] || []).map((r) => r.transcript);
+const transcrito = resultados.join(' ');
+if (conferirResposta(transcrito, itemAtual.es)) {
+resolverAcerto(transcrito);
+} else {
+resolverErro(transcrito);
+}
+};
 
-        rec.onerror = () => {
-          if (aguardandoRespostaItem && elStatus()) {
-            elStatus().textContent = 'Não ouvi bem. Toque em "🎙️ Falar" para tentar de novo.';
-          }
-        };
+rec.onerror = () => {
+if (aguardandoRespostaItem && elStatus()) {
+elStatus().textContent = 'Não ouvi bem. Toque em "🎙️ Falar" para tentar de novo.';
+}
+};
 
-        rec.start();
-        if (elStatus()) elStatus().textContent = '🎙️ Ouvindo... fale agora em espanhol!';
-      } catch (e) {
-        if (elStatus()) elStatus().textContent = 'Toque em "🎙️ Falar" para ativar o microfone.';
-      }
-    }
+rec.start();
+if (elStatus()) elStatus().textContent = '🎙️ Ouvindo... fale agora em espanhol!';
+} catch (e) {
+if (elStatus()) elStatus().textContent = 'Toque em "🎙️ Falar" para ativar o microfone.';
+}
+}
 
-    function resolverAcerto(falado) {
-      if (!aguardandoRespostaItem || !itemAtual) return;
-      aguardandoRespostaItem = false;
-      limparTimers();
-      pararReconhecimento();
+function resolverAcerto(falado) {
+if (!aguardandoRespostaItem || !itemAtual) return;
+aguardandoRespostaItem = false;
+limparTimers();
+pararReconhecimento();
 
-      if (typeof itemAtual.originalIdx === 'number') {
-        estadosPills[itemAtual.originalIdx] = 'ok';
-      }
+if (typeof itemAtual.originalIdx === 'number') {
+estadosPills[itemAtual.originalIdx] = 'ok';
+}
 
-      if (elBox()) elBox().className = 'trh-box state-ok';
-      if (elBadge()) elBadge().textContent = '✅ ACERTOU';
-      if (elFill()) elFill().style.width = '100%';
-      if (elHint()) elHint().textContent = `Espanhol: ${itemAtual.es[0]}`;
-      if (elStatus()) elStatus().textContent = `✅ Ótimo! Ouvi "${falado}".`;
-      if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
+if (elBox()) elBox().className = 'trh-box state-ok';
+if (elBadge()) elBadge().textContent = '✅ ACERTOU';
+if (elFill()) elFill().style.width = '100%';
+if (elHint()) elHint().textContent = `Espanhol: ${itemAtual.es[0]}`;
+if (elStatus()) elStatus().textContent = `✅ Ótimo! Ouvi "${falado}".`;
+if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
 
-      indice++;
-      itemAtual = null;
-      stepTimeout = setTimeout(proximaPalavra, 900);
-    }
+indice++;
+itemAtual = null;
+stepTimeout = setTimeout(proximaPalavra, 900);
+}
 
-    function resolverErro(falado) {
-      if (!aguardandoRespostaItem || !itemAtual) return;
-      aguardandoRespostaItem = false;
-      limparTimers();
-      pararReconhecimento();
+function resolverErro(falado) {
+if (!aguardandoRespostaItem || !itemAtual) return;
+aguardandoRespostaItem = false;
+limparTimers();
+pararReconhecimento();
 
-      if (typeof tocarSomErro === 'function') tocarSomErro();
+if (typeof tocarSomErro === 'function') tocarSomErro();
 
-      if (!emRepescagem) {
-        if (typeof itemAtual.originalIdx === 'number') {
-          estadosPills[itemAtual.originalIdx] = 'retry';
-        }
-        if (!repescagem.includes(itemAtual)) {
-          repescagem.push(itemAtual);
-        }
-        if (elBox()) elBox().className = 'trh-box state-retry';
-        if (elBadge()) elBadge().textContent = '🔁 REPESCAGEM';
-        if (elHint()) elHint().textContent = `Dica: ${itemAtual.es[0]}`;
-        if (elStatus()) {
-          elStatus().textContent = falado
-            ? `Ouvi "${falado}". Vai para a repescagem!`
-            : 'Tempo esgotado! Vai para a repescagem.';
-        }
-      } else {
-        if (elBox()) elBox().className = 'trh-box state-err';
-        if (elBadge()) elBadge().textContent = '📌 RESPOSTA';
-        if (elHint()) elHint().textContent = `Resposta: ${itemAtual.es.join(' / ')}`;
-        if (elStatus()) {
-          elStatus().textContent = falado
-            ? `Ouvi "${falado}". Confira a tradução acima.`
-            : 'Tempo esgotado na repescagem.';
-        }
-      }
+if (!emRepescagem) {
+if (typeof itemAtual.originalIdx === 'number') {
+estadosPills[itemAtual.originalIdx] = 'retry';
+}
+if (!repescagem.includes(itemAtual)) {
+repescagem.push(itemAtual);
+}
+if (elBox()) elBox().className = 'trh-box state-retry';
+if (elBadge()) elBadge().textContent = '🔁 REPESCAGEM';
+if (elHint()) elHint().textContent = `Dica: ${itemAtual.es[0]}`;
+if (elStatus()) {
+elStatus().textContent = falado
+? `Ouvi "${falado}". Vai para a repescagem!`
+: 'Tempo esgotado! Vai para a repescagem.';
+}
+} else {
+if (elBox()) elBox().className = 'trh-box state-err';
+if (elBadge()) elBadge().textContent = '📌 RESPOSTA';
+if (elHint()) elHint().textContent = `Resposta: ${itemAtual.es.join(' / ')}`;
+if (elStatus()) {
+elStatus().textContent = falado
+? `Ouvi "${falado}". Confira a tradução acima.`
+: 'Tempo esgotado na repescagem.';
+}
+}
 
-      indice++;
-      itemAtual = null;
-      stepTimeout = setTimeout(proximaPalavra, 1150);
-    }
+indice++;
+itemAtual = null;
+stepTimeout = setTimeout(proximaPalavra, 1150);
+}
 
-    function iniciarBarraTempo() {
-      inicioItemMs = Date.now();
-      if (elFill()) elFill().style.width = '0%';
+function iniciarBarraTempo() {
+inicioItemMs = Date.now();
+if (elFill()) elFill().style.width = '0%';
 
-      timerInterval = setInterval(() => {
-        if (!ativo || !aguardandoRespostaItem) return;
-        const decorrido = Date.now() - inicioItemMs;
-        const pct = Math.min(100, (decorrido / TEMPO_POR_PALAVRA_MS) * 100);
-        if (elFill()) elFill().style.width = `${pct}%`;
+timerInterval = setInterval(() => {
+if (!ativo || !aguardandoRespostaItem) return;
+const decorrido = Date.now() - inicioItemMs;
+const pct = Math.min(100, (decorrido / TEMPO_POR_PALAVRA_MS) * 100);
+if (elFill()) elFill().style.width = `${pct}%`;
 
-        if (decorrido >= TEMPO_POR_PALAVRA_MS) {
-          resolverErro('');
-        }
-      }, 90);
-    }
+if (decorrido >= TEMPO_POR_PALAVRA_MS) {
+resolverErro('');
+}
+}, 90);
+}
 
-    function proximaPalavra() {
-      if (!ativo) return;
-      limparTimers();
-      pararReconhecimento();
+function proximaPalavra() {
+if (!ativo) return;
+limparTimers();
+pararReconhecimento();
 
-      const listaAtiva = emRepescagem ? repescagem : fila;
-      const totalAtivo = listaAtiva.length;
+const listaAtiva = emRepescagem ? repescagem : fila;
+const totalAtivo = listaAtiva.length;
 
-      if (elCounter()) {
-        elCounter().textContent = `${Math.min(indice + 1, totalAtivo)} / ${totalAtivo}${emRepescagem ? ' • Rep.' : ''}`;
-      }
+if (elCounter()) {
+elCounter().textContent = `${Math.min(indice + 1, totalAtivo)} / ${totalAtivo}${emRepescagem ? ' • Rep.' : ''}`;
+}
 
-      if (indice >= totalAtivo) {
-        if (!emRepescagem && repescagem.length > 0) {
-          emRepescagem = true;
-          indice = 0;
-          if (elBox()) elBox().className = 'trh-box state-retry';
-          if (elBadge()) elBadge().textContent = '🔁 REPESCAGEM';
-          if (elWord()) elWord().textContent = `${repescagem.length} palavra(s) para rever`;
-          if (elHint()) elHint().textContent = 'Agora com dica em espanhol!';
-          if (elFill()) elFill().style.width = '0%';
-          if (elStatus()) elStatus().textContent = 'Preparando repescagem...';
-          stepTimeout = setTimeout(proximaPalavra, 1400);
-          return;
-        }
+if (indice >= totalAtivo) {
+if (!emRepescagem && repescagem.length > 0) {
+emRepescagem = true;
+indice = 0;
+if (elBox()) elBox().className = 'trh-box state-retry';
+if (elBadge()) elBadge().textContent = '🔁 REPESCAGEM';
+if (elWord()) elWord().textContent = `${repescagem.length} palavra(s) para rever`;
+if (elHint()) elHint().textContent = 'Agora com dica em espanhol!';
+if (elFill()) elFill().style.width = '0%';
+if (elStatus()) elStatus().textContent = 'Preparando repescagem...';
+stepTimeout = setTimeout(proximaPalavra, 1400);
+return;
+}
 
-        ativo = false;
-        if (elBox()) elBox().className = 'trh-box state-ok';
-        if (elBadge()) elBadge().textContent = '🎉 CONCLUÍDO';
-        if (elWord()) elWord().textContent = 'Treino Finalizado!';
-        if (elHint()) elHint().textContent = 'Você concluiu as 20 palavras.';
-        if (elFill()) elFill().style.width = '100%';
-        if (elStatus()) elStatus().textContent = 'Excelente! Toque para treinar novamente.';
-        renderPills(-1);
+ativo = false;
+if (elBox()) elBox().className = 'trh-box state-ok';
+if (elBadge()) elBadge().textContent = '🎉 CONCLUÍDO';
+if (elWord()) elWord().textContent = 'Treino Finalizado!';
+if (elHint()) elHint().textContent = 'Você concluiu as 20 palavras.';
+if (elFill()) elFill().style.width = '100%';
+if (elStatus()) elStatus().textContent = 'Excelente! Toque para treinar novamente.';
+renderPills(-1);
 
-        if (!concluidoUmaVez) {
-          concluidoUmaVez = true;
-          const xp = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
-          localStorage.setItem('faleandgo_xp', String(xp + 15));
-          if (typeof atualizarPlacarTopo === 'function') atualizarPlacarTopo();
-        }
+if (!concluidoUmaVez) {
+concluidoUmaVez = true;
+const xp = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+localStorage.setItem('faleandgo_xp', String(xp + 15));
+if (typeof atualizarPlacarTopo === 'function') atualizarPlacarTopo();
+}
 
-        document.getElementById('trhBtnStart').style.display = 'inline-block';
-        document.getElementById('trhBtnStart').textContent = '🔄 Treinar Novamente';
-        document.getElementById('trhBtnMic').style.display = 'none';
-        document.getElementById('trhBtnHear').style.display = 'none';
-        document.getElementById('trhBtnStop').style.display = 'none';
-        return;
-      }
+document.getElementById('trhBtnStart').style.display = 'inline-block';
+document.getElementById('trhBtnStart').textContent = '🔄 Treinar Novamente';
+document.getElementById('trhBtnMic').style.display = 'none';
+document.getElementById('trhBtnHear').style.display = 'none';
+document.getElementById('trhBtnStop').style.display = 'none';
+return;
+}
 
-      itemAtual = listaAtiva[indice];
-      aguardandoRespostaItem = true;
+itemAtual = listaAtiva[indice];
+aguardandoRespostaItem = true;
 
-      renderPills(itemAtual.originalIdx);
-      if (elBox()) elBox().className = 'trh-box';
-      if (elBadge()) elBadge().textContent = emRepescagem ? '🔁 REPESCAGEM' : `🎙️ PALAVRA ${indice + 1}`;
-      if (elWord()) elWord().textContent = itemAtual.pt;
-      if (elHint()) elHint().textContent = emRepescagem ? `Dica: ${itemAtual.es.join(' / ')}` : '';
-      if (elStatus()) elStatus().textContent = 'Fale em espanhol antes da barra encher!';
+renderPills(itemAtual.originalIdx);
+if (elBox()) elBox().className = 'trh-box';
+if (elBadge()) elBadge().textContent = emRepescagem ? '🔁 REPESCAGEM' : `🎙️ PALAVRA ${indice + 1}`;
+if (elWord()) elWord().textContent = itemAtual.pt;
+if (elHint()) elHint().textContent = emRepescagem ? `Dica: ${itemAtual.es.join(' / ')}` : '';
+if (elStatus()) elStatus().textContent = 'Fale em espanhol antes da barra encher!';
 
-      iniciarBarraTempo();
-      ouvirVozAgora();
-    }
+iniciarBarraTempo();
+ouvirVozAgora();
+}
 
-    function iniciar() {
-      if (typeof DialogoMP3Aula6 !== 'undefined') {
-        try { DialogoMP3Aula6.parar(); } catch (e) {}
-      }
-      ativo = true;
-      emRepescagem = false;
-      repescagem = [];
-      indice = 0;
-      fila = PALAVRAS.map((p, idx) => ({ ...p, originalIdx: idx }));
-      estadosPills = new Array(PALAVRAS.length).fill('');
+function iniciar() {
+if (typeof DialogoMP3Aula6 !== 'undefined') {
+try { DialogoMP3Aula6.parar(); } catch (e) {}
+}
+ativo = true;
+emRepescagem = false;
+repescagem = [];
+indice = 0;
+fila = PALAVRAS.map((p, idx) => ({ ...p, originalIdx: idx }));
+estadosPills = new Array(PALAVRAS.length).fill('');
 
-      document.getElementById('trhBtnStart').style.display = 'none';
-      document.getElementById('trhBtnMic').style.display = 'inline-block';
-      document.getElementById('trhBtnHear').style.display = 'inline-block';
-      document.getElementById('trhBtnStop').style.display = 'inline-block';
+document.getElementById('trhBtnStart').style.display = 'none';
+document.getElementById('trhBtnMic').style.display = 'inline-block';
+document.getElementById('trhBtnHear').style.display = 'inline-block';
+document.getElementById('trhBtnStop').style.display = 'inline-block';
 
-      proximaPalavra();
-    }
+proximaPalavra();
+}
 
-    function parar() {
-      ativo = false;
-      itemAtual = null;
-      limparTimers();
-      pararReconhecimento();
+function parar() {
+ativo = false;
+itemAtual = null;
+limparTimers();
+pararReconhecimento();
 
-      if (elBox()) elBox().className = 'trh-box';
-      if (elBadge()) elBadge().textContent = '⏸️ PAUSADO';
-      if (elWord()) elWord().textContent = 'Toque para começar';
-      if (elHint()) elHint().textContent = '';
-      if (elFill()) elFill().style.width = '0%';
-      if (elCounter()) elCounter().textContent = `0 / ${PALAVRAS.length}`;
-      if (elStatus()) elStatus().textContent = 'Esteira pausada.';
+if (elBox()) elBox().className = 'trh-box';
+if (elBadge()) elBadge().textContent = '⏸️ PAUSADO';
+if (elWord()) elWord().textContent = 'Toque para começar';
+if (elHint()) elHint().textContent = '';
+if (elFill()) elFill().style.width = '0%';
+if (elCounter()) elCounter().textContent = `0 / ${PALAVRAS.length}`;
+if (elStatus()) elStatus().textContent = 'Esteira pausada.';
 
-      document.getElementById('trhBtnStart').style.display = 'inline-block';
-      document.getElementById('trhBtnStart').textContent = '▶️ Iniciar Esteira';
-      document.getElementById('trhBtnMic').style.display = 'none';
-      document.getElementById('trhBtnHear').style.display = 'none';
-      document.getElementById('trhBtnStop').style.display = 'none';
-    }
+document.getElementById('trhBtnStart').style.display = 'inline-block';
+document.getElementById('trhBtnStart').textContent = '▶️ Iniciar Esteira';
+document.getElementById('trhBtnMic').style.display = 'none';
+document.getElementById('trhBtnHear').style.display = 'none';
+document.getElementById('trhBtnStop').style.display = 'none';
+}
 
-    function receberTextoVoz(texto) {
-      if (!ativo || !aguardandoRespostaItem || !itemAtual) return;
-      const limpo = (texto || '').trim();
-      if (!limpo) return;
-      if (conferirResposta(limpo, itemAtual.es)) {
-        resolverAcerto(limpo);
-      } else {
-        resolverErro(limpo);
-      }
-    }
+function receberTextoVoz(texto) {
+if (!ativo || !aguardandoRespostaItem || !itemAtual) return;
+const limpo = (texto || '').trim();
+if (!limpo) return;
+if (conferirResposta(limpo, itemAtual.es)) {
+resolverAcerto(limpo);
+} else {
+resolverErro(limpo);
+}
+}
 
-    renderPills(-1);
+renderPills(-1);
 
-    return { iniciar, parar, ouvir, ouvirVozAgora, receberTextoVoz };
-  })();
+return { iniciar, parar, ouvir, ouvirVozAgora, receberTextoVoz };
+})();
 </script>
 
 <!-- =====================================================================
-     BLOCO ENCAPSULADO ÚNICO: TEMPO VERBAL (6 FRASES COM DESLIZE)
+    BLOCO ENCAPSULADO ÚNICO: TEMPO VERBAL (6 FRASES COM DESLIZE)
 ===================================================================== -->
 <div class="ex-card tv-card-compact" id="card-tempo-verbal-aula6">
-  <div class="tv-top-bar">
-    <span class="tv-counter" id="tvCounter">1 / 6</span>
-    <span class="tv-status" id="tvStatus"></span>
-  </div>
+<div class="tv-top-bar">
+<span class="tv-counter" id="tvCounter">1 / 6</span>
+<span class="tv-status" id="tvStatus"></span>
+</div>
 
-  <div class="tv-viewport">
-    <div class="tv-slide" id="tvSlide">
-      <div class="ex-question" id="tvQuestion"></div>
-      <div class="options-list" id="tvOptions"></div>
-    </div>
-  </div>
+<div class="tv-viewport">
+<div class="tv-slide" id="tvSlide">
+<div class="ex-question" id="tvQuestion"></div>
+<div class="options-list" id="tvOptions"></div>
+</div>
+</div>
 </div>
 
 <style>
-  #card-tempo-verbal-aula6.tv-card-compact {
-    max-width: 480px;
-    width: 100%;
-    margin: 0 auto 16px;
-    padding: 14px 16px;
-    border-radius: 18px;
-    border-width: 2px;
-  }
-  #card-tempo-verbal-aula6 .tv-top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  #card-tempo-verbal-aula6 .tv-counter {
-    background: #eef4f8;
-    color: #134074;
-    font-size: 11px;
-    font-weight: 900;
-    padding: 2px 9px;
-    border-radius: 999px;
-  }
-  #card-tempo-verbal-aula6 .tv-status {
-    font-size: 11.5px;
-    font-weight: 800;
-    color: #1b7f75;
-    min-height: 15px;
-  }
-  #card-tempo-verbal-aula6 .tv-viewport {
-    overflow: hidden;
-    width: 100%;
-  }
-  #card-tempo-verbal-aula6 .tv-slide {
-    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
-    will-change: transform, opacity;
-  }
-  #card-tempo-verbal-aula6 .tv-slide.sair-esquerda {
-    transform: translateX(-110%);
-    opacity: 0;
-  }
-  #card-tempo-verbal-aula6 .tv-slide.preparar-direita {
-    transition: none;
-    transform: translateX(110%);
-    opacity: 0;
-  }
-  #card-tempo-verbal-aula6 .ex-question {
-    font-size: 14px;
-    font-weight: 900;
-    color: #0b2545;
-    margin-bottom: 10px;
-    line-height: 1.4;
-  }
-  #card-tempo-verbal-aula6 .ex-question u {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 3px;
-    color: #134074;
-  }
-  #card-tempo-verbal-aula6 .options-list {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  #card-tempo-verbal-aula6 .opt-btn {
-    padding: 9px 13px;
-    font-size: 13.5px;
-    border-radius: 11px;
-    line-height: 1.25;
-  }
+#card-tempo-verbal-aula6.tv-card-compact {
+max-width: 480px;
+width: 100%;
+margin: 0 auto 16px;
+padding: 14px 16px;
+border-radius: 18px;
+border-width: 2px;
+}
+#card-tempo-verbal-aula6 .tv-top-bar {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 8px;
+margin-bottom: 8px;
+}
+#card-tempo-verbal-aula6 .tv-counter {
+background: #eef4f8;
+color: #134074;
+font-size: 11px;
+font-weight: 900;
+padding: 2px 9px;
+border-radius: 999px;
+}
+#card-tempo-verbal-aula6 .tv-status {
+font-size: 11.5px;
+font-weight: 800;
+color: #1b7f75;
+min-height: 15px;
+}
+#card-tempo-verbal-aula6 .tv-viewport {
+overflow: hidden;
+width: 100%;
+}
+#card-tempo-verbal-aula6 .tv-slide {
+transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
+will-change: transform, opacity;
+}
+#card-tempo-verbal-aula6 .tv-slide.sair-esquerda {
+transform: translateX(-110%);
+opacity: 0;
+}
+#card-tempo-verbal-aula6 .tv-slide.preparar-direita {
+transition: none;
+transform: translateX(110%);
+opacity: 0;
+}
+#card-tempo-verbal-aula6 .ex-question {
+font-size: 14px;
+font-weight: 900;
+color: #0b2545;
+margin-bottom: 10px;
+line-height: 1.4;
+}
+#card-tempo-verbal-aula6 .ex-question u {
+text-decoration: underline;
+text-decoration-thickness: 2px;
+text-underline-offset: 3px;
+color: #134074;
+}
+#card-tempo-verbal-aula6 .options-list {
+display: flex;
+flex-direction: column;
+gap: 7px;
+}
+#card-tempo-verbal-aula6 .opt-btn {
+padding: 9px 13px;
+font-size: 13.5px;
+border-radius: 11px;
+line-height: 1.25;
+}
 </style>
 
 <script>
-  const TempoVerbalAula6 = (() => {
-    const QUESTOES = [
-      { frase: 'Hoy estoy con mi madre.', correta: 'Presente' },
-      { frase: 'Ayer visité a mi abuela.', correta: 'Passado' },
-      { frase: 'Mañana estaré con mi madre.', correta: 'Futuro' },
-      { frase: 'Antes visitamos a mi hermana.', correta: 'Passado' },
-      { frase: 'Más tarde hablaré con mi abuelo.', correta: 'Futuro' },
-      { frase: 'Después visitaremos a mi hermana.', correta: 'Futuro' }
-    ];
+const TempoVerbalAula6 = (() => {
+const QUESTOES = [
+{ frase: 'Hoy estoy con mi madre.', correta: 'Presente' },
+{ frase: 'Ayer visité a mi abuela.', correta: 'Passado' },
+{ frase: 'Mañana estaré con mi madre.', correta: 'Futuro' },
+{ frase: 'Antes visitamos a mi hermana.', correta: 'Passado' },
+{ frase: 'Más tarde hablaré con mi abuelo.', correta: 'Futuro' },
+{ frase: 'Después visitaremos a mi hermana.', correta: 'Futuro' }
+];
 
-    const OPCOES = ['Passado', 'Presente', 'Futuro'];
-    let indice = 0;
-    let bloqueado = false;
-    let xpConcedido = false;
+const OPCOES = ['Passado', 'Presente', 'Futuro'];
+let indice = 0;
+let bloqueado = false;
+let xpConcedido = false;
 
-    function renderizarQuestao(i) {
-      const q = QUESTOES[i];
-      const card = document.getElementById('card-tempo-verbal-aula6');
-      const counter = document.getElementById('tvCounter');
-      const status = document.getElementById('tvStatus');
-      const questionEl = document.getElementById('tvQuestion');
-      const optionsEl = document.getElementById('tvOptions');
+function renderizarQuestao(i) {
+const q = QUESTOES[i];
+const card = document.getElementById('card-tempo-verbal-aula6');
+const counter = document.getElementById('tvCounter');
+const status = document.getElementById('tvStatus');
+const questionEl = document.getElementById('tvQuestion');
+const optionsEl = document.getElementById('tvOptions');
 
-      if (!q || !questionEl || !optionsEl) return;
+if (!q || !questionEl || !optionsEl) return;
 
-      if (card) card.classList.remove('completed');
-      if (counter) counter.textContent = `${i + 1} / ${QUESTOES.length}`;
-      if (status) status.textContent = '';
+if (card) card.classList.remove('completed');
+if (counter) counter.textContent = `${i + 1} / ${QUESTOES.length}`;
+if (status) status.textContent = '';
 
-      questionEl.innerHTML = `${i + 1}. Na frase: <u>${q.frase}</u> Esta frase está no:`;
-      optionsEl.innerHTML = '';
+questionEl.innerHTML = `${i + 1}. Na frase: <u>${q.frase}</u> Esta frase está no:`;
+optionsEl.innerHTML = '';
 
-      OPCOES.forEach((op) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'opt-btn';
-        btn.textContent = op;
-        btn.onclick = () => responder(op === q.correta, btn);
-        optionsEl.appendChild(btn);
-      });
+OPCOES.forEach((op) => {
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'opt-btn';
+btn.textContent = op;
+btn.onclick = () => responder(op === q.correta, btn);
+optionsEl.appendChild(btn);
+});
 
-      bloqueado = false;
-    }
+bloqueado = false;
+}
 
-    function concluirBloco() {
-      const card = document.getElementById('card-tempo-verbal-aula6');
-      const status = document.getElementById('tvStatus');
-      if (card) card.classList.add('completed');
-      if (status) status.textContent = '✅ Bloco concluído!';
+function concluirBloco() {
+const card = document.getElementById('card-tempo-verbal-aula6');
+const status = document.getElementById('tvStatus');
+if (card) card.classList.add('completed');
+if (status) status.textContent = '✅ Bloco concluído!';
 
-      if (!xpConcedido) {
-        xpConcedido = true;
-        const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
-        localStorage.setItem('faleandgo_xp', String(xpAtual + 15));
-        if (typeof atualizarPlacarTopo === 'function') atualizarPlacarTopo();
-      }
-      if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
-    }
+if (!xpConcedido) {
+xpConcedido = true;
+const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+localStorage.setItem('faleandgo_xp', String(xpAtual + 15));
+if (typeof atualizarPlacarTopo === 'function') atualizarPlacarTopo();
+}
+if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
+}
 
-    function responder(acertou, btn) {
-      if (bloqueado) return;
+function responder(acertou, btn) {
+if (bloqueado) return;
 
-      if (!acertou) {
-        btn.classList.add('wrong');
-        btn.disabled = true;
-        if (typeof tocarSomErro === 'function') tocarSomErro();
-        return;
-      }
+if (!acertou) {
+btn.classList.add('wrong');
+btn.disabled = true;
+if (typeof tocarSomErro === 'function') tocarSomErro();
+return;
+}
 
-      bloqueado = true;
-      btn.classList.add('correct');
-      document.querySelectorAll('#tvOptions .opt-btn').forEach((b) => (b.disabled = true));
-      if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
+bloqueado = true;
+btn.classList.add('correct');
+document.querySelectorAll('#tvOptions .opt-btn').forEach((b) => (b.disabled = true));
+if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
 
-      if (indice + 1 >= QUESTOES.length) {
-        concluirBloco();
-        return;
-      }
+if (indice + 1 >= QUESTOES.length) {
+concluirBloco();
+return;
+}
 
-      const slide = document.getElementById('tvSlide');
-      setTimeout(() => {
-        if (!slide) {
-          indice++;
-          renderizarQuestao(indice);
-          return;
-        }
-        slide.classList.add('sair-esquerda');
-        setTimeout(() => {
-          indice++;
-          renderizarQuestao(indice);
-          slide.classList.add('preparar-direita');
-          slide.classList.remove('sair-esquerda');
-          void slide.offsetWidth;
-          slide.classList.remove('preparar-direita');
-        }, 320);
-      }, 450);
-    }
+const slide = document.getElementById('tvSlide');
+setTimeout(() => {
+if (!slide) {
+indice++;
+renderizarQuestao(indice);
+return;
+}
+slide.classList.add('sair-esquerda');
+setTimeout(() => {
+indice++;
+renderizarQuestao(indice);
+slide.classList.add('preparar-direita');
+slide.classList.remove('sair-esquerda');
+void slide.offsetWidth;
+slide.classList.remove('preparar-direita');
+}, 320);
+}, 450);
+}
 
-    document.addEventListener('DOMContentLoaded', () => renderizarQuestao(0));
-    if (document.readyState !== 'loading') renderizarQuestao(0);
+document.addEventListener('DOMContentLoaded', () => renderizarQuestao(0));
+if (document.readyState !== 'loading') renderizarQuestao(0);
 
-    return { responder: (acertou, btn) => responder(acertou, btn) };
-  })();
+return { responder: (acertou, btn) => responder(acertou, btn) };
+})();
 </script>
 </div>
 
 <!-- =====================================================================
-     BLOCO ENCAPSULADO 1: MONTE SUA RESPOSTA (4 FRASES)
+    BLOCO ENCAPSULADO 1: MONTE SUA RESPOSTA (4 FRASES)
 ===================================================================== -->
 <style>
-  #card-ex-msr-1.msr1-card {
-    background: #ffffff;
-    color: #0b2545;
-    border-radius: 18px;
-    padding: 14px 16px;
-    max-width: 480px;
-    width: 100%;
-    margin: 0 auto 16px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
-    border: 2px solid #e1e9f0;
-    transition: border-color 0.25s;
-    font-family: 'Nunito', 'Segoe UI', sans-serif;
-  }
+#card-ex-msr-1.msr1-card {
+background: #ffffff;
+color: #0b2545;
+border-radius: 18px;
+padding: 14px 16px;
+max-width: 480px;
+width: 100%;
+margin: 0 auto 16px;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+border: 2px solid #e1e9f0;
+transition: border-color 0.25s;
+font-family: 'Nunito', 'Segoe UI', sans-serif;
+}
 
-  #card-ex-msr-1.msr1-card.completed {
-    border-color: #2ec4b6;
-  }
+#card-ex-msr-1.msr1-card.completed {
+border-color: #2ec4b6;
+}
 
-  #card-ex-msr-1 .msr1-top-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-    gap: 8px;
-  }
+#card-ex-msr-1 .msr1-top-meta {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 6px;
+gap: 8px;
+}
 
-  #card-ex-msr-1 .msr1-tag {
-    background: #134074;
-    color: #ffb703;
-    font-size: 10.5px;
-    font-weight: 900;
-    padding: 3px 9px;
-    border-radius: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-  }
+#card-ex-msr-1 .msr1-tag {
+background: #134074;
+color: #ffb703;
+font-size: 10.5px;
+font-weight: 900;
+padding: 3px 9px;
+border-radius: 12px;
+text-transform: uppercase;
+letter-spacing: 0.4px;
+}
 
-  #card-ex-msr-1 .msr1-counter {
-    font-size: 11.5px;
-    font-weight: 900;
-    color: #5c677d;
-  }
+#card-ex-msr-1 .msr1-counter {
+font-size: 11.5px;
+font-weight: 900;
+color: #5c677d;
+}
 
-  #card-ex-msr-1 .msr1-question {
-    font-size: 14.5px;
-    font-weight: 900;
-    color: #0b2545;
-    margin-bottom: 8px;
-    line-height: 1.3;
-  }
+#card-ex-msr-1 .msr1-question {
+font-size: 14.5px;
+font-weight: 900;
+color: #0b2545;
+margin-bottom: 8px;
+line-height: 1.3;
+}
 
-  #card-ex-msr-1 .msr1-prompt-box {
-    background: #134074;
-    color: #ffffff;
-    border-radius: 12px;
-    padding: 10px 12px;
-    margin-bottom: 10px;
-  }
+#card-ex-msr-1 .msr1-prompt-box {
+background: #134074;
+color: #ffffff;
+border-radius: 12px;
+padding: 10px 12px;
+margin-bottom: 10px;
+}
 
-  #card-ex-msr-1 .msr1-prompt-title {
-    font-weight: 900;
-    color: #ffb703;
-    font-size: 13.5px;
-    line-height: 1.35;
-  }
+#card-ex-msr-1 .msr1-prompt-title {
+font-weight: 900;
+color: #ffb703;
+font-size: 13.5px;
+line-height: 1.35;
+}
 
-  #card-ex-msr-1 .msr1-prompt-sub {
-    font-size: 12px;
-    color: #e2e8f0;
-    margin-top: 2px;
-    font-weight: 700;
-    line-height: 1.3;
-  }
+#card-ex-msr-1 .msr1-prompt-sub {
+font-size: 12px;
+color: #e2e8f0;
+margin-top: 2px;
+font-weight: 700;
+line-height: 1.3;
+}
 
-  #card-ex-msr-1 .msr1-slots {
-    min-height: 46px;
-    background: #f8fafc;
-    border: 2px dashed #94a3b8;
-    border-radius: 12px;
-    padding: 8px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-    margin-bottom: 10px;
-  }
+#card-ex-msr-1 .msr1-slots {
+min-height: 46px;
+background: #f8fafc;
+border: 2px dashed #94a3b8;
+border-radius: 12px;
+padding: 8px;
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+align-items: center;
+margin-bottom: 10px;
+}
 
-  #card-ex-msr-1 .msr1-bank {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 10px;
-  }
+#card-ex-msr-1 .msr1-bank {
+display: flex;
+flex-wrap: wrap;
+gap: 6px;
+margin-bottom: 10px;
+}
 
-  #card-ex-msr-1 .msr1-chip {
-    background: #eef4f8;
-    border: 1.5px solid #cbd5e1;
-    color: #0b2545;
-    font-weight: 800;
-    font-size: 13px;
-    padding: 7px 11px;
-    border-radius: 11px;
-    cursor: pointer;
-    line-height: 1.2;
-    transition: transform 0.12s, background-color 0.15s, border-color 0.15s;
-  }
+#card-ex-msr-1 .msr1-chip {
+background: #eef4f8;
+border: 1.5px solid #cbd5e1;
+color: #0b2545;
+font-weight: 800;
+font-size: 13px;
+padding: 7px 11px;
+border-radius: 11px;
+cursor: pointer;
+line-height: 1.2;
+transition: transform 0.12s, background-color 0.15s, border-color 0.15s;
+}
 
-  #card-ex-msr-1 .msr1-chip:hover:not(:disabled) {
-    border-color: #134074;
-    transform: translateY(-1px);
-  }
+#card-ex-msr-1 .msr1-chip:hover:not(:disabled) {
+border-color: #134074;
+transform: translateY(-1px);
+}
 
-  #card-ex-msr-1 .msr1-chip:disabled {
-    opacity: 0.35;
-    cursor: default;
-    transform: none;
-  }
+#card-ex-msr-1 .msr1-chip:disabled {
+opacity: 0.35;
+cursor: default;
+transform: none;
+}
 
-  #card-ex-msr-1 .msr1-chip.placed {
-    background: #134074;
-    border-color: #134074;
-    color: #ffffff;
-  }
+#card-ex-msr-1 .msr1-chip.placed {
+background: #134074;
+border-color: #134074;
+color: #ffffff;
+}
 
-  #card-ex-msr-1 .msr1-btn-row {
-    display: flex;
-    gap: 8px;
-  }
+#card-ex-msr-1 .msr1-btn-row {
+display: flex;
+gap: 8px;
+}
 
-  #card-ex-msr-1 .msr1-btn-clear {
-    background: #f1f5f9;
-    color: #475569;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 11px;
-    padding: 9px 12px;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-  }
+#card-ex-msr-1 .msr1-btn-clear {
+background: #f1f5f9;
+color: #475569;
+border: 1.5px solid #cbd5e1;
+border-radius: 11px;
+padding: 9px 12px;
+font-size: 13px;
+font-weight: 800;
+cursor: pointer;
+}
 
-  #card-ex-msr-1 .msr1-btn-check {
-    flex: 1;
-    background: #22c55e;
-    color: #ffffff;
-    border: none;
-    border-radius: 11px;
-    padding: 9px 13px;
-    font-size: 13.5px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 3px 0 #16a34a;
-  }
+#card-ex-msr-1 .msr1-btn-check {
+flex: 1;
+background: #22c55e;
+color: #ffffff;
+border: none;
+border-radius: 11px;
+padding: 9px 13px;
+font-size: 13.5px;
+font-weight: 900;
+cursor: pointer;
+box-shadow: 0 3px 0 #16a34a;
+}
 
-  #card-ex-msr-1 .msr1-btn-check:active {
-    transform: translateY(2px);
-    box-shadow: 0 1px 0 #16a34a;
-  }
+#card-ex-msr-1 .msr1-btn-check:active {
+transform: translateY(2px);
+box-shadow: 0 1px 0 #16a34a;
+}
 
-  #card-ex-msr-1 .msr1-feedback {
-    margin-top: 8px;
-    font-size: 12.5px;
-    font-weight: 800;
-    min-height: 16px;
-  }
+#card-ex-msr-1 .msr1-feedback {
+margin-top: 8px;
+font-size: 12.5px;
+font-weight: 800;
+min-height: 16px;
+}
 
-  #card-ex-msr-1 .msr1-ok {
-    color: #15803d;
-  }
+#card-ex-msr-1 .msr1-ok {
+color: #15803d;
+}
 
-  #card-ex-msr-1 .msr1-err {
-    color: #dc2626;
-  }
+#card-ex-msr-1 .msr1-err {
+color: #dc2626;
+}
 
-  #card-ex-msr-1 .msr1-done-box {
-    background: #e6faf8;
-    border: 2px solid #2ec4b6;
-    border-radius: 14px;
-    padding: 14px;
-    text-align: center;
-  }
+#card-ex-msr-1 .msr1-done-box {
+background: #e6faf8;
+border: 2px solid #2ec4b6;
+border-radius: 14px;
+padding: 14px;
+text-align: center;
+}
 </style>
 
 <div class="msr1-card" id="card-ex-msr-1">
-  <div id="msr1-mount"></div>
+<div id="msr1-mount"></div>
 </div>
 
 <script>
-  (() => {
-    const DADOS_MSR1 = [
-      {
-        pt: 'No ano passado viajei ao México a trabalho.',
-        dicaPt: 'Passado • El año pasado viajé a México por trabajo.',
-        correta: ['El', 'año', 'pasado', 'viajé', 'a', 'México', 'por', 'trabajo.'],
-        banco: ['trabajo.', 'El', 'viajé', 'año', 'próximo', 'a', 'México', 'pasado', 'por', 'viajaré']
-      },
-      {
-        pt: 'Amanhã estarei na casa dos meus pais.',
-        dicaPt: 'Futuro • Mañana estaré en casa de mis padres.',
-        correta: ['Mañana', 'estaré', 'en', 'casa', 'de', 'mis', 'padres.'],
-        banco: ['padres.', 'Mañana', 'de', 'estaré', 'mis', 'en', 'casa', 'estuve', 'abuelos.']
-      },
-      {
-        pt: 'No próximo ano viajarei ao México a trabalho.',
-        dicaPt: 'Futuro • El próximo año viajaré a México por trabajo.',
-        correta: ['El', 'próximo', 'año', 'viajaré', 'a', 'México', 'por', 'trabajo.'],
-        banco: ['trabajo.', 'El', 'viajaré', 'próximo', 'año', 'a', 'México', 'por', 'pasado', 'viajé']
-      },
-      {
-        pt: 'Hoje fazemos um almoço em família.',
-        dicaPt: 'Presente • Hoy hacemos un almuerzo familiar.',
-        correta: ['Hoy', 'hacemos', 'un', 'almuerzo', 'familiar.'],
-        banco: ['familiar.', 'Hoy', 'almuerzo', 'hacemos', 'un', 'hicimos', 'cena.']
-      }
-    ];
+(() => {
+const DADOS_MSR1 = [
+{
+pt: 'No ano passado viajei ao México a trabalho.',
+dicaPt: 'Passado • El año pasado viajé a México por trabajo.',
+correta: ['El', 'año', 'pasado', 'viajé', 'a', 'México', 'por', 'trabajo.'],
+banco: ['trabajo.', 'El', 'viajé', 'año', 'próximo', 'a', 'México', 'pasado', 'por', 'viajaré']
+},
+{
+pt: 'Amanhã estarei na casa dos meus pais.',
+dicaPt: 'Futuro • Mañana estaré en casa de mis padres.',
+correta: ['Mañana', 'estaré', 'en', 'casa', 'de', 'mis', 'padres.'],
+banco: ['padres.', 'Mañana', 'de', 'estaré', 'mis', 'en', 'casa', 'estuve', 'abuelos.']
+},
+{
+pt: 'No próximo ano viajarei ao México a trabalho.',
+dicaPt: 'Futuro • El próximo año viajaré a México por trabajo.',
+correta: ['El', 'próximo', 'año', 'viajaré', 'a', 'México', 'por', 'trabajo.'],
+banco: ['trabajo.', 'El', 'viajaré', 'próximo', 'año', 'a', 'México', 'por', 'pasado', 'viajé']
+},
+{
+pt: 'Hoje fazemos um almoço em família.',
+dicaPt: 'Presente • Hoy hacemos un almuerzo familiar.',
+correta: ['Hoy', 'hacemos', 'un', 'almuerzo', 'familiar.'],
+banco: ['familiar.', 'Hoy', 'almuerzo', 'hacemos', 'un', 'hicimos', 'cena.']
+}
+];
 
-    let idx1 = 0;
-    let escolhidas1 = [];
-    let timer1 = null;
-    let bloqueado1 = false;
+let idx1 = 0;
+let escolhidas1 = [];
+let timer1 = null;
+let bloqueado1 = false;
 
-    function falar1(texto) {
-      if (typeof falarEspanhol === 'function') {
-        falarEspanhol(texto);
-        return;
-      }
-      if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
-        window.AppInventor.setWebViewString('Falar_' + texto);
-      } else if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-        const u = new SpeechSynthesisUtterance(texto);
-        u.lang = 'es-ES';
-        u.rate = 0.95;
-        window.speechSynthesis.speak(u);
-      }
-    }
+function falar1(texto) {
+if (typeof falarEspanhol === 'function') {
+falarEspanhol(texto);
+return;
+}
+if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+window.AppInventor.setWebViewString('Falar_' + texto);
+} else if ('speechSynthesis' in window) {
+try { window.speechSynthesis.cancel(); } catch (e) {}
+const u = new SpeechSynthesisUtterance(texto);
+u.lang = 'es-ES';
+u.rate = 0.95;
+window.speechSynthesis.speak(u);
+}
+}
 
-    function render1() {
-      const mount = document.getElementById('msr1-mount');
-      if (!mount) return;
-      escolhidas1 = [];
-      bloqueado1 = false;
+function render1() {
+const mount = document.getElementById('msr1-mount');
+if (!mount) return;
+escolhidas1 = [];
+bloqueado1 = false;
 
-      const item = DADOS_MSR1[idx1];
-      mount.innerHTML = `
-        <div class="msr1-top-meta">
-          <span class="msr1-tag">🧩 Monte sua Resposta • Parte 1</span>
-          <span class="msr1-counter">${idx1 + 1} / ${DADOS_MSR1.length}</span>
-        </div>
-        <div class="msr1-question">${9 + idx1}. Monte sua resposta:</div>
+const item = DADOS_MSR1[idx1];
+mount.innerHTML = `
+       <div class="msr1-top-meta">
+         <span class="msr1-tag">🧩 Monte sua Resposta • Parte 1</span>
+         <span class="msr1-counter">${idx1 + 1} / ${DADOS_MSR1.length}</span>
+       </div>
+       <div class="msr1-question">${9 + idx1}. Monte sua resposta:</div>
 
-        <div class="msr1-prompt-box">
-          <div class="msr1-prompt-title">🗣️ Escreva em espanhol: <span style="color:#ffffff;"><em>${item.pt}</em></span></div>
-          <div class="msr1-prompt-sub" id="msr1-dica" style="display:none;">💡 ${item.dicaPt}</div>
-        </div>
+       <div class="msr1-prompt-box">
+         <div class="msr1-prompt-title">🗣️ Escreva em espanhol: <span style="color:#ffffff;"><em>${item.pt}</em></span></div>
+         <div class="msr1-prompt-sub" id="msr1-dica" style="display:none;">💡 ${item.dicaPt}</div>
+       </div>
 
-        <div class="msr1-slots" id="msr1-slots"></div>
-        <div class="msr1-bank" id="msr1-bank"></div>
+       <div class="msr1-slots" id="msr1-slots"></div>
+       <div class="msr1-bank" id="msr1-bank"></div>
 
-        <div class="msr1-btn-row">
-          <button type="button" class="msr1-btn-clear" id="msr1-btn-clear">Limpar</button>
-          <button type="button" class="msr1-btn-check" id="msr1-btn-check">Verificar Resposta</button>
-        </div>
-        <div class="msr1-feedback" id="msr1-fb"></div>
-      `;
+       <div class="msr1-btn-row">
+         <button type="button" class="msr1-btn-clear" id="msr1-btn-clear">Limpar</button>
+         <button type="button" class="msr1-btn-check" id="msr1-btn-check">Verificar Resposta</button>
+       </div>
+       <div class="msr1-feedback" id="msr1-fb"></div>
+     `;
 
-      const slotsEl = document.getElementById('msr1-slots');
-      const bankEl = document.getElementById('msr1-bank');
-      const fbEl = document.getElementById('msr1-fb');
-      const dicaEl = document.getElementById('msr1-dica');
-      const btnCheck = document.getElementById('msr1-btn-check');
-      const btnClear = document.getElementById('msr1-btn-clear');
+const slotsEl = document.getElementById('msr1-slots');
+const bankEl = document.getElementById('msr1-bank');
+const fbEl = document.getElementById('msr1-fb');
+const dicaEl = document.getElementById('msr1-dica');
+const btnCheck = document.getElementById('msr1-btn-check');
+const btnClear = document.getElementById('msr1-btn-clear');
 
-      function atualizarTela1() {
-        slotsEl.innerHTML = '';
-        escolhidas1.forEach((entry, sIdx) => {
-          const chip = document.createElement('button');
-          chip.type = 'button';
-          chip.className = 'msr1-chip placed';
-          chip.textContent = entry.palavra;
-          chip.onclick = () => {
-            if (bloqueado1) return;
-            entry.btnBanco.disabled = false;
-            escolhidas1.splice(sIdx, 1);
-            fbEl.textContent = '';
-            atualizarTela1();
-          };
-          slotsEl.appendChild(chip);
-        });
-      }
+function atualizarTela1() {
+slotsEl.innerHTML = '';
+escolhidas1.forEach((entry, sIdx) => {
+const chip = document.createElement('button');
+chip.type = 'button';
+chip.className = 'msr1-chip placed';
+chip.textContent = entry.palavra;
+chip.onclick = () => {
+if (bloqueado1) return;
+entry.btnBanco.disabled = false;
+escolhidas1.splice(sIdx, 1);
+fbEl.textContent = '';
+atualizarTela1();
+};
+slotsEl.appendChild(chip);
+});
+}
 
-      item.banco.forEach((palavra) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'msr1-chip';
-        btn.textContent = palavra;
-        btn.onclick = () => {
-          if (bloqueado1 || btn.disabled) return;
-          btn.disabled = true;
-          escolhidas1.push({ palavra, btnBanco: btn });
-          fbEl.textContent = '';
-          atualizarTela1();
-        };
-        bankEl.appendChild(btn);
-      });
+item.banco.forEach((palavra) => {
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'msr1-chip';
+btn.textContent = palavra;
+btn.onclick = () => {
+if (bloqueado1 || btn.disabled) return;
+btn.disabled = true;
+escolhidas1.push({ palavra, btnBanco: btn });
+fbEl.textContent = '';
+atualizarTela1();
+};
+bankEl.appendChild(btn);
+});
 
-      btnClear.onclick = () => {
-        if (bloqueado1) return;
-        escolhidas1 = [];
-        fbEl.textContent = '';
-        fbEl.className = 'msr1-feedback';
-        bankEl.querySelectorAll('button').forEach(b => (b.disabled = false));
-        atualizarTela1();
-      };
+btnClear.onclick = () => {
+if (bloqueado1) return;
+escolhidas1 = [];
+fbEl.textContent = '';
+fbEl.className = 'msr1-feedback';
+bankEl.querySelectorAll('button').forEach(b => (b.disabled = false));
+atualizarTela1();
+};
 
-      btnCheck.onclick = () => {
-        if (bloqueado1) return;
-        const tentativa = escolhidas1.map(e => e.palavra);
-        const acertou =
-          tentativa.length === item.correta.length &&
-          tentativa.every((p, i) => p === item.correta[i]);
+btnCheck.onclick = () => {
+if (bloqueado1) return;
+const tentativa = escolhidas1.map(e => e.palavra);
+const acertou =
+tentativa.length === item.correta.length &&
+tentativa.every((p, i) => p === item.correta[i]);
 
-        // Revela a dica somente após a 1ª tentativa (acerto ou erro)
-        if (dicaEl) dicaEl.style.display = 'block';
+// Revela a dica somente após a 1ª tentativa (acerto ou erro)
+if (dicaEl) dicaEl.style.display = 'block';
 
-        if (acertou) {
-          bloqueado1 = true;
-          btnCheck.disabled = true;
-          btnClear.disabled = true;
-          bankEl.querySelectorAll('button').forEach(b => (b.disabled = true));
+if (acertou) {
+bloqueado1 = true;
+btnCheck.disabled = true;
+btnClear.disabled = true;
+bankEl.querySelectorAll('button').forEach(b => (b.disabled = true));
 
-          fbEl.textContent = '✅ Muito bem! Ouça o áudio antes de avançar...';
-          fbEl.className = 'msr1-feedback msr1-ok';
-          if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
-          falar1(item.correta.join(' '));
+fbEl.textContent = '✅ Muito bem! Ouça o áudio antes de avançar...';
+fbEl.className = 'msr1-feedback msr1-ok';
+if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
+falar1(item.correta.join(' '));
 
-          // Aguarda 4,5 segundos para ouvir o áudio e visualizar a resposta
-          if (timer1) clearTimeout(timer1);
-          timer1 = setTimeout(() => {
-            idx1++;
-            if (idx1 < DADOS_MSR1.length) {
-              render1();
-            } else {
-              mount.innerHTML = `
-                <div class="msr1-done-box">
-                  <div style="font-size:26px;">🧩✅</div>
-                  <div style="font-size:14.5px; font-weight:900; color:#15803d; margin-top:4px;">Parte 1 Concluída!</div>
-                  <div style="font-size:12px; font-weight:700; color:#0b2545; margin-top:3px;">Você montou as 4 frases sobre passado, presente e futuro.</div>
-                </div>
-              `;
-              const card = document.getElementById('card-ex-msr-1');
-              if (card) card.classList.add('completed');
-              if (typeof marcarExercicioConcluido === 'function') {
-                marcarExercicioConcluido('msr-1', 15);
-              }
-            }
-          }, 4500);
-        } else {
-          fbEl.textContent = '❌ Confira a dica acima e tente novamente.';
-          fbEl.className = 'msr1-feedback msr1-err';
-          if (typeof tocarSomErro === 'function') tocarSomErro();
-        }
-      };
+// Aguarda 4,5 segundos para ouvir o áudio e visualizar a resposta
+if (timer1) clearTimeout(timer1);
+timer1 = setTimeout(() => {
+idx1++;
+if (idx1 < DADOS_MSR1.length) {
+render1();
+} else {
+mount.innerHTML = `
+               <div class="msr1-done-box">
+                 <div style="font-size:26px;">🧩✅</div>
+                 <div style="font-size:14.5px; font-weight:900; color:#15803d; margin-top:4px;">Parte 1 Concluída!</div>
+                 <div style="font-size:12px; font-weight:700; color:#0b2545; margin-top:3px;">Você montou as 4 frases sobre passado, presente e futuro.</div>
+               </div>
+             `;
+const card = document.getElementById('card-ex-msr-1');
+if (card) card.classList.add('completed');
+if (typeof marcarExercicioConcluido === 'function') {
+marcarExercicioConcluido('msr-1', 15);
+}
+}
+}, 4500);
+} else {
+fbEl.textContent = '❌ Confira a dica acima e tente novamente.';
+fbEl.className = 'msr1-feedback msr1-err';
+if (typeof tocarSomErro === 'function') tocarSomErro();
+}
+};
 
-      atualizarTela1();
-    }
+atualizarTela1();
+}
 
-    render1();
-  })();
+render1();
+})();
 </script>
 </div>
 
 <!-- =====================================================================
-     BLOCO ENCAPSULADO: MONTE A DUPLA (10 PALAVRAS DO DIÁLOGO • 2 RODADAS DE 5)
+    BLOCO ENCAPSULADO: MONTE A DUPLA (10 PALAVRAS DO DIÁLOGO • 2 RODADAS DE 5)
 ===================================================================== -->
 <style>
-  #card-ex-dupla-aula6.md6-card {
-    background: #ffffff;
-    color: #0b2545;
-    border-radius: 18px;
-    padding: 14px 16px;
-    max-width: 480px;
-    width: 100%;
-    margin: 0 auto 16px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
-    border: 2px solid #e1e9f0;
-    transition: border-color 0.25s;
-    font-family: 'Nunito', 'Segoe UI', sans-serif;
-  }
+#card-ex-dupla-aula6.md6-card {
+background: #ffffff;
+color: #0b2545;
+border-radius: 18px;
+padding: 14px 16px;
+max-width: 480px;
+width: 100%;
+margin: 0 auto 16px;
+box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+border: 2px solid #e1e9f0;
+transition: border-color 0.25s;
+font-family: 'Nunito', 'Segoe UI', sans-serif;
+}
 
-  #card-ex-dupla-aula6.md6-card.completed {
-    border-color: #2ec4b6;
-  }
+#card-ex-dupla-aula6.md6-card.completed {
+border-color: #2ec4b6;
+}
 
-  #card-ex-dupla-aula6 .md6-top-meta {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 6px;
-    gap: 8px;
-  }
+#card-ex-dupla-aula6 .md6-top-meta {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 6px;
+gap: 8px;
+}
 
-  #card-ex-dupla-aula6 .md6-tag {
-    background: #134074;
-    color: #ffb703;
-    font-size: 10.5px;
-    font-weight: 900;
-    padding: 3px 9px;
-    border-radius: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-  }
+#card-ex-dupla-aula6 .md6-tag {
+background: #134074;
+color: #ffb703;
+font-size: 10.5px;
+font-weight: 900;
+padding: 3px 9px;
+border-radius: 12px;
+text-transform: uppercase;
+letter-spacing: 0.4px;
+}
 
-  #card-ex-dupla-aula6 .md6-counter {
-    font-size: 11.5px;
-    font-weight: 900;
-    color: #5c677d;
-  }
+#card-ex-dupla-aula6 .md6-counter {
+font-size: 11.5px;
+font-weight: 900;
+color: #5c677d;
+}
 
-  #card-ex-dupla-aula6 .md6-question {
-    font-size: 14px;
-    font-weight: 900;
-    color: #0b2545;
-    margin-bottom: 10px;
-    line-height: 1.35;
-  }
+#card-ex-dupla-aula6 .md6-question {
+font-size: 14px;
+font-weight: 900;
+color: #0b2545;
+margin-bottom: 10px;
+line-height: 1.35;
+}
 
-  #card-ex-dupla-aula6 .md6-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
+#card-ex-dupla-aula6 .md6-grid {
+display: grid;
+grid-template-columns: 1fr 1fr;
+gap: 8px;
+}
 
-  #card-ex-dupla-aula6 .md6-col {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
+#card-ex-dupla-aula6 .md6-col {
+display: flex;
+flex-direction: column;
+gap: 6px;
+}
 
-  #card-ex-dupla-aula6 .md6-col-header {
-    text-align: center;
-    font-size: 10.5px;
-    font-weight: 900;
-    background: #eef4f8;
-    color: #5c677d;
-    padding: 4px;
-    border-radius: 8px;
-  }
+#card-ex-dupla-aula6 .md6-col-header {
+text-align: center;
+font-size: 10.5px;
+font-weight: 900;
+background: #eef4f8;
+color: #5c677d;
+padding: 4px;
+border-radius: 8px;
+}
 
-  #card-ex-dupla-aula6 .md6-btn {
-    background: #eef4f8;
-    border: 1.5px solid #d0e1f9;
-    padding: 9px 8px;
-    border-radius: 11px;
-    font-size: 13px;
-    font-weight: 800;
-    color: #0b2545;
-    cursor: pointer;
-    text-align: center;
-    line-height: 1.2;
-    transition: all 0.15s ease;
-  }
+#card-ex-dupla-aula6 .md6-btn {
+background: #eef4f8;
+border: 1.5px solid #d0e1f9;
+padding: 9px 8px;
+border-radius: 11px;
+font-size: 13px;
+font-weight: 800;
+color: #0b2545;
+cursor: pointer;
+text-align: center;
+line-height: 1.2;
+transition: all 0.15s ease;
+}
 
-  #card-ex-dupla-aula6 .md6-btn.active {
-    background: #ffb703;
-    border-color: #f59e0b;
-    color: #0b2545;
-  }
+#card-ex-dupla-aula6 .md6-btn.active {
+background: #ffb703;
+border-color: #f59e0b;
+color: #0b2545;
+}
 
-  #card-ex-dupla-aula6 .md6-btn.matched {
-    background: #2ec4b6;
-    border-color: #2ec4b6;
-    color: #ffffff;
-    pointer-events: none;
-  }
+#card-ex-dupla-aula6 .md6-btn.matched {
+background: #2ec4b6;
+border-color: #2ec4b6;
+color: #ffffff;
+pointer-events: none;
+}
 
-  #card-ex-dupla-aula6 .md6-btn.wrong {
-    background: #e63946;
-    border-color: #e63946;
-    color: #ffffff;
-  }
+#card-ex-dupla-aula6 .md6-btn.wrong {
+background: #e63946;
+border-color: #e63946;
+color: #ffffff;
+}
 
-  #card-ex-dupla-aula6 .md6-footer {
-    text-align: center;
-    font-size: 12px;
-    font-weight: 800;
-    color: #5c677d;
-    margin-top: 8px;
-    min-height: 16px;
-  }
+#card-ex-dupla-aula6 .md6-footer {
+text-align: center;
+font-size: 12px;
+font-weight: 800;
+color: #5c677d;
+margin-top: 8px;
+min-height: 16px;
+}
 
-  #card-ex-dupla-aula6 .md6-done-box {
-    background: #e6faf8;
-    border: 2px solid #2ec4b6;
-    border-radius: 14px;
-    padding: 14px;
-    text-align: center;
-  }
+#card-ex-dupla-aula6 .md6-done-box {
+background: #e6faf8;
+border: 2px solid #2ec4b6;
+border-radius: 14px;
+padding: 14px;
+text-align: center;
+}
 </style>
 
 <div class="md6-card" id="card-ex-dupla-aula6">
-  <div id="md6-mount"></div>
+<div id="md6-mount"></div>
 </div>
 
 <script>
-  (() => {
-    const RODADAS = [
-      [
-        { pt: 'Chave', es: 'llave' },
-        { pt: 'Carro', es: 'coche' },
-        { pt: 'Dia útil', es: 'día hábil' },
-        { pt: 'Saímos', es: 'salimos' },
-        { pt: 'Meio-dia', es: 'mediodía' }
-      ],
-      [
-        { pt: 'Caneta', es: 'bolígrafo' },
-        { pt: 'Filho', es: 'hijo' },
-        { pt: 'Prima', es: 'prima' },
-        { pt: 'Neto', es: 'nieto' },
-        { pt: 'Chegam', es: 'llegan' }
-      ]
-    ];
+(() => {
+const RODADAS = [
+[
+{ pt: 'Chave', es: 'llave' },
+{ pt: 'Carro', es: 'coche' },
+{ pt: 'Dia útil', es: 'día hábil' },
+{ pt: 'Saímos', es: 'salimos' },
+{ pt: 'Meio-dia', es: 'mediodía' }
+],
+[
+{ pt: 'Caneta', es: 'bolígrafo' },
+{ pt: 'Filho', es: 'hijo' },
+{ pt: 'Prima', es: 'prima' },
+{ pt: 'Neto', es: 'nieto' },
+{ pt: 'Chegam', es: 'llegan' }
+]
+];
 
-    let rodadaIdx = 0;
-    let xpConcedido = false;
+let rodadaIdx = 0;
+let xpConcedido = false;
 
-    function embaralhar(arr) {
-      return [...arr].sort(() => Math.random() - 0.5);
-    }
+function embaralhar(arr) {
+return [...arr].sort(() => Math.random() - 0.5);
+}
 
-    function falarItem(texto) {
-      if (typeof falarEspanhol === 'function') {
-        falarEspanhol(texto);
-      } else if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
-        window.AppInventor.setWebViewString('Falar_' + texto);
-      } else if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.cancel();
-          const u = new SpeechSynthesisUtterance(texto);
-          u.lang = 'es-ES';
-          u.rate = 0.92;
-          window.speechSynthesis.speak(u);
-        } catch (e) {}
-      }
-    }
+function falarItem(texto) {
+if (typeof falarEspanhol === 'function') {
+falarEspanhol(texto);
+} else if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+window.AppInventor.setWebViewString('Falar_' + texto);
+} else if ('speechSynthesis' in window) {
+try {
+window.speechSynthesis.cancel();
+const u = new SpeechSynthesisUtterance(texto);
+u.lang = 'es-ES';
+u.rate = 0.92;
+window.speechSynthesis.speak(u);
+} catch (e) {}
+}
+}
 
-    function renderRodada() {
-      const mount = document.getElementById('md6-mount');
-      if (!mount) return;
+function renderRodada() {
+const mount = document.getElementById('md6-mount');
+if (!mount) return;
 
-      const pares = RODADAS[rodadaIdx];
-      const esquerda = embaralhar(pares);
-      const direita = embaralhar(pares);
+const pares = RODADAS[rodadaIdx];
+const esquerda = embaralhar(pares);
+const direita = embaralhar(pares);
 
-      let selPt = null;
-      let selEs = null;
-      let combinados = 0;
+let selPt = null;
+let selEs = null;
+let combinados = 0;
 
-      mount.innerHTML = `
-        <div class="md6-top-meta">
-          <span class="md6-tag">🔗 Monte a Dupla • Diálogo</span>
-          <span class="md6-counter">Rodada ${rodadaIdx + 1} / ${RODADAS.length}</span>
-        </div>
-        <div class="md6-question">Combine os pares: toque em português e depois na tradução em espanhol:</div>
-        <div class="md6-grid" id="md6-grid">
-          <div class="md6-col" id="md6-col-pt"><div class="md6-col-header">🇧🇷 PORTUGUÊS</div></div>
-          <div class="md6-col" id="md6-col-es"><div class="md6-col-header">🇪🇸 ESPAÑOL</div></div>
-        </div>
-        <div class="md6-footer" id="md6-count">0 de ${pares.length} pares combinados</div>
-      `;
+mount.innerHTML = `
+       <div class="md6-top-meta">
+         <span class="md6-tag">🔗 Monte a Dupla • Diálogo</span>
+         <span class="md6-counter">Rodada ${rodadaIdx + 1} / ${RODADAS.length}</span>
+       </div>
+       <div class="md6-question">Combine os pares: toque em português e depois na tradução em espanhol:</div>
+       <div class="md6-grid" id="md6-grid">
+         <div class="md6-col" id="md6-col-pt"><div class="md6-col-header">🇧🇷 PORTUGUÊS</div></div>
+         <div class="md6-col" id="md6-col-es"><div class="md6-col-header">🇪🇸 ESPAÑOL</div></div>
+       </div>
+       <div class="md6-footer" id="md6-count">0 de ${pares.length} pares combinados</div>
+     `;
 
-      const colPt = document.getElementById('md6-col-pt');
-      const colEs = document.getElementById('md6-col-es');
-      const countEl = document.getElementById('md6-count');
+const colPt = document.getElementById('md6-col-pt');
+const colEs = document.getElementById('md6-col-es');
+const countEl = document.getElementById('md6-count');
 
-      function checarPar() {
-        if (!selPt || !selEs) return;
+function checarPar() {
+if (!selPt || !selEs) return;
 
-        if (selPt.dataset.val === selEs.dataset.val) {
-          const palavraEs = selEs.dataset.val;
-          selPt.classList.remove('active');
-          selEs.classList.remove('active');
-          selPt.classList.add('matched');
-          selEs.classList.add('matched');
-          combinados++;
-          if (countEl) countEl.textContent = `${combinados} de ${pares.length} pares combinados`;
-          if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
-          setTimeout(() => falarItem(palavraEs), 160);
+if (selPt.dataset.val === selEs.dataset.val) {
+const palavraEs = selEs.dataset.val;
+selPt.classList.remove('active');
+selEs.classList.remove('active');
+selPt.classList.add('matched');
+selEs.classList.add('matched');
+combinados++;
+if (countEl) countEl.textContent = `${combinados} de ${pares.length} pares combinados`;
+if (typeof tocarSomAcerto === 'function') tocarSomAcerto();
+setTimeout(() => falarItem(palavraEs), 160);
 
-          if (combinados === pares.length) {
-            setTimeout(() => {
-              if (rodadaIdx + 1 < RODADAS.length) {
-                rodadaIdx++;
-                renderRodada();
-              } else {
-                mount.innerHTML = `
-                  <div class="md6-done-box">
-                    <div style="font-size:26px;">🔗✅</div>
-                    <div style="font-size:14.5px; font-weight:900; color:#15803d; margin-top:4px;">Pares Concluídos!</div>
-                    <div style="font-size:12px; font-weight:700; color:#0b2545; margin-top:3px;">Você combinou as 10 palavras do diálogo.</div>
-                  </div>
-                `;
-                const card = document.getElementById('card-ex-dupla-aula6');
-                if (card) card.classList.add('completed');
-                if (!xpConcedido) {
-                  xpConcedido = true;
-                  const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
-                  localStorage.setItem('faleandgo_xp', String(xpAtual + 15));
-                  if (typeof atualizarPlacarTopo === 'function') atualizarPlacarTopo();
-                }
-              }
-            }, 600);
-          }
-        } else {
-          const b1 = selPt;
-          const b2 = selEs;
-          b1.classList.add('wrong');
-          b2.classList.add('wrong');
-          if (typeof tocarSomErro === 'function') tocarSomErro();
-          setTimeout(() => {
-            b1.classList.remove('wrong', 'active');
-            b2.classList.remove('wrong', 'active');
-          }, 420);
-        }
+if (combinados === pares.length) {
+setTimeout(() => {
+if (rodadaIdx + 1 < RODADAS.length) {
+rodadaIdx++;
+renderRodada();
+} else {
+mount.innerHTML = `
+                 <div class="md6-done-box">
+                   <div style="font-size:26px;">🔗✅</div>
+                   <div style="font-size:14.5px; font-weight:900; color:#15803d; margin-top:4px;">Pares Concluídos!</div>
+                   <div style="font-size:12px; font-weight:700; color:#0b2545; margin-top:3px;">Você combinou as 10 palavras do diálogo.</div>
+                 </div>
+               `;
+const card = document.getElementById('card-ex-dupla-aula6');
+if (card) card.classList.add('completed');
+if (!xpConcedido) {
+xpConcedido = true;
+const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+localStorage.setItem('faleandgo_xp', String(xpAtual + 15));
+if (typeof atualizarPlacarTopo === 'function') atualizarPlacarTopo();
+}
+}
+}, 600);
+}
+} else {
+const b1 = selPt;
+const b2 = selEs;
+b1.classList.add('wrong');
+b2.classList.add('wrong');
+if (typeof tocarSomErro === 'function') tocarSomErro();
+setTimeout(() => {
+b1.classList.remove('wrong', 'active');
+b2.classList.remove('wrong', 'active');
+}, 420);
+}
 
-        selPt = null;
-        selEs = null;
-      }
+selPt = null;
+selEs = null;
+}
 
-      esquerda.forEach((item) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'md6-btn';
-        btn.textContent = item.pt;
-        btn.dataset.val = item.es;
-        btn.onclick = () => {
-          colPt.querySelectorAll('.md6-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          selPt = btn;
-          checarPar();
-        };
-        colPt.appendChild(btn);
-      });
+esquerda.forEach((item) => {
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'md6-btn';
+btn.textContent = item.pt;
+btn.dataset.val = item.es;
+btn.onclick = () => {
+colPt.querySelectorAll('.md6-btn').forEach((b) => b.classList.remove('active'));
+btn.classList.add('active');
+selPt = btn;
+checarPar();
+};
+colPt.appendChild(btn);
+});
 
-      direita.forEach((item) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'md6-btn';
-        btn.textContent = item.es;
-        btn.dataset.val = item.es;
-        btn.onclick = () => {
-          colEs.querySelectorAll('.md6-btn').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          selEs = btn;
-          checarPar();
-        };
-        colEs.appendChild(btn);
-      });
-    }
+direita.forEach((item) => {
+const btn = document.createElement('button');
+btn.type = 'button';
+btn.className = 'md6-btn';
+btn.textContent = item.es;
+btn.dataset.val = item.es;
+btn.onclick = () => {
+colEs.querySelectorAll('.md6-btn').forEach((b) => b.classList.remove('active'));
+btn.classList.add('active');
+selEs = btn;
+checarPar();
+};
+colEs.appendChild(btn);
+});
+}
 
-    renderRodada();
-  })();
+renderRodada();
+})();
 </script>
 
 <!-- =====================================================================
@@ -2329,15 +2332,15 @@
       {
         verbo: "VIAJAR",
         pasado: {
-          antes: "El-año-pasado",
+          antes: "El -año -pasado",
           palavra: "viajé",
-          depois: "a México -por -trabalho.",
+          depois: "a -México -por -trabajo.",
           aceitos: ["viaje", "viajé", "viaje a mexico"]
         },
         futuro: {
           antes: "El -próximo -año",
           palavra: "viajaré",
-          depois: "a México -por -trabalho.",
+          depois: "a -México -por -trabajo.",
           aceitos: ["viajare", "viajaré", "viajare a mexico"]
         }
       },
@@ -2382,9 +2385,6 @@
     let chipSelecionadoPorClique = null;
     let xpConcedido = false;
 
-    let recInst = null;
-    let aguardandoVozApp = false;
-
     function normalizar(str) {
       return (str || "")
         .normalize("NFD")
@@ -2392,30 +2392,6 @@
         .toLowerCase()
         .replace(/[^\w\s]/g, "")
         .trim();
-    }
-
-    function liberarSaidaDeAudio() {
-      if (typeof pararTodosAudios === "function") {
-        try { pararTodosAudios(); } catch (e) {}
-      } else if ("speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.pause();
-          window.speechSynthesis.cancel();
-        } catch (e) {}
-      }
-    }
-
-    function pararReconhecimento() {
-      aguardandoVozApp = false;
-      if (recInst) {
-        try {
-          recInst.onresult = null;
-          recInst.onerror = null;
-          recInst.onend = null;
-          recInst.abort();
-        } catch (e) {}
-        recInst = null;
-      }
     }
 
     function somErro() {
@@ -2715,8 +2691,6 @@
 
     function validarFala(transcricao) {
       if (fase !== 2 || etapaFala === "concluido") return;
-      pararReconhecimento();
-
       const alvo = RODADAS[idxRodada][etapaFala];
       const falaNorm = normalizar(transcricao);
       const acertou = alvo.aceitos.some(op => {
@@ -2741,24 +2715,12 @@
         }
       } else {
         dispararVibracaoErro(document.getElementById("pa6BtnMic"));
-        setFeedback(`Ouvi "${transcricao}". Fale o verbo no ${etapaFala.toUpperCase()} e tente de novo.`, "err");
+        setFeedback(`Ops! Ouvi "${transcricao}". Tente mais uma vez.`, "err");
       }
     }
 
     function ouvirMicrofone() {
       if (fase !== 2 || etapaFala === "concluido") return;
-      pararReconhecimento();
-      liberarSaidaDeAudio();
-
-      if (window.AppInventor && typeof window.AppInventor.setWebViewString === "function") {
-        try {
-          aguardandoVozApp = true;
-          setFeedback("🎙️ Ouvindo no app... fale o verbo em espanhol.");
-          window.AppInventor.setWebViewString("OuvirVoz_" + Date.now());
-          return;
-        } catch (e) {}
-      }
-
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
         const esperado = RODADAS[idxRodada][etapaFala].palavra;
@@ -2767,52 +2729,26 @@
         return;
       }
 
-      try {
-        const rec = new SR();
-        recInst = rec;
-        rec.lang = "es-ES";
-        rec.interimResults = false;
-        rec.maxAlternatives = 3;
-        setFeedback("🎙️ Ouvindo... fale o verbo em espanhol.");
+      const rec = new SR();
+      rec.lang = "es-ES";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      setFeedback("Ouvindo... fale o verbo em espanhol.");
 
-        rec.onresult = (event) => {
-          const alts = Array.from(event.results[0] || []).map(a => a.transcript);
-          const textoCombinado = alts.join(" ");
-          validarFala(textoCombinado);
-        };
+      rec.onresult = (event) => {
+        const txt = event.results[0][0].transcript;
+        validarFala(txt);
+      };
 
-        rec.onerror = (event) => {
-          pararReconhecimento();
-          const erroCod = (event && event.error) || "";
-          if (erroCod === "not-allowed" || erroCod === "service-not-allowed") {
-            setFeedback("Permissão de microfone bloqueada. Autorize o microfone no navegador/app.", "err");
-          } else if (erroCod === "no-speech") {
-            setFeedback("Não detectei fala. Toque no botão e fale o verbo em espanhol.", "err");
-          } else {
-            setFeedback("Microfone não abriu agora. Toque em 'Falar agora' para tentar novamente.", "err");
-          }
-        };
+      rec.onerror = () => {
+        dispararVibracaoErro(document.getElementById("pa6BtnMic"));
+        setFeedback("Ops! Não consegui ouvir direito. Tente mais uma vez.", "err");
+      };
 
-        rec.onend = () => {
-          recInst = null;
-        };
-
-        rec.start();
-      } catch (e) {
-        pararReconhecimento();
-        setFeedback("Não foi possível iniciar o microfone agora. Tente tocar novamente.", "err");
-      }
-    }
-
-    function receberTextoVoz(texto) {
-      if (!aguardandoVozApp || fase !== 2 || etapaFala === "concluido") return;
-      const limpo = (texto || "").trim();
-      if (!limpo) return;
-      validarFala(limpo);
+      rec.start();
     }
 
     function ouvirModelo() {
-      pararReconhecimento();
       const rodada = RODADAS[idxRodada];
       const key = etapaFala === "futuro" ? "futuro" : "pasado";
       const d = rodada[key];
@@ -2836,7 +2772,6 @@
     }
 
     function carregarRodada(novoIdx) {
-      pararReconhecimento();
       idxRodada = novoIdx;
       fase = 1;
       etapaFala = "pasado";
@@ -2872,927 +2807,926 @@
       reiniciarAtual,
       proximoVerbo,
       ouvirMicrofone,
-      ouvirModelo,
-      receberTextoVoz
+      ouvirModelo
     };
   })();
 </script>
 
-    </div>
-
-    <!-- =====================================================================
-         ETAPA 2 • COLE AQUI OS EXERCÍCIOS DA ETAPA 2
-    ===================================================================== -->
-    <div class="stage-divider">
-      <span>ETAPA 2 • FAMÍLIA, HORÁRIOS E OBJETOS</span>
-      <span class="stage-progress-tag" id="sec-count-1">Etapa 2</span>
-    </div>
-
-    <!-- MASCOTE À DIREITA -->
-    <div class="mascot-section-right">
-      <div class="speech-bubble-right">
-        <span class="typed-text" data-texto="Repare como mediodía e medianoche ajudam a situar a rotina durante o dia e à noite!"></span><span class="cursor"></span>
-      </div>
-      <img class="capybara-avatar-right" src="cap_vareta_livro_ladoesquerdo.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladoesquerdo.png';">
-    </div>
-
-    <!-- =====================================================================
-         ETAPA 3 • COLE AQUI OS EXERCÍCIOS DA ETAPA 3
-    ===================================================================== -->
-    <div class="stage-divider">
-      <span>ETAPA 3 • PRÁTICA DE FALA, ESCUTA E MONTAGEM</span>
-      <span class="stage-progress-tag" id="sec-count-2">Etapa 3</span>
-    </div>
-
-  </div>
-
-  <!-- MODAL DE VITÓRIA -->
-  <div id="victory-modal" class="modal-overlay">
-    <div class="modal-box">
-      <div style="font-size: 60px;">🏆</div>
-      <div style="font-size: 26px; font-weight: 900; color: #2ec4b6; margin-top: 10px;">¡Excelente Trabajo!</div>
-      <p style="font-size: 14px; font-weight: 700; color: #6c757d; margin-top: 8px;">
-        Você completou os exercícios da Aula 6!
-      </p>
-      <div style="margin-top: 15px; background: #eef4f8; padding: 12px; border-radius: 12px; font-weight: 800; color: #ffb703;">
-        🌟 +120 XP Ganhos | Progresso Salvo
-      </div>
-      <button class="btn-continue" onclick="voltarParaTrilha()">Voltar para a Trilha</button>
-    </div>
-  </div>
-
-  <!-- MODAL DE CONFIRMAÇÃO DE SAÍDA -->
-  <div id="exit-modal" class="modal-overlay">
-    <div class="modal-box">
-      <div style="font-size: 40px; margin-bottom: 10px;">⚠️</div>
-      <div class="modal-title">Ainda há exercícios incompletos!</div>
-      <div class="modal-desc">Deseja terminar depois? Seu progresso atual ficará salvo.</div>
-      <div style="display: flex; gap: 10px; width: 100%; margin-top: 15px;">
-        <button class="btn-secondary" onclick="closeExitModal()">Não, continuar</button>
-        <button class="btn-primary" onclick="exitLesson()">Sim, sair</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- =====================================================================
-       DIÁLOGO MP3 SEPARADO POR FALA (aula6_fala1.mp3, aula6_fala2.mp3, aula6_fala3.mp3)
-  ===================================================================== -->
-  <script>
-    const DialogoMP3Aula6 = (() => {
-      const BASE_URL = 'https://weyload.github.io/Fale-Tela-inicial/';
-      const FALAS = [
-        { id: 0, arquivo: BASE_URL + 'aula6_fala1.mp3' },
-        { id: 1, arquivo: BASE_URL + 'aula6_fala2.mp3' },
-        { id: 2, arquivo: BASE_URL + 'aula6_fala3.mp3' }
-      ];
-
-      let player = null;
-      let filaAtiva = false;
-      let indiceAtual = -1;
-      let parandoInternamente = false;
-
-      function limparDestaques() {
-        document.querySelectorAll('#blocoDialogoAula6 .dialogue-line').forEach((el) => {
-          el.classList.remove('falando-agora');
-        });
-      }
-
-      function atualizarBotoes() {
-        const btnAll = document.getElementById('btnPlayAllDialogo');
-        const btnStop = document.getElementById('btnStopDialogo');
-        const tocando = !!(player && !player.paused);
-
-        if (btnAll) {
-          btnAll.classList.toggle('playing', filaAtiva || tocando);
-          btnAll.textContent = (filaAtiva || tocando) ? '⏸️ Tocando...' : '▶️ Ouvir tudo';
-        }
-        if (btnStop) {
-          btnStop.disabled = !(filaAtiva || tocando);
-        }
-      }
-
-      function pararOutrosMotoresSemLoop() {
-        if (typeof audioMp3Atual !== 'undefined' && audioMp3Atual && audioMp3Atual !== player) {
-          try {
-            audioMp3Atual.pause();
-            audioMp3Atual.currentTime = 0;
-          } catch (e) {}
-          audioMp3Atual = null;
-        }
-        if ('speechSynthesis' in window) {
-          try {
-            window.speechSynthesis.pause();
-            window.speechSynthesis.cancel();
-          } catch (e) {}
-        }
-        if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
-          try { window.AppInventor.setWebViewString('PararVoz_' + Date.now()); } catch (e) {}
-        }
-      }
-
-      function parar() {
-        filaAtiva = false;
-        indiceAtual = -1;
-        limparDestaques();
-
-        if (player) {
-          parandoInternamente = true;
-          try {
-            player.onended = null;
-            player.onerror = null;
-            player.pause();
-            player.currentTime = 0;
-          } catch (e) {}
-          player = null;
-          parandoInternamente = false;
-        }
-
-        if (typeof audioMp3Atual !== 'undefined') {
-          audioMp3Atual = null;
-        }
-
-        atualizarBotoes();
-      }
-
-      function reproduzirIndice(idx, emSequencia) {
-        if (idx < 0 || idx >= FALAS.length) {
-          parar();
-          return;
-        }
-
-        const estaTocandoMesmaFala = !!(player && !player.paused && indiceAtual === idx && !emSequencia);
-        pararOutrosMotoresSemLoop();
-        parar();
-
-        // Se clicou na fala que já estava tocando sozinha, para o áudio
-        if (estaTocandoMesmaFala) {
-          return;
-        }
-
-        filaAtiva = Boolean(emSequencia);
-        indiceAtual = idx;
-
-        limparDestaques();
-        const row = document.getElementById(`fala-row-${idx}`);
-        if (row) row.classList.add('falando-agora');
-
-        const audio = new Audio(FALAS[idx].arquivo);
-        player = audio;
-
-        if (typeof audioMp3Atual !== 'undefined') {
-          audioMp3Atual = audio;
-        }
-
-        audio.onended = () => {
-          if (parandoInternamente || player !== audio) return;
-          const continuarFila = filaAtiva;
-          const proximoIdx = idx + 1;
-          limparDestaques();
-
-          if (continuarFila && proximoIdx < FALAS.length) {
-            reproduzirIndice(proximoIdx, true);
-          } else {
-            parar();
-          }
-        };
-
-        audio.onerror = () => {
-          if (parandoInternamente || player !== audio) return;
-          const continuarFila = filaAtiva;
-          const proximoIdx = idx + 1;
-          limparDestaques();
-
-          if (continuarFila && proximoIdx < FALAS.length) {
-            reproduzirIndice(proximoIdx, true);
-          } else {
-            parar();
-          }
-        };
-
-        atualizarBotoes();
-
-        const promessaPlay = audio.play();
-        if (promessaPlay && typeof promessaPlay.catch === 'function') {
-          promessaPlay.catch(() => {
-            if (!parandoInternamente && player === audio) {
-              parar();
-            }
-          });
-        }
-      }
-
-      function tocarFala(idx) {
-        reproduzirIndice(idx, false);
-      }
-
-      function tocarTudo() {
-        if (filaAtiva || (player && !player.paused)) {
-          parar();
-          return;
-        }
-        reproduzirIndice(0, true);
-      }
-
-      return { tocarFala, tocarTudo, parar };
-    })();
-  </script>
-
-  <!-- =====================================================================
-       MINI TREINO RÁPIDO ENCAPSULADO (20 PALAVRAS)
-  ===================================================================== -->
-  <script>
-    const TreinoRapidoMini = (() => {
-      const PALAVRAS = [
-        {"pt": "Olá", "es": ["hola"]},
-        {"pt": "Obrigado", "es": ["gracias"]},
-        {"pt": "Nome", "es": ["nombre"]},
-        {"pt": "Prazer", "es": ["placer", "gusto", "mucho gusto"]},
-        {"pt": "Conhecer", "es": ["conocer"]},
-        {"pt": "Você", "es": ["tú", "tu", "usted"]},
-        {"pt": "Noite", "es": ["noche"]},
-        {"pt": "Dia", "es": ["día", "dia"]},
-        {"pt": "Manhã", "es": ["mañana"]},
-        {"pt": "Delicioso", "es": ["delicioso", "deliciosa", "rico"]},
-        {"pt": "Preciso", "es": ["necesito"]},
-        {"pt": "Garfo", "es": ["tenedor"]},
-        {"pt": "Colher", "es": ["cuchara"]},
-        {"pt": "Copo", "es": ["vaso", "copa"]},
-        {"pt": "Faca", "es": ["cuchillo"]},
-        {"pt": "Gostaria", "es": ["me gustaría", "quisiera"]},
-        {"pt": "Licença", "es": ["permiso", "con permiso", "disculpa"]},
-        {"pt": "Sapato", "es": ["zapato", "zapatos"]},
-        {"pt": "Perdão", "es": ["perdón", "disculpa", "lo siento"]},
-        {"pt": "Banheiro", "es": ["baño", "aseo", "servicio"]}
-      ];
-
-      const VELOCIDADE = 1.35;
-      let listaRepescagem = [], emRepescagem = false, indiceAtual = 0, palavraAtual = null, posicaoX = 0, idAnimacao = null, concluidoUmaVez = false;
-      let sessaoCounter = 0, sessaoAtiva = null, aguardandoVoz = false, callbackVoz = null, ultimoAceite = 0, timerVoz = null, audioCtx = null;
-
-      const stage = () => document.getElementById('trMiniStage');
-      const wordEl = () => document.getElementById('trMiniWord');
-      const hintEl = () => document.getElementById('trMiniHint');
-      const statusEl = () => document.getElementById('trMiniStatus');
-      const counterEl = () => document.getElementById('trMiniCounter');
-
-      function tocarSom(tipo) {
-        try {
-          const Ctx = window.AudioContext || window.webkitAudioContext;
-          if (!Ctx) return;
-          if (!audioCtx) audioCtx = new Ctx();
-          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-          const t = audioCtx.currentTime;
-          if (tipo === 'acerto') {
-            [523.25, 783.99].forEach((freq, i) => {
-              const osc = audioCtx.createOscillator();
-              const g = audioCtx.createGain();
-              osc.type = 'sine';
-              osc.frequency.value = freq;
-              g.gain.setValueAtTime(0.18, t + i * 0.08);
-              g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.08 + 0.2);
-              osc.connect(g);
-              g.connect(audioCtx.destination);
-              osc.start(t + i * 0.08);
-              osc.stop(t + i * 0.08 + 0.2);
-            });
-          } else {
-            const osc = audioCtx.createOscillator();
-            const g = audioCtx.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(185, t);
-            osc.frequency.linearRampToValueAtTime(135, t + 0.18);
-            g.gain.setValueAtTime(0.13, t);
-            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
-            osc.connect(g);
-            g.connect(audioCtx.destination);
-            osc.start(t);
-            osc.stop(t + 0.2);
-          }
-        } catch (e) {}
-      }
-
-      function ouvir() {
-        if (palavraAtual && palavraAtual.es && palavraAtual.es.length > 0 && typeof falarEspanhol === 'function') {
-          falarEspanhol(palavraAtual.es[0]);
-        }
-      }
-
-      function limparTexto(txt) {
-        return (txt || '').normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w\s]/gi, '').toLowerCase().trim();
-      }
-
-      function conferirResposta(falado, opcoes) {
-        const f = limparTexto(falado);
-        if (!f) return false;
-        return opcoes.some(op => {
-          const c = limparTexto(op);
-          return f.includes(c) || c.includes(f);
-        });
-      }
-
-      function pararVoz() {
-        aguardandoVoz = false; sessaoAtiva = null; callbackVoz = null;
-        if (timerVoz) { clearTimeout(timerVoz); timerVoz = null; }
-      }
-
-      function iniciarVoz(fallback, cb) {
-        const atraso = Math.max(0, 1050 - (Date.now() - ultimoAceite));
-        sessaoCounter++;
-        const minhaSessao = sessaoCounter;
-        sessaoAtiva = minhaSessao;
-        aguardandoVoz = false;
-        callbackVoz = (txt) => {
-          if (!aguardandoVoz || sessaoAtiva !== minhaSessao) return;
-          const limpo = (txt || '').trim();
-          if (!limpo) return;
-          aguardandoVoz = false; sessaoAtiva = null; ultimoAceite = Date.now();
-          cb(limpo);
-        };
-        if (timerVoz) clearTimeout(timerVoz);
-        timerVoz = setTimeout(() => {
-          if (sessaoAtiva !== minhaSessao || !palavraAtual) return;
-          aguardandoVoz = true;
-          if (window.AppInventor) {
-            try { window.AppInventor.setWebViewString("OuvirVoz_" + Date.now()); } catch (e) {}
-            return;
-          }
-          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-          if (!SR) { setTimeout(() => { if (callbackVoz && palavraAtual) callbackVoz(fallback); }, 900); return; }
-          try {
-            const rec = new SR();
-            rec.lang = 'es-ES';
-            rec.onresult = (ev) => { if (callbackVoz) callbackVoz(ev.results[0][0].transcript); };
-            rec.onerror = () => { aguardandoVoz = false; };
-            rec.start();
-          } catch (e) { aguardandoVoz = false; }
-        }, atraso);
-      }
-
-      function iniciar() {
-        if (typeof DialogoMP3Aula6 !== 'undefined') DialogoMP3Aula6.parar();
-        document.getElementById('trMiniBtnStart').style.display = 'none';
-        document.getElementById('trMiniBtnHear').style.display = 'inline-block';
-        document.getElementById('trMiniBtnStop').style.display = 'inline-block';
-        emRepescagem = false; listaRepescagem = []; indiceAtual = 0;
-        proxima();
-      }
-
-      function parar() {
-        cancelAnimationFrame(idAnimacao); pararVoz(); palavraAtual = null;
-        stage().className = 'tr-mini-stage'; hintEl().style.display = 'none';
-        wordEl().style.transform = 'none'; wordEl().textContent = 'Pronto para Relembrar?';
-        counterEl().textContent = `0 / ${PALAVRAS.length}`;
-        document.getElementById('trMiniBtnStart').style.display = 'inline-block';
-        document.getElementById('trMiniBtnHear').style.display = 'none';
-        document.getElementById('trMiniBtnStop').style.display = 'none';
-        statusEl().textContent = 'Treino pausado.';
-      }
-
-      function proxima() {
-        stage().className = 'tr-mini-stage';
-        cancelAnimationFrame(idAnimacao);
-        const alvo = emRepescagem ? listaRepescagem : PALAVRAS;
-        counterEl().textContent = `${Math.min(indiceAtual + 1, alvo.length)} / ${alvo.length}${emRepescagem ? ' • Repescagem' : ''}`;
-        if (indiceAtual >= alvo.length) {
-          pararVoz(); hintEl().style.display = 'none';
-          if (!emRepescagem && listaRepescagem.length > 0) {
-            emRepescagem = true; indiceAtual = 0;
-            wordEl().style.transform = 'none'; wordEl().textContent = '🔁 Repescagem!';
-            statusEl().textContent = 'Revisando palavras pendentes...';
-            setTimeout(proxima, 1800);
-          } else {
-            wordEl().style.transform = 'none'; wordEl().textContent = '🎉 Treino Concluído!';
-            if (!concluidoUmaVez) {
-              concluidoUmaVez = true;
-              const xp = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
-              localStorage.setItem('faleandgo_xp', String(xp + 15));
-              if (typeof atualizarPlacarTopo === 'function') atualizarPlacarTopo();
-            }
-            statusEl().textContent = 'Excelente! Rodada concluída.';
-            document.getElementById('trMiniBtnStart').style.display = 'inline-block';
-            document.getElementById('trMiniBtnStart').textContent = '🔄 Treinar Novamente';
-            document.getElementById('trMiniBtnHear').style.display = 'none';
-            document.getElementById('trMiniBtnStop').style.display = 'none';
-          }
-          return;
-        }
-        palavraAtual = alvo[indiceAtual];
-        wordEl().textContent = palavraAtual.pt;
-        hintEl().style.display = emRepescagem ? 'block' : 'none';
-        if (emRepescagem) hintEl().textContent = `Dica: ${palavraAtual.es.join(' / ')}`;
-        posicaoX = stage().clientWidth;
-        wordEl().style.transform = `translateX(${posicaoX}px)`;
-        statusEl().textContent = emRepescagem ? '🔁 Repescagem! Fale em espanhol:' : '🎙️ Fale em espanhol:';
-        iniciarVoz(palavraAtual.es[0], (falado) => {
-          if (!palavraAtual) return;
-          if (conferirResposta(falado, palavraAtual.es)) acerto();
-          else erro(falado);
-        });
-        animar();
-      }
-
-      function animar() {
-        posicaoX -= VELOCIDADE;
-        wordEl().style.transform = `translateX(${posicaoX}px)`;
-        if (posicaoX + wordEl().offsetWidth < 0) erro('');
-        else idAnimacao = requestAnimationFrame(animar);
-      }
-
-      function acerto() {
-        cancelAnimationFrame(idAnimacao); pararVoz();
-        stage().className = 'tr-mini-stage tr-verde';
-        tocarSom('acerto');
-        statusEl().textContent = `✅ Isso mesmo! (${palavraAtual.es[0]})`;
-        indiceAtual++; palavraAtual = null;
-        setTimeout(proxima, 1000);
-      }
-
-      function erro(falado) {
-        cancelAnimationFrame(idAnimacao); pararVoz();
-        tocarSom('erro');
-        if (!emRepescagem) {
-          stage().className = 'tr-mini-stage tr-laranja';
-          if (palavraAtual && !listaRepescagem.includes(palavraAtual)) listaRepescagem.push(palavraAtual);
-          statusEl().textContent = falado ? `Ouvi "${falado}". Vai para a repescagem!` : 'Passou! Vai para a repescagem.';
-        } else {
-          stage().className = 'tr-mini-stage tr-vermelho';
-          statusEl().textContent = `Resp.: ${palavraAtual ? palavraAtual.es.join(' / ') : ''}`;
-        }
-        indiceAtual++; palavraAtual = null;
-        setTimeout(proxima, 1100);
-      }
-
-      return { iniciar, parar, ouvir, receberTextoVoz: (t) => aguardandoVoz && callbackVoz && callbackVoz(t) };
-    })();
-  </script>
-
-  <!-- =====================================================================
-       LÓGICA JAVASCRIPT CENTRAL (ÁUDIO, VOZ, EXERCÍCIOS E CONTROLE DA AULA)
-  ===================================================================== -->
-  <script>
-    const URL_AULAS_BASICAS = 'https://weyload.github.io/Fale-Tela-inicial/aulas_basicas.html';
-    const LESSON_ID = 'aula6_basica';
-    const concluidosSet = new Set();
-
-    let audioMp3Atual = null;
-    let sessaoVozCounter = 0;
-    let sessaoVozAtiva = null;
-    let aguardandoVoz = false;
-    let ouvindoCallback = null;
-    let timestampUltimoAceite = 0;
-    let timerVozGeral = null;
-    let sharedAudioCtx = null;
-
-    function obterTotalExercicios() {
-      return document.querySelectorAll('.ex-card, .trh-card, .msr1-card, .md6-card').length;
-    }
-
-    function obterAudioContext() {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return null;
-      if (!sharedAudioCtx) sharedAudioCtx = new AudioContextClass();
-      if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
-      return sharedAudioCtx;
-    }
-
-    function iniciarBaloesMascote() {
-      const observador = new IntersectionObserver((entradas, obs) => {
-        entradas.forEach((entrada) => {
-          if (entrada.isIntersecting) {
-            const elemento = entrada.target;
-            const texto = elemento.getAttribute('data-texto') || '';
-            let index = 0;
-            function digitar() {
-              if (index < texto.length) {
-                elemento.textContent += texto.charAt(index);
-                index++;
-                setTimeout(digitar, 28);
-              }
-            }
-            digitar();
-            obs.unobserve(elemento);
-          }
-        });
-      }, { threshold: 0.2 });
-      document.querySelectorAll('.typed-text').forEach((el) => observador.observe(el));
-    }
-
-    function atualizarPlacarTopo() {
-      const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
-      const total = obterTotalExercicios();
-      document.getElementById('xp-display').textContent = `⭐ ${xpAtual} XP`;
-      document.getElementById('progress-counter').textContent = total > 0
-        ? `${concluidosSet.size} / ${total} concluídos`
-        : `${concluidosSet.size} concluídos`;
-    }
-
-    function marcarExercicioConcluido(numEx, xpGanho = 10) {
-      const chave = String(numEx);
-      if (concluidosSet.has(chave)) return;
-      concluidosSet.add(chave);
-      const card = document.getElementById(`card-ex-${chave}`);
-      if (card) card.classList.add('completed');
-
-      const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
-      localStorage.setItem('faleandgo_xp', String(xpAtual + xpGanho));
-      atualizarPlacarTopo();
-      tocarSomAcerto();
-      checkCompletion();
-    }
-
-    function pararTodosAudios() {
-      if (typeof DialogoMP3Aula6 !== 'undefined') {
-        try { DialogoMP3Aula6.parar(); } catch (e) {}
-      }
-      if (audioMp3Atual) {
-        try { audioMp3Atual.pause(); audioMp3Atual.currentTime = 0; } catch (e) {}
-        audioMp3Atual = null;
-      }
-      if ('speechSynthesis' in window) {
-        try {
-          window.speechSynthesis.pause();
-          window.speechSynthesis.cancel();
-        } catch (e) {}
-      }
-      if (window.AppInventor) {
-        try { window.AppInventor.setWebViewString("PararVoz_" + Date.now()); } catch (e) {}
-      }
-    }
-
-    function limparMotoresAtivos() {
-      pararTodosAudios();
-      aguardandoVoz = false;
-      sessaoVozAtiva = null;
-      ouvindoCallback = null;
-      if (timerVozGeral) { clearTimeout(timerVozGeral); timerVozGeral = null; }
-    }
-
-    function falarEspanhol(texto) {
-      pararTodosAudios();
-      if (window.AppInventor) {
-        window.AppInventor.setWebViewString("Falar_" + texto);
-      } else if ('speechSynthesis' in window) {
-        const u = new SpeechSynthesisUtterance(texto);
-        u.lang = 'es-ES';
-        u.rate = 0.92;
-        window.speechSynthesis.speak(u);
-      }
-    }
-
-    function tocarSomAcerto() {
-      try {
-        const ctx = obterAudioContext();
-        if (!ctx) return;
-        const agora = ctx.currentTime;
-        [523.25, 783.99].forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.22, agora + i * 0.09);
-          gain.gain.exponentialRampToValueAtTime(0.0001, agora + i * 0.09 + 0.25);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(agora + i * 0.09);
-          osc.stop(agora + i * 0.09 + 0.25);
-        });
-      } catch (e) {}
-    }
-
-    function tocarSomErro() {
-      try {
-        const ctx = obterAudioContext();
-        if (!ctx) return;
-        const agora = ctx.currentTime;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(185, agora);
-        osc.frequency.linearRampToValueAtTime(140, agora + 0.18);
-        gain.gain.setValueAtTime(0.14, agora);
-        gain.gain.exponentialRampToValueAtTime(0.0001, agora + 0.2);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(agora);
-        osc.stop(agora + 0.2);
-      } catch (e) {}
-    }
-
-    function normalizarTexto(txt) {
-      return (txt || '').toLowerCase().trim()
-        .replace(/[¿?¡!.,;:]/g, '')
-        .replace(/[áéíóú]/g, m => ({ 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u' }[m]))
-        .replace(/ñ/g, 'n')
-        .replace(/\s+/g, ' ');
-    }
-
-    function iniciarEscutaUnificada(fallbackSimulado, callback) {
-      const agora = Date.now();
-      const atrasoSeguranca = Math.max(0, 1200 - (agora - timestampUltimoAceite));
-      sessaoVozCounter++;
-      const minhaSessao = sessaoVozCounter;
-      sessaoVozAtiva = minhaSessao;
-      aguardandoVoz = false;
-
-      ouvindoCallback = (textoRecebido) => {
-        if (!aguardandoVoz || sessaoVozAtiva !== minhaSessao) return;
-        const limpo = (textoRecebido || '').trim();
-        if (!limpo) return;
-        aguardandoVoz = false;
-        sessaoVozAtiva = null;
-        timestampUltimoAceite = Date.now();
-        callback(limpo);
-      };
-
-      if (timerVozGeral) clearTimeout(timerVozGeral);
-      timerVozGeral = setTimeout(() => {
-        if (sessaoVozAtiva !== minhaSessao) return;
-        aguardandoVoz = true;
-        if (window.AppInventor) {
-          window.AppInventor.setWebViewString("OuvirVoz_" + Date.now());
-          return;
-        }
-        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-        if (!SR) {
-          setTimeout(() => { if (ouvindoCallback) ouvindoCallback(fallbackSimulado); }, 700);
-          return;
-        }
-        const rec = new SR();
-        rec.lang = 'es-ES';
-        rec.onresult = (ev) => { if (ouvindoCallback) ouvindoCallback(ev.results[0][0].transcript); };
-        rec.onerror = () => { aguardandoVoz = false; };
-        rec.start();
-      }, atrasoSeguranca);
-    }
-
-    function receberTextoVoz(textoOuvido) {
-      const limpo = (textoOuvido || '').trim();
-      if (limpo && aguardandoVoz && ouvindoCallback) {
-        ouvindoCallback(limpo);
-      }
-    }
-
-    function verificarMultiplaEscolha(numEx, btn, acertou) {
-      const card = document.getElementById(`card-ex-${numEx}`);
-      if (acertou) {
-        btn.classList.add('correct');
-        if (card) card.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
-        marcarExercicioConcluido(numEx, 10);
-      } else {
-        btn.classList.add('wrong');
-        btn.disabled = true;
-        tocarSomErro();
-      }
-    }
-
-    function executarAperteEFale(numEx, palavraAlvo, fallback) {
-      const micBtn = document.getElementById(`mic-ex-${numEx}`);
-      const statusEl = document.getElementById(`status-ex-${numEx}`);
-      if (!micBtn || !statusEl) return;
-
-      micBtn.classList.add('listening');
-      statusEl.style.color = '#1b7f75';
-      statusEl.textContent = '🎙️ Ouvindo... Fale agora em espanhol!';
-
-      iniciarEscutaUnificada(fallback || palavraAlvo, (falado) => {
-        micBtn.classList.remove('listening');
-        const normFalado = normalizarTexto(falado);
-        const normAlvo = normalizarTexto(palavraAlvo);
-        const bateu = normFalado.includes(normAlvo) || (normAlvo.length >= 4 && normAlvo.includes(normFalado) && normFalado.length >= 3);
-
-        if (bateu) {
-          statusEl.style.color = '#1b7f75';
-          statusEl.textContent = `✅ Muito bem! ("${falado}")`;
-          marcarExercicioConcluido(numEx, 12);
-        } else {
-          statusEl.style.color = '#e63946';
-          statusEl.textContent = `Ouvi "${falado}". Toque no microfone e tente dizer "${palavraAlvo}"!`;
-          tocarSomErro();
-        }
-      });
-    }
-
-    function verificarDigitacao(numEx, respostasAceitas, fraseCompletaEs) {
-      const input = document.getElementById(`input-ex-${numEx}`);
-      const status = document.getElementById(`status-ex-${numEx}`);
-      if (!input || !status) return;
-      const digitado = normalizarTexto(input.value);
-
-      if (respostasAceitas.some(r => normalizarTexto(r) === digitado)) {
-        input.style.borderColor = '#2ec4b6';
-        input.disabled = true;
-        status.style.color = '#1b7f75';
-        status.textContent = `✅ Correto! "${fraseCompletaEs}"`;
-        falarEspanhol(fraseCompletaEs);
-        marcarExercicioConcluido(numEx, 12);
-      } else {
-        input.style.borderColor = '#e63946';
-        status.style.color = '#e63946';
-        status.textContent = 'Ops! Tente novamente.';
-        tocarSomErro();
-      }
-    }
-
-    const DADOS_PARES = {};
-    function inicializarMonteADupla(numEx) {
-      const lista = DADOS_PARES[numEx];
-      const container = document.getElementById(`pairs-ex-${numEx}`);
-      if (!container || !lista) return;
-      const esquerda = [...lista].sort(() => Math.random() - 0.5);
-      const direita = [...lista].sort(() => Math.random() - 0.5);
-
-      let selPt = null;
-      let selEs = null;
-      let combinados = 0;
-
-      container.innerHTML = `
-        <div class="pair-col" id="col-pt-${numEx}"><div class="pair-col-header">🇧🇷 PORTUGUÊS</div></div>
-        <div class="pair-col" id="col-es-${numEx}"><div class="pair-col-header">🇪🇸 ESPAÑOL</div></div>
-      `;
-
-      const colPt = document.getElementById(`col-pt-${numEx}`);
-      const colEs = document.getElementById(`col-es-${numEx}`);
-
-      esquerda.forEach(item => {
-        const btn = document.createElement('button');
-        btn.className = 'pair-btn';
-        btn.textContent = item.pt;
-        btn.dataset.val = item.es;
-        btn.onclick = () => {
-          colPt.querySelectorAll('.pair-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          selPt = btn;
-          checarPar();
-        };
-        colPt.appendChild(btn);
-      });
-
-      direita.forEach(item => {
-        const btn = document.createElement('button');
-        btn.className = 'pair-btn';
-        btn.textContent = item.es;
-        btn.dataset.val = item.es;
-        btn.onclick = () => {
-          colEs.querySelectorAll('.pair-btn').forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          selEs = btn;
-          checarPar();
-        };
-        colEs.appendChild(btn);
-      });
-
-      function checarPar() {
-        if (!selPt || !selEs) return;
-        if (selPt.dataset.val === selEs.dataset.val) {
-          const palavraEspanhol = selEs.dataset.val;
-          selPt.classList.remove('active');
-          selEs.classList.remove('active');
-          selPt.classList.add('matched');
-          selEs.classList.add('matched');
-          combinados++;
-          tocarSomAcerto();
-          setTimeout(() => falarEspanhol(palavraEspanhol.replace(/\.\.+/g, '')), 180);
-          if (combinados === lista.length) {
-            setTimeout(() => marcarExercicioConcluido(numEx, 15), 450);
-          }
-        } else {
-          const b1 = selPt, b2 = selEs;
-          b1.classList.add('wrong');
-          b2.classList.add('wrong');
-          tocarSomErro();
-          setTimeout(() => {
-            b1.classList.remove('wrong', 'active');
-            b2.classList.remove('wrong', 'active');
-          }, 450);
-        }
-        selPt = null;
-        selEs = null;
-      }
-    }
-
-    const DADOS_BATE_PAPO = {};
-    const escolhasBatePapo = {};
-
-    function renderizarBatePapo(numEx) {
-      const dados = DADOS_BATE_PAPO[numEx];
-      const slotsEl = document.getElementById(`slots-ex-${numEx}`);
-      const bankEl = document.getElementById(`bank-ex-${numEx}`);
-      if (!dados || !slotsEl || !bankEl) return;
-      if (!escolhasBatePapo[numEx]) escolhasBatePapo[numEx] = [];
-
-      slotsEl.innerHTML = escolhasBatePapo[numEx].length === 0
-        ? '<span style="font-size:12px; color:#94a3b8; font-weight:700;">Toque nas palavras abaixo para montar...</span>'
-        : escolhasBatePapo[numEx].map(idx => `<span class="word-chip selected">${dados.banco[idx]}</span>`).join('');
-
-      bankEl.innerHTML = dados.banco.map((palavra, idx) => {
-        const usada = escolhasBatePapo[numEx].includes(idx) ? 'used' : '';
-        return `<button class="word-chip ${usada}" onclick="selecionarPalavraChat(${numEx}, ${idx})">${palavra}</button>`;
-      }).join('');
-    }
-
-    function selecionarPalavraChat(numEx, idx) {
-      if (concluidosSet.has(String(numEx))) return;
-      if (!escolhasBatePapo[numEx]) escolhasBatePapo[numEx] = [];
-      escolhasBatePapo[numEx].push(idx);
-      renderizarBatePapo(numEx);
-    }
-
-    function limparBatePapo(numEx) {
-      if (concluidosSet.has(String(numEx))) return;
-      escolhasBatePapo[numEx] = [];
-      renderizarBatePapo(numEx);
-    }
-
-    function verificarBatePapo(numEx) {
-      if (concluidosSet.has(String(numEx))) return;
-      const dados = DADOS_BATE_PAPO[numEx];
-      if (!dados) return;
-      const montada = (escolhasBatePapo[numEx] || []).map(i => dados.banco[i]);
-      if (normalizarTexto(montada.join(' ')) === normalizarTexto(dados.correta.join(' '))) {
-        falarEspanhol(montada.join(' '));
-        marcarExercicioConcluido(numEx, 15);
-      } else {
-        tocarSomErro();
-      }
-    }
-
-    function confirmExit() {
-      const total = obterTotalExercicios();
-      if (total > 0 && concluidosSet.size < total) {
-        document.getElementById('exit-modal').classList.add('show');
-      } else {
-        voltarParaTrilha();
-      }
-    }
-
-    function closeExitModal() { document.getElementById('exit-modal').classList.remove('show'); }
-    function exitLesson() { limparMotoresAtivos(); voltarParaTrilha(); }
-
-    function checkCompletion() {
-      const total = obterTotalExercicios();
-      if (total > 0 && concluidosSet.size >= total) {
-        const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
-        localStorage.setItem('faleandgo_xp', String(xpAtual + 120));
-        atualizarPlacarTopo();
-        marcarAulaConcluida();
-        setTimeout(() => {
-          playVictorySound();
-          document.getElementById('victory-modal').classList.add('show');
-        }, 550);
-      }
-    }
-
-    function marcarAulaConcluida() {
-      const concluidas = JSON.parse(localStorage.getItem('faleandgo_completed_lessons') || '[]');
-      if (!concluidas.includes(LESSON_ID)) concluidas.push(LESSON_ID);
-      if (!concluidas.includes('aula6')) concluidas.push('aula6');
-      localStorage.setItem('faleandgo_completed_lessons', JSON.stringify(concluidas));
-      let streak = parseInt(localStorage.getItem('faleandgo_streak') || '1', 10);
-      localStorage.setItem('faleandgo_streak', String(streak + 1));
-    }
-
-    function playVictorySound() {
-      try {
-        const ctx = obterAudioContext();
-        if (!ctx) return;
-        const agora = ctx.currentTime;
-        [261.63, 329.63, 392.00, 523.25, 659.25].forEach((freq, index) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          osc.frequency.value = freq;
-          gain.gain.setValueAtTime(0.28, agora + index * 0.11);
-          gain.gain.exponentialRampToValueAtTime(0.0001, agora + index * 0.11 + 0.45);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(agora + index * 0.11);
-          osc.stop(agora + index * 0.11 + 0.45);
-        });
-      } catch (e) {}
-    }
-
-    function voltarParaTrilha() {
-      limparMotoresAtivos();
-      if (document.referrer && document.referrer.includes('weyload.github.io') && document.referrer !== window.location.href) {
-        window.location.href = document.referrer;
-      } else {
-        window.location.href = URL_AULAS_BASICAS;
-      }
-    }
-
-    document.addEventListener('visibilitychange', () => { if (document.hidden) limparMotoresAtivos(); });
-    window.addEventListener('pagehide', limparMotoresAtivos);
-    document.addEventListener('pointerdown', () => obterAudioContext(), { once: true });
-
-    (function initAula6() {
-      const visitadas = JSON.parse(localStorage.getItem('faleandgo_visited_lessons') || '[]');
-      if (!visitadas.includes(LESSON_ID)) {
-        visitadas.push(LESSON_ID);
-        localStorage.setItem('faleandgo_visited_lessons', JSON.stringify(visitadas));
-      }
-      iniciarBaloesMascote();
-      atualizarPlacarTopo();
-    })();
-  </script>
+</div>
+
+<!-- =====================================================================
+        ETAPA 2 • COLE AQUI OS EXERCÍCIOS DA ETAPA 2
+   ===================================================================== -->
+<div class="stage-divider">
+<span>ETAPA 2 • FAMÍLIA, HORÁRIOS E OBJETOS</span>
+<span class="stage-progress-tag" id="sec-count-1">Etapa 2</span>
+</div>
+
+<!-- MASCOTE À DIREITA -->
+<div class="mascot-section-right">
+<div class="speech-bubble-right">
+<span class="typed-text" data-texto="Repare como mediodía e medianoche ajudam a situar a rotina durante o dia e à noite!"></span><span class="cursor"></span>
+</div>
+<img class="capybara-avatar-right" src="cap_vareta_livro_ladoesquerdo.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/cap_vareta_livro_ladoesquerdo.png';">
+</div>
+
+<!-- =====================================================================
+        ETAPA 3 • COLE AQUI OS EXERCÍCIOS DA ETAPA 3
+   ===================================================================== -->
+<div class="stage-divider">
+<span>ETAPA 3 • PRÁTICA DE FALA, ESCUTA E MONTAGEM</span>
+<span class="stage-progress-tag" id="sec-count-2">Etapa 3</span>
+</div>
+
+</div>
+
+<!-- MODAL DE VITÓRIA -->
+<div id="victory-modal" class="modal-overlay">
+<div class="modal-box">
+<div style="font-size: 60px;">🏆</div>
+<div style="font-size: 26px; font-weight: 900; color: #2ec4b6; margin-top: 10px;">¡Excelente Trabajo!</div>
+<p style="font-size: 14px; font-weight: 700; color: #6c757d; margin-top: 8px;">
+Você completou os exercícios da Aula 6!
+</p>
+<div style="margin-top: 15px; background: #eef4f8; padding: 12px; border-radius: 12px; font-weight: 800; color: #ffb703;">
+🌟 +120 XP Ganhos | Progresso Salvo
+</div>
+<button class="btn-continue" onclick="voltarParaTrilha()">Voltar para a Trilha</button>
+</div>
+</div>
+
+<!-- MODAL DE CONFIRMAÇÃO DE SAÍDA -->
+<div id="exit-modal" class="modal-overlay">
+<div class="modal-box">
+<div style="font-size: 40px; margin-bottom: 10px;">⚠️</div>
+<div class="modal-title">Ainda há exercícios incompletos!</div>
+<div class="modal-desc">Deseja terminar depois? Seu progresso atual ficará salvo.</div>
+<div style="display: flex; gap: 10px; width: 100%; margin-top: 15px;">
+<button class="btn-secondary" onclick="closeExitModal()">Não, continuar</button>
+<button class="btn-primary" onclick="exitLesson()">Sim, sair</button>
+</div>
+</div>
+</div>
+
+<!-- =====================================================================
+      DIÁLOGO MP3 SEPARADO POR FALA (aula6_fala1.mp3, aula6_fala2.mp3, aula6_fala3.mp3)
+ ===================================================================== -->
+<script>
+const DialogoMP3Aula6 = (() => {
+const BASE_URL = 'https://weyload.github.io/Fale-Tela-inicial/';
+const FALAS = [
+{ id: 0, arquivo: BASE_URL + 'aula6_fala1.mp3' },
+{ id: 1, arquivo: BASE_URL + 'aula6_fala2.mp3' },
+{ id: 2, arquivo: BASE_URL + 'aula6_fala3.mp3' }
+];
+
+let player = null;
+let filaAtiva = false;
+let indiceAtual = -1;
+let parandoInternamente = false;
+
+function limparDestaques() {
+document.querySelectorAll('#blocoDialogoAula6 .dialogue-line').forEach((el) => {
+el.classList.remove('falando-agora');
+});
+}
+
+function atualizarBotoes() {
+const btnAll = document.getElementById('btnPlayAllDialogo');
+const btnStop = document.getElementById('btnStopDialogo');
+const tocando = !!(player && !player.paused);
+
+if (btnAll) {
+btnAll.classList.toggle('playing', filaAtiva || tocando);
+btnAll.textContent = (filaAtiva || tocando) ? '⏸️ Tocando...' : '▶️ Ouvir tudo';
+}
+if (btnStop) {
+btnStop.disabled = !(filaAtiva || tocando);
+}
+}
+
+function pararOutrosMotoresSemLoop() {
+if (typeof audioMp3Atual !== 'undefined' && audioMp3Atual && audioMp3Atual !== player) {
+try {
+audioMp3Atual.pause();
+audioMp3Atual.currentTime = 0;
+} catch (e) {}
+audioMp3Atual = null;
+}
+if ('speechSynthesis' in window) {
+try {
+window.speechSynthesis.pause();
+window.speechSynthesis.cancel();
+} catch (e) {}
+}
+if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+try { window.AppInventor.setWebViewString('PararVoz_' + Date.now()); } catch (e) {}
+}
+}
+
+function parar() {
+filaAtiva = false;
+indiceAtual = -1;
+limparDestaques();
+
+if (player) {
+parandoInternamente = true;
+try {
+player.onended = null;
+player.onerror = null;
+player.pause();
+player.currentTime = 0;
+} catch (e) {}
+player = null;
+parandoInternamente = false;
+}
+
+if (typeof audioMp3Atual !== 'undefined') {
+audioMp3Atual = null;
+}
+
+atualizarBotoes();
+}
+
+function reproduzirIndice(idx, emSequencia) {
+if (idx < 0 || idx >= FALAS.length) {
+parar();
+return;
+}
+
+const estaTocandoMesmaFala = !!(player && !player.paused && indiceAtual === idx && !emSequencia);
+pararOutrosMotoresSemLoop();
+parar();
+
+// Se clicou na fala que já estava tocando sozinha, para o áudio
+if (estaTocandoMesmaFala) {
+return;
+}
+
+filaAtiva = Boolean(emSequencia);
+indiceAtual = idx;
+
+limparDestaques();
+const row = document.getElementById(`fala-row-${idx}`);
+if (row) row.classList.add('falando-agora');
+
+const audio = new Audio(FALAS[idx].arquivo);
+player = audio;
+
+if (typeof audioMp3Atual !== 'undefined') {
+audioMp3Atual = audio;
+}
+
+audio.onended = () => {
+if (parandoInternamente || player !== audio) return;
+const continuarFila = filaAtiva;
+const proximoIdx = idx + 1;
+limparDestaques();
+
+if (continuarFila && proximoIdx < FALAS.length) {
+reproduzirIndice(proximoIdx, true);
+} else {
+parar();
+}
+};
+
+audio.onerror = () => {
+if (parandoInternamente || player !== audio) return;
+const continuarFila = filaAtiva;
+const proximoIdx = idx + 1;
+limparDestaques();
+
+if (continuarFila && proximoIdx < FALAS.length) {
+reproduzirIndice(proximoIdx, true);
+} else {
+parar();
+}
+};
+
+atualizarBotoes();
+
+const promessaPlay = audio.play();
+if (promessaPlay && typeof promessaPlay.catch === 'function') {
+promessaPlay.catch(() => {
+if (!parandoInternamente && player === audio) {
+parar();
+}
+});
+}
+}
+
+function tocarFala(idx) {
+reproduzirIndice(idx, false);
+}
+
+function tocarTudo() {
+if (filaAtiva || (player && !player.paused)) {
+parar();
+return;
+}
+reproduzirIndice(0, true);
+}
+
+return { tocarFala, tocarTudo, parar };
+})();
+</script>
+
+<!-- =====================================================================
+      MINI TREINO RÁPIDO ENCAPSULADO (20 PALAVRAS)
+ ===================================================================== -->
+<script>
+const TreinoRapidoMini = (() => {
+const PALAVRAS = [
+{"pt": "Olá", "es": ["hola"]},
+{"pt": "Obrigado", "es": ["gracias"]},
+{"pt": "Nome", "es": ["nombre"]},
+{"pt": "Prazer", "es": ["placer", "gusto", "mucho gusto"]},
+{"pt": "Conhecer", "es": ["conocer"]},
+{"pt": "Você", "es": ["tú", "tu", "usted"]},
+{"pt": "Noite", "es": ["noche"]},
+{"pt": "Dia", "es": ["día", "dia"]},
+{"pt": "Manhã", "es": ["mañana"]},
+{"pt": "Delicioso", "es": ["delicioso", "deliciosa", "rico"]},
+{"pt": "Preciso", "es": ["necesito"]},
+{"pt": "Garfo", "es": ["tenedor"]},
+{"pt": "Colher", "es": ["cuchara"]},
+{"pt": "Copo", "es": ["vaso", "copa"]},
+{"pt": "Faca", "es": ["cuchillo"]},
+{"pt": "Gostaria", "es": ["me gustaría", "quisiera"]},
+{"pt": "Licença", "es": ["permiso", "con permiso", "disculpa"]},
+{"pt": "Sapato", "es": ["zapato", "zapatos"]},
+{"pt": "Perdão", "es": ["perdón", "disculpa", "lo siento"]},
+{"pt": "Banheiro", "es": ["baño", "aseo", "servicio"]}
+];
+
+const VELOCIDADE = 1.35;
+let listaRepescagem = [], emRepescagem = false, indiceAtual = 0, palavraAtual = null, posicaoX = 0, idAnimacao = null, concluidoUmaVez = false;
+let sessaoCounter = 0, sessaoAtiva = null, aguardandoVoz = false, callbackVoz = null, ultimoAceite = 0, timerVoz = null, audioCtx = null;
+
+const stage = () => document.getElementById('trMiniStage');
+const wordEl = () => document.getElementById('trMiniWord');
+const hintEl = () => document.getElementById('trMiniHint');
+const statusEl = () => document.getElementById('trMiniStatus');
+const counterEl = () => document.getElementById('trMiniCounter');
+
+function tocarSom(tipo) {
+try {
+const Ctx = window.AudioContext || window.webkitAudioContext;
+if (!Ctx) return;
+if (!audioCtx) audioCtx = new Ctx();
+if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+const t = audioCtx.currentTime;
+if (tipo === 'acerto') {
+[523.25, 783.99].forEach((freq, i) => {
+const osc = audioCtx.createOscillator();
+const g = audioCtx.createGain();
+osc.type = 'sine';
+osc.frequency.value = freq;
+g.gain.setValueAtTime(0.18, t + i * 0.08);
+g.gain.exponentialRampToValueAtTime(0.0001, t + i * 0.08 + 0.2);
+osc.connect(g);
+g.connect(audioCtx.destination);
+osc.start(t + i * 0.08);
+osc.stop(t + i * 0.08 + 0.2);
+});
+} else {
+const osc = audioCtx.createOscillator();
+const g = audioCtx.createGain();
+osc.type = 'sawtooth';
+osc.frequency.setValueAtTime(185, t);
+osc.frequency.linearRampToValueAtTime(135, t + 0.18);
+g.gain.setValueAtTime(0.13, t);
+g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+osc.connect(g);
+g.connect(audioCtx.destination);
+osc.start(t);
+osc.stop(t + 0.2);
+}
+} catch (e) {}
+}
+
+function ouvir() {
+if (palavraAtual && palavraAtual.es && palavraAtual.es.length > 0 && typeof falarEspanhol === 'function') {
+falarEspanhol(palavraAtual.es[0]);
+}
+}
+
+function limparTexto(txt) {
+return (txt || '').normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^\w\s]/gi, '').toLowerCase().trim();
+}
+
+function conferirResposta(falado, opcoes) {
+const f = limparTexto(falado);
+if (!f) return false;
+return opcoes.some(op => {
+const c = limparTexto(op);
+return f.includes(c) || c.includes(f);
+});
+}
+
+function pararVoz() {
+aguardandoVoz = false; sessaoAtiva = null; callbackVoz = null;
+if (timerVoz) { clearTimeout(timerVoz); timerVoz = null; }
+}
+
+function iniciarVoz(fallback, cb) {
+const atraso = Math.max(0, 1050 - (Date.now() - ultimoAceite));
+sessaoCounter++;
+const minhaSessao = sessaoCounter;
+sessaoAtiva = minhaSessao;
+aguardandoVoz = false;
+callbackVoz = (txt) => {
+if (!aguardandoVoz || sessaoAtiva !== minhaSessao) return;
+const limpo = (txt || '').trim();
+if (!limpo) return;
+aguardandoVoz = false; sessaoAtiva = null; ultimoAceite = Date.now();
+cb(limpo);
+};
+if (timerVoz) clearTimeout(timerVoz);
+timerVoz = setTimeout(() => {
+if (sessaoAtiva !== minhaSessao || !palavraAtual) return;
+aguardandoVoz = true;
+if (window.AppInventor) {
+try { window.AppInventor.setWebViewString("OuvirVoz_" + Date.now()); } catch (e) {}
+return;
+}
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SR) { setTimeout(() => { if (callbackVoz && palavraAtual) callbackVoz(fallback); }, 900); return; }
+try {
+const rec = new SR();
+rec.lang = 'es-ES';
+rec.onresult = (ev) => { if (callbackVoz) callbackVoz(ev.results[0][0].transcript); };
+rec.onerror = () => { aguardandoVoz = false; };
+rec.start();
+} catch (e) { aguardandoVoz = false; }
+}, atraso);
+}
+
+function iniciar() {
+if (typeof DialogoMP3Aula6 !== 'undefined') DialogoMP3Aula6.parar();
+document.getElementById('trMiniBtnStart').style.display = 'none';
+document.getElementById('trMiniBtnHear').style.display = 'inline-block';
+document.getElementById('trMiniBtnStop').style.display = 'inline-block';
+emRepescagem = false; listaRepescagem = []; indiceAtual = 0;
+proxima();
+}
+
+function parar() {
+cancelAnimationFrame(idAnimacao); pararVoz(); palavraAtual = null;
+stage().className = 'tr-mini-stage'; hintEl().style.display = 'none';
+wordEl().style.transform = 'none'; wordEl().textContent = 'Pronto para Relembrar?';
+counterEl().textContent = `0 / ${PALAVRAS.length}`;
+document.getElementById('trMiniBtnStart').style.display = 'inline-block';
+document.getElementById('trMiniBtnHear').style.display = 'none';
+document.getElementById('trMiniBtnStop').style.display = 'none';
+statusEl().textContent = 'Treino pausado.';
+}
+
+function proxima() {
+stage().className = 'tr-mini-stage';
+cancelAnimationFrame(idAnimacao);
+const alvo = emRepescagem ? listaRepescagem : PALAVRAS;
+counterEl().textContent = `${Math.min(indiceAtual + 1, alvo.length)} / ${alvo.length}${emRepescagem ? ' • Repescagem' : ''}`;
+if (indiceAtual >= alvo.length) {
+pararVoz(); hintEl().style.display = 'none';
+if (!emRepescagem && listaRepescagem.length > 0) {
+emRepescagem = true; indiceAtual = 0;
+wordEl().style.transform = 'none'; wordEl().textContent = '🔁 Repescagem!';
+statusEl().textContent = 'Revisando palavras pendentes...';
+setTimeout(proxima, 1800);
+} else {
+wordEl().style.transform = 'none'; wordEl().textContent = '🎉 Treino Concluído!';
+if (!concluidoUmaVez) {
+concluidoUmaVez = true;
+const xp = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+localStorage.setItem('faleandgo_xp', String(xp + 15));
+if (typeof atualizarPlacarTopo === 'function') atualizarPlacarTopo();
+}
+statusEl().textContent = 'Excelente! Rodada concluída.';
+document.getElementById('trMiniBtnStart').style.display = 'inline-block';
+document.getElementById('trMiniBtnStart').textContent = '🔄 Treinar Novamente';
+document.getElementById('trMiniBtnHear').style.display = 'none';
+document.getElementById('trMiniBtnStop').style.display = 'none';
+}
+return;
+}
+palavraAtual = alvo[indiceAtual];
+wordEl().textContent = palavraAtual.pt;
+hintEl().style.display = emRepescagem ? 'block' : 'none';
+if (emRepescagem) hintEl().textContent = `Dica: ${palavraAtual.es.join(' / ')}`;
+posicaoX = stage().clientWidth;
+wordEl().style.transform = `translateX(${posicaoX}px)`;
+statusEl().textContent = emRepescagem ? '🔁 Repescagem! Fale em espanhol:' : '🎙️ Fale em espanhol:';
+iniciarVoz(palavraAtual.es[0], (falado) => {
+if (!palavraAtual) return;
+if (conferirResposta(falado, palavraAtual.es)) acerto();
+else erro(falado);
+});
+animar();
+}
+
+function animar() {
+posicaoX -= VELOCIDADE;
+wordEl().style.transform = `translateX(${posicaoX}px)`;
+if (posicaoX + wordEl().offsetWidth < 0) erro('');
+else idAnimacao = requestAnimationFrame(animar);
+}
+
+function acerto() {
+cancelAnimationFrame(idAnimacao); pararVoz();
+stage().className = 'tr-mini-stage tr-verde';
+tocarSom('acerto');
+statusEl().textContent = `✅ Isso mesmo! (${palavraAtual.es[0]})`;
+indiceAtual++; palavraAtual = null;
+setTimeout(proxima, 1000);
+}
+
+function erro(falado) {
+cancelAnimationFrame(idAnimacao); pararVoz();
+tocarSom('erro');
+if (!emRepescagem) {
+stage().className = 'tr-mini-stage tr-laranja';
+if (palavraAtual && !listaRepescagem.includes(palavraAtual)) listaRepescagem.push(palavraAtual);
+statusEl().textContent = falado ? `Ouvi "${falado}". Vai para a repescagem!` : 'Passou! Vai para a repescagem.';
+} else {
+stage().className = 'tr-mini-stage tr-vermelho';
+statusEl().textContent = `Resp.: ${palavraAtual ? palavraAtual.es.join(' / ') : ''}`;
+}
+indiceAtual++; palavraAtual = null;
+setTimeout(proxima, 1100);
+}
+
+return { iniciar, parar, ouvir, receberTextoVoz: (t) => aguardandoVoz && callbackVoz && callbackVoz(t) };
+})();
+</script>
+
+<!-- =====================================================================
+      LÓGICA JAVASCRIPT CENTRAL (ÁUDIO, VOZ, EXERCÍCIOS E CONTROLE DA AULA)
+ ===================================================================== -->
+<script>
+const URL_AULAS_BASICAS = 'https://weyload.github.io/Fale-Tela-inicial/aulas_basicas.html';
+const LESSON_ID = 'aula6_basica';
+const concluidosSet = new Set();
+
+let audioMp3Atual = null;
+let sessaoVozCounter = 0;
+let sessaoVozAtiva = null;
+let aguardandoVoz = false;
+let ouvindoCallback = null;
+let timestampUltimoAceite = 0;
+let timerVozGeral = null;
+let sharedAudioCtx = null;
+
+function obterTotalExercicios() {
+return document.querySelectorAll('.ex-card, .trh-card, .msr1-card, .md6-card').length;
+}
+
+function obterAudioContext() {
+const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+if (!AudioContextClass) return null;
+if (!sharedAudioCtx) sharedAudioCtx = new AudioContextClass();
+if (sharedAudioCtx.state === 'suspended') sharedAudioCtx.resume().catch(() => {});
+return sharedAudioCtx;
+}
+
+function iniciarBaloesMascote() {
+const observador = new IntersectionObserver((entradas, obs) => {
+entradas.forEach((entrada) => {
+if (entrada.isIntersecting) {
+const elemento = entrada.target;
+const texto = elemento.getAttribute('data-texto') || '';
+let index = 0;
+function digitar() {
+if (index < texto.length) {
+elemento.textContent += texto.charAt(index);
+index++;
+setTimeout(digitar, 28);
+}
+}
+digitar();
+obs.unobserve(elemento);
+}
+});
+}, { threshold: 0.2 });
+document.querySelectorAll('.typed-text').forEach((el) => observador.observe(el));
+}
+
+function atualizarPlacarTopo() {
+const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+const total = obterTotalExercicios();
+document.getElementById('xp-display').textContent = `⭐ ${xpAtual} XP`;
+document.getElementById('progress-counter').textContent = total > 0
+? `${concluidosSet.size} / ${total} concluídos`
+: `${concluidosSet.size} concluídos`;
+}
+
+function marcarExercicioConcluido(numEx, xpGanho = 10) {
+const chave = String(numEx);
+if (concluidosSet.has(chave)) return;
+concluidosSet.add(chave);
+const card = document.getElementById(`card-ex-${chave}`);
+if (card) card.classList.add('completed');
+
+const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+localStorage.setItem('faleandgo_xp', String(xpAtual + xpGanho));
+atualizarPlacarTopo();
+tocarSomAcerto();
+checkCompletion();
+}
+
+function pararTodosAudios() {
+if (typeof DialogoMP3Aula6 !== 'undefined') {
+try { DialogoMP3Aula6.parar(); } catch (e) {}
+}
+if (audioMp3Atual) {
+try { audioMp3Atual.pause(); audioMp3Atual.currentTime = 0; } catch (e) {}
+audioMp3Atual = null;
+}
+if ('speechSynthesis' in window) {
+try {
+window.speechSynthesis.pause();
+window.speechSynthesis.cancel();
+} catch (e) {}
+}
+if (window.AppInventor) {
+try { window.AppInventor.setWebViewString("PararVoz_" + Date.now()); } catch (e) {}
+}
+}
+
+function limparMotoresAtivos() {
+pararTodosAudios();
+aguardandoVoz = false;
+sessaoVozAtiva = null;
+ouvindoCallback = null;
+if (timerVozGeral) { clearTimeout(timerVozGeral); timerVozGeral = null; }
+}
+
+function falarEspanhol(texto) {
+pararTodosAudios();
+if (window.AppInventor) {
+window.AppInventor.setWebViewString("Falar_" + texto);
+} else if ('speechSynthesis' in window) {
+const u = new SpeechSynthesisUtterance(texto);
+u.lang = 'es-ES';
+u.rate = 0.92;
+window.speechSynthesis.speak(u);
+}
+}
+
+function tocarSomAcerto() {
+try {
+const ctx = obterAudioContext();
+if (!ctx) return;
+const agora = ctx.currentTime;
+[523.25, 783.99].forEach((freq, i) => {
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = 'sine';
+osc.frequency.value = freq;
+gain.gain.setValueAtTime(0.22, agora + i * 0.09);
+gain.gain.exponentialRampToValueAtTime(0.0001, agora + i * 0.09 + 0.25);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(agora + i * 0.09);
+osc.stop(agora + i * 0.09 + 0.25);
+});
+} catch (e) {}
+}
+
+function tocarSomErro() {
+try {
+const ctx = obterAudioContext();
+if (!ctx) return;
+const agora = ctx.currentTime;
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = 'sawtooth';
+osc.frequency.setValueAtTime(185, agora);
+osc.frequency.linearRampToValueAtTime(140, agora + 0.18);
+gain.gain.setValueAtTime(0.14, agora);
+gain.gain.exponentialRampToValueAtTime(0.0001, agora + 0.2);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(agora);
+osc.stop(agora + 0.2);
+} catch (e) {}
+}
+
+function normalizarTexto(txt) {
+return (txt || '').toLowerCase().trim()
+.replace(/[¿?¡!.,;:]/g, '')
+.replace(/[áéíóú]/g, m => ({ 'á': 'a', 'é': 'e', 'í': 'i', 'ó': 'o', 'ú': 'u' }[m]))
+.replace(/ñ/g, 'n')
+.replace(/\s+/g, ' ');
+}
+
+function iniciarEscutaUnificada(fallbackSimulado, callback) {
+const agora = Date.now();
+const atrasoSeguranca = Math.max(0, 1200 - (agora - timestampUltimoAceite));
+sessaoVozCounter++;
+const minhaSessao = sessaoVozCounter;
+sessaoVozAtiva = minhaSessao;
+aguardandoVoz = false;
+
+ouvindoCallback = (textoRecebido) => {
+if (!aguardandoVoz || sessaoVozAtiva !== minhaSessao) return;
+const limpo = (textoRecebido || '').trim();
+if (!limpo) return;
+aguardandoVoz = false;
+sessaoVozAtiva = null;
+timestampUltimoAceite = Date.now();
+callback(limpo);
+};
+
+if (timerVozGeral) clearTimeout(timerVozGeral);
+timerVozGeral = setTimeout(() => {
+if (sessaoVozAtiva !== minhaSessao) return;
+aguardandoVoz = true;
+if (window.AppInventor) {
+window.AppInventor.setWebViewString("OuvirVoz_" + Date.now());
+return;
+}
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SR) {
+setTimeout(() => { if (ouvindoCallback) ouvindoCallback(fallbackSimulado); }, 700);
+return;
+}
+const rec = new SR();
+rec.lang = 'es-ES';
+rec.onresult = (ev) => { if (ouvindoCallback) ouvindoCallback(ev.results[0][0].transcript); };
+rec.onerror = () => { aguardandoVoz = false; };
+rec.start();
+}, atrasoSeguranca);
+}
+
+function receberTextoVoz(textoOuvido) {
+const limpo = (textoOuvido || '').trim();
+if (limpo && aguardandoVoz && ouvindoCallback) {
+ouvindoCallback(limpo);
+}
+}
+
+function verificarMultiplaEscolha(numEx, btn, acertou) {
+const card = document.getElementById(`card-ex-${numEx}`);
+if (acertou) {
+btn.classList.add('correct');
+if (card) card.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+marcarExercicioConcluido(numEx, 10);
+} else {
+btn.classList.add('wrong');
+btn.disabled = true;
+tocarSomErro();
+}
+}
+
+function executarAperteEFale(numEx, palavraAlvo, fallback) {
+const micBtn = document.getElementById(`mic-ex-${numEx}`);
+const statusEl = document.getElementById(`status-ex-${numEx}`);
+if (!micBtn || !statusEl) return;
+
+micBtn.classList.add('listening');
+statusEl.style.color = '#1b7f75';
+statusEl.textContent = '🎙️ Ouvindo... Fale agora em espanhol!';
+
+iniciarEscutaUnificada(fallback || palavraAlvo, (falado) => {
+micBtn.classList.remove('listening');
+const normFalado = normalizarTexto(falado);
+const normAlvo = normalizarTexto(palavraAlvo);
+const bateu = normFalado.includes(normAlvo) || (normAlvo.length >= 4 && normAlvo.includes(normFalado) && normFalado.length >= 3);
+
+if (bateu) {
+statusEl.style.color = '#1b7f75';
+statusEl.textContent = `✅ Muito bem! ("${falado}")`;
+marcarExercicioConcluido(numEx, 12);
+} else {
+statusEl.style.color = '#e63946';
+statusEl.textContent = `Ouvi "${falado}". Toque no microfone e tente dizer "${palavraAlvo}"!`;
+tocarSomErro();
+}
+});
+}
+
+function verificarDigitacao(numEx, respostasAceitas, fraseCompletaEs) {
+const input = document.getElementById(`input-ex-${numEx}`);
+const status = document.getElementById(`status-ex-${numEx}`);
+if (!input || !status) return;
+const digitado = normalizarTexto(input.value);
+
+if (respostasAceitas.some(r => normalizarTexto(r) === digitado)) {
+input.style.borderColor = '#2ec4b6';
+input.disabled = true;
+status.style.color = '#1b7f75';
+status.textContent = `✅ Correto! "${fraseCompletaEs}"`;
+falarEspanhol(fraseCompletaEs);
+marcarExercicioConcluido(numEx, 12);
+} else {
+input.style.borderColor = '#e63946';
+status.style.color = '#e63946';
+status.textContent = 'Ops! Tente novamente.';
+tocarSomErro();
+}
+}
+
+const DADOS_PARES = {};
+function inicializarMonteADupla(numEx) {
+const lista = DADOS_PARES[numEx];
+const container = document.getElementById(`pairs-ex-${numEx}`);
+if (!container || !lista) return;
+const esquerda = [...lista].sort(() => Math.random() - 0.5);
+const direita = [...lista].sort(() => Math.random() - 0.5);
+
+let selPt = null;
+let selEs = null;
+let combinados = 0;
+
+container.innerHTML = `
+       <div class="pair-col" id="col-pt-${numEx}"><div class="pair-col-header">🇧🇷 PORTUGUÊS</div></div>
+       <div class="pair-col" id="col-es-${numEx}"><div class="pair-col-header">🇪🇸 ESPAÑOL</div></div>
+     `;
+
+const colPt = document.getElementById(`col-pt-${numEx}`);
+const colEs = document.getElementById(`col-es-${numEx}`);
+
+esquerda.forEach(item => {
+const btn = document.createElement('button');
+btn.className = 'pair-btn';
+btn.textContent = item.pt;
+btn.dataset.val = item.es;
+btn.onclick = () => {
+colPt.querySelectorAll('.pair-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+selPt = btn;
+checarPar();
+};
+colPt.appendChild(btn);
+});
+
+direita.forEach(item => {
+const btn = document.createElement('button');
+btn.className = 'pair-btn';
+btn.textContent = item.es;
+btn.dataset.val = item.es;
+btn.onclick = () => {
+colEs.querySelectorAll('.pair-btn').forEach(b => b.classList.remove('active'));
+btn.classList.add('active');
+selEs = btn;
+checarPar();
+};
+colEs.appendChild(btn);
+});
+
+function checarPar() {
+if (!selPt || !selEs) return;
+if (selPt.dataset.val === selEs.dataset.val) {
+const palavraEspanhol = selEs.dataset.val;
+selPt.classList.remove('active');
+selEs.classList.remove('active');
+selPt.classList.add('matched');
+selEs.classList.add('matched');
+combinados++;
+tocarSomAcerto();
+setTimeout(() => falarEspanhol(palavraEspanhol.replace(/\.\.+/g, '')), 180);
+if (combinados === lista.length) {
+setTimeout(() => marcarExercicioConcluido(numEx, 15), 450);
+}
+} else {
+const b1 = selPt, b2 = selEs;
+b1.classList.add('wrong');
+b2.classList.add('wrong');
+tocarSomErro();
+setTimeout(() => {
+b1.classList.remove('wrong', 'active');
+b2.classList.remove('wrong', 'active');
+}, 450);
+}
+selPt = null;
+selEs = null;
+}
+}
+
+const DADOS_BATE_PAPO = {};
+const escolhasBatePapo = {};
+
+function renderizarBatePapo(numEx) {
+const dados = DADOS_BATE_PAPO[numEx];
+const slotsEl = document.getElementById(`slots-ex-${numEx}`);
+const bankEl = document.getElementById(`bank-ex-${numEx}`);
+if (!dados || !slotsEl || !bankEl) return;
+if (!escolhasBatePapo[numEx]) escolhasBatePapo[numEx] = [];
+
+slotsEl.innerHTML = escolhasBatePapo[numEx].length === 0
+? '<span style="font-size:12px; color:#94a3b8; font-weight:700;">Toque nas palavras abaixo para montar...</span>'
+: escolhasBatePapo[numEx].map(idx => `<span class="word-chip selected">${dados.banco[idx]}</span>`).join('');
+
+bankEl.innerHTML = dados.banco.map((palavra, idx) => {
+const usada = escolhasBatePapo[numEx].includes(idx) ? 'used' : '';
+return `<button class="word-chip ${usada}" onclick="selecionarPalavraChat(${numEx}, ${idx})">${palavra}</button>`;
+}).join('');
+}
+
+function selecionarPalavraChat(numEx, idx) {
+if (concluidosSet.has(String(numEx))) return;
+if (!escolhasBatePapo[numEx]) escolhasBatePapo[numEx] = [];
+escolhasBatePapo[numEx].push(idx);
+renderizarBatePapo(numEx);
+}
+
+function limparBatePapo(numEx) {
+if (concluidosSet.has(String(numEx))) return;
+escolhasBatePapo[numEx] = [];
+renderizarBatePapo(numEx);
+}
+
+function verificarBatePapo(numEx) {
+if (concluidosSet.has(String(numEx))) return;
+const dados = DADOS_BATE_PAPO[numEx];
+if (!dados) return;
+const montada = (escolhasBatePapo[numEx] || []).map(i => dados.banco[i]);
+if (normalizarTexto(montada.join(' ')) === normalizarTexto(dados.correta.join(' '))) {
+falarEspanhol(montada.join(' '));
+marcarExercicioConcluido(numEx, 15);
+} else {
+tocarSomErro();
+}
+}
+
+function confirmExit() {
+const total = obterTotalExercicios();
+if (total > 0 && concluidosSet.size < total) {
+document.getElementById('exit-modal').classList.add('show');
+} else {
+voltarParaTrilha();
+}
+}
+
+function closeExitModal() { document.getElementById('exit-modal').classList.remove('show'); }
+function exitLesson() { limparMotoresAtivos(); voltarParaTrilha(); }
+
+function checkCompletion() {
+const total = obterTotalExercicios();
+if (total > 0 && concluidosSet.size >= total) {
+const xpAtual = parseInt(localStorage.getItem('faleandgo_xp') || '0', 10);
+localStorage.setItem('faleandgo_xp', String(xpAtual + 120));
+atualizarPlacarTopo();
+marcarAulaConcluida();
+setTimeout(() => {
+playVictorySound();
+document.getElementById('victory-modal').classList.add('show');
+}, 550);
+}
+}
+
+function marcarAulaConcluida() {
+const concluidas = JSON.parse(localStorage.getItem('faleandgo_completed_lessons') || '[]');
+if (!concluidas.includes(LESSON_ID)) concluidas.push(LESSON_ID);
+if (!concluidas.includes('aula6')) concluidas.push('aula6');
+localStorage.setItem('faleandgo_completed_lessons', JSON.stringify(concluidas));
+let streak = parseInt(localStorage.getItem('faleandgo_streak') || '1', 10);
+localStorage.setItem('faleandgo_streak', String(streak + 1));
+}
+
+function playVictorySound() {
+try {
+const ctx = obterAudioContext();
+if (!ctx) return;
+const agora = ctx.currentTime;
+[261.63, 329.63, 392.00, 523.25, 659.25].forEach((freq, index) => {
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+osc.type = 'triangle';
+osc.frequency.value = freq;
+gain.gain.setValueAtTime(0.28, agora + index * 0.11);
+gain.gain.exponentialRampToValueAtTime(0.0001, agora + index * 0.11 + 0.45);
+osc.connect(gain);
+gain.connect(ctx.destination);
+osc.start(agora + index * 0.11);
+osc.stop(agora + index * 0.11 + 0.45);
+});
+} catch (e) {}
+}
+
+function voltarParaTrilha() {
+limparMotoresAtivos();
+if (document.referrer && document.referrer.includes('weyload.github.io') && document.referrer !== window.location.href) {
+window.location.href = document.referrer;
+} else {
+window.location.href = URL_AULAS_BASICAS;
+}
+}
+
+document.addEventListener('visibilitychange', () => { if (document.hidden) limparMotoresAtivos(); });
+window.addEventListener('pagehide', limparMotoresAtivos);
+document.addEventListener('pointerdown', () => obterAudioContext(), { once: true });
+
+(function initAula6() {
+const visitadas = JSON.parse(localStorage.getItem('faleandgo_visited_lessons') || '[]');
+if (!visitadas.includes(LESSON_ID)) {
+visitadas.push(LESSON_ID);
+localStorage.setItem('faleandgo_visited_lessons', JSON.stringify(visitadas));
+}
+iniciarBaloesMascote();
+atualizarPlacarTopo();
+})();
+</script>
 </body>
 </html>
