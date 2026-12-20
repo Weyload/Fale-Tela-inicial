@@ -1892,7 +1892,7 @@ renderRodada();
 </script>
 
 <!-- =====================================================================
-     BLOCO ENCAPSULADO: PAINEL AEROPORTO • PASADO X FUTURO (KODULAR + WEB)
+     BLOCO ENCAPSULADO: PAINEL AEROPORTO • PASADO X FUTURO (ENCAIXE)
 ===================================================================== -->
 <style>
   #bloco-painel-aeroporto-aula6.pa6-card {
@@ -1930,6 +1930,13 @@ renderRodada();
     flex-wrap: wrap;
   }
 
+  #bloco-painel-aeroporto-aula6 .pa6-badge-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
   #bloco-painel-aeroporto-aula6 .pa6-badge {
     background: rgba(255, 183, 3, 0.16);
     border: 1.5px solid var(--pa6-amber);
@@ -1939,6 +1946,23 @@ renderRodada();
     font-size: 11px;
     font-weight: 900;
     letter-spacing: 0.4px;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-done-check {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    background: rgba(46, 196, 182, 0.2);
+    border: 1.5px solid var(--pa6-teal);
+    color: #5eead4;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 900;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-done-check.show {
+    display: inline-flex;
   }
 
   #bloco-painel-aeroporto-aula6 .pa6-tabs {
@@ -1953,7 +1977,7 @@ renderRodada();
     border: 1.5px solid transparent;
     border-radius: 9px;
     padding: 4px 9px;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 900;
     cursor: pointer;
   }
@@ -2003,11 +2027,6 @@ renderRodada();
 
   #bloco-painel-aeroporto-aula6 .pa6-row:last-child {
     margin-bottom: 0;
-  }
-
-  #bloco-painel-aeroporto-aula6 .pa6-row.active-speak {
-    border-color: var(--pa6-amber);
-    box-shadow: 0 0 0 2px rgba(255, 183, 3, 0.25);
   }
 
   #bloco-painel-aeroporto-aula6 .pa6-row.solved {
@@ -2094,7 +2113,7 @@ renderRodada();
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 78px;
+    min-width: 82px;
     height: 26px;
     padding: 0 8px;
     border-radius: 7px;
@@ -2190,57 +2209,6 @@ renderRodada();
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
   }
 
-  #bloco-painel-aeroporto-aula6 .pa6-speak-panel {
-    margin-top: 12px;
-    background: rgba(46, 196, 182, 0.12);
-    border: 1.5px solid rgba(46, 196, 182, 0.45);
-    border-radius: 13px;
-    padding: 12px;
-    text-align: center;
-    display: none;
-  }
-
-  #bloco-painel-aeroporto-aula6 .pa6-speak-panel.show {
-    display: block;
-  }
-
-  #bloco-painel-aeroporto-aula6 .pa6-speak-prompt {
-    font-size: 13px;
-    font-weight: 800;
-    color: #e2e8f0;
-    margin-bottom: 9px;
-  }
-
-  #bloco-painel-aeroporto-aula6 .pa6-speak-actions {
-    display: flex;
-    gap: 8px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-
-  #bloco-painel-aeroporto-aula6 .pa6-btn-mic {
-    background: var(--pa6-teal);
-    color: #062129;
-    border: none;
-    border-radius: 999px;
-    padding: 9px 18px;
-    font-size: 13px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(46, 196, 182, 0.35);
-  }
-
-  #bloco-painel-aeroporto-aula6 .pa6-btn-listen {
-    background: rgba(255, 255, 255, 0.14);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    border-radius: 999px;
-    padding: 9px 14px;
-    font-size: 12.5px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
   #bloco-painel-aeroporto-aula6 .pa6-feedback {
     margin-top: 10px;
     min-height: 20px;
@@ -2285,7 +2253,10 @@ renderRodada();
 
 <div class="pa6-card" id="bloco-painel-aeroporto-aula6">
   <div class="pa6-header">
-    <div class="pa6-badge" id="pa6PhaseBadge">FASE 1 • ARRASTAR PARA O PAINEL</div>
+    <div class="pa6-badge-wrap">
+      <div class="pa6-badge" id="pa6PhaseBadge">ENCAIXE • PASADO X FUTURO</div>
+      <div class="pa6-done-check" id="pa6AllDoneBadge">✔ COMPLETO</div>
+    </div>
     <div class="pa6-tabs" id="pa6VerbTabs"></div>
   </div>
 
@@ -2311,14 +2282,6 @@ renderRodada();
     <div class="pa6-chips" id="pa6DraggableChips"></div>
   </div>
 
-  <div class="pa6-speak-panel" id="pa6SpeakPanel">
-    <div class="pa6-speak-prompt" id="pa6SpeakPrompt">Clique para falar o verbo no PASADO:</div>
-    <div class="pa6-speak-actions">
-      <button type="button" class="pa6-btn-mic" id="pa6BtnMic" onclick="PainelTempoAula6.ouvirMicrofone()">🎤 Falar agora</button>
-      <button type="button" class="pa6-btn-listen" id="pa6BtnListen" onclick="PainelTempoAula6.ouvirModelo()">🔊 Ouvir frase</button>
-    </div>
-  </div>
-
   <div class="pa6-feedback" id="pa6FeedbackMsg"></div>
 
   <div class="pa6-footer">
@@ -2335,14 +2298,12 @@ renderRodada();
         pasado: {
           antes: "El año pasado",
           palavra: "viajé",
-          depois: "a México por trabajo.",
-          aceitos: ["viaje", "viajé", "viaje a mexico"]
+          depois: "a México por trabajo."
         },
         futuro: {
           antes: "El próximo año",
           palavra: "viajaré",
-          depois: "a México por trabajo.",
-          aceitos: ["viajare", "viajaré", "viajare a mexico"]
+          depois: "a México por trabajo."
         }
       },
       {
@@ -2350,14 +2311,12 @@ renderRodada();
         pasado: {
           antes: "Anoche",
           palavra: "comí",
-          depois: "en un restaurante italiano con mis amigos.",
-          aceitos: ["comi", "comí"]
+          depois: "en un restaurante italiano con mis amigos."
         },
         futuro: {
           antes: "Esta noche",
           palavra: "comeré",
-          depois: "en un restaurante italiano con mis amigos.",
-          aceitos: ["comere", "comeré"]
+          depois: "en un restaurante italiano con mis amigos."
         }
       },
       {
@@ -2365,62 +2324,60 @@ renderRodada();
         pasado: {
           antes: "El domingo pasado",
           palavra: "cociné",
-          depois: "una paella para toda la familia.",
-          aceitos: ["cocine", "cociné"]
+          depois: "una paella para toda la familia."
         },
         futuro: {
           antes: "El próximo domingo",
           palavra: "cocinaré",
-          depois: "una paella para toda la familia.",
-          aceitos: ["cocinare", "cocinaré"]
+          depois: "una paella para toda la familia."
+        }
+      },
+      {
+        verbo: "ESTUDIAR",
+        pasado: {
+          antes: "Ayer",
+          palavra: "estudié",
+          depois: "tres horas para el examen de historia."
+        },
+        futuro: {
+          antes: "Mañana",
+          palavra: "estudiaré",
+          depois: "otras tres horas para el examen de matemáticas."
+        }
+      },
+      {
+        verbo: "TRABAJAR",
+        pasado: {
+          antes: "La semana pasada",
+          palavra: "trabajé",
+          depois: "desde casa todos los días."
+        },
+        futuro: {
+          antes: "La próxima semana",
+          palavra: "trabajaré",
+          depois: "en la oficina con todo el equipo."
+        }
+      },
+      {
+        verbo: "LLOVER",
+        pasado: {
+          antes: "Ayer",
+          palavra: "llovió",
+          depois: "toda la tarde y no pudimos salir."
+        },
+        futuro: {
+          antes: "Según el pronóstico, mañana",
+          palavra: "lloverá",
+          depois: "otra vez por la tarde."
         }
       }
     ];
 
     let idxRodada = 0;
-    let fase = 1;
-    let etapaFala = "pasado";
     let colocado = { pasado: false, futuro: false };
-    let faladoOk = { pasado: false, futuro: false };
     let rodadasConcluidas = new Set();
     let chipSelecionadoPorClique = null;
     let xpConcedido = false;
-
-    let recInst = null;
-    let aguardandoVozApp = false;
-
-    function normalizar(str) {
-      return (str || "")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .replace(/[^\w\s]/g, "")
-        .trim();
-    }
-
-    function liberarSaidaDeAudio() {
-      if (typeof pararTodosAudios === "function") {
-        try { pararTodosAudios(); } catch (e) {}
-      } else if ("speechSynthesis" in window) {
-        try {
-          window.speechSynthesis.pause();
-          window.speechSynthesis.cancel();
-        } catch (e) {}
-      }
-    }
-
-    function pararReconhecimento() {
-      aguardandoVozApp = false;
-      if (recInst) {
-        try {
-          recInst.onresult = null;
-          recInst.onerror = null;
-          recInst.onend = null;
-          recInst.abort();
-        } catch (e) {}
-        recInst = null;
-      }
-    }
 
     function somErro() {
       if (typeof tocarSomErro === "function") {
@@ -2496,6 +2453,13 @@ renderRodada();
       });
     }
 
+    function atualizarStatusVisualLinhas() {
+      const rowP = document.getElementById("pa6RowPasado");
+      const rowF = document.getElementById("pa6RowFuturo");
+      if (rowP) rowP.classList.toggle("solved", colocado.pasado);
+      if (rowF) rowF.classList.toggle("solved", colocado.futuro);
+    }
+
     function renderTabs() {
       const tabsEl = document.getElementById("pa6VerbTabs");
       if (!tabsEl) return;
@@ -2521,11 +2485,7 @@ renderRodada();
 
       anexarTrechoEmFlaps(container, dados.antes, animarTudo);
 
-      const deveMostrarPalavra =
-        (fase === 1 && colocado[tenseKey]) ||
-        (fase === 2 && faladoOk[tenseKey]);
-
-      if (deveMostrarPalavra) {
+      if (colocado[tenseKey]) {
         container.appendChild(criarPalavraFlap(dados.palavra, true, true));
       } else {
         const slot = document.createElement("button");
@@ -2533,9 +2493,7 @@ renderRodada();
         slot.className = "pa6-slot";
         slot.dataset.tense = tenseKey;
         slot.textContent = "______";
-        if (fase === 1) {
-          slot.onclick = () => tentarEncaixePorClique(tenseKey);
-        }
+        slot.onclick = () => tentarEncaixePorClique(tenseKey);
         container.appendChild(slot);
       }
 
@@ -2660,45 +2618,15 @@ renderRodada();
       });
     }
 
-    function processarSoltura(origemKey, alvoKey, chipBtn) {
-      if (origemKey === alvoKey) {
-        colocado[alvoKey] = true;
-        renderFrase("pasado", false);
-        renderFrase("futuro", false);
-        animarFraseInteira(alvoKey);
-        renderChips();
-        somAcerto();
-        setFeedback(`Certo! "${RODADAS[idxRodada][alvoKey].palavra}" encaixado em ${alvoKey.toUpperCase()}.`, "ok");
-
-        if (colocado.pasado && colocado.futuro) {
-          setTimeout(() => iniciarFaseFala(), 850);
-        }
-      } else {
-        dispararVibracaoErro(chipBtn);
-        setFeedback("Ops! Tente mais uma vez.", "err");
-      }
-    }
-
-    function iniciarFaseFala() {
-      fase = 2;
-      etapaFala = "pasado";
-      faladoOk = { pasado: false, futuro: false };
-
-      document.getElementById("pa6PhaseBadge").textContent = "FASE 2 • PRÁTICA DE FALA";
-      document.getElementById("pa6DragTray").style.display = "none";
-      document.getElementById("pa6SpeakPanel").classList.add("show");
-
-      renderFrase("pasado", false);
-      renderFrase("futuro", false);
-      atualizarDestaqueFala();
-    }
-
-    function marcarBlocoComoConcluido() {
-      rodadasConcluidas.add(idxRodada);
-      renderTabs();
+    function verificarTodosConcluidos() {
+      if (rodadasConcluidas.size < RODADAS.length) return;
 
       const card = document.getElementById("bloco-painel-aeroporto-aula6");
+      const doneBadge = document.getElementById("pa6AllDoneBadge");
       if (card) card.classList.add("completed");
+      if (doneBadge) doneBadge.classList.add("show");
+
+      setFeedback("✔ Exercício completo! Todos os verbos foram concluídos.", "ok");
 
       if (!xpConcedido) {
         xpConcedido = true;
@@ -2712,145 +2640,30 @@ renderRodada();
       }
     }
 
-    function atualizarDestaqueFala() {
-      const rowP = document.getElementById("pa6RowPasado");
-      const rowF = document.getElementById("pa6RowFuturo");
-      rowP.classList.remove("active-speak", "solved");
-      rowF.classList.remove("active-speak", "solved");
-
-      if (etapaFala === "pasado") {
-        rowP.classList.add("active-speak");
-        document.getElementById("pa6SpeakPrompt").textContent =
-          "1º passo: clique e fale a forma no PASADO da frase de cima.";
-        setFeedback("Fale o verbo no passado para preencher a primeira frase.");
-      } else if (etapaFala === "futuro") {
-        rowP.classList.add("solved");
-        rowF.classList.add("active-speak");
-        document.getElementById("pa6SpeakPrompt").textContent =
-          "2º passo: agora clique e fale a forma no FUTURO da frase de baixo.";
-        setFeedback("Ótimo! Agora fale o verbo no futuro.", "ok");
-      } else {
-        rowP.classList.add("solved");
-        rowF.classList.add("solved");
-        document.getElementById("pa6SpeakPrompt").textContent =
-          "Parabéns! Você completou o passado e o futuro deste verbo.";
-        setFeedback("Verbo concluído com sucesso!", "ok");
-        marcarBlocoComoConcluido();
-      }
-    }
-
-    function validarFala(transcricao) {
-      if (fase !== 2 || etapaFala === "concluido") return;
-      pararReconhecimento();
-
-      const alvo = RODADAS[idxRodada][etapaFala];
-      const falaNorm = normalizar(transcricao);
-      const acertou = alvo.aceitos.some(op => {
-        const opNorm = normalizar(op);
-        return falaNorm === opNorm || falaNorm.includes(opNorm) || opNorm.includes(falaNorm);
-      });
-
-      if (acertou) {
-        const tempoAtual = etapaFala;
-        faladoOk[tempoAtual] = true;
+    function processarSoltura(origemKey, alvoKey, chipBtn) {
+      if (origemKey === alvoKey) {
+        colocado[alvoKey] = true;
         renderFrase("pasado", false);
         renderFrase("futuro", false);
-        animarFraseInteira(tempoAtual);
+        animarFraseInteira(alvoKey);
+        renderChips();
+        atualizarStatusVisualLinhas();
         somAcerto();
 
-        if (tempoAtual === "pasado") {
-          etapaFala = "futuro";
-          atualizarDestaqueFala();
+        if (colocado.pasado && colocado.futuro) {
+          rodadasConcluidas.add(idxRodada);
+          renderTabs();
+          if (rodadasConcluidas.size === RODADAS.length) {
+            verificarTodosConcluidos();
+          } else {
+            setFeedback(`✔ ${RODADAS[idxRodada].verbo} concluído! (${rodadasConcluidas.size}/${RODADAS.length})`, "ok");
+          }
         } else {
-          etapaFala = "concluido";
-          atualizarDestaqueFala();
+          setFeedback(`Certo! "${RODADAS[idxRodada][alvoKey].palavra}" encaixado em ${alvoKey.toUpperCase()}.`, "ok");
         }
       } else {
-        dispararVibracaoErro(document.getElementById("pa6BtnMic"));
-        setFeedback(`Ouvi "${transcricao}". Fale o verbo no ${etapaFala.toUpperCase()} e tente de novo.`, "err");
-      }
-    }
-
-    function ouvirMicrofone() {
-      if (fase !== 2 || etapaFala === "concluido") return;
-      pararReconhecimento();
-      liberarSaidaDeAudio();
-
-      if (window.AppInventor && typeof window.AppInventor.setWebViewString === "function") {
-        try {
-          aguardandoVozApp = true;
-          setFeedback("🎙️ Ouvindo no app... fale o verbo em espanhol.");
-          window.AppInventor.setWebViewString("OuvirVoz_" + Date.now());
-          return;
-        } catch (e) {}
-      }
-
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        const esperado = RODADAS[idxRodada][etapaFala].palavra;
-        setFeedback(`Simulando fala: "${esperado}"`, "ok");
-        validarFala(esperado);
-        return;
-      }
-
-      try {
-        const rec = new SR();
-        recInst = rec;
-        rec.lang = "es-ES";
-        rec.interimResults = false;
-        rec.maxAlternatives = 3;
-        setFeedback("🎙️ Ouvindo... fale o verbo em espanhol.");
-
-        rec.onresult = (event) => {
-          const alts = Array.from(event.results[0] || []).map(a => a.transcript);
-          const textoCombinado = alts.join(" ");
-          validarFala(textoCombinado);
-        };
-
-        rec.onerror = (event) => {
-          pararReconhecimento();
-          const erroCod = (event && event.error) || "";
-          if (erroCod === "not-allowed" || erroCod === "service-not-allowed") {
-            setFeedback("Permissão de microfone bloqueada. Autorize o microfone no navegador/app.", "err");
-          } else if (erroCod === "no-speech") {
-            setFeedback("Não detectei fala. Toque no botão e fale o verbo em espanhol.", "err");
-          } else {
-            setFeedback("Microfone não abriu agora. Toque em 'Falar agora' para tentar novamente.", "err");
-          }
-        };
-
-        rec.onend = () => {
-          recInst = null;
-        };
-
-        rec.start();
-      } catch (e) {
-        pararReconhecimento();
-        setFeedback("Não foi possível iniciar o microfone agora. Tente tocar novamente.", "err");
-      }
-    }
-
-    function receberTextoVoz(texto) {
-      if (!aguardandoVozApp || fase !== 2 || etapaFala === "concluido") return;
-      const limpo = (texto || "").trim();
-      if (!limpo) return;
-      validarFala(limpo);
-    }
-
-    function ouvirModelo() {
-      pararReconhecimento();
-      const rodada = RODADAS[idxRodada];
-      const key = etapaFala === "futuro" ? "futuro" : "pasado";
-      const d = rodada[key];
-      const fraseCompleta = `${d.antes} ${d.palavra} ${d.depois}`;
-      if (typeof falarEspanhol === "function") {
-        falarEspanhol(fraseCompleta);
-      } else if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(fraseCompleta);
-        utter.lang = "es-ES";
-        utter.rate = 0.92;
-        window.speechSynthesis.speak(utter);
+        dispararVibracaoErro(chipBtn);
+        setFeedback("Ops! Tente mais uma vez.", "err");
       }
     }
 
@@ -2862,29 +2675,37 @@ renderRodada();
     }
 
     function carregarRodada(novoIdx) {
-      pararReconhecimento();
       idxRodada = novoIdx;
-      fase = 1;
-      etapaFala = "pasado";
-      colocado = { pasado: false, futuro: false };
-      faladoOk = { pasado: false, futuro: false };
+      const jaConcluida = rodadasConcluidas.has(idxRodada);
+      colocado = { pasado: jaConcluida, futuro: jaConcluida };
       chipSelecionadoPorClique = null;
 
       document.getElementById("pa6BoardVerbTitle").textContent = RODADAS[idxRodada].verbo;
-      document.getElementById("pa6PhaseBadge").textContent = "FASE 1 • ARRASTAR PARA O PAINEL";
-      document.getElementById("pa6DragTray").style.display = "block";
-      document.getElementById("pa6SpeakPanel").classList.remove("show");
-      document.getElementById("pa6RowPasado").classList.remove("active-speak", "solved");
-      document.getElementById("pa6RowFuturo").classList.remove("active-speak", "solved");
+      document.getElementById("pa6PhaseBadge").textContent =
+        `ENCAIXE • ${rodadasConcluidas.size}/${RODADAS.length} VERBOS`;
 
       renderTabs();
       renderFrase("pasado", true);
       renderFrase("futuro", true);
       renderChips();
-      setFeedback("");
+      atualizarStatusVisualLinhas();
+
+      if (rodadasConcluidas.size === RODADAS.length) {
+        setFeedback("✔ Exercício completo! Todos os verbos foram concluídos.", "ok");
+      } else if (jaConcluida) {
+        setFeedback(`✔ Verbo ${RODADAS[idxRodada].verbo} já concluído.`, "ok");
+      } else {
+        setFeedback("");
+      }
     }
 
     function reiniciarAtual() {
+      rodadasConcluidas.delete(idxRodada);
+      colocado = { pasado: false, futuro: false };
+      const doneBadge = document.getElementById("pa6AllDoneBadge");
+      if (doneBadge && rodadasConcluidas.size < RODADAS.length) {
+        doneBadge.classList.remove("show");
+      }
       carregarRodada(idxRodada);
     }
 
@@ -2896,20 +2717,9 @@ renderRodada();
 
     return {
       reiniciarAtual,
-      proximoVerbo,
-      ouvirMicrofone,
-      ouvirModelo,
-      receberTextoVoz
+      proximoVerbo
     };
   })();
-
-  if (typeof window.receberTextoVoz !== "function") {
-    window.receberTextoVoz = function(texto) {
-      if (typeof PainelTempoAula6 !== "undefined" && typeof PainelTempoAula6.receberTextoVoz === "function") {
-        PainelTempoAula6.receberTextoVoz(texto);
-      }
-    };
-  }
 </script>
 
 </div>
