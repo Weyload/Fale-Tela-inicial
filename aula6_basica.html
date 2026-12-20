@@ -3021,12 +3021,363 @@ btnStart.addEventListener('click', iniciarRodada8);
 })();
 </script>
 </div>
+
+      <!-- =====================================================================
+     BLOCO ENCAPSULADO COMPLETO: EXERCÍCIO DE AUDIÇÃO (10 ESCUTAS)
+===================================================================== -->
+<style>
+  .ex24-card {
+    background: #ffffff;
+    color: #0b2545;
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    border: 2.5px solid #e1e9f0;
+    transition: border-color 0.25s;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .ex24-card.completed {
+    border-color: #2ec4b6;
+  }
+
+  .ex24-top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+
+  .ex24-tag {
+    background: #134074;
+    color: #ffb703;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 4px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+
+  .ex24-counter {
+    font-size: 12px;
+    font-weight: 900;
+    color: #5c677d;
+  }
+
+  .ex24-question {
+    font-size: 15.5px;
+    font-weight: 900;
+    color: #0b2545;
+    margin-bottom: 12px;
+    line-height: 1.35;
+  }
+
+  .ex24-audio-box {
+    background: #eef4f8;
+    border: 2px solid #d0e1f9;
+    border-radius: 16px;
+    padding: 14px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .ex24-btn-audio {
+    background: #134074;
+    color: #ffb703;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 30px;
+    font-size: 14.5px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(19, 64, 116, 0.28);
+  }
+
+  .ex24-btn-audio:active {
+    transform: scale(0.97);
+  }
+
+  .ex24-options-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .ex24-opt-btn {
+    background: #eef4f8;
+    border: 2px solid #d0e1f9;
+    padding: 12px 15px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 14px;
+    color: #0b2545;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.18s;
+  }
+
+  .ex24-opt-btn.correct {
+    background: #2ec4b6 !important;
+    border-color: #2ec4b6 !important;
+    color: #ffffff !important;
+  }
+
+  .ex24-opt-btn.wrong {
+    background: #e63946 !important;
+    border-color: #e63946 !important;
+    color: #ffffff !important;
+  }
+
+  .ex24-done-box {
+    background: #e6faf8;
+    border: 2px solid #2ec4b6;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+  }
+</style>
+
+<div class="ex24-card" id="card-ex-24">
+  <div id="audicao-mount-24"></div>
+</div>
+
+<script>
+  (() => {
+    const DADOS_EX24_AUDICAO = [
+      {
+        audio: 'El viernes pasado salí con mis compañeros después del trabajo.',
+        correta: 'Na sexta-feira passada saí com meus colegas depois do trabalho.',
+        opcoes: [
+          'Na sexta-feira passada saí com meus colegas depois do trabalho.',
+          'Na próxima sexta-feira sairei com minha família de manhã.',
+          'Ontem falei com o diretor sobre a viagem.'
+        ]
+      },
+      {
+        audio: 'Ayer hablé con el director sobre el nuevo proyecto.',
+        correta: 'Ontem falei com o diretor sobre o novo projeto.',
+        opcoes: [
+          'Amanhã falarei com o gerente sobre a conta.',
+          'Ontem falei com o diretor sobre o novo projeto.',
+          'A loja só abre em dias úteis.'
+        ]
+      },
+      {
+        audio: 'Mañana iré al aeropuerto para despedirme de ella.',
+        correta: 'Amanhã irei ao aeroporto para me despedir dela.',
+        opcoes: [
+          'Ontem fui ao aeroporto para buscá-la.',
+          'O voo sai à meia-noite.',
+          'Amanhã irei ao aeroporto para me despedir dela.'
+        ]
+      },
+      {
+        audio: 'El vuelo sale a medianoche.',
+        correta: 'O voo sai à meia-noite.',
+        opcoes: [
+          'O check-out do hotel é ao meio-dia.',
+          'O voo sai à meia-noite.',
+          'Os ingressos se esgotaram ontem.'
+        ]
+      },
+      {
+        audio: 'El check-out del hotel es al mediodía.',
+        correta: 'O check-out do hotel é ao meio-dia.',
+        opcoes: [
+          'O check-out do hotel é ao meio-dia.',
+          'O voo sai à meia-noite.',
+          'Na semana passada escrevi um e-mail curto ao cliente.'
+        ]
+      },
+      {
+        audio: 'La semana pasada escribí un correo muy largo al cliente.',
+        correta: 'Na semana passada escrevi um e-mail muito longo ao cliente.',
+        opcoes: [
+          'Na próxima semana escreverei um e-mail ao cliente.',
+          'Ontem falei com o diretor sobre o novo projeto.',
+          'Na semana passada escrevi um e-mail muito longo ao cliente.'
+        ]
+      },
+      {
+        audio: 'La próxima semana escribiré un correo al cliente.',
+        correta: 'Na próxima semana escreverei um e-mail ao cliente.',
+        opcoes: [
+          'Na semana passada escrevi um e-mail muito longo ao cliente.',
+          'Na próxima semana escreverei um e-mail ao cliente.',
+          'Esta loja só abre em dias úteis.'
+        ]
+      },
+      {
+        audio: 'Esta tienda solo abre en días hábiles.',
+        correta: 'Esta loja só abre em dias úteis.',
+        opcoes: [
+          'O teatro apresentará o espetáculo na sexta e no sábado.',
+          'Esta loja só abre em dias úteis.',
+          'Os ingressos se esgotaram ontem.'
+        ]
+      },
+      {
+        audio: 'El teatro presentará el espectáculo el viernes y el sábado.',
+        correta: 'O teatro apresentará o espetáculo na sexta-feira e no sábado.',
+        opcoes: [
+          'O teatro apresentará o espetáculo na sexta-feira e no sábado.',
+          'Na sexta-feira passada saí com meus colegas depois do trabalho.',
+          'Amanhã irei ao aeroporto para me despedir dela.'
+        ]
+      },
+      {
+        audio: 'Las entradas se agotaron ayer.',
+        correta: 'Os ingressos se esgotaram ontem.',
+        opcoes: [
+          'O check-out do hotel é ao meio-dia.',
+          'Na próxima semana escreverei um e-mail ao cliente.',
+          'Os ingressos se esgotaram ontem.'
+        ]
+      }
+    ];
+
+    let itemIdx24 = 0;
+    let timer24 = null;
+    let audioCtx24 = null;
+
+    function falar24(texto) {
+      if (typeof falarEspanhol === 'function') {
+        falarEspanhol(texto);
+      } else if (window.AppInventor && typeof window.AppInventor.setWebViewString === 'function') {
+        window.AppInventor.setWebViewString('Falar_' + texto);
+      } else if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        const u = new SpeechSynthesisUtterance(texto);
+        u.lang = 'es-ES';
+        u.rate = 0.94;
+        window.speechSynthesis.speak(u);
+      }
+    }
+
+    function som24(tipo) {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        if (!audioCtx24) audioCtx24 = new Ctx();
+        if (audioCtx24.state === 'suspended') audioCtx24.resume().catch(() => {});
+        const agora = audioCtx24.currentTime;
+
+        if (tipo === 'ok') {
+          [523.25, 783.99].forEach((freq, i) => {
+            const osc = audioCtx24.createOscillator();
+            const gain = audioCtx24.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+            gain.gain.setValueAtTime(0.2, agora + i * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.0001, agora + i * 0.09 + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx24.destination);
+            osc.start(agora + i * 0.09);
+            osc.stop(agora + i * 0.09 + 0.25);
+          });
+        } else {
+          const osc = audioCtx24.createOscillator();
+          const gain = audioCtx24.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(185, agora);
+          osc.frequency.linearRampToValueAtTime(140, agora + 0.18);
+          gain.gain.setValueAtTime(0.14, agora);
+          gain.gain.exponentialRampToValueAtTime(0.0001, agora + 0.2);
+          osc.connect(gain);
+          gain.connect(audioCtx24.destination);
+          osc.start(agora);
+          osc.stop(agora + 0.2);
+        }
+      } catch (e) {}
+    }
+
+    window.ouvirFraseEx24 = function (idx) {
+      const item = DADOS_EX24_AUDICAO[idx];
+      if (item) falar24(item.audio);
+    };
+
+    function renderEx24(tocarAuto = false) {
+      const mount = document.getElementById('audicao-mount-24');
+      if (!mount) return;
+
+      const item = DADOS_EX24_AUDICAO[itemIdx24];
+      mount.innerHTML = `
+        <div class="ex24-top-meta">
+          <span class="ex24-tag">🎧 Audição e Escolha</span>
+          <span class="ex24-counter">${itemIdx24 + 1} / ${DADOS_EX24_AUDICAO.length}</span>
+        </div>
+        <div class="ex24-question">24. Ouça em espanhol e marque a tradução correta:</div>
+
+        <div class="ex24-audio-box">
+          <button type="button" class="ex24-btn-audio" onclick="ouvirFraseEx24(${itemIdx24})">
+            🔊 Ouvir Frase em Espanhol
+          </button>
+        </div>
+
+        <div class="ex24-options-grid" id="ex24-opts"></div>
+      `;
+
+      const grid = document.getElementById('ex24-opts');
+      item.opcoes.forEach((op) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ex24-opt-btn';
+        btn.textContent = op;
+
+        btn.onclick = () => {
+          if (op === item.correta) {
+            btn.classList.add('correct');
+            grid.querySelectorAll('button').forEach(b => b.disabled = true);
+            som24('ok');
+
+            if (timer24) clearTimeout(timer24);
+            timer24 = setTimeout(() => {
+              itemIdx24++;
+              if (itemIdx24 < DADOS_EX24_AUDICAO.length) {
+                renderEx24(true);
+              } else {
+                mount.innerHTML = `
+                  <div class="ex24-done-box">
+                    <div style="font-size:30px;">🎧✅</div>
+                    <div style="font-size:15.5px; font-weight:900; color:#1b7f75; margin-top:4px;">Audição Concluída!</div>
+                    <div style="font-size:13px; font-weight:700; color:#0b2545; margin-top:4px;">Você acertou todas as 10 frases em espanhol!</div>
+                  </div>
+                `;
+                const cardEl = document.getElementById('card-ex-24');
+                if (cardEl) cardEl.classList.add('completed');
+                if (typeof marcarExercicioConcluido === 'function') {
+                  marcarExercicioConcluido(24, 15);
+                }
+              }
+            }, 750);
+          } else {
+            btn.classList.add('wrong');
+            btn.disabled = true;
+            som24('err');
+          }
+        };
+
+        grid.appendChild(btn);
+      });
+
+      if (tocarAuto) {
+        if (timer24) clearTimeout(timer24);
+        timer24 = setTimeout(() => falar24(item.audio), 350);
+      }
+    }
+
+    renderEx24(false);
+  })();
+</script>
 </div>
 
 <!-- MASCOTE À DIREITA -->
 <div class="mascot-section-right">
 <div class="speech-bubble-right">
-<span class="typed-text" data-texto="Repare como mediodía e medianoche ajudam a situar a rotina durante o dia e à noite!"></span><span class="cursor"></span>
+<span class="typed-text" data-texto="Repare como mediodía e medianoche ajudam a situar a rotina durante o dia e à noite! Você vai ouvir muito isso então treine estas palavras"></span><span class="cursor"></span>
 </div>
 <img class="capybara-avatar-right" src="BtCapivarA_Escutar-SemFundo.png" alt="Capivara" onerror="this.onerror=null; this.src='https://weyload.github.io/Fale-Tela-inicial/BtCapivarA_Escutar-SemFundo.png';">
 </div>
