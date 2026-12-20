@@ -1892,7 +1892,7 @@ renderRodada();
 </script>
 
 <!-- =====================================================================
-     BLOCO ENCAPSULADO: PAINEL AEROPORTO • PASADO X FUTURO
+     BLOCO ENCAPSULADO: PAINEL AEROPORTO • PASADO X FUTURO (KODULAR + WEB)
 ===================================================================== -->
 <style>
   #bloco-painel-aeroporto-aula6.pa6-card {
@@ -1979,13 +1979,13 @@ renderRodada();
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-family: 'Chakra Petch', 'Nunito', sans-serif;
     font-size: 11.5px;
-    letter-spacing: 1.4px;
+    letter-spacing: 1.2px;
     color: #cbd5e1;
     border-bottom: 2px solid #475061;
     padding-bottom: 7px;
     margin-bottom: 10px;
+    font-weight: 800;
   }
 
   #bloco-painel-aeroporto-aula6 .pa6-topbar span.highlight {
@@ -2016,13 +2016,12 @@ renderRodada();
 
   #bloco-painel-aeroporto-aula6 .pa6-tense {
     display: inline-block;
-    font-family: 'Chakra Petch', 'Nunito', sans-serif;
     font-size: 10.5px;
     letter-spacing: 1.1px;
     padding: 2px 7px;
     border-radius: 6px;
     margin-bottom: 6px;
-    font-weight: 700;
+    font-weight: 900;
   }
 
   #bloco-painel-aeroporto-aula6 .pa6-tense.pasado {
@@ -2065,9 +2064,8 @@ renderRodada();
     color: var(--pa6-flap-text);
     border: 1px solid #090b0e;
     border-radius: 4px;
-    font-family: 'Chakra Petch', 'Nunito', sans-serif;
     font-size: 12.5px;
-    font-weight: 700;
+    font-weight: 800;
     position: relative;
     box-shadow: 0 2px 3px rgba(0, 0, 0, 0.55);
   }
@@ -2103,8 +2101,8 @@ renderRodada();
     border: 2px dashed var(--pa6-amber);
     background: rgba(255, 183, 3, 0.12);
     color: var(--pa6-amber);
-    font-family: 'Chakra Petch', 'Nunito', sans-serif;
     font-size: 11.5px;
+    font-weight: 800;
     letter-spacing: 1px;
     cursor: pointer;
     transition: all 0.2s;
@@ -2144,15 +2142,19 @@ renderRodada();
     border: none;
     border-radius: 11px;
     padding: 9px 16px;
-    font-family: 'Chakra Petch', 'Nunito', sans-serif;
     font-size: 14.5px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    cursor: grab;
+    font-weight: 900;
+    letter-spacing: 0.6px;
+    cursor: pointer;
     touch-action: none;
     box-shadow: 0 4px 12px rgba(255, 183, 3, 0.3);
     user-select: none;
     transition: transform 0.15s, background 0.2s;
+  }
+
+  #bloco-painel-aeroporto-aula6 .pa6-chip.selected-tap {
+    outline: 3px solid #ffffff;
+    transform: scale(1.04);
   }
 
   #bloco-painel-aeroporto-aula6 .pa6-chip.used {
@@ -2183,9 +2185,8 @@ renderRodada();
     color: #0b2545;
     border-radius: 11px;
     padding: 9px 16px;
-    font-family: 'Chakra Petch', 'Nunito', sans-serif;
     font-size: 15px;
-    font-weight: 700;
+    font-weight: 900;
     box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
   }
 
@@ -2332,15 +2333,15 @@ renderRodada();
       {
         verbo: "VIAJAR",
         pasado: {
-          antes: "El -año -pasado",
+          antes: "El año pasado",
           palavra: "viajé",
-          depois: "a -México -por -trabajo.",
+          depois: "a México por trabajo.",
           aceitos: ["viaje", "viajé", "viaje a mexico"]
         },
         futuro: {
-          antes: "El -próximo -año",
+          antes: "El próximo año",
           palavra: "viajaré",
-          depois: "a -México -por -trabajo.",
+          depois: "a México por trabajo.",
           aceitos: ["viajare", "viajaré", "viajare a mexico"]
         }
       },
@@ -2349,28 +2350,28 @@ renderRodada();
         pasado: {
           antes: "Anoche",
           palavra: "comí",
-          depois: "en -un -restaurante -italiano -con -mis -amigos.",
+          depois: "en un restaurante italiano con mis amigos.",
           aceitos: ["comi", "comí"]
         },
         futuro: {
-          antes: "Esta -noche",
+          antes: "Esta noche",
           palavra: "comeré",
-          depois: "en -un -restaurante -italiano -con -mis -amigos.",
+          depois: "en un restaurante italiano con mis amigos.",
           aceitos: ["comere", "comeré"]
         }
       },
       {
         verbo: "COCINAR",
         pasado: {
-          antes: "El -domingo -pasado",
+          antes: "El domingo pasado",
           palavra: "cociné",
-          depois: "una -paella -para -toda -la -familia.",
+          depois: "una paella para toda la familia.",
           aceitos: ["cocine", "cociné"]
         },
         futuro: {
-          antes: "El -próximo -domingo",
+          antes: "El próximo domingo",
           palavra: "cocinaré",
-          depois: "una -paella -para -toda -la -familia.",
+          depois: "una paella para toda la familia.",
           aceitos: ["cocinare", "cocinaré"]
         }
       }
@@ -2385,6 +2386,9 @@ renderRodada();
     let chipSelecionadoPorClique = null;
     let xpConcedido = false;
 
+    let recInst = null;
+    let aguardandoVozApp = false;
+
     function normalizar(str) {
       return (str || "")
         .normalize("NFD")
@@ -2392,6 +2396,30 @@ renderRodada();
         .toLowerCase()
         .replace(/[^\w\s]/g, "")
         .trim();
+    }
+
+    function liberarSaidaDeAudio() {
+      if (typeof pararTodosAudios === "function") {
+        try { pararTodosAudios(); } catch (e) {}
+      } else if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.pause();
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+    }
+
+    function pararReconhecimento() {
+      aguardandoVozApp = false;
+      if (recInst) {
+        try {
+          recInst.onresult = null;
+          recInst.onerror = null;
+          recInst.onend = null;
+          recInst.abort();
+        } catch (e) {}
+        recInst = null;
+      }
     }
 
     function somErro() {
@@ -2514,6 +2542,12 @@ renderRodada();
       anexarTrechoEmFlaps(container, dados.depois, animarTudo);
     }
 
+    function atualizarDestaqueSelecaoClique() {
+      document.querySelectorAll("#bloco-painel-aeroporto-aula6 .pa6-chip").forEach(btn => {
+        btn.classList.toggle("selected-tap", btn.dataset.tense === chipSelecionadoPorClique);
+      });
+    }
+
     function renderChips() {
       const rodada = RODADAS[idxRodada];
       const chipsBox = document.getElementById("pa6DraggableChips");
@@ -2533,7 +2567,9 @@ renderRodada();
         chip.dataset.tense = item.key;
 
         chip.onclick = () => {
+          if (chip.classList.contains("used")) return;
           chipSelecionadoPorClique = item.key;
+          atualizarDestaqueSelecaoClique();
           setFeedback(`Selecionado "${item.texto}". Toque no espaço de ${item.key.toUpperCase()} ou arraste!`);
         };
 
@@ -2545,27 +2581,37 @@ renderRodada();
     function tentarEncaixePorClique(tenseAlvo) {
       if (!chipSelecionadoPorClique) return;
       const chipBtn = document.querySelector(`#bloco-painel-aeroporto-aula6 .pa6-chip[data-tense="${chipSelecionadoPorClique}"]`);
-      processarSoltura(chipSelecionadoPorClique, tenseAlvo, chipBtn);
+      const origem = chipSelecionadoPorClique;
       chipSelecionadoPorClique = null;
+      atualizarDestaqueSelecaoClique();
+      processarSoltura(origem, tenseAlvo, chipBtn);
     }
 
     function ativarArraste(chip, tenseKey) {
       let ghost = null;
+      let arrastou = false;
 
       chip.addEventListener("pointerdown", (e) => {
         if (chip.classList.contains("used")) return;
-        e.preventDefault();
+        const startX = e.clientX;
+        const startY = e.clientY;
+        arrastou = false;
         chipSelecionadoPorClique = tenseKey;
-
-        ghost = document.createElement("div");
-        ghost.className = "pa6-floating-ghost";
-        ghost.textContent = chip.textContent;
-        ghost.style.left = `${e.clientX}px`;
-        ghost.style.top = `${e.clientY}px`;
-        document.body.appendChild(ghost);
+        atualizarDestaqueSelecaoClique();
 
         const onMove = (ev) => {
-          if (!ghost) return;
+          const dx = ev.clientX - startX;
+          const dy = ev.clientY - startY;
+          if (!arrastou && Math.hypot(dx, dy) > 8) {
+            arrastou = true;
+            e.preventDefault();
+            ghost = document.createElement("div");
+            ghost.className = "pa6-floating-ghost";
+            ghost.textContent = chip.textContent;
+            document.body.appendChild(ghost);
+          }
+
+          if (!arrastou || !ghost) return;
           ghost.style.left = `${ev.clientX}px`;
           ghost.style.top = `${ev.clientY}px`;
 
@@ -2588,6 +2634,8 @@ renderRodada();
             ghost = null;
           }
 
+          if (!arrastou) return;
+
           let alvoEncontrado = null;
           document.querySelectorAll("#bloco-painel-aeroporto-aula6 .pa6-slot").forEach(slot => {
             slot.classList.remove("drag-over");
@@ -2601,6 +2649,8 @@ renderRodada();
           });
 
           if (alvoEncontrado) {
+            chipSelecionadoPorClique = null;
+            atualizarDestaqueSelecaoClique();
             processarSoltura(tenseKey, alvoEncontrado, chip);
           }
         };
@@ -2691,6 +2741,8 @@ renderRodada();
 
     function validarFala(transcricao) {
       if (fase !== 2 || etapaFala === "concluido") return;
+      pararReconhecimento();
+
       const alvo = RODADAS[idxRodada][etapaFala];
       const falaNorm = normalizar(transcricao);
       const acertou = alvo.aceitos.some(op => {
@@ -2715,12 +2767,24 @@ renderRodada();
         }
       } else {
         dispararVibracaoErro(document.getElementById("pa6BtnMic"));
-        setFeedback(`Ops! Ouvi "${transcricao}". Tente mais uma vez.`, "err");
+        setFeedback(`Ouvi "${transcricao}". Fale o verbo no ${etapaFala.toUpperCase()} e tente de novo.`, "err");
       }
     }
 
     function ouvirMicrofone() {
       if (fase !== 2 || etapaFala === "concluido") return;
+      pararReconhecimento();
+      liberarSaidaDeAudio();
+
+      if (window.AppInventor && typeof window.AppInventor.setWebViewString === "function") {
+        try {
+          aguardandoVozApp = true;
+          setFeedback("🎙️ Ouvindo no app... fale o verbo em espanhol.");
+          window.AppInventor.setWebViewString("OuvirVoz_" + Date.now());
+          return;
+        } catch (e) {}
+      }
+
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
         const esperado = RODADAS[idxRodada][etapaFala].palavra;
@@ -2729,26 +2793,52 @@ renderRodada();
         return;
       }
 
-      const rec = new SR();
-      rec.lang = "es-ES";
-      rec.interimResults = false;
-      rec.maxAlternatives = 1;
-      setFeedback("Ouvindo... fale o verbo em espanhol.");
+      try {
+        const rec = new SR();
+        recInst = rec;
+        rec.lang = "es-ES";
+        rec.interimResults = false;
+        rec.maxAlternatives = 3;
+        setFeedback("🎙️ Ouvindo... fale o verbo em espanhol.");
 
-      rec.onresult = (event) => {
-        const txt = event.results[0][0].transcript;
-        validarFala(txt);
-      };
+        rec.onresult = (event) => {
+          const alts = Array.from(event.results[0] || []).map(a => a.transcript);
+          const textoCombinado = alts.join(" ");
+          validarFala(textoCombinado);
+        };
 
-      rec.onerror = () => {
-        dispararVibracaoErro(document.getElementById("pa6BtnMic"));
-        setFeedback("Ops! Não consegui ouvir direito. Tente mais uma vez.", "err");
-      };
+        rec.onerror = (event) => {
+          pararReconhecimento();
+          const erroCod = (event && event.error) || "";
+          if (erroCod === "not-allowed" || erroCod === "service-not-allowed") {
+            setFeedback("Permissão de microfone bloqueada. Autorize o microfone no navegador/app.", "err");
+          } else if (erroCod === "no-speech") {
+            setFeedback("Não detectei fala. Toque no botão e fale o verbo em espanhol.", "err");
+          } else {
+            setFeedback("Microfone não abriu agora. Toque em 'Falar agora' para tentar novamente.", "err");
+          }
+        };
 
-      rec.start();
+        rec.onend = () => {
+          recInst = null;
+        };
+
+        rec.start();
+      } catch (e) {
+        pararReconhecimento();
+        setFeedback("Não foi possível iniciar o microfone agora. Tente tocar novamente.", "err");
+      }
+    }
+
+    function receberTextoVoz(texto) {
+      if (!aguardandoVozApp || fase !== 2 || etapaFala === "concluido") return;
+      const limpo = (texto || "").trim();
+      if (!limpo) return;
+      validarFala(limpo);
     }
 
     function ouvirModelo() {
+      pararReconhecimento();
       const rodada = RODADAS[idxRodada];
       const key = etapaFala === "futuro" ? "futuro" : "pasado";
       const d = rodada[key];
@@ -2772,6 +2862,7 @@ renderRodada();
     }
 
     function carregarRodada(novoIdx) {
+      pararReconhecimento();
       idxRodada = novoIdx;
       fase = 1;
       etapaFala = "pasado";
@@ -2807,9 +2898,18 @@ renderRodada();
       reiniciarAtual,
       proximoVerbo,
       ouvirMicrofone,
-      ouvirModelo
+      ouvirModelo,
+      receberTextoVoz
     };
   })();
+
+  if (typeof window.receberTextoVoz !== "function") {
+    window.receberTextoVoz = function(texto) {
+      if (typeof PainelTempoAula6 !== "undefined" && typeof PainelTempoAula6.receberTextoVoz === "function") {
+        PainelTempoAula6.receberTextoVoz(texto);
+      }
+    };
+  }
 </script>
 
 </div>
