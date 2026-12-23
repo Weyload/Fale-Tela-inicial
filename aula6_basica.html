@@ -1,5 +1,3 @@
-aula6_basica.html
-100%
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -400,7 +398,7 @@ body { background-color: #0b2545; color: #ffffff; min-height: 100vh; padding-bot
   #card-ex-4 .pa6-tense { display: inline-block; font-size: 10.5px; letter-spacing: 1.1px; padding: 2px 7px; border-radius: 6px; margin-bottom: 6px; font-weight: 900; }
   #card-ex-4 .pa6-tense.pasado { background: rgba(255, 183, 3, 0.2); color: var(--pa6-amber); }
   #card-ex-4 .pa6-tense.futuro { background: rgba(46, 196, 182, 0.2); color: var(--pa6-teal); }
-  #card-ex-4 .pa6-sentence { display: flex; flex-wrap: wrap; align-items: center; row-gap: 5px; column-gap: 5px; }
+  #card-ex-4 .pa6-sentence { display: flex; flex-wrap: wrap; align-items: center; row-gap: 8px; column-gap: 14px; }
   #card-ex-4 .pa6-word { display: inline-flex; gap: 1.5px; align-items: center; }
   #card-ex-4 .pa6-word.verb-placed .pa6-tile { border-color: rgba(46, 196, 182, 0.75); color: #ffe082; }
   #card-ex-4 .pa6-tile { display: inline-flex; align-items: center; justify-content: center; min-width: 16px; height: 24px; padding: 0 3px; background: linear-gradient(180deg, var(--pa6-flap-top) 0%, var(--pa6-flap-bg) 100%); color: var(--pa6-flap-text); border: 1px solid #090b0e; border-radius: 4px; font-size: 12.5px; font-weight: 800; position: relative; box-shadow: 0 2px 3px rgba(0, 0, 0, 0.55); }
@@ -940,7 +938,7 @@ function avancarSecao() {
     if (concluidosSet.size >= TOTAL_EXERCICIOS) {
       document.getElementById('victory-modal').classList.add('show');
     } else {
-      document.getElementById('exit-modal').classList.add('show');
+      abrirModalSaidaComLista();
     }
   }
 }
@@ -1172,9 +1170,28 @@ function verificarDigitacao(numEx, respostasAceitas, fraseCompletaEs) {
   }
 }
 
+function listarExerciciosFaltantes() {
+  const faltam = [];
+  for (let i = 1; i <= TOTAL_EXERCICIOS; i++) {
+    if (!concluidosSet.has(String(i))) faltam.push(i);
+  }
+  return faltam;
+}
+
+function abrirModalSaidaComLista() {
+  const faltam = listarExerciciosFaltantes();
+  const desc = document.querySelector('#exit-modal .modal-desc');
+  if (desc) {
+    desc.textContent = faltam.length
+      ? `Faltam os exercícios: ${faltam.join(', ')}. Deseja terminar depois? Seu progresso atual ficará salvo.`
+      : 'Todos os exercícios foram concluídos!';
+  }
+  document.getElementById('exit-modal').classList.add('show');
+}
+
 function confirmExit() {
   if (concluidosSet.size < TOTAL_EXERCICIOS) {
-    document.getElementById('exit-modal').classList.add('show');
+    abrirModalSaidaComLista();
   } else {
     voltarParaTrilha();
   }
@@ -2523,4 +2540,3 @@ criarVocabularioVisual(13, [
 </script>
 </body>
 </html>
-Exibindo aula6_basica.html…
